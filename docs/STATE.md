@@ -1,22 +1,24 @@
 # LogSentinel — STATE.md
-Last updated: 2026-12-05 (Week 0, task A1)
+Last updated: 2026-12-06 (Week 0, A-CHECK in progress)
 
 ## Current status
 | Code | Task | Status (DONE/PARTIAL/BLOCKED/NOT STARTED) | Evidence (file, command, test) |
 |------|------|------|------|
-| A0 | Toolchain | PARTIAL | Python 3.12.4, Git 2.56.0, Docker 29.10.1, Compose v5.8.1 verified; Ollama being installed |
-| A1 | Repository skeleton and memory files | PARTIAL | layout, README, STATE.md, pyproject, placeholder test created; `pytest -q` result pending |
-| A2 | Hardware and one local model | NOT STARTED | |
-| A3 | Dataset licence and download | NOT STARTED | |
-| A4 | Five development agents | NOT STARTED | |
-| A5 | Baseline and learning gaps (L0, student only) | NOT STARTED | |
+| A0 | Toolchain | DONE | docs/checks/week00.txt: python, git, docker hello-world, compose, ollama list all succeed; docs/HARDWARE.md |
+| A1 | Repository skeleton and memory files | DONE | `pytest -q` → 1 passed; `ruff check .` clean; .venv/.env/data not tracked |
+| A2 | Hardware and one local model | PARTIAL | docs/HARDWARE.md (≥ 6 measured values; llama3.2:3b 14.6 tok/s); student's "why run 2 was faster" sentence + Explain-Back pending |
+| A3 | Dataset licence and download | PARTIAL | scripts/verify_data.py → PASS; HDFS 11,175,629 and BGL 4,747,963 lines; docs/data.sha256 verifies; student's licence paragraph in docs/DATA.md pending |
+| A4 | Five development agents | PARTIAL | docs/agents/*.md cards saved; calibration (fresh session per agent) not yet run → docs/agents/CALIBRATION.md |
+| A5 | Baseline and learning gaps (L0, student only) | NOT STARTED | template docs/LEARNING_LOG.md |
+| A-CHECK | Week 0 gate | PARTIAL | executable checks pass (docs/checks/week00.txt); waiting on A4 calibration and A5 |
 
 ## Current week
 Week 0 (code A): toolchain, repository, data licence, agents. Planned hours: 12–14. Spent: —.
 
 ## Key measured numbers (update as they appear)
-- HDFS lines: ? (expected 11,175,629) (A3)
-- BGL lines: ? (expected 4,747,963) (A3)
+- HDFS lines: 11,175,629 verified (A3); 575,061 blocks, 2.93% anomalous
+- BGL lines: 4,747,963 verified (A3); 7.34% alert lines
+- llama3.2:3b on CPU: 14.6 tokens/s generation, 115 tokens/s prompt, 2.6 GB loaded (A2)
 - Parser grouping accuracy HDFS 2k: own = ?, drain3 = ?
 - Best baseline test F1 (95% CI): ?
 - LSTM test F1 mean ± spread (3 seeds): ?
@@ -30,12 +32,12 @@ Week 0 (code A): toolchain, repository, data licence, agents. Planned hours: 12�
 
 ## Open risks (trigger, mitigation)
 - Low free RAM at idle (0.9 GB of 15.7 GB measured) → close other apps / limit Docker (WSL) memory before running LLMs; re-measure in A2.
-- Repository lives inside OneDrive → keep large raw datasets out of OneDrive sync (see docs/DATA.md).
+- Repository lives inside OneDrive → raw data stored at C:\Users\devpa\LogSentinelData and linked as `data` junction (not synced).
 
 ## Blockers
 - none
 
 ## Next 3 actions (with deadlines)
-1. Finish A0 (Ollama installed, `ollama list` works) — Mon 7 Dec 2026
-2. A2 hardware and tokens-per-second measurement — Wed 9 Dec 2026
-3. A3 download and verify HDFS_v1 and BGL — Thu 10 Dec 2026
+1. Student: A4 calibration of the five agents, record in docs/agents/CALIBRATION.md — Fri 11 Dec 2026
+2. Student: A5 self-diagnostic + MENTOR quiz in docs/LEARNING_LOG.md — Sat 12 Dec 2026
+3. Student: A2/A3 own-words sentences; then A-CHECK, tag week00-done — Sun 13 Dec 2026
