@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+
+# Environments and secrets (never commit real values; .env.example holds fake ones)
+.venv/
+venv/
+.env
+
+# Data: raw logs are large and are NOT redistributed (LogHub terms); see docs/DATA.md
+data/
+!data/runbooks/
+
+# Experiment tracking and model artefacts
+mlruns/
+mlartifacts/
+models/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

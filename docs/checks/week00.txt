@@ -1,0 +1,57 @@
+# Week 0 executable checks — run 2026-12-06 00:23
+
+$ python --version
+Python 3.12.4
+
+$ .venv/Scripts/python.exe --version
+Python 3.12.4
+
+$ git --version
+git version 2.56.0.windows.4
+
+$ docker run --rm hello-world
+Unable to find image 'hello-world:latest' locally
+latest: Pulling from library/hello-world
+4f55086f7dd0: Pulling fs layer
+4f55086f7dd0: Download complete
+4f55086f7dd0: Pull complete
+d5e71e642bf5: Download complete
+Digest: sha256:1e4c05b897a751332ce85c7e9449da2d93514ea2dea6dbb0e2753c9e949b2bfa
+Status: Downloaded newer image for hello-world:latest
+Hello from Docker!
+This message shows that your installation appears to be working correctly.
+To generate this message, Docker took the following steps:
+ 1. The Docker client contacted the Docker daemon.
+
+$ docker compose version
+Docker Compose version v5.8.1
+
+$ ollama list
+NAME           ID              SIZE      MODIFIED           
+llama3.2:3b    a80c4f17acd5    2.0 GB    About a minute ago    
+
+$ .venv/Scripts/python.exe -m pytest -q
+.                                                                        [100%]
+1 passed in 0.03s
+
+$ wc -l data/raw/HDFS_v1/HDFS.log data/raw/BGL/BGL.log
+  11175629 data/raw/HDFS_v1/HDFS.log
+   4747963 data/raw/BGL/BGL.log
+  15923592 total
+
+$ sha256sum -c docs/data.sha256
+data/raw/HDFS_v1/HDFS.log: OK
+data/raw/HDFS_v1/preprocessed/anomaly_label.csv: OK
+data/raw/BGL/BGL.log: OK
+data/samples/BGL_2k.log_structured.csv: OK
+data/samples/BGL_2k.log_templates.csv: OK
+data/samples/HDFS_2k.log_structured.csv: OK
+data/samples/HDFS_2k.log_templates.csv: OK
+data/samples/BGL_2k.log: OK
+data/samples/HDFS_2k.log: OK
+
+$ .venv/Scripts/python.exe scripts/verify_data.py
+HDFS_v1 data\raw\HDFS_v1\HDFS.log: {'lines': 11175629, 'distinct_blocks': 575061}
+HDFS_v1 labels data\raw\HDFS_v1\preprocessed\anomaly_label.csv: {'Normal': 558223, 'Anomaly': 16838} total=575061
+BGL data\raw\BGL\BGL.log: {'lines': 4747963, 'alert_lines': 348460, 'alert_fraction': 0.07339147335394147}
+RESULT: PASS
