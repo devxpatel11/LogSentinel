@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# scripts/health_check.sh — cumulative health check (masterbook Appendix B.2).
+# Grows each week; run from repo root; save output to docs/checks/cumulative_weekNN.txt
+set -u
+PY=${PY:-python}
+echo "== git ==";        git log -1 --oneline; git status --short | head
+echo "== stack ==";      docker compose ps 2>&1 | head -20
+echo "== api ==";        curl -s localhost:8000/health || echo "(api not running yet)"
+echo "== lint ==";       $PY -m ruff check . | tail -3
+echo "== tests ==";      $PY -m pytest -q 2>&1 | tail -5
+echo "== migrations =="; docker compose exec -T api alembic current 2>&1 | tail -3
+echo "== data ==";       sha256sum -c docs/data.sha256 2>&1 | tail -3
+echo "== ollama ==";     ollama list 2>&1 | head -10
+# from Week 3:  python ml/training/eval_parser.py --dataset HDFS --parser own --quick
+# from Week 4:  python scripts/verify_counts.py
+# from Week 5:  python ml/evaluate.py --check-only
+# from Week 9:  python scripts/llm_smoke.py
+# from Week 12: python scripts/run_e2e.py --n 3
+# from Week 13: python benchmark/score.py --split dev --quick
