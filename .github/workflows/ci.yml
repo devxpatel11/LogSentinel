@@ -1,0 +1,72 @@
+# Continuous integration (B3): lint + tests on every push. No repository secrets are needed.
+# Action versions: latest majors checked 2026-12-06 (checkout v7, setup-python v7).
+# VERIFY latest major versions at https://github.com/actions/checkout and
+# https://github.com/actions/setup-python when you next touch this file.
+name: ci
+
+on:
+  push:
+  pull_request:
+
+# Cancel an older run of the same branch when a newer commit arrives.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read   # least privilege: the workflow only reads the code
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7            # get the code
+      - uses: actions/setup-python@v7        # install Python and cache pip downloads
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: pip install "ruff>=0.5"         # the linter only; fast
+      - run: ruff check .                    # fail on lint errors
+      - run: ruff format --check .           # fail if code is not formatted
+
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]     # compatibility: Docker image uses 3.11, laptop 3.12
+    services:
+      # Same image as docker-compose.yml, so CI tests the database we actually run.
+      db:
+        image: pgvector/pgvector:0.8.7-pg19-trixie
+        env:
+          POSTGRES_USER: ci
+          POSTGRES_PASSWORD: ci-only-not-secret
+          POSTGRES_DB: logsentinel
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U ci -d logsentinel"
+          --health-interval 5s --health-timeout 3s --health-retries 10
+      redis:
+        image: redis:8-alpine
+        ports: ["6379:6379"]
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s --health-timeout 3s --health-retries 10
+    env:
+      # Throwaway credentials of the CI-only service container above; not a secret.
+      DATABASE_URL: postgresql+psycopg://ci:ci-only-not-secret@localhost:5432/logsentinel
+      REDIS_URL: redis://localhost:6379/0
+      API_ENV: test
+      CI: "true"   # conftest.py turns "database unreachable" into a failure instead of a skip
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: pip install -e ".[dev]"
+      - run: alembic upgrade head            # migrations apply on a clean database
+      - run: pytest -q --cov=app --cov-report=term-missing
