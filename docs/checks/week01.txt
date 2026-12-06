@@ -1,0 +1,134 @@
+# Week 1 gate (B-CHECK) — run 2026-12-06T08:22Z on branch week01-backend @ 6da2350
+
+$ docker compose up -d --build
+ Container logsentinel-redis-1 Waiting 
+ Container logsentinel-db-1 Waiting 
+ Container logsentinel-db-1 Healthy 
+ Container logsentinel-redis-1 Healthy 
+
+$ docker compose ps
+SERVICE   IMAGE                                                                     STATUS
+api       sha256:2504e68e7b4f37ce6d629d47df299fa9fea6a4d669e01522b6617316bc05fbf2   Up 28 seconds (healthy)
+db        pgvector/pgvector:0.8.7-pg19-trixie                                       Up 17 minutes (healthy)
+redis     redis:8-alpine                                                            Up 17 minutes (healthy)
+
+$ curl -s localhost:8000/health
+{"status":"ok","version":"0.1.0"}
+
+$ docker compose exec api alembic upgrade head
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+
+$ docker compose exec api alembic downgrade base && alembic upgrade head   (migrations both ways)
+INFO  [alembic.runtime.migration] Running downgrade 0001 -> , core tables: api_keys, sources, log_events, templates, llm_calls (B2)
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001, core tables: api_keys, sources, log_events, templates, llm_calls (B2)
+0001 (head)
+
+$ docker compose exec db psql -U $POSTGRES_USER -d $POSTGRES_DB -c "\dt"
+                 List of tables
+ Schema |      Name       | Type  |    Owner    
+--------+-----------------+-------+-------------
+ public | alembic_version | table | logsentinel
+ public | api_keys        | table | logsentinel
+ public | llm_calls       | table | logsentinel
+ public | log_events      | table | logsentinel
+ public | sources         | table | logsentinel
+ public | templates       | table | logsentinel
+(6 rows)
+
+$ ... -c "CREATE EXTENSION IF NOT EXISTS vector;" -c "\dx"
+CREATE EXTENSION
+                                      List of installed extensions
+  Name   | Version | Default version |   Schema   |                     Description                      
+---------+---------+-----------------+------------+------------------------------------------------------
+ plpgsql | 1.0     | 1.0             | pg_catalog | PL/pgSQL procedural language
+ vector  | 0.8.7   | 0.8.7           | public     | vector data type and ivfflat and hnsw access methods
+(2 rows)
+
+
+# B1 persistence: create a table, docker compose down, up -> table still there
+CREATE TABLE
+INSERT 0 1
+ Network logsentinel_default Removed 
+ Container logsentinel-api-1 Started 
+ x  
+----
+ 42
+(1 row)
+
+# docker compose down -v (removes the named volume pgdata) then up -> table gone
+ Volume logsentinel_pgdata Removed 
+ Network logsentinel_default Removed 
+ Container logsentinel-api-1 Started 
+ERROR:  relation "persist_probe" does not exist
+LINE 1: SELECT x FROM persist_probe;
+                      ^
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001, core tables: api_keys, sources, log_events, templates, llm_calls (B2)
+
+# api container runs as non-root:
+uid=10001(app) gid=10001(app) groups=10001(app)
+# api access log is one JSON line per request (last line):
+{"ts": "2026-12-06T08:22:47.226+00:00", "level": "INFO", "logger": "logsentinel.access", "msg": "request", "request_id": "8c885878c1cc46a3a2a67cb55a545497", "method": "GET", "path": "/health", "status": 200, "duration_ms": 26.89}
+
+$ pytest -q --cov=app
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.12.4-final-0 _______________
+
+Name                      Stmts   Miss  Cover
+---------------------------------------------
+app\api\health.py            19      1    95%
+app\core\logging.py          79     11    86%
+app\db\session.py            17      6    65%
+---------------------------------------------
+TOTAL                       213     18    92%
+14 passed, 1 warning in 12.81s
+
+$ ruff check .
+All checks passed!
+33 files already formatted
+
+# B4 "are the tests real?": temporarily change /health to return "okay" -> a test must fail
+FAILED tests/test_health.py::test_health_ok - AssertionError: assert {'status...
+1 failed, 7 passed, 1 warning in 8.12s
+# restored:
+8 passed, 1 warning in 7.16s
+# and: delete the unique constraint from the model only -> alembic check must detect model/schema drift
+  migration still creates the constraint (count): 1
+  alembic check: FAILED: New upgrade operations detected: [('remove_constraint', UniqueConstraint(Column('source_id', NullType(), table=<log_events>), Column('idempotency_key', NullType(), table=<log_events>)))]
+  restored; alembic check:
+No new upgrade operations detected.
+
+$ bash scripts/health_check.sh
+== git ==
+6da2350 B2: first Alembic migration (core tables); connect timeouts; use 127.0.0.1 (localhost resolves to ::1 first on Windows and hangs)
+?? docs/checks/week01.txt
+== stack ==
+NAME                  IMAGE                                 COMMAND                  SERVICE   CREATED              STATUS                        PORTS
+logsentinel-api-1     logsentinel-api                       "uvicorn app.main:ap…"   api       About a minute ago   Up About a minute (healthy)   127.0.0.1:8000->8000/tcp
+logsentinel-db-1      pgvector/pgvector:0.8.7-pg19-trixie   "docker-entrypoint.s…"   db        About a minute ago   Up About a minute (healthy)   127.0.0.1:5432->5432/tcp
+logsentinel-redis-1   redis:8-alpine                        "docker-entrypoint.s…"   redis     About a minute ago   Up About a minute (healthy)   127.0.0.1:6379->6379/tcp
+== api ==
+{"status":"ok","version":"0.1.0"}== lint ==
+All checks passed!
+== tests ==
+  C:\Users\devpa\OneDrive\Desktop\logSentinel\LogSentinel\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+14 passed, 1 warning in 8.37s
+== migrations ==
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+0001 (head)
+== data ==
+data/samples/HDFS_2k.log_templates.csv: OK
+data/samples/BGL_2k.log: OK
+data/samples/HDFS_2k.log: OK
+== ollama ==
+NAME                       ID              SIZE      MODIFIED       
+gemma3:4b                  68ceab7e468a    3.4 GB    12 minutes ago    
+nomic-embed-text:latest    0a109f422b47    274 MB    38 minutes ago    
+llama3.2:3b                a80c4f17acd5    2.0 GB    14 hours ago      

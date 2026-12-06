@@ -5,7 +5,7 @@ set -u
 PY=${PY:-python}
 echo "== git ==";        git log -1 --oneline; git status --short | head
 echo "== stack ==";      docker compose ps 2>&1 | head -20
-echo "== api ==";        curl -s localhost:8000/health || echo "(api not running yet)"
+echo "== api ==";        curl -s localhost:8000/health || echo "(api not running yet)"; echo
 echo "== lint ==";       $PY -m ruff check . | tail -3
 echo "== tests ==";      $PY -m pytest -q 2>&1 | tail -5
 echo "== migrations =="; docker compose exec -T api alembic current 2>&1 | tail -3
