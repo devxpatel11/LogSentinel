@@ -15,8 +15,8 @@ venv/
 .env
 
 # Data: raw logs are large and are NOT redistributed (LogHub terms); see docs/DATA.md
-data/
-!data/runbooks/
+/data/
+!/data/runbooks/
 
 # Experiment tracking and model artefacts
 mlruns/

@@ -1,0 +1,88 @@
+# Week 2 gate (C-CHECK) — run 2026-12-06T08:37Z on branch week02-ingest @ a5cf53b
+
+$ docker compose exec api alembic upgrade head
+0002 (head)
+
+$ pytest -q --cov=app
+app\api\health.py            19      1    95%
+app\api\ingest.py            68      1    99%
+app\core\errors.py           41      4    90%
+app\core\limits.py           34      2    94%
+app\core\logging.py          79      3    96%
+app\db\session.py            17      6    65%
+TOTAL                       481     17    96%
+62 passed, 1 warning in 33.71s
+
+$ python scripts/create_api_key.py --name demo      (key value masked in this file)
+lsk__f-c…(hidden, 47 chars)
+
+$ curl -s -X POST localhost:8000/v1/ingest -H "X-API-Key: $KEY" -H "Content-Type: application/json" -d @tests/data/batch_small.json
+HTTP/1.1 202 Accepted
+x-ratelimit-limit: 600
+x-ratelimit-remaining: 599
+x-request-id: 579c3924cd4541c1aa2b429a03b43c62
+{"accepted":5,"batch_id":"04362e92-ad67-46b1-8e4d-271a2fb2f01f"}
+
+# same batch again (idempotent replay: same batch_id, nothing stored twice)
+HTTP/1.1 202 Accepted
+idempotent-replayed: true
+{"accepted":5,"batch_id":"04362e92-ad67-46b1-8e4d-271a2fb2f01f"}
+ log_events rows for hdfs-sample: 5
+
+
+$ curl -s -X POST localhost:8000/v1/ingest -H "X-API-Key: bad" -H "Content-Type: application/json" -d '{}'
+HTTP/1.1 401 Unauthorized
+{"error":{"code":"unauthorized","message":"Invalid or missing API key.","request_id":"008f3c0e38014473a7dbd136d698824e"}}
+
+# raw key never stored or logged:
+  occurrences in a full pg_dump: 0
+  occurrences in api logs: 0
+
+$ python scripts/loadtest_ingest.py --lines 20000 --batch 500
+lines=20000 batch=500 requests=40 elapsed_s=4.09
+throughput_lines_per_s=4888
+ack_latency_ms p50=43.6 p95=71.4 max=2145.6
+status_counts={202: 40}
+
+$ ruff check .
+All checks passed!
+
+# C3 live: stop Redis, send a request -> documented fail-open (200 + warning log), not a stack trace
+ Container logsentinel-redis-1 Stopped 
+HTTP/1.1 200 OK
+{"api_key_id":2,"name":"redis-down-check"}
+{"ts": "2026-12-06T08:39:02.342+00:00", "level": "WARNING", "logger": "logsentinel.ratelimit", "msg": "rate limiter degraded: redis unavailable (ConnectionError)", "request_id": "24c9bb8ee3e14412ae606d606f500b02"}
+ Container logsentinel-redis-1 Started 
+HTTP/1.1 200 OK
+x-ratelimit-remaining: 599
+
+$ bash scripts/health_check.sh
+== git ==
+a5cf53b Anchor data/ ignore rule to the repo root so tests/data fixtures are tracked
+?? docs/checks/week02.txt
+== stack ==
+NAME                  IMAGE                                 COMMAND                  SERVICE   CREATED              STATUS                        PORTS
+logsentinel-api-1     logsentinel-api                       "uvicorn app.main:ap…"   api       About a minute ago   Up About a minute (healthy)   127.0.0.1:8000->8000/tcp
+logsentinel-db-1      pgvector/pgvector:0.8.7-pg19-trixie   "docker-entrypoint.s…"   db        16 minutes ago       Up 16 minutes (healthy)       127.0.0.1:5432->5432/tcp
+logsentinel-redis-1   redis:8-alpine                        "docker-entrypoint.s…"   redis     16 minutes ago       Up 9 seconds (healthy)        127.0.0.1:6379->6379/tcp
+== api ==
+{"status":"ok","version":"0.1.0"}
+== lint ==
+All checks passed!
+== tests ==
+
+62 passed, 1 warning in 30.59s
+== migrations ==
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+0002 (head)
+== data ==
+data/samples/HDFS_2k.log_templates.csv: OK
+data/samples/BGL_2k.log: OK
+data/samples/HDFS_2k.log: OK
+== ollama ==
+NAME                       ID              SIZE      MODIFIED       
+phi4-mini:latest           78fad5d182a7    2.5 GB    9 minutes ago     
+gemma3:4b                  68ceab7e468a    3.4 GB    28 minutes ago    
+nomic-embed-text:latest    0a109f422b47    274 MB    54 minutes ago    
+llama3.2:3b                a80c4f17acd5    2.0 GB    14 hours ago      
