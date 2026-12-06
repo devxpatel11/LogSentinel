@@ -159,6 +159,7 @@ def ingest(
             "ts": ev.ts,
             "raw_line": redact(ev.line),  # C2: redact before storage
             "idempotency_key": f"{batch.idempotency_key}:{i}",
+            "batch_id": new_id,
         }
         for i, ev in enumerate(batch.events)
     ]
@@ -167,4 +168,7 @@ def ingest(
         rows,
     )
     db.commit()
+    # E0: parsing happens in the worker, not in this request. Enqueue only AFTER the commit, so
+    # the worker never looks for a batch that is not yet visible.
+    request.app.state.batch_queue.enqueue(new_id)
     return IngestAck(accepted=len(rows), batch_id=new_id)

@@ -1,0 +1,22 @@
+{
+  "batches": 50,
+  "accepted_events": 50000,
+  "stored_events": 50000,
+  "unprocessed_batches": 0,
+  "batches_with_count_mismatch": 0,
+  "duplicate_keys": 0,
+  "processed_events_without_template": 0,
+  "ok": true,
+  "mode": "redis",
+  "source": "chaos-redis-13da1dd5",
+  "lines_sent": 50000,
+  "client_accepted": 50000,
+  "client_resends": 0,
+  "ingest_seconds": 9.8,
+  "until_all_processed_seconds": 71.0,
+  "chaos_events": [
+    "   3.4s restart redis",
+    "   6.9s restart redis"
+  ],
+  "date": "2026-12-06T11:03:06+00:00"
+}

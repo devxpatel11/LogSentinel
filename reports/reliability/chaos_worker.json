@@ -1,0 +1,26 @@
+{
+  "batches": 50,
+  "accepted_events": 50000,
+  "stored_events": 50000,
+  "unprocessed_batches": 0,
+  "batches_with_count_mismatch": 0,
+  "duplicate_keys": 0,
+  "processed_events_without_template": 0,
+  "ok": true,
+  "mode": "worker",
+  "source": "chaos-worker-3f3a1b03",
+  "lines_sent": 50000,
+  "client_accepted": 50000,
+  "client_resends": 0,
+  "ingest_seconds": 6.7,
+  "until_all_processed_seconds": 122.4,
+  "chaos_events": [
+    "   6.6s kill worker",
+    "  10.7s start worker",
+    "  16.8s kill worker",
+    "  20.5s start worker",
+    "  26.4s kill worker",
+    "  29.3s start worker"
+  ],
+  "date": "2026-12-06T11:05:41+00:00"
+}

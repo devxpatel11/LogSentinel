@@ -72,9 +72,12 @@ def redis_client() -> Iterator[redis.Redis]:
 
 
 def build_api(engine: Engine, test_db_url: str, **overrides: object) -> Api:
-    settings = load_settings(
-        database_url=test_db_url, redis_url=redis_test_url(), api_env="test", **overrides
-    )
+    values: dict[str, object] = {
+        "database_url": test_db_url,
+        "redis_url": redis_test_url(),
+        "api_env": "test",
+    }
+    settings = load_settings(**{**values, **overrides})
     app = create_app(settings)
     sessions = sessionmaker(bind=engine, expire_on_commit=False)
 
@@ -89,7 +92,10 @@ def build_api(engine: Engine, test_db_url: str, **overrides: object) -> Api:
 def _truncate(engine: Engine) -> None:
     with engine.begin() as conn:
         conn.execute(
-            text("TRUNCATE ingest_batches, log_events, sources, api_keys RESTART IDENTITY CASCADE")
+            text(
+                "TRUNCATE log_events, ingest_batches, sources, api_keys, templates, parser_state"
+                " RESTART IDENTITY CASCADE"
+            )
         )
 
 

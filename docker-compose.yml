@@ -1,4 +1,4 @@
-# LogSentinel stack (B1): api + db (Postgres with pgvector) + redis.
+# LogSentinel stack (B1, E0): api + worker + db (Postgres with pgvector) + redis.
 #   cp .env.example .env   # then edit the fake values
 #   docker compose up -d --build
 # Values like ${POSTGRES_USER} are read from .env in this folder (never committed).
@@ -25,6 +25,11 @@ services:
 
   redis:
     image: redis:8-alpine
+    # E3: append-only file, fsync every second -> queued jobs survive a restart (at most ~1 s of
+    # writes can be lost on a hard crash; the worker's sweeper re-enqueues anything missing).
+    command: ["redis-server", "--appendonly", "yes", "--appendfsync", "everysec"]
+    volumes:
+      - redisdata:/data
     ports:
       - "127.0.0.1:6379:6379"
     healthcheck:
@@ -56,5 +61,32 @@ services:
       retries: 5
       start_period: 10s
 
+  worker:
+    # E0: same image as the api, different command. Parses accepted batches from the RQ queue.
+    # One replica: the parser state is serialised with a Postgres advisory lock anyway.
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    command: ["python", "-m", "app.workers.main"]
+    environment:
+      API_ENV: ${API_ENV:-dev}
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      REDIS_URL: redis://redis:6379/0
+      PARSER: ${PARSER:-drain3}
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      # The image's default healthcheck probes the HTTP port, which a worker does not have.
+      test: ["CMD", "python", "-c", "import redis,os,sys; sys.exit(0 if redis.Redis.from_url(os.environ['REDIS_URL'], socket_timeout=2).ping() else 1)"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+
 volumes:
   pgdata:
+  redisdata:

@@ -68,7 +68,7 @@ LINES = hdfs_like_lines(1000)
 @pytest.fixture()
 def pg_store(engine: Engine) -> PostgresTemplateStore:
     with engine.begin() as conn:
-        conn.execute(text("TRUNCATE templates, parser_state RESTART IDENTITY"))
+        conn.execute(text("TRUNCATE templates, parser_state RESTART IDENTITY CASCADE"))
     return PostgresTemplateStore(sessionmaker(bind=engine, expire_on_commit=False))
 
 

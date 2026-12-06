@@ -8,6 +8,9 @@ Most frequent queries and the index that serves each:
 - map a parser cluster to its template id (D3)     -> unique (parser, cluster_id) on templates
 - answer a resent batch with its first ack (C1)    -> unique (source_id, idempotency_key)
                                                       on ingest_batches
+- worker: events of one batch (E0)                 -> index on log_events.batch_id
+- sweeper: batches not yet processed (E0/E3)       -> partial index on ingest_batches.created_at
+                                                      WHERE processed_at IS NULL
 """
 
 from __future__ import annotations
@@ -28,6 +31,7 @@ from sqlalchemy import (
     UniqueConstraint,
     Uuid,
     func,
+    text,
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -81,13 +85,28 @@ class LogEvent(Base):
     raw_line: Mapped[str] = mapped_column(String(8192), nullable=False)
     idempotency_key: Mapped[str] = mapped_column(String(160), nullable=False)
     received_at: Mapped[datetime] = _now_column()
+    # E0: which accepted batch the event came in (NULL for rows written before Week 4) and the
+    # template the worker assigned (NULL until process_batch has run for the batch).
+    batch_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("ingest_batches.id", ondelete="RESTRICT"), nullable=True, index=True
+    )
+    template_id: Mapped[int | None] = mapped_column(
+        ForeignKey("templates.id", ondelete="RESTRICT"), nullable=True
+    )
 
 
 class IngestBatch(Base):
     """One row per accepted batch: the original acknowledgement for idempotent replays (C1)."""
 
     __tablename__ = "ingest_batches"
-    __table_args__ = (UniqueConstraint("source_id", "idempotency_key"),)
+    __table_args__ = (
+        UniqueConstraint("source_id", "idempotency_key"),
+        Index(
+            "ix_ingest_batches_unprocessed",
+            "created_at",
+            postgresql_where=text("processed_at IS NULL"),
+        ),
+    )
 
     id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True)  # the batch_id returned
     source_id: Mapped[int] = mapped_column(
@@ -98,6 +117,11 @@ class IngestBatch(Base):
     payload_sha256: Mapped[str] = mapped_column(String(64), nullable=False)
     accepted: Mapped[int] = mapped_column(Integer, nullable=False)
     created_at: Mapped[datetime] = _now_column()
+    # E0: set once by the worker when every event has a template_id ("processed" != "accepted").
+    processed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    # E0/E3: how many times process_batch started on this batch; a batch that keeps failing
+    # (poison) stops being requeued by the sweeper after MAX_ATTEMPTS.
+    attempts: Mapped[int] = mapped_column(Integer, nullable=False, server_default="0")
 
 
 class Template(Base):

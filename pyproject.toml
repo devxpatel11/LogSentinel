@@ -20,6 +20,20 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+# Offline ML work (Weeks 4-7): sessions, features, baselines, experiment tracking. Not installed in
+# the API/worker image. Note: mlflow pulls cachetools 7 while drain3 0.9.11 pins 4.2.1; drain3
+# only uses LRUCache/cachedmethod, which still exist, and tests pass (compatibility note, STATE.md).
+ml = [
+    "numpy>=2.0",
+    "scipy>=1.13",
+    "scikit-learn>=1.5",
+    "matplotlib>=3.8",
+    "mlflow>=2.16",
+]
+# PyTorch (Weeks 6-7). CPU wheel: pip install torch --index-url https://download.pytorch.org/whl/cpu
+dl = [
+    "torch>=2.3",
+]
 dev = [
     "pytest>=8.0",
     "pytest-cov>=5.0",   # coverage (B4)

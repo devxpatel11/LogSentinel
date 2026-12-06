@@ -93,3 +93,25 @@ def test_migrations_up_down_up() -> None:
         assert CORE_TABLES <= set(inspect(eng).get_table_names())
     finally:
         eng.dispose()
+
+
+def test_engine_pool_is_reset_in_forked_child() -> None:
+    """E3 regression: a forked RQ work horse must not share the parent's DB connections."""
+    import os
+
+    import pytest
+
+    if not hasattr(os, "fork"):
+        pytest.skip("fork is POSIX-only (runs in CI on Linux)")
+    from app.db import session as s
+
+    engine = s.get_engine()
+    pool_before = engine.pool
+    read, write = os.pipe()
+    pid = os.fork()
+    if pid == 0:  # child: the after-fork hook must have replaced the pool
+        os.write(write, b"1" if engine.pool is not pool_before else b"0")
+        os._exit(0)
+    os.waitpid(pid, 0)
+    assert os.read(read, 1) == b"1"
+    assert engine.pool is pool_before  # the parent keeps its pool
