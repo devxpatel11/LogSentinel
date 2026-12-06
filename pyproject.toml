@@ -16,6 +16,7 @@ dependencies = [
     "psycopg[binary]>=3.1",
     "redis>=5.0",
     "rq>=1.16",
+    "drain3>=0.9.11",  # reference log parser for D2/D3 (MIT); VERIFY latest on PyPI
 ]
 
 [project.optional-dependencies]

@@ -5,6 +5,7 @@ Most frequent queries and the index that serves each:
 - find/create the source of a key by name          -> unique (api_key_id, name) on sources
 - refuse a duplicate event of a resent batch       -> unique (source_id, idempotency_key)
 - read events of a time range (sessions, Week 4)   -> index on log_events.ts
+- map a parser cluster to its template id (D3)     -> unique (parser, cluster_id) on templates
 - answer a resent batch with its first ack (C1)    -> unique (source_id, idempotency_key)
                                                       on ingest_batches
 """
@@ -21,6 +22,7 @@ from sqlalchemy import (
     ForeignKey,
     Index,
     Integer,
+    LargeBinary,
     String,
     Text,
     UniqueConstraint,
@@ -99,11 +101,32 @@ class IngestBatch(Base):
 
 
 class Template(Base):
+    """A log template mined by a parser (D3). id is the stable template_id used downstream.
+
+    (parser, cluster_id) identifies the parser's cluster; when the cluster's template generalises
+    (``a 1`` -> ``a <*>``) the row's text is updated in place, so the template_id never changes.
+    """
+
     __tablename__ = "templates"
+    __table_args__ = (UniqueConstraint("parser", "cluster_id"),)
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     text: Mapped[str] = mapped_column(Text, nullable=False)
     first_seen: Mapped[datetime] = _now_column()
+    # 'own' or 'drain3'; 'legacy' for rows written before D3 (none expected).
+    parser: Mapped[str] = mapped_column(String(20), nullable=False, server_default="legacy")
+    cluster_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    updated_at: Mapped[datetime] = _now_column()
+
+
+class ParserState(Base):
+    """Latest snapshot of a parser's learned state (tree + clusters), one row per parser (D3)."""
+
+    __tablename__ = "parser_state"
+
+    parser: Mapped[str] = mapped_column(String(20), primary_key=True)
+    state: Mapped[bytes] = mapped_column(LargeBinary, nullable=False)
+    updated_at: Mapped[datetime] = _now_column()
 
 
 class LlmCall(Base):

@@ -1,0 +1,10 @@
+{
+  "dataset": "BGL",
+  "parser": "drain3",
+  "lines": 2000,
+  "grouping_accuracy": 0.9685,
+  "templates_predicted": 105,
+  "templates_true": 120,
+  "lines_per_s": 22995,
+  "quick": false
+}

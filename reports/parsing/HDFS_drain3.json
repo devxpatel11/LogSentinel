@@ -1,0 +1,10 @@
+{
+  "dataset": "HDFS",
+  "parser": "drain3",
+  "lines": 2000,
+  "grouping_accuracy": 0.9975,
+  "templates_predicted": 16,
+  "templates_true": 14,
+  "lines_per_s": 23554,
+  "quick": false
+}
