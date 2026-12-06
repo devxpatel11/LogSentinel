@@ -23,6 +23,9 @@ from sqlalchemy.orm import Session
 
 ROOT = Path(__file__).resolve().parents[1]
 
+# Week 2 API fixtures (api, clean_db, redis_client) live in their own module.
+pytest_plugins = ["tests.api_fixtures"]
+
 
 def alembic_config(url: str) -> Config:
     cfg = Config(str(ROOT / "alembic.ini"))

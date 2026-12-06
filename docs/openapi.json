@@ -1,0 +1,243 @@
+{
+  "components": {
+    "schemas": {
+      "EventIn": {
+        "additionalProperties": false,
+        "properties": {
+          "line": {
+            "description": "One raw log line (max 8 KB UTF-8).",
+            "minLength": 1,
+            "title": "Line",
+            "type": "string"
+          },
+          "ts": {
+            "description": "Event time with a timezone, ISO 8601.",
+            "format": "date-time",
+            "title": "Ts",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ts",
+          "line"
+        ],
+        "title": "EventIn",
+        "type": "object"
+      },
+      "IngestAck": {
+        "properties": {
+          "accepted": {
+            "title": "Accepted",
+            "type": "integer"
+          },
+          "batch_id": {
+            "format": "uuid",
+            "title": "Batch Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "accepted",
+          "batch_id"
+        ],
+        "title": "IngestAck",
+        "type": "object"
+      },
+      "IngestRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/EventIn"
+            },
+            "minItems": 1,
+            "title": "Events",
+            "type": "array"
+          },
+          "idempotency_key": {
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Idempotency Key",
+            "type": "string"
+          },
+          "source": {
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9._\\-]+$",
+            "title": "Source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "idempotency_key",
+          "events"
+        ],
+        "title": "IngestRequest",
+        "type": "object"
+      },
+      "WhoAmI": {
+        "properties": {
+          "api_key_id": {
+            "title": "Api Key Id",
+            "type": "integer"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "api_key_id",
+          "name"
+        ],
+        "title": "WhoAmI",
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "APIKeyHeader": {
+        "in": "header",
+        "name": "X-API-Key",
+        "type": "apiKey"
+      }
+    }
+  },
+  "info": {
+    "description": "Self-hosted log anomaly detection and incident analysis. All /v1 endpoints need an `X-API-Key` header. Errors always have the shape `{\"error\": {\"code\", \"message\", \"request_id\"}}`.",
+    "title": "LogSentinel",
+    "version": "0.1.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/health": {
+      "get": {
+        "description": "Liveness: the process is up. Touches no dependency, so it stays fast and cheap.",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "title": "Response Health Health Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Health",
+        "tags": [
+          "health"
+        ]
+      }
+    },
+    "/health/ready": {
+      "get": {
+        "description": "Readiness: can we reach Postgres? 503 if not, so orchestrators stop sending traffic.",
+        "operationId": "ready_health_ready_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Ready",
+        "tags": [
+          "health"
+        ]
+      }
+    },
+    "/v1/ingest": {
+      "post": {
+        "operationId": "ingest_v1_ingest_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IngestRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IngestAck"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Missing, unknown or revoked API key"
+          },
+          "409": {
+            "description": "Idempotency key reused with a different payload"
+          },
+          "413": {
+            "description": "Request body larger than 2 MB"
+          },
+          "422": {
+            "description": "Invalid body or a limit exceeded (events, line size, timestamp)"
+          },
+          "429": {
+            "description": "Rate limit exceeded; see Retry-After"
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "summary": "Ingest a batch of log lines",
+        "tags": [
+          "ingest"
+        ]
+      }
+    },
+    "/v1/whoami": {
+      "get": {
+        "operationId": "whoami_v1_whoami_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WhoAmI"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Missing, unknown or revoked API key"
+          },
+          "429": {
+            "description": "Too Many Requests"
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "summary": "Whoami",
+        "tags": [
+          "auth"
+        ]
+      }
+    }
+  }
+}

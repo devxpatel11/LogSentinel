@@ -1,17 +1,24 @@
-"""FastAPI application factory (B0).
+"""FastAPI application factory (B0, wired up in Week 2).
 
 ``uvicorn app.main:app`` imports this module; settings are read once here, so a missing required
 setting stops the process at startup with a readable message.
+
+Middleware order (outermost first): RequestContext (request ID, access log, last-resort 500)
+-> BodySizeLimit (413 before reading a huge body) -> FastAPI routing and exception handlers.
 """
 
 from __future__ import annotations
 
+import redis
 from fastapi import FastAPI
 
 from app import __version__
-from app.api import health
+from app.api import auth, health, ingest
 from app.core.config import Settings, get_settings
+from app.core.errors import install_error_handlers
+from app.core.limits import BodySizeLimitMiddleware
 from app.core.logging import RequestContextMiddleware, configure_logging
+from app.core.ratelimit import RateLimiter
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -21,12 +28,29 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app = FastAPI(
         title="LogSentinel",
         version=__version__,
-        description="Self-hosted log anomaly detection and incident analysis.",
+        description=(
+            "Self-hosted log anomaly detection and incident analysis. "
+            "All /v1 endpoints need an `X-API-Key` header. Errors always have the shape "
+            '`{"error": {"code", "message", "request_id"}}`.'
+        ),
     )
     app.state.settings = settings
-    app.include_router(health.router)
 
-    # Added last = outermost: it sees every request and every unhandled error.
+    # Short timeouts: if Redis is down the limiter decides quickly (fail open/closed).
+    redis_client = redis.Redis.from_url(
+        settings.redis_url, socket_timeout=0.5, socket_connect_timeout=0.5
+    )
+    app.state.rate_limiter = RateLimiter(
+        redis_client, settings.rate_limit_per_minute, settings.rate_limit_fail_open
+    )
+
+    install_error_handlers(app)
+    app.include_router(health.router)
+    app.include_router(auth.router)
+    app.include_router(ingest.router)
+
+    # add_middleware puts each new middleware OUTSIDE the previous ones.
+    app.add_middleware(BodySizeLimitMiddleware, max_bytes=settings.max_body_bytes)
     app.add_middleware(RequestContextMiddleware)
     return app
 

@@ -5,10 +5,13 @@ Most frequent queries and the index that serves each:
 - find/create the source of a key by name          -> unique (api_key_id, name) on sources
 - refuse a duplicate event of a resent batch       -> unique (source_id, idempotency_key)
 - read events of a time range (sessions, Week 4)   -> index on log_events.ts
+- answer a resent batch with its first ack (C1)    -> unique (source_id, idempotency_key)
+                                                      on ingest_batches
 """
 
 from __future__ import annotations
 
+import uuid
 from datetime import datetime
 
 from sqlalchemy import (
@@ -21,6 +24,7 @@ from sqlalchemy import (
     String,
     Text,
     UniqueConstraint,
+    Uuid,
     func,
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
@@ -75,6 +79,23 @@ class LogEvent(Base):
     raw_line: Mapped[str] = mapped_column(String(8192), nullable=False)
     idempotency_key: Mapped[str] = mapped_column(String(160), nullable=False)
     received_at: Mapped[datetime] = _now_column()
+
+
+class IngestBatch(Base):
+    """One row per accepted batch: the original acknowledgement for idempotent replays (C1)."""
+
+    __tablename__ = "ingest_batches"
+    __table_args__ = (UniqueConstraint("source_id", "idempotency_key"),)
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True)  # the batch_id returned
+    source_id: Mapped[int] = mapped_column(
+        ForeignKey("sources.id", ondelete="RESTRICT"), nullable=False
+    )
+    idempotency_key: Mapped[str] = mapped_column(String(128), nullable=False)
+    # SHA-256 of the canonical request: same key + different payload -> 409, not a silent replay.
+    payload_sha256: Mapped[str] = mapped_column(String(64), nullable=False)
+    accepted: Mapped[int] = mapped_column(Integer, nullable=False)
+    created_at: Mapped[datetime] = _now_column()
 
 
 class Template(Base):
