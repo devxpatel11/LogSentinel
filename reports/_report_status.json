@@ -1,0 +1,5 @@
+{
+  "w5": "Logistic regression test F1 0.995 [0.993, 0.997]; novel-pattern F1 0.88; leakage ruled out (5 checks); test ledger + MLflow",
+  "w6": "micrograd, NumPy MLP (gradient check 1.4e-7), PyTorch port (diff 5.6e-17); MLP test F1 0.995 over 3 seeds",
+  "w7": "LSTM trained without anomaly labels: test F1 0.714 (val 0.904); 463 of 466 misses are 2-event truncated sessions; model card"
+}
