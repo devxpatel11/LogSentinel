@@ -8,15 +8,16 @@
   "processed_events_without_template": 0,
   "ok": true,
   "mode": "redis",
-  "source": "chaos-redis-13da1dd5",
+  "source": "chaos-redis-e35edc4b",
   "lines_sent": 50000,
   "client_accepted": 50000,
   "client_resends": 0,
-  "ingest_seconds": 9.8,
-  "until_all_processed_seconds": 71.0,
+  "ingest_seconds": 5.5,
+  "until_all_processed_seconds": 78.8,
   "chaos_events": [
-    "   3.4s restart redis",
-    "   6.9s restart redis"
+    "   3.9s restart redis",
+    "   9.1s restart redis",
+    "  14.8s restart redis"
   ],
-  "date": "2026-12-06T11:03:06+00:00"
+  "date": "2026-12-06T12:02:26+00:00"
 }

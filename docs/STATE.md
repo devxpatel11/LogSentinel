@@ -1,16 +1,16 @@
 # LogSentinel — STATE.md
-Last updated: 2026-12-06 (Week 3 D-CHECK: code side done; student D0/D1 open)
+Last updated: 2026-12-06 (Week 4 E-CHECK done; Audit 1 recorded)
 
 ## Current status
 | Code | Task | Status (DONE/PARTIAL/BLOCKED/NOT STARTED) | Evidence (file, command, test) |
 |------|------|------|------|
 | A0 | Toolchain | DONE | docs/checks/week00.txt: python, git, docker hello-world, compose, ollama list all succeed; docs/HARDWARE.md |
 | A1 | Repository skeleton and memory files | DONE | `pytest -q` → 1 passed; `ruff check .` clean; .venv/.env/data not tracked |
-| A2 | Hardware and one local model | PARTIAL | docs/HARDWARE.md (≥ 6 measured values; llama3.2:3b 14.6 tok/s); student's "why run 2 was faster" sentence + Explain-Back pending |
-| A3 | Dataset licence and download | PARTIAL | scripts/verify_data.py → PASS; HDFS 11,175,629 and BGL 4,747,963 lines; docs/data.sha256 verifies; student's licence paragraph in docs/DATA.md pending |
-| A4 | Five development agents | PARTIAL | docs/agents/*.md cards saved; calibration (fresh session per agent) not yet run → docs/agents/CALIBRATION.md |
+| A2 | Hardware and one local model | DONE (Explain-Back pending) | docs/HARDWARE.md (≥ 6 measured values; llama3.2:3b 14.6 tok/s); "why run 2 was faster" written (model already in RAM: load 3.97 s → 0.007 s) |
+| A3 | Dataset licence and download | DONE (Explain-Back pending) | scripts/verify_data.py → PASS; HDFS 11,175,629 and BGL 4,747,963 lines; docs/data.sha256 verifies; licence paragraph in docs/DATA.md |
+| A4 | Five development agents | DONE | docs/agents/CALIBRATION.md: all five PASS on local models (ATLAS/BUILDER/TESTER qwen3:4b, MENTOR qwen3:8b after two qwen3:4b fails, CRITIC gemma3:4b after one card fix); raw runs in docs/agents/calibration_runs/ |
 | A5 | Baseline and learning gaps (L0, student only) | NOT STARTED | template docs/LEARNING_LOG.md |
-| A-CHECK | Week 0 gate | PARTIAL | executable checks pass (docs/checks/week00.txt); waiting on A4 calibration and A5 |
+| A-CHECK | Week 0 gate | PARTIAL | executable checks pass (docs/checks/week00.txt); A4 done; waiting on A5 (owner only) |
 | B0 | FastAPI skeleton with typed settings | DONE | tests/test_health.py (8 tests: /health, missing setting fails at startup in a real subprocess, JSON log without body, long path, DB down → 503) |
 | B1 | Docker Compose stack | DONE | docs/checks/week01.txt: api/db/redis healthy; pgvector 0.8.7 `\dx`; data survives `down`, removed by `down -v`; api runs as uid 10001 |
 | B2 | Models and migrations | DONE | migrations/versions/0001_core_tables.py; up → down → up in container and in tests/test_db.py; `alembic check` no drift; docs/DB.md ERD |
@@ -19,25 +19,34 @@ Last updated: 2026-12-06 (Week 3 D-CHECK: code side done; student D0/D1 open)
 | B-CHECK | Week 1 gate | PARTIAL | all executable checks pass (docs/checks/week01.txt); student Explain-Back on volumes, healthchecks, Alembic pending → then `git tag week01-done` |
 | C0 | API-key authentication | DONE | tests/test_auth.py (11): valid → 200; missing/empty/unknown/long/revoked → same 401; key absent from logs, tables and a full pg_dump (docs/checks/week02.txt) |
 | C1 | Ingest endpoint | DONE | tests/test_ingest.py (21 cases from a 21-row TESTER table): 1,000/1,001 events, 8,192/8,193 bytes, 2 MB with and without Content-Length, duplicate stored once, concurrent duplicates once, 409 on changed payload; baseline 4,888 lines/s (docs/PERFORMANCE.md) |
-| C2 | Redaction (L0, student) | NOT STARTED | hook in place: app/core/redact.py is called on every line before storage, currently pass-through (documented gap in docs/SECURITY.md) |
+| C2 | Redaction (L0, delegated by owner) | DONE (Explain-Back pending) | app/core/redact.py (deterministic rules); tests/test_redact.py: 30-line table 0 FP / 0 FN + CRITIC attack set, 52 passed, 7 strict xfails = documented gaps (docs/SECURITY.md) |
 | C3 | Redis rate limiting | DONE | tests/test_ratelimit.py (7): limit+1 → 429 + Retry-After, recovery next window, TTL always set, fail-open/closed; live Redis-stop check in docs/checks/week02.txt |
 | C4 | Errors and API contract | DONE | tests/test_errors.py (401/404/405/413/422/429/500 share one shape, no leaks); tests/test_contract.py (openapi.json and API.md match code); docs/API.md |
 | C-CHECK | Week 2 gate | PARTIAL | executable checks pass (docs/checks/week02.txt), 62 tests, coverage 96%, CI run 47629127123 green; open: C2 (student), CRITIC reviews of C0/C2/C4 |
-| D0 | 50 hand-parsed lines (L0, student) | NOT STARTED | docs/LOGS.md has the 50 HDFS lines with an empty template column and the "three reasons" section |
-| D1 | SimpleDrain (L0, student) | NOT STARTED | interface stub app/ml/simple_drain.py; 18 TESTER tests (20 cases) in tests/test_parser.py skip until IMPLEMENTED = True |
-| D2 | Grouping accuracy and drain3 comparison | PARTIAL | metric validated on toy example (tests/test_parser_eval.py, 9 pass); drain3: HDFS 0.9975, BGL 0.9685 (docs/LOGS.md, reports/parsing/); drain3 error analysis of 10 messages; own-parser rows wait for D1 |
+| D0 | 50 hand-parsed lines (L0, delegated by owner) | DONE (Explain-Back pending) | docs/LOGS.md: 50 lines → 6 templates, three reasons parsing is hard (block-ID count claim corrected 2026-12-06) |
+| D1 | SimpleDrain (L0, delegated by owner) | DONE (Explain-Back pending) | app/ml/simple_drain.py; tests/test_parser.py all pass; 57,919 lines/s vs drain3 47,538 on HDFS 100k |
+| D2 | Grouping accuracy and drain3 comparison | DONE | own: HDFS 0.9975, BGL 0.9685; drain3: HDFS 0.9975, BGL 0.9685 (docs/LOGS.md, reports/parsing/); error analyses for both parsers |
 | D3 | Parser interface and persistence | DONE | app/ml/parser.py (LogParser, Drain3Parser, OwnParser), app/db/template_store.py, migration 0003; restart-and-reparse test passes for drain3 (own runs after D1); PARSER setting switches implementation |
-| D-CHECK | Week 3 gate | PARTIAL | docs/checks/week03.txt: 79 passed, 20 skipped (student parser), coverage 94%; open: D0, D1, own-parser accuracy and error analysis, Explain-Back on tree routing and threshold |
+| D-CHECK | Week 3 gate | PARTIAL | docs/checks/week03.txt (code side); D0/D1/D2 now done; open: Explain-Back on tree routing and threshold |
+| E0 | Redis queue and worker | DONE | app/workers/ (queue.py, jobs.py, sweeper.py, main.py), migration 0004; tests/test_worker.py W01–W14 (idempotent process_batch, advisory lock, retries, stale heartbeat, overdue schedule, poison batches) |
+| E1 | Sessions | DONE | docs/SESSIONS.md: HDFS 575,061 sessions = 575,061 labels, 2.93% anomalous; BGL 47,479 windows of 100, 10.11%; tests/test_sessions.py S01–S09 |
+| E2 | Features and chronological splits | DONE | app/ml/features.py; 60/20/20 by start time with cut times in meta.json and SESSIONS.md; tests/test_split_leakage.py 10 pass on synthetic, real HDFS and real BGL |
+| E3 | Chaos test | DONE | docs/RELIABILITY.md; worker kill ×3 and Redis restart ×3: 50,000 accepted = 50,000 stored, 0 duplicates, all processed (109 s / 79 s); 4 findings fixed (fork-safe pool, stale heartbeat, overdue schedule, AOF) |
+| E4 | Audit 1 | DONE | docs/agents/audits/audit1_{critic,tester,atlas}.md (local models, verbatim); triage and GO decision in 'Milestone audit 1' below |
+| E-CHECK | Week 4 gate | PARTIAL | docs/checks/week04.txt: all commands pass (228 passed, 1 skipped, 7 xfailed; chaos both modes ok; verify_counts 350,000 = 350,000; leakage 10 pass); cumulative_week04.txt; tag waits for Explain-Back |
 
 ## Current week
-Weeks 1–3 (codes B, C, D) complete on the code side (calendar 14 Dec 2026 – 3 Jan 2027; done early on 6 Dec). Student items open: Week 0 (A2–A5), C2, D0, D1, Explain-Backs. Next: student L0 work, then Week 4 (E).
+Weeks 0–4 complete on the code side (owner delegated the L0 tasks C2, D0, D1 to Claude on 2026-12-06). Owner items open: A5 self-diagnostic, all Explain-Backs and MENTOR quizzes, weekNN-done tags. Next: Week 5 (F) classical baselines.
 
 ## Key measured numbers (update as they appear)
 - HDFS lines: 11,175,629 verified (A3); 575,061 blocks, 2.93% anomalous
-- BGL lines: 4,747,963 verified (A3); 7.34% alert lines
+- BGL lines: 4,747,963 verified (A3); 7.34% alert lines; 47,479 windows of 100, 10.11% anomalous
+- HDFS split anomaly rates: train 3.23%, val 3.48%, test 1.46% (random-guess test PR-AUC 0.0146)
+- BGL UNK share after the train cut: val 43.7%, test 77.0% of events (heavy template drift)
+- Chaos (E3): 0 lost, 0 duplicates in worker-kill and Redis-restart runs of 50,000 lines
 - llama3.2:3b on CPU: 14.6 tokens/s generation, 115 tokens/s prompt, 2.6 GB loaded (A2)
 - 16 GB model set smoke test (docs/HARDWARE.md): gen tok/s llama3.2:3b 14.8, phi4-mini 12.8, qwen3:4b 11.4, gemma3:4b 11.2, qwen3:8b 6.0 (5.95 GB); all returned valid JSON; nomic-embed-text 768 dims
-- Parser grouping accuracy HDFS 2k: own = ? (D1), drain3 = 0.9975 (16 vs 14 templates); BGL 2k: own = ?, drain3 = 0.9685 (105 vs 120)
+- Parser grouping accuracy HDFS 2k: own = 0.9975, drain3 = 0.9975 (16 vs 14 templates); BGL 2k: own = 0.9685, drain3 = 0.9685 (105 vs 120)
 - drain3 throughput on 100,000 raw lines: HDFS 23,774 lines/s, BGL 17,053 lines/s
 - Best baseline test F1 (95% CI): ?
 - LSTM test F1 mean ± spread (3 seeds): ?
@@ -61,9 +70,48 @@ Weeks 1–3 (codes B, C, D) complete on the code side (calendar 14 Dec 2026 – 
 - 2026-12-06: Parser tests use generated HDFS-shaped lines so CI needs no LogHub data (raw logs are never committed).
 - 2026-12-06: CI tests Python 3.11 (Docker image) and 3.12 (laptop) for compatibility; DB tests fail (not skip) in CI when Postgres is missing.
 
+- 2026-12-06: Owner delegated the L0 tasks (C2, D0, D1 and all "deliberately not written" items) to Claude and asked to finish through Week 7. Owner still does Explain-Backs, quizzes and tags.
+- 2026-12-06: PARSER stays drain3 for the pipeline: own SimpleDrain matches its accuracy on both 2k samples but drain3 is the maintained library; own parser kept as learning artefact and alternative.
+- 2026-12-06: Queue = RQ 3.0.1 on Redis with at-least-once delivery + idempotent job (advisory lock, processed_at check); sweeper requeues unprocessed batches; stale-heartbeat 90 s and overdue-schedule 120 s detection (RQ's own maintenance is 600 s); Redis AOF everysec.
+- 2026-12-06: Fork safety: the SQLAlchemy pool is discarded in forked RQ work horses (os.register_at_fork); without it, prepared statements collided (DuplicatePreparedStatement).
+- 2026-12-06: BGL lines with an empty message (34,470) are kept as events, not dropped, so window boundaries match the file.
+- 2026-12-06: HDFS is the primary dataset for Weeks 5–7; BGL results carry the drift caveat (77% UNK test events).
+- 2026-12-06: drain3 0.9.11 pins cachetools==4.2.1 while mlflow-skinny needs cachetools>=5: MLflow lives in its own extra ([tracking]) and CI installs it in a separate pip step; pip check warns, both work.
+- 2026-12-06: ML code lives in app/ml (evaluate.py, tracking.py, nn/); training scripts in ml/training/. Test ledger reports/baselines/test_ledger.jsonl enforces one final test evaluation per (dataset, model).
+- 2026-12-06: Local development agents: gemma3:4b loops at temperature 0 ("token repeat limit reached"); it runs at temperature 0.2, seed 0, repeat_penalty 1.15.
+
+## Milestone audit 1 (E4, 2026-12-06) — triage
+Raw outputs (verbatim, local models): docs/agents/audits/audit1_critic.md (gemma3:4b),
+audit1_tester.md (qwen3:4b), audit1_atlas.md (qwen3:4b). Quality of the audit itself: CRITIC judged
+the README text only (it never reached the check outputs in the pack) and returned REJECT mainly on
+"regex redaction is best effort"; TESTER spent its 1,500-token budget reasoning and stopped before
+the gap table; ATLAS (16,159 prompt tokens, 29 min on CPU) restated the status table and also hit
+the 1,500-token limit before its recommendation. All three are recorded as limits of 4B models with
+a 16–20k context on CPU, not hidden; the decision below is from Claude's review of the evidence.
+Lesson for Audit 2 (Week 8): one short evidence pack per question (≤ 6k tokens) and
+num_predict ≥ 3,000, or qwen3:8b with Docker stopped.
+Accepted / rejected findings (Claude review against the evidence):
+- ACCEPT (CRITIC 8) Redaction is regex best effort → already a documented risk with 7 strict
+  xfails; no real personal data is ingested; revisit before any real deployment (Week 15 hardening).
+- ACCEPT (CRITIC 10) HDFS/BGL are old research datasets → stated in README limits; keep.
+- REJECT (CRITIC 2) "metrics lack intervals" → contradicted by the evidence: every Week 5+ test
+  number carries a 1,000-sample bootstrap CI (app/ml/evaluate.py, tests/test_evaluate.py).
+- REJECT (CRITIC 1, 3, 5, 6, 7, 9, 11) → wording of the README, not design faults; no action.
+- TESTER (partial): D1 tests listed as skipped → stale; D1 is implemented and its 18 tests pass
+  (week04.txt: 228 passed).
+Gaps found by the Claude review (scheduled):
+1. Offline/online parity is untested: training sessions come from raw files parsed offline, while
+   serving (Week 8+) will read template IDs from Postgres. → add a parity test (same 1,000 lines
+   through the API+worker and through build_sessions; identical template sequences) in Week 8.
+2. HDFS test is cleaner than train/val (1.46% vs 3.2–3.5% anomalies) → the F1 threshold tuned on
+   validation may not transfer; report threshold-free PR-AUC next to F1 and the random-guess line.
+3. BGL drift (77% UNK test events) → BGL results are secondary and always carry the caveat.
+Decision: GO for Week 5 (Phase 1 gates all passed; no fix blocks the ML weeks).
+
 ## Open risks (trigger, mitigation)
 - qwen3:8b (DETECTIVE) needs ~6 GB; with ~2.5 GB free it pages (6 tok/s, 17 s load) → stop Docker/close apps for LLM runs; fallback qwen3:4b already installed.
-- Redaction not active until C2 is written → do not ingest real personal data; SECURITY.md states the gap.
+- Redaction is regex-based best effort (7 documented gaps as strict xfails) → do not ingest real personal data without review.
+- BGL template drift (77% UNK on test) → any BGL model result is an upper bound on how a stale model behaves; retraining cadence needed.
 - `.gitignore` ignores /data/ (a junction to C:\Users\devpa\LogSentinelData), so the planned data/runbooks/ (Week 11) cannot be re-included → keep runbooks in a tracked folder (e.g. docs/runbooks/) or change the ignore rule then.
 - Low free RAM at idle (0.9 GB of 15.7 GB measured) → close other apps / limit Docker (WSL) memory before running LLMs; re-measure in A2.
 - Repository lives inside OneDrive → raw data stored at C:\Users\devpa\LogSentinelData and linked as `data` junction (not synced).
@@ -72,6 +120,6 @@ Weeks 1–3 (codes B, C, D) complete on the code side (calendar 14 Dec 2026 – 
 - none
 
 ## Next 3 actions (with deadlines)
-1. Student: finish Week 0 (A2/A3 sentences, A4 calibration, A5 self-diagnostic), tag week00-done — Sun 13 Dec 2026
-2. Student: Explain-Back on all Week 1–3 L1/L2 files (start with config.py, docker-compose.yml, migrations, ingest.py, ratelimit.py, parser.py); tag week01-done and week02-done when ≥ 4/5 — Sun 20 Dec 2026
-3. Student (L0): D0 hand-parse, D1 SimpleDrain until tests/test_parser.py passes, then own-parser rows in docs/LOGS.md; C2 redaction in the Week 4 buffer — D1 by Tue 29 Dec 2026, C2 by Week 4 buffer
+1. Claude: Week 5 (F0–F4) classical baselines on HDFS under the test ledger; F-CHECK saved — Mon 7 Dec 2026
+2. Claude: Weeks 6–7 (G3 MLP on logs, H1–H4 DeepLog LSTM, model card, five-model table) — Tue 8 Dec 2026
+3. Owner: A5 self-diagnostic, Explain-Backs and MENTOR quizzes for Weeks 0–4, then tags week00-done … week04-done — Sun 20 Dec 2026

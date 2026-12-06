@@ -50,8 +50,14 @@ def block_ids(content: str) -> list[str]:
 
 # ---- BGL ------------------------------------------------------------------------------------
 def bgl_split(line: str) -> tuple[bool, int, str] | None:
-    """'- 1117838570 2005.06.03 node time node RAS KERNEL INFO content' -> (alert, ts, content)."""
+    """'- 1117838570 2005.06.03 node time node RAS KERNEL INFO content' -> (alert, ts, content).
+
+    34,470 BGL lines (all normal) end after the level field with no message; they are real events
+    and are kept with empty content, so window boundaries match the file.
+    """
     parts = line.rstrip("\n").split(" ", 9)
+    if len(parts) == 9:
+        parts.append("")
     if len(parts) < 10:
         return None
     try:

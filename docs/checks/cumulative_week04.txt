@@ -1,0 +1,58 @@
+== git ==
+e18bda3 CI: install MLflow in its own step (cachetools pin conflict with drain3)
+ M app/ml/sessions.py
+ M docs/API.md
+ M docs/LOGS.md
+ M docs/agents/CALIBRATION.md
+ M docs/agents/critic.md
+ M docs/agents/mentor.md
+ M reports/reliability/chaos_redis.json
+ M reports/reliability/chaos_worker.json
+ M scripts/health_check.sh
+ M tests/test_sessions.py
+== stack ==
+NAME                   IMAGE                                 COMMAND                  SERVICE   CREATED             STATUS                        PORTS
+logsentinel-api-1      logsentinel-api                       "uvicorn app.main:ap…"   api       4 minutes ago       Up 4 minutes (healthy)        127.0.0.1:8000->8000/tcp
+logsentinel-db-1       pgvector/pgvector:0.8.7-pg19-trixie   "docker-entrypoint.s…"   db        4 hours ago         Up 6 minutes (healthy)        127.0.0.1:5432->5432/tcp
+logsentinel-redis-1    redis:8-alpine                        "docker-entrypoint.s…"   redis     About an hour ago   Up About a minute (healthy)   127.0.0.1:6379->6379/tcp
+logsentinel-worker-1   logsentinel-worker                    "python -m app.worke…"   worker    4 minutes ago       Up About a minute (healthy)   8000/tcp
+== api ==
+{"status":"ok","version":"0.1.0"}
+== lint ==
+All checks passed!
+== tests ==
+  Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:821.)
+    assert abs(float(loss) - np_model.loss(X, y)) < 1e-9
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+228 passed, 1 skipped, 7 xfailed, 3 warnings in 62.69s (0:01:02)
+== migrations ==
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+0004 (head)
+== data ==
+data/samples/HDFS_2k.log_templates.csv: OK
+data/samples/BGL_2k.log: OK
+data/samples/HDFS_2k.log: OK
+== ollama ==
+NAME                       ID              SIZE      MODIFIED     
+qwen3:8b                   500a1f067a9f    5.2 GB    3 hours ago     
+qwen3:4b                   359d7dd4bcda    2.5 GB    3 hours ago     
+phi4-mini:latest           78fad5d182a7    2.5 GB    4 hours ago     
+gemma3:4b                  68ceab7e468a    3.4 GB    4 hours ago     
+nomic-embed-text:latest    0a109f422b47    274 MB    4 hours ago     
+llama3.2:3b                a80c4f17acd5    2.0 GB    17 hours ago    
+== parser ==
+dataset=HDFS parser=drain3 lines=500 grouping_accuracy=1.0 templates_predicted=10 templates_true=10 lines_per_s=61741 quick=True
+dataset=HDFS parser=own lines=500 grouping_accuracy=1.0 templates_predicted=10 templates_true=10 lines_per_s=39042 quick=True
+== counts ==
+  "accepted_events": 350000,
+  "stored_events": 350000,
+  "unprocessed_batches": 0,
+  "batches_with_count_mismatch": 0,
+  "duplicate_keys": 0,
+  "processed_events_without_template": 0,
+  "ok": true
+}
+== ledger ==
+no test ledger yet (no final model evaluated)

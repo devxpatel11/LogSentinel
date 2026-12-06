@@ -30,8 +30,9 @@ Three reasons parsing is hard:
 1. **Constant or variable is not visible in a single line.** `50010` looks like a number but never
    changes here; `y+`/`z+` in BGL look like variables but the ground truth treats them as constants.
    Only many lines reveal which tokens vary, so a parser must decide online with partial evidence.
-2. **Variable-length fields.** One event can print a list of 1 to 9 block IDs (`BLOCK* ask … to
-   delete blk_… blk_…`), so the token count, which Drain uses as its first routing key, changes
+2. **Variable-length fields.** One event can print a list of block IDs (`BLOCK* ask … to delete
+   blk_… blk_…`; 1, 9 or 100 IDs in the labelled 2k sample, although all 5,545 such lines in the
+   full HDFS_v1 log carry exactly one), so the token count, which Drain uses as its first routing key, changes
    for the same template; dotted tokens (`depth.....0`) also glue a constant and a value together.
 3. **Logs change over time and are noisy.** New software versions add or reword templates, lines can
    be truncated or interleaved, and the parser must assign stable IDs online, in one pass, without
@@ -148,7 +149,7 @@ HDFS and 0.963 on BGL, close to our 0.9975 and 0.9685, so harness and metric beh
 
 | # | Dataset | Kind | Example message (shortened) | Cause in one sentence |
 |---|------|------|------|------|
-| 1 | HDFS | split | `BLOCK* ask 10.250.18.114:50010 to delete  blk_…` (1 to 9 block IDs) | Drain routes by token count first, so the same event with a variable-length list of block IDs lands in different length branches. |
+| 1 | HDFS | split | `BLOCK* ask 10.250.18.114:50010 to delete  blk_…` (1, 9 or 100 block IDs in the 2k sample) | Drain routes by token count first, so the same event with a variable-length list of block IDs lands in different length branches. |
 | 2 | BGL | merged | `program interrupt: illegal instruction......0` | Five true templates (`illegal instruction`, `imprecise exception`, `privileged instruction`, …) share most tokens, so similarity ≥ 0.4 merges them. |
 | 3 | BGL | merged | `data store interrupt caused by dcbf.........0` | `dcbf…0` vs `icbi…0` (E53, E54) differ in one dotted token, which Drain wildcards. |
 | 4 | BGL | merged | `guaranteed instruction cache block touch.0` | Ground truth separates variants that differ in one constant word; Drain treats that word as a variable. |
@@ -167,7 +168,7 @@ masks, same routing (length + first token), same similarity rule, and on these s
 competing clusters near the threshold, so both make the same online merge decisions.
 
 ### Error analysis of the own parser: 10 wrong messages, one sentence each
-1. HDFS, split, `BLOCK* ask 10.250.18.114:50010 to delete  blk_…`: the number of block IDs varies (1–9), so the length layer puts one event in several branches.
+1. HDFS, split, `BLOCK* ask 10.250.18.114:50010 to delete  blk_…`: the number of block IDs varies (1, 9 or 100 in the 2k sample; always 1 in the full HDFS_v1 log), so the length layer puts one event in several branches.
 2. BGL, merged, `program interrupt: illegal instruction......0`: dotted tokens glue the constant reason to the value, so `instruction......0` vs `exception.......0` becomes `<*>` and five true events merge.
 3. BGL, merged, `data store interrupt caused by dcbf.........0`: `dcbf` vs `icbi` sit inside one dotted token, which is wildcarded.
 4. BGL, merged, `guaranteed instruction cache block touch.0`: the variant word and value form one token, so `touch.0` and `<other>.0` merge.

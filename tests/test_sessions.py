@@ -76,6 +76,9 @@ def bgl(alert: bool, ts: int, content: str = "instruction cache parity error cor
 
 def test_s06_bgl_windows() -> None:
     assert bgl_split(bgl(True, 5)) == (True, 5, "instruction cache parity error corrected")
+    empty = "- 7 2005.07.08 R02 2005-07-08-16.48.34.004234 R02 RAS KERNEL FATAL"  # no message
+    assert bgl_split(empty) == (False, 7, "")
+    assert bgl_split("- 7 2005.07.08 R02") is None
     lines = [bgl(i == 150, 1000 + i) for i in range(300)]
     sessions, stats = build_bgl(lines, lambda c: 1, window=100)
     assert len(sessions) == 3 and sessions.label.tolist() == [0, 1, 0]
