@@ -11,7 +11,7 @@ echo "== tests ==";      $PY -m pytest -q 2>&1 | tail -5
 echo "== migrations =="; docker compose exec -T api alembic current 2>&1 | tail -3
 echo "== data ==";       sha256sum -c docs/data.sha256 2>&1 | tail -3
 echo "== ollama ==";     ollama list 2>&1 | head -10
-# from Week 3:  python ml/training/eval_parser.py --dataset HDFS --parser own --quick
+echo "== parser =="; $PY ml/training/eval_parser.py --dataset HDFS --parser drain3 --quick; $PY ml/training/eval_parser.py --dataset HDFS --parser own --quick 2>&1 | tail -1
 # from Week 4:  python scripts/verify_counts.py
 # from Week 5:  python ml/evaluate.py --check-only
 # from Week 9:  python scripts/llm_smoke.py

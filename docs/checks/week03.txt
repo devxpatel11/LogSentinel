@@ -1,0 +1,68 @@
+# Week 3 gate (D-CHECK) — run 2026-12-06T08:48Z on branch week03-parsing @ a1689fc
+
+$ pytest -q tests/test_parser.py tests/test_parser_eval.py
+9 passed, 18 skipped, 1 warning in 0.11s
+(9 metric tests pass incl. the hand-computed toy example = 1/3; 18 SimpleDrain tests (covering the 20-row TESTER table) skip until the student's D1 sets IMPLEMENTED = True)
+
+$ python ml/training/eval_parser.py --dataset HDFS --parser own
+SKIP: PARSER=own needs app/ml/simple_drain.py (task D1, student). Use PARSER=drain3.
+(exit 3)
+
+$ python ml/training/eval_parser.py --dataset HDFS --parser drain3
+dataset=HDFS parser=drain3 lines=2000 grouping_accuracy=0.9975 templates_predicted=16 templates_true=14 lines_per_s=18807 quick=False
+{"kind": "split", "message": "BLOCK* ask 10.250.18.114:50010 to delete  blk_-5140072410813878235", "true_template": "BLOCK* ask <*>:<*> to delete  blk_<*>", "pred_cluster_size": 2, "true_group_size": 5, "true_labels_in_pred_cluster": ["E4"]}
+
+$ python ml/training/eval_parser.py --dataset BGL --parser own
+SKIP: PARSER=own needs app/ml/simple_drain.py (task D1, student). Use PARSER=drain3.
+(exit 3)
+
+# extra: drain3 on BGL, and throughput on 100,000 raw lines
+dataset=BGL parser=drain3 lines=2000 grouping_accuracy=0.9685 templates_predicted=105 templates_true=120 lines_per_s=21805 quick=False
+dataset=HDFS parser=drain3 lines=100000 seconds=4.21 lines_per_s=23774
+dataset=BGL parser=drain3 lines=100000 seconds=5.86 lines_per_s=17053
+
+# D3 restart-and-reparse integration test (Postgres) + migrations in the container
+SKIPPED [1] tests\test_parser_interface.py:89: D1 (student) not implemented yet
+SKIPPED [1] tests\test_parser_interface.py:102: D1 (student) not implemented yet
+8 passed, 2 skipped, 1 warning in 1.56s
+0003 (head)
+
+$ pytest -q --cov=app   (whole suite)
+TOTAL                        688     38    94%
+79 passed, 20 skipped, 1 warning in 35.06s
+
+$ bash scripts/health_check.sh
+== git ==
+a1689fc Week 3 (D2, D3): grouping-accuracy metric and eval harness, drain3 baseline, LogParser interface with Postgres persistence; D0/D1 scaffolding and TESTER tests for the student parser (L0)
+ M reports/parsing/BGL_drain3.json
+ M reports/parsing/HDFS_drain3.json
+?? docs/checks/week03.txt
+== stack ==
+NAME                  IMAGE                                 COMMAND                  SERVICE   CREATED              STATUS                        PORTS
+logsentinel-api-1     logsentinel-api                       "uvicorn app.main:ap…"   api       About a minute ago   Up About a minute (healthy)   127.0.0.1:8000->8000/tcp
+logsentinel-db-1      pgvector/pgvector:0.8.7-pg19-trixie   "docker-entrypoint.s…"   db        27 minutes ago       Up 27 minutes (healthy)       127.0.0.1:5432->5432/tcp
+logsentinel-redis-1   redis:8-alpine                        "docker-entrypoint.s…"   redis     27 minutes ago       Up 11 minutes (healthy)       127.0.0.1:6379->6379/tcp
+== api ==
+{"status":"ok","version":"0.1.0"}
+== lint ==
+All checks passed!
+== tests ==
+79 passed, 20 skipped, 1 warning in 31.35s
+== migrations ==
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+0003 (head)
+== data ==
+data/samples/HDFS_2k.log_templates.csv: OK
+data/samples/BGL_2k.log: OK
+data/samples/HDFS_2k.log: OK
+== ollama ==
+NAME                       ID              SIZE      MODIFIED          
+qwen3:4b                   359d7dd4bcda    2.5 GB    3 minutes ago        
+phi4-mini:latest           78fad5d182a7    2.5 GB    20 minutes ago       
+gemma3:4b                  68ceab7e468a    3.4 GB    39 minutes ago       
+nomic-embed-text:latest    0a109f422b47    274 MB    About an hour ago    
+llama3.2:3b                a80c4f17acd5    2.0 GB    14 hours ago         
+== parser ==
+dataset=HDFS parser=drain3 lines=500 grouping_accuracy=1.0 templates_predicted=10 templates_true=10 lines_per_s=30522 quick=True
+SKIP: PARSER=own needs app/ml/simple_drain.py (task D1, student). Use PARSER=drain3.

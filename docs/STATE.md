@@ -1,5 +1,5 @@
 # LogSentinel — STATE.md
-Last updated: 2026-12-06 (Week 2 C-CHECK executable checks pass; working ahead of the calendar)
+Last updated: 2026-12-06 (Week 3 D-CHECK: code side done; student D0/D1 open)
 
 ## Current status
 | Code | Task | Status (DONE/PARTIAL/BLOCKED/NOT STARTED) | Evidence (file, command, test) |
@@ -23,21 +23,27 @@ Last updated: 2026-12-06 (Week 2 C-CHECK executable checks pass; working ahead o
 | C3 | Redis rate limiting | DONE | tests/test_ratelimit.py (7): limit+1 → 429 + Retry-After, recovery next window, TTL always set, fail-open/closed; live Redis-stop check in docs/checks/week02.txt |
 | C4 | Errors and API contract | DONE | tests/test_errors.py (401/404/405/413/422/429/500 share one shape, no leaks); tests/test_contract.py (openapi.json and API.md match code); docs/API.md |
 | C-CHECK | Week 2 gate | PARTIAL | executable checks pass (docs/checks/week02.txt), 62 tests, coverage 96%, CI run 47629127123 green; open: C2 (student), CRITIC reviews of C0/C2/C4 |
+| D0 | 50 hand-parsed lines (L0, student) | NOT STARTED | docs/LOGS.md has the 50 HDFS lines with an empty template column and the "three reasons" section |
+| D1 | SimpleDrain (L0, student) | NOT STARTED | interface stub app/ml/simple_drain.py; 18 TESTER tests (20 cases) in tests/test_parser.py skip until IMPLEMENTED = True |
+| D2 | Grouping accuracy and drain3 comparison | PARTIAL | metric validated on toy example (tests/test_parser_eval.py, 9 pass); drain3: HDFS 0.9975, BGL 0.9685 (docs/LOGS.md, reports/parsing/); drain3 error analysis of 10 messages; own-parser rows wait for D1 |
+| D3 | Parser interface and persistence | DONE | app/ml/parser.py (LogParser, Drain3Parser, OwnParser), app/db/template_store.py, migration 0003; restart-and-reparse test passes for drain3 (own runs after D1); PARSER setting switches implementation |
+| D-CHECK | Week 3 gate | PARTIAL | docs/checks/week03.txt: 79 passed, 20 skipped (student parser), coverage 94%; open: D0, D1, own-parser accuracy and error analysis, Explain-Back on tree routing and threshold |
 
 ## Current week
-Weeks 1–2 (codes B, C) complete on the code side (calendar 14–27 Dec 2026; done early on 6 Dec). Student items open: Week 0 (A2–A5), Explain-Backs, C2.
+Weeks 1–3 (codes B, C, D) complete on the code side (calendar 14 Dec 2026 – 3 Jan 2027; done early on 6 Dec). Student items open: Week 0 (A2–A5), C2, D0, D1, Explain-Backs. Next: student L0 work, then Week 4 (E).
 
 ## Key measured numbers (update as they appear)
 - HDFS lines: 11,175,629 verified (A3); 575,061 blocks, 2.93% anomalous
 - BGL lines: 4,747,963 verified (A3); 7.34% alert lines
 - llama3.2:3b on CPU: 14.6 tokens/s generation, 115 tokens/s prompt, 2.6 GB loaded (A2)
-- Parser grouping accuracy HDFS 2k: own = ?, drain3 = ?
+- Parser grouping accuracy HDFS 2k: own = ? (D1), drain3 = 0.9975 (16 vs 14 templates); BGL 2k: own = ?, drain3 = 0.9685 (105 vs 120)
+- drain3 throughput on 100,000 raw lines: HDFS 23,774 lines/s, BGL 17,053 lines/s
 - Best baseline test F1 (95% CI): ?
 - LSTM test F1 mean ± spread (3 seeds): ?
 - Schema-valid rate per LLM role: ?
 - RCA top-1 / top-3 on 24 test incidents (Wilson CI): ?
 - Ingest throughput, p95 ack latency: 4,888 lines/s single client, p95 71 ms (C1 baseline, docs/PERFORMANCE.md)
-- Test coverage: 92% (Week 1), 96% (Week 2, 62 tests)
+- Test coverage: 92% (Week 1), 96% (Week 2, 62 tests), 94% (Week 3, 79 passed + 20 skipped student-parser tests)
 
 ## Decisions (date, decision, reason)
 - 2026-12-05: Hardware is 16 GB RAM, CPU-only (i7-13700H, Intel Iris Xe) → 16 GB model set (Part 4), CPU inference.
@@ -49,6 +55,9 @@ Weeks 1–2 (codes B, C) complete on the code side (calendar 14–27 Dec 2026; d
 - 2026-12-06: Ingest status codes: 413 for body > 2 MB (transport level), 422 for > 1,000 events / line > 8 KB / naive or future timestamps (field validation), 400 for undecodable bodies, 409 for a reused key with a different payload. Idempotency via ingest_batches(source_id, idempotency_key) plus a per-event key '<batch key>:<position>'.
 - 2026-12-06: Rate limiter fails OPEN when Redis is down (RATE_LIMIT_FAIL_OPEN=true): losing logs during an incident is worse than briefly unthrottled authenticated clients.
 - 2026-12-06: C2 stays the student's (L0); the masterbook allows moving C2/C3 to the Week 4 buffer in this holiday week → C2 deadline: Week 4 buffer.
+- 2026-12-06: PARSER default = drain3 until the student's SimpleDrain exists; revisit after D2 (masterbook: if own is far below drain3, keep drain3 as pipeline default and own as learning artefact).
+- 2026-12-06: Template IDs = templates.id keyed by (parser, cluster_id); text updated in place as clusters generalise; parser snapshots in parser_state via checkpoint(). Both parsers use the same masks (app/ml/masking.py) for a fair comparison.
+- 2026-12-06: Parser tests use generated HDFS-shaped lines so CI needs no LogHub data (raw logs are never committed).
 - 2026-12-06: CI tests Python 3.11 (Docker image) and 3.12 (laptop) for compatibility; DB tests fail (not skip) in CI when Postgres is missing.
 
 ## Open risks (trigger, mitigation)
@@ -61,6 +70,6 @@ Weeks 1–2 (codes B, C) complete on the code side (calendar 14–27 Dec 2026; d
 - none
 
 ## Next 3 actions (with deadlines)
-1. Student: A4 calibration of the five agents, record in docs/agents/CALIBRATION.md — Fri 11 Dec 2026
-2. Student: A5 self-diagnostic + MENTOR quiz in docs/LEARNING_LOG.md — Sat 12 Dec 2026
-3. Student: A2/A3 own-words sentences; then A-CHECK, tag week00-done — Sun 13 Dec 2026
+1. Student: finish Week 0 (A2/A3 sentences, A4 calibration, A5 self-diagnostic), tag week00-done — Sun 13 Dec 2026
+2. Student: Explain-Back on all Week 1–3 L1/L2 files (start with config.py, docker-compose.yml, migrations, ingest.py, ratelimit.py, parser.py); tag week01-done and week02-done when ≥ 4/5 — Sun 20 Dec 2026
+3. Student (L0): D0 hand-parse, D1 SimpleDrain until tests/test_parser.py passes, then own-parser rows in docs/LOGS.md; C2 redaction in the Week 4 buffer — D1 by Tue 29 Dec 2026, C2 by Week 4 buffer
