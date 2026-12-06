@@ -38,6 +38,14 @@ class Settings(BaseSettings):
     # --- parsing (D3) ---
     parser: Literal["own", "drain3"] = "drain3"
 
+    # --- queue and worker (E0, E3) ---
+    queue_name: str = "ingest"
+    job_max_attempts: int = 4  # 1 run + 3 RQ retries; afterwards the batch counts as poison
+    job_retry_intervals: list[int] = [5, 30, 120]  # seconds before retry 1, 2, 3 (backoff)
+    job_timeout_seconds: int = 300
+    sweep_interval_seconds: int = 30  # how often the worker looks for unprocessed batches
+    sweep_min_age_seconds: int = 60  # only batches older than this (give the queue a chance)
+
 
 class SettingsError(RuntimeError):
     """Raised when required settings are missing or invalid."""

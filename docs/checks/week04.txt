@@ -1,0 +1,100 @@
+# Week 4 gate (E-CHECK) — run 2026-12-06T11:57Z on branch week04-pipeline @ e18bda3 (+ uncommitted Week 4 docs)
+$ docker compose up -d --build
+ Container logsentinel-db-1 Healthy 
+ Container logsentinel-redis-1 Healthy 
+ Container logsentinel-worker-1 Starting 
+ Container logsentinel-api-1 Starting 
+ Container logsentinel-worker-1 Started 
+ Container logsentinel-api-1 Started 
+(exit 0, 50 s)
+$ .venv/Scripts/python -m pytest -q -p no:warnings
+........................................................................ [ 61%]
+...........................xxxxx.x.......x.............................. [ 91%]
+....................                                                     [100%]
+228 passed, 1 skipped, 7 xfailed in 61.14s (0:01:01)
+(exit 0, 67 s)
+$ .venv/Scripts/python scripts/chaos_kill_worker.py --lines 50000
+{
+  "batches": 50,
+  "accepted_events": 50000,
+  "stored_events": 50000,
+  "unprocessed_batches": 0,
+  "batches_with_count_mismatch": 0,
+  "duplicate_keys": 0,
+  "processed_events_without_template": 0,
+  "ok": true,
+  "mode": "worker",
+  "source": "chaos-worker-7e2594b2",
+  "lines_sent": 50000,
+  "client_accepted": 50000,
+  "client_resends": 0,
+  "ingest_seconds": 4.4,
+  "until_all_processed_seconds": 108.9,
+  "chaos_events": [
+    "   4.0s kill worker",
+    "   6.2s start worker",
+    "   9.8s kill worker",
+    "  11.8s start worker",
+    "  14.4s kill worker",
+    "  16.5s start worker"
+  ],
+  "date": "2026-12-06T12:01:04+00:00"
+}
+(exit 0, 111 s)
+$ .venv/Scripts/python scripts/chaos_kill_worker.py --lines 50000 --mode redis
+{
+  "batches": 50,
+  "accepted_events": 50000,
+  "stored_events": 50000,
+  "unprocessed_batches": 0,
+  "batches_with_count_mismatch": 0,
+  "duplicate_keys": 0,
+  "processed_events_without_template": 0,
+  "ok": true,
+  "mode": "redis",
+  "source": "chaos-redis-e35edc4b",
+  "lines_sent": 50000,
+  "client_accepted": 50000,
+  "client_resends": 0,
+  "ingest_seconds": 5.5,
+  "until_all_processed_seconds": 78.8,
+  "chaos_events": [
+    "   3.9s restart redis",
+    "   9.1s restart redis",
+    "  14.8s restart redis"
+  ],
+  "date": "2026-12-06T12:02:26+00:00"
+}
+(exit 0, 81 s)
+$ .venv/Scripts/python scripts/verify_counts.py
+{
+  "batches": 350,
+  "accepted_events": 350000,
+  "stored_events": 350000,
+  "unprocessed_batches": 0,
+  "batches_with_count_mismatch": 0,
+  "duplicate_keys": 0,
+  "processed_events_without_template": 0,
+  "ok": true
+}
+(exit 0, 1 s)
+$ .venv/Scripts/python ml/training/build_features.py --dataset HDFS
+      "anomalous": 1679,
+      "anomaly_rate": 0.0146,
+      "first_start": "2008-11-11T07:42:34+00:00",
+      "last_start": "2008-11-11T11:04:13+00:00",
+      "events": 1766341,
+      "unk_events": 0
+    }
+  },
+  "train_normal_sessions": 333879,
+  "total_sessions": 575061,
+  "built": "2026-12-06T12:02:36+00:00"
+}
+(exit 0, 9 s)
+$ .venv/Scripts/python -m pytest -q -p no:warnings tests/test_split_leakage.py
+..........                                                               [100%]
+10 passed in 5.34s
+(exit 0, 9 s)
+
+$ git tag week04-done   -> NOT run: the tag needs the owner's Explain-Back (see STATE.md)

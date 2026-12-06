@@ -20,6 +20,25 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+# Offline ML work (Weeks 4-7): sessions, features, baselines. Not installed in the API image.
+ml = [
+    "numpy>=2.0",
+    "scipy>=1.13",
+    "scikit-learn>=1.5",
+    "matplotlib>=3.8",
+]
+# Experiment tracking (Week 5+). Install on its own (pip install "mlflow>=2.16"), not as
+# ".[tracking]" together with the app: mlflow-skinny requires
+# cachetools>=5,<8 but drain3 0.9.11 pins cachetools==4.2.1, so a single resolve has no solution
+# (pip backtracks for ever). drain3 only uses cachetools.LRUCache/cachedmethod, which exist in 7.x;
+# the drain3 tests run in CI after this install as the compatibility check (STATE.md decision).
+tracking = [
+    "mlflow>=2.16",
+]
+# PyTorch (Weeks 6-7). CPU wheel: pip install torch --index-url https://download.pytorch.org/whl/cpu
+dl = [
+    "torch>=2.3",
+]
 dev = [
     "pytest>=8.0",
     "pytest-cov>=5.0",   # coverage (B4)

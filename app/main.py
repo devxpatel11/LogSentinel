@@ -19,6 +19,7 @@ from app.core.errors import install_error_handlers
 from app.core.limits import BodySizeLimitMiddleware
 from app.core.logging import RequestContextMiddleware, configure_logging
 from app.core.ratelimit import RateLimiter
+from app.workers.queue import BatchQueue, make_queue_connection
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -43,6 +44,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.rate_limiter = RateLimiter(
         redis_client, settings.rate_limit_per_minute, settings.rate_limit_fail_open
     )
+    # E0: accepted batches are handed to the worker through an RQ queue (best-effort enqueue;
+    # the worker's sweeper catches anything that could not be enqueued).
+    app.state.batch_queue = BatchQueue(make_queue_connection(settings, timeout=0.5), settings)
 
     install_error_handlers(app)
     app.include_router(health.router)

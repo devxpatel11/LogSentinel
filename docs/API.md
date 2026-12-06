@@ -87,8 +87,14 @@ Response `202 Accepted`:
 the same moment are serialised by the database; exactly one stores the events. The same key with
 a different body returns **409**.
 
-Lines pass through `redact()` before storage (task C2; see `docs/SECURITY.md` for status).
-Errors: 400, 401, 409, 413, 422, 429.
+Lines pass through `redact()` before storage (task C2; see `docs/SECURITY.md`).
+Errors: 400, 401, 409, 413, 422, 429; a 500/503 means nothing was accepted, so resend the same
+batch with the same idempotency key.
+
+**Accepted is not processed (Week 4).** `202` means the batch is durably stored. Parsing (template
+assignment) happens afterwards in the worker (`process_batch`, RQ queue `ingest`); the batch is
+processed when `ingest_batches.processed_at` is set, normally within a second, at most ~2 minutes
+after a worker or Redis failure (see `docs/RELIABILITY.md`).
 
 ```bash
 KEY=$(python scripts/create_api_key.py --name demo)
