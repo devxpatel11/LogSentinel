@@ -1,5 +1,5 @@
 # LogSentinel — STATE.md
-Last updated: 2026-12-06 (Week 1 B-CHECK executable checks pass; working ahead of the calendar)
+Last updated: 2026-12-06 (Week 2 C-CHECK executable checks pass; working ahead of the calendar)
 
 ## Current status
 | Code | Task | Status (DONE/PARTIAL/BLOCKED/NOT STARTED) | Evidence (file, command, test) |
@@ -17,9 +17,15 @@ Last updated: 2026-12-06 (Week 1 B-CHECK executable checks pass; working ahead o
 | B3 | Continuous integration | DONE | .github/workflows/ci.yml; runs 47627769836 (green), 47627892787 (deliberate red), 47628035367 (green); Python 3.11 + 3.12 |
 | B4 | First API and DB tests | DONE | 14 tests pass locally and in CI; coverage 92% (`pytest --cov=app`); mutation check: broken /health → 1 test fails |
 | B-CHECK | Week 1 gate | PARTIAL | all executable checks pass (docs/checks/week01.txt); student Explain-Back on volumes, healthchecks, Alembic pending → then `git tag week01-done` |
+| C0 | API-key authentication | DONE | tests/test_auth.py (11): valid → 200; missing/empty/unknown/long/revoked → same 401; key absent from logs, tables and a full pg_dump (docs/checks/week02.txt) |
+| C1 | Ingest endpoint | DONE | tests/test_ingest.py (21 cases from a 21-row TESTER table): 1,000/1,001 events, 8,192/8,193 bytes, 2 MB with and without Content-Length, duplicate stored once, concurrent duplicates once, 409 on changed payload; baseline 4,888 lines/s (docs/PERFORMANCE.md) |
+| C2 | Redaction (L0, student) | NOT STARTED | hook in place: app/core/redact.py is called on every line before storage, currently pass-through (documented gap in docs/SECURITY.md) |
+| C3 | Redis rate limiting | DONE | tests/test_ratelimit.py (7): limit+1 → 429 + Retry-After, recovery next window, TTL always set, fail-open/closed; live Redis-stop check in docs/checks/week02.txt |
+| C4 | Errors and API contract | DONE | tests/test_errors.py (401/404/405/413/422/429/500 share one shape, no leaks); tests/test_contract.py (openapi.json and API.md match code); docs/API.md |
+| C-CHECK | Week 2 gate | PARTIAL | executable checks pass (docs/checks/week02.txt), 62 tests, coverage 96%, CI run 47629127123 green; open: C2 (student), CRITIC reviews of C0/C2/C4 |
 
 ## Current week
-Week 1 (code B) complete on the code side (calendar dates 14–20 Dec 2026; done early on 6 Dec). Week 0 student items still open.
+Weeks 1–2 (codes B, C) complete on the code side (calendar 14–27 Dec 2026; done early on 6 Dec). Student items open: Week 0 (A2–A5), Explain-Backs, C2.
 
 ## Key measured numbers (update as they appear)
 - HDFS lines: 11,175,629 verified (A3); 575,061 blocks, 2.93% anomalous
@@ -30,8 +36,8 @@ Week 1 (code B) complete on the code side (calendar dates 14–20 Dec 2026; done
 - LSTM test F1 mean ± spread (3 seeds): ?
 - Schema-valid rate per LLM role: ?
 - RCA top-1 / top-3 on 24 test incidents (Wilson CI): ?
-- Ingest throughput, p95 ack latency: ?
-- Test coverage (B4): 92% of app/ (Week 1 code)
+- Ingest throughput, p95 ack latency: 4,888 lines/s single client, p95 71 ms (C1 baseline, docs/PERFORMANCE.md)
+- Test coverage: 92% (Week 1), 96% (Week 2, 62 tests)
 
 ## Decisions (date, decision, reason)
 - 2026-12-05: Hardware is 16 GB RAM, CPU-only (i7-13700H, Intel Iris Xe) → 16 GB model set (Part 4), CPU inference.
@@ -40,9 +46,14 @@ Week 1 (code B) complete on the code side (calendar dates 14–20 Dec 2026; done
 - 2026-12-06: Postgres image pinned to pgvector/pgvector:0.8.7-pg19-trixie (README tag pg19-trixie); volume mounted at /var/lib/postgresql (Postgres 18+ layout).
 - 2026-12-06: Alembic scripts live in migrations/ (not alembic/) so the folder never shadows the alembic package.
 - 2026-12-06: Local URLs use 127.0.0.1, not localhost: on this Windows/Docker setup localhost tries ::1 first and the connection hangs; engines also get connect_timeout.
+- 2026-12-06: Ingest status codes: 413 for body > 2 MB (transport level), 422 for > 1,000 events / line > 8 KB / naive or future timestamps (field validation), 400 for undecodable bodies, 409 for a reused key with a different payload. Idempotency via ingest_batches(source_id, idempotency_key) plus a per-event key '<batch key>:<position>'.
+- 2026-12-06: Rate limiter fails OPEN when Redis is down (RATE_LIMIT_FAIL_OPEN=true): losing logs during an incident is worse than briefly unthrottled authenticated clients.
+- 2026-12-06: C2 stays the student's (L0); the masterbook allows moving C2/C3 to the Week 4 buffer in this holiday week → C2 deadline: Week 4 buffer.
 - 2026-12-06: CI tests Python 3.11 (Docker image) and 3.12 (laptop) for compatibility; DB tests fail (not skip) in CI when Postgres is missing.
 
 ## Open risks (trigger, mitigation)
+- Redaction not active until C2 is written → do not ingest real personal data; SECURITY.md states the gap.
+- `.gitignore` ignores /data/ (a junction to C:\Users\devpa\LogSentinelData), so the planned data/runbooks/ (Week 11) cannot be re-included → keep runbooks in a tracked folder (e.g. docs/runbooks/) or change the ignore rule then.
 - Low free RAM at idle (0.9 GB of 15.7 GB measured) → close other apps / limit Docker (WSL) memory before running LLMs; re-measure in A2.
 - Repository lives inside OneDrive → raw data stored at C:\Users\devpa\LogSentinelData and linked as `data` junction (not synced).
 
