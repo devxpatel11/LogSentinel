@@ -12,10 +12,16 @@ Jieming Zhu, Shilin He, Pinjia He, Jinyang Liu, Michael R. Lyu. "Loghub: A Large
 
 ## What I am allowed to do with this data, and what I must not claim
 
-<!-- A3 step 7: write this paragraph yourself (your own words). Points to cover: research/academic
-use only; commercial use is not covered by the research-use wording; cite LogHub; do not
-redistribute raw logs; results on 2008/2005-era research logs do not prove production performance. -->
-TODO (student)
+LogSentinel is a learning and research project, which is exactly the use the LogHub wording allows
+("freely available for research or academic work"). That wording does not grant commercial rights, so
+if this project ever became a product, the HDFS and BGL data and any model trained on them would need
+a separate permission check (or replacement data). Every report, README and model card that uses the
+data cites the LogHub paper and links the repository. The raw logs are never committed, uploaded or
+redistributed: they stay in `C:\Users\devpa\LogSentinelData`, and only checksums, line counts, small
+quoted examples and derived numbers appear in the repository. I must not claim more than the data
+supports: HDFS (2008, Amazon EC2 Hadoop) and BGL (2005, a Blue Gene/L supercomputer) are old research
+logs with labels made for specific studies, so a high F1 here shows that a method works on these
+benchmarks, not that it will work on modern production systems or on log formats it has never seen.
 
 ## Files
 

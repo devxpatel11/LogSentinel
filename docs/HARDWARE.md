@@ -38,8 +38,11 @@ Prompt used for both runs: "In about 150 words, explain what a log file is."
 Run 2 reported "prompt eval rate 12.96 tokens/s" with an eval duration of only 77 ms; most of the
 prompt was likely reused from the cache, so that rate is not comparable to run 1.
 
-Why was run 2 faster? (A2 step 3 — write one sentence in your own words):
-TODO (student)
+Why was run 2 faster? (A2 step 3):
+Run 2 was faster (12.9 s vs 17.0 s) only because the model was already in RAM (load 3.97 s → 0.007 s)
+and Ollama reused the cached prompt tokens; the generation rate itself did not change (14.55 vs
+14.64 tokens/s), because each new token still needs one full pass over all 3B weights, which is
+limited by memory bandwidth, not by anything a warm start can skip.
 
 ## Decision
 

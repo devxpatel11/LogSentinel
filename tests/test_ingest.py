@@ -219,3 +219,14 @@ def test_lines_pass_through_redact(api: Api, key: str, monkeypatch: pytest.Monke
 
         lines = db.execute(text("SELECT raw_line FROM log_events")).scalars().all()
     assert lines == ["<REDACTED>", "<REDACTED>"]
+
+
+def test_real_redaction_before_storage(api: Api, key: str) -> None:
+    """C2 live: personal data never reaches the table; internal node IPs and block IDs stay."""
+    secret_line = "login alice@example.com from 203.0.113.5 via 10.251.30.6 blk_-160 Bearer abc.def"
+    assert post(api, key, batch(1, line=secret_line)).status_code == 202
+    with api.sessions() as db:
+        from sqlalchemy import text
+
+        stored = db.execute(text("SELECT raw_line FROM log_events")).scalar_one()
+    assert stored == "login <EMAIL> from <IP> via 10.251.30.6 blk_-160 Bearer <TOKEN>"
