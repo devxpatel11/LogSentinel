@@ -83,7 +83,7 @@ Three reasons parsing is hard (in your own words):
 ## D1 — my SimpleDrain (STUDENT, L0)
 
 `app/ml/simple_drain.py` (interface stub provided; algorithm written by me). Tests:
-`pytest -q tests/test_parser.py` (20 tests skip until `IMPLEMENTED = True`).
+`pytest -q tests/test_parser.py` (18 tests covering 20 cases; they skip until `IMPLEMENTED = True`).
 
 - Depth / threshold chosen: ___ / ___
 - What happens when the threshold is too high: ___
