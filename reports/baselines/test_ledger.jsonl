@@ -13,3 +13,6 @@
 {"dataset": "HDFS", "model": "mlp_seed0", "run_id": "8aff268898b9415abce89579d24554d8", "purpose": "final", "time": "2026-12-06T13:55:04+00:00", "test_f1": 0.9952181709503886}
 {"dataset": "HDFS", "model": "mlp_seed1", "run_id": "1eefb6a3acb547198f2bf55ad14042c3", "purpose": "final", "time": "2026-12-06T13:56:14+00:00", "test_f1": 0.9955156950672646}
 {"dataset": "HDFS", "model": "mlp_seed2", "run_id": "bdfe17d257f24615ac313acb02bc1f01", "purpose": "final", "time": "2026-12-06T13:57:16+00:00", "test_f1": 0.9952181709503886}
+{"dataset": "HDFS", "model": "lstm_seed0", "run_id": "e80d8c31834146188243ecc7d7d035dc", "purpose": "final", "time": "2026-12-06T14:40:46+00:00", "test_f1": 0.732045866022933}
+{"dataset": "HDFS", "model": "lstm_seed1", "run_id": "57dd5fc017214f23b9051ae52224b739", "purpose": "final", "time": "2026-12-06T14:41:14+00:00", "test_f1": 0.7024841132293473}
+{"dataset": "HDFS", "model": "lstm_seed2", "run_id": "a0640635c2314daab53db93b54181c38", "purpose": "final", "time": "2026-12-06T14:41:39+00:00", "test_f1": 0.7075938318300844}

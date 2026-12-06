@@ -1,0 +1,88 @@
+h=5: 7,090,861 training windows -> 5,276 unique
+    h=5 seed=0 epoch  0 loss 2.0422 val acc 0.7206 (3.8s)
+    h=5 seed=0 epoch  1 loss 0.8510 val acc 0.9130 (3.6s)
+    h=5 seed=0 epoch  2 loss 0.5353 val acc 0.9210 (3.7s)
+    h=5 seed=0 epoch  3 loss 0.4584 val acc 0.9197 (3.6s)
+    h=5 seed=0 epoch  4 loss 0.4306 val acc 0.9209 (3.8s)
+    h=5 seed=0 epoch  5 loss 0.4060 val acc 0.9222 (3.6s)
+    h=5 seed=0 epoch  6 loss 0.4013 val acc 0.9182 (3.7s)
+    h=5 seed=0 epoch  7 loss 0.3897 val acc 0.9222 (3.6s)
+    h=5 seed=0 epoch  8 loss 0.3806 val acc 0.9214 (3.6s)
+    h=5 seed=0 epoch  9 loss 0.3779 val acc 0.9214 (3.7s)
+    h=5 seed=0 epoch 10 loss 0.3790 val acc 0.9207 (3.8s)
+  h=5: val next acc 0.9222 (most frequent 0.1632, bigram 0.7138); best g=10 k=1 val F1 0.8961
+h=10: 7,090,861 training windows -> 32,996 unique
+    h=10 seed=0 epoch  0 loss 2.0424 val acc 0.7360 (5.7s)
+    h=10 seed=0 epoch  1 loss 0.7883 val acc 0.9285 (5.9s)
+    h=10 seed=0 epoch  2 loss 0.4690 val acc 0.9305 (5.8s)
+    h=10 seed=0 epoch  3 loss 0.3809 val acc 0.9335 (5.8s)
+    h=10 seed=0 epoch  4 loss 0.3538 val acc 0.9359 (5.6s)
+    h=10 seed=0 epoch  5 loss 0.3330 val acc 0.9365 (5.8s)
+    h=10 seed=0 epoch  6 loss 0.3168 val acc 0.9369 (5.7s)
+    h=10 seed=0 epoch  7 loss 0.3089 val acc 0.9358 (5.8s)
+    h=10 seed=0 epoch  8 loss 0.3023 val acc 0.9377 (5.8s)
+    h=10 seed=0 epoch  9 loss 0.2985 val acc 0.9373 (5.4s)
+    h=10 seed=0 epoch 10 loss 0.2901 val acc 0.9378 (5.8s)
+    h=10 seed=0 epoch 11 loss 0.2873 val acc 0.9383 (5.8s)
+    h=10 seed=0 epoch 12 loss 0.2792 val acc 0.9373 (5.7s)
+    h=10 seed=0 epoch 13 loss 0.2825 val acc 0.9390 (5.9s)
+    h=10 seed=0 epoch 14 loss 0.2795 val acc 0.9368 (5.5s)
+    h=10 seed=0 epoch 15 loss 0.2760 val acc 0.9365 (5.8s)
+    h=10 seed=0 epoch 16 loss 0.2735 val acc 0.9366 (5.8s)
+    h=10 seed=0 epoch 17 loss 0.2733 val acc 0.9369 (6.2s)
+    h=10 seed=0 epoch 18 loss 0.2705 val acc 0.9391 (6.2s)
+  h=10: val next acc 0.9390 (most frequent 0.1632, bigram 0.7138); best g=9 k=1 val F1 0.9224
+    h=10 seed=0 epoch  0 loss 2.0424 val acc 0.7360 (9.6s)
+    h=10 seed=0 epoch  1 loss 0.7883 val acc 0.9285 (9.5s)
+    h=10 seed=0 epoch  2 loss 0.4690 val acc 0.9305 (9.6s)
+    h=10 seed=0 epoch  3 loss 0.3809 val acc 0.9335 (9.6s)
+    h=10 seed=0 epoch  4 loss 0.3538 val acc 0.9359 (9.6s)
+    h=10 seed=0 epoch  5 loss 0.3330 val acc 0.9365 (9.4s)
+    h=10 seed=0 epoch  6 loss 0.3168 val acc 0.9369 (9.6s)
+    h=10 seed=0 epoch  7 loss 0.3089 val acc 0.9358 (9.7s)
+    h=10 seed=0 epoch  8 loss 0.3023 val acc 0.9377 (9.7s)
+    h=10 seed=0 epoch  9 loss 0.2985 val acc 0.9373 (9.9s)
+    h=10 seed=0 epoch 10 loss 0.2901 val acc 0.9378 (9.3s)
+    h=10 seed=0 epoch 11 loss 0.2873 val acc 0.9383 (9.5s)
+    h=10 seed=0 epoch 12 loss 0.2792 val acc 0.9373 (9.8s)
+    h=10 seed=0 epoch 13 loss 0.2825 val acc 0.9390 (9.6s)
+    h=10 seed=0 epoch 14 loss 0.2795 val acc 0.9368 (9.5s)
+    h=10 seed=0 epoch 15 loss 0.2760 val acc 0.9365 (9.0s)
+    h=10 seed=0 epoch 16 loss 0.2735 val acc 0.9366 (9.6s)
+    h=10 seed=0 epoch 17 loss 0.2733 val acc 0.9369 (9.1s)
+    h=10 seed=0 epoch 18 loss 0.2705 val acc 0.9391 (9.5s)
+  seed 0: val next acc 0.9390, val F1 0.9224
+    h=10 seed=1 epoch  0 loss 1.8400 val acc 0.8133 (9.9s)
+    h=10 seed=1 epoch  1 loss 0.6552 val acc 0.9132 (9.0s)
+    h=10 seed=1 epoch  2 loss 0.4551 val acc 0.9296 (9.3s)
+    h=10 seed=1 epoch  3 loss 0.3838 val acc 0.9363 (9.8s)
+    h=10 seed=1 epoch  4 loss 0.3444 val acc 0.9381 (9.5s)
+    h=10 seed=1 epoch  5 loss 0.3283 val acc 0.9369 (9.6s)
+    h=10 seed=1 epoch  6 loss 0.3118 val acc 0.9361 (9.0s)
+    h=10 seed=1 epoch  7 loss 0.3099 val acc 0.9367 (9.7s)
+    h=10 seed=1 epoch  8 loss 0.2977 val acc 0.9370 (9.8s)
+    h=10 seed=1 epoch  9 loss 0.2966 val acc 0.9374 (9.6s)
+  seed 1: val next acc 0.9381, val F1 0.8924
+    h=10 seed=2 epoch  0 loss 1.9329 val acc 0.7996 (9.9s)
+    h=10 seed=2 epoch  1 loss 0.6686 val acc 0.9379 (8.8s)
+    h=10 seed=2 epoch  2 loss 0.4376 val acc 0.9328 (9.3s)
+    h=10 seed=2 epoch  3 loss 0.3802 val acc 0.9338 (9.2s)
+    h=10 seed=2 epoch  4 loss 0.3547 val acc 0.9380 (9.4s)
+    h=10 seed=2 epoch  5 loss 0.3372 val acc 0.9378 (8.8s)
+    h=10 seed=2 epoch  6 loss 0.3208 val acc 0.9375 (9.0s)
+    h=10 seed=2 epoch  7 loss 0.3132 val acc 0.9371 (9.5s)
+    h=10 seed=2 epoch  8 loss 0.3064 val acc 0.9352 (9.1s)
+    h=10 seed=2 epoch  9 loss 0.3005 val acc 0.9360 (9.3s)
+  seed 2: val next acc 0.9380, val F1 0.8959
+docs\figures\HDFS_lstm_training_curves.png
+{
+  "h": 10,
+  "g": 9,
+  "k": 1,
+  "val_f1_by_seed": {
+    "0": 0.9224394665285511,
+    "1": 0.8923963422272329,
+    "2": 0.8958752515090542
+  }
+}
+EXIT 0

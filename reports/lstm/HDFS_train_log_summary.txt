@@ -1,0 +1,12 @@
+h=5: 7,090,861 training windows -> 5,276 unique
+  h=5: val next acc 0.9222 (most frequent 0.1632, bigram 0.7138); best g=10 k=1 val F1 0.8961
+h=10: 7,090,861 training windows -> 32,996 unique
+  h=10: val next acc 0.9390 (most frequent 0.1632, bigram 0.7138); best g=9 k=1 val F1 0.9224
+  seed 0: val next acc 0.9390, val F1 0.9224
+  seed 1: val next acc 0.9381, val F1 0.8924
+  seed 2: val next acc 0.9380, val F1 0.8959
+docs\figures\HDFS_lstm_training_curves.png
+{
+  "h": 10,
+  "g": 9,
+  "k": 1,

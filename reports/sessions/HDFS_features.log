@@ -1,0 +1,42 @@
+{
+  "seed": 42,
+  "split": "chronological 60/20/20 by session start time (ties kept together)",
+  "cut_times": {
+    "val_from": "2008-11-11T04:17:27+00:00",
+    "test_from": "2008-11-11T07:42:34+00:00"
+  },
+  "vocabulary_size": 44,
+  "unk_index": 0,
+  "splits": {
+    "train": {
+      "sessions": 345037,
+      "anomalous": 11158,
+      "anomaly_rate": 0.03234,
+      "first_start": "2008-11-09T20:35:18+00:00",
+      "last_start": "2008-11-11T04:17:26+00:00",
+      "events": 7286435,
+      "unk_events": 0
+    },
+    "val": {
+      "sessions": 115017,
+      "anomalous": 4001,
+      "anomaly_rate": 0.03479,
+      "first_start": "2008-11-11T04:17:27+00:00",
+      "last_start": "2008-11-11T07:42:33+00:00",
+      "events": 2122853,
+      "unk_events": 13
+    },
+    "test": {
+      "sessions": 115007,
+      "anomalous": 1679,
+      "anomaly_rate": 0.0146,
+      "first_start": "2008-11-11T07:42:34+00:00",
+      "last_start": "2008-11-11T11:04:13+00:00",
+      "events": 1766341,
+      "unk_events": 0
+    }
+  },
+  "train_normal_sessions": 333879,
+  "total_sessions": 575061,
+  "built": "2026-12-06T11:18:26+00:00"
+}

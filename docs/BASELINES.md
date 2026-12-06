@@ -20,9 +20,10 @@ Features: one count per template per session (44 columns, column 0 = UNK).
 | PCA reconstruction | unsupervised | variance=0.99 | 0.951 | 0.774 | 1.000 | **0.872** [0.861, 0.884] | 0.934 [0.926, 0.942] | 1679 / 491 / 0 / 112837 |
 | Isolation Forest | unsupervised | n_estimators=100, max_samples=4096 | 0.554 | 0.135 | 0.249 | **0.175** [0.161, 0.189] | 0.073 [0.063, 0.085] | 418 / 2676 / 1261 / 110652 |
 | MLP (PyTorch, 3 seeds) | supervised | hidden=128, lr=0.001 | - | 0.999 | 0.992 | **0.995** (seeds 0.995 to 0.996; seed 0 CI [0.993, 0.997]) | 1.000 (1.000 to 1.000) | 1665 / 2 / 14 / 113326 (seed 0) |
+| LSTM next-template (3 seeds) | semi-supervised | h=10, g=9, k=1 | - | 0.742 | 0.722 | **0.714** (seeds 0.702 to 0.732; seed 0 CI [0.717, 0.750]) | 0.688 (0.682 to 0.693) | 1213 / 422 / 466 / 112906 (seed 0) |
 | Random guess (reference) | - | - | - | 0.0146 | - | - | 0.0146 | - |
 
-Test ledger OK: 7 final models, each evaluated on test exactly once. MLflow runs per experiment: baselines-HDFS: 60 (total 60).
+Test ledger OK: 10 final models, each evaluated on test exactly once. MLflow runs per experiment: baselines-HDFS: 60, lstm-HDFS: 14 (total 74).
 <!-- AUTO:END -->
 
 ## Reading the table (F1–F3)
@@ -177,6 +178,40 @@ bounded because all four MLP configurations reach validation PR-AUC 0.9992 to 0.
 changes memory use, not values. Finding 1 is already answered by the protocol (test used once,
 after selection). Finding 4 inverts the logic: a tiny seed spread means the differences between
 models are **not** seed noise.
+
+## H3 — LSTM next-template detector versus the baselines (Week 7)
+
+Full model card, error analysis and limits: `docs/LSTM.md`. Configuration chosen on validation
+(h = 10, g = 9, k = 1; g swept 1..20, k in {1, 2}); three seeds; test evaluated once (ledger
+names `lstm_seed0..2`).
+
+| Seed | Val F1 | Test F1 [95% CI] | Test PR-AUC [95% CI] | Test P / R | TP / FP / FN |
+|---:|---:|---|---|---|---|
+| 0 | 0.922 | 0.732 [0.717, 0.750] | 0.690 [0.670, 0.711] | 0.742 / 0.722 | 1213 / 422 / 466 |
+| 1 | 0.892 | 0.702 [0.685, 0.721] | 0.682 [0.661, 0.706] | 0.682 / 0.724 | 1216 / 567 / 463 |
+| 2 | 0.896 | 0.708 [0.689, 0.723] | 0.693 [0.671, 0.715] | 0.692 / 0.724 | 1216 / 542 / 463 |
+
+**Result.** Mean test F1 0.714 (range 0.702-0.732): better than Isolation Forest (0.175), worse
+than PCA (0.872) and far below the supervised count-vector models (0.977-0.995). The drop from
+validation (0.904) to test is explained, not hidden:
+
+* **Recall (0.89 -> 0.72):** 463 of the 466 test misses are sessions of 2 events (`allocateBlock`
+  + `Receiving block`, then nothing). Every such session is anomalous in every split, but it is a
+  normal *prefix*, so no next key is wrong; the model has no end-of-session token. They are 11% of
+  validation anomalies and 28% of test anomalies.
+* **Precision (0.96 -> 0.74):** the false-positive rate rises 2.6x (0.14% -> 0.37%), matching a
+  2.6x rise in a rare-but-normal ordering (`allocateBlock` logged at position 8 or later: 0.069% of
+  training sessions, 0.177% of test sessions), and test has fewer anomalies (1.46% vs 3.48%).
+* **Not the threshold:** the best F1 any threshold could reach on test (diagnostic only) is
+  0.72-0.77.
+
+**Fairness.** The LSTM trains on normal sessions only; validation labels choose h, g and k, the
+same use of labels as PCA's and Isolation Forest's thresholds, so its fair group is the
+unsupervised one. PCA beats it because a 2-event count vector is far from every normal vector
+(PCA test recall 1.000). Under the H3 rejection condition the LSTM is not rejected: it does not
+beat the best baseline, and the reason is measured (`reports/lstm/HDFS_gap_analysis.json`). The
+fix (an end-of-session token) is a new model with its own single test evaluation; it is not
+applied retroactively.
 
 ## Datasets not used for final baselines
 

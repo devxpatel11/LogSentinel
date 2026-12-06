@@ -46,9 +46,15 @@ Last updated: 2026-12-06 (Week 4 E-CHECK done; Audit 1 recorded)
 | G3 | MLP on log counts | DONE | ml/training/train_mlp.py; seeds 0,1,2: test F1 0.9953 (0.9952–0.9955), PR-AUC 0.9997; beats RF on F1, ties LR (docs/BASELINES.md); CRITIC fairness review triaged (no Blocker) |
 | G4 | (OPT) Init/activation/optimiser experiment (L0, delegated by owner) | DONE (Explain-Back pending) | ml/training/nn_foundations.py; docs/NN.md table + one page; docs/figures/g4_init_activation.png |
 | G-CHECK | Week 6 gate | PARTIAL | docs/checks/week06.txt (17 NN tests pass; MLP 3 seeds; re-run refused by ledger; 228 passed overall) and cumulative_week06.txt all pass; waits for owner's two Explain-Backs ≥ 4/5 and tag |
+| H0 | DeepLog design on paper (delegated by owner) | DONE (Explain-Back pending) | docs/LSTM.md §1: design table, three failure modes (failure mode 2 later confirmed by the test errors) |
+| H1 | Sequence (window) dataset | DONE | app/ml/nn/lstm.py; tests/test_windows.py (14 tests); one left-padded window per event; 7,090,861 normal training windows → 32,996 unique at h = 10 |
+| H2 | Train the LSTM (L0, delegated by owner) | DONE (Explain-Back pending) | ml/training/train_lstm.py; val next-key acc 0.939 vs bigram 0.714 and most-frequent 0.163; 9.2–9.5 s/epoch CPU; curves docs/figures/HDFS_lstm_training_curves.png; CRITIC training review triaged |
+| H3 | Top-g detector, tuning on validation, error analysis | DONE | ml/training/eval_detector.py; h = 10, g = 9, k = 1 (g swept 1..20); tests/test_detector.py (6 TESTER tests + 1 strict xfail for the truncated-session limit); 10-session error analysis in docs/LSTM.md §2.7 |
+| H4 | Seeds, timing, model card | DONE | 3 seeds test F1 0.714 (0.702–0.732); throughput 597–630 sessions/s single, 12,134–16,137 batched; docs/LSTM.md model card with 6 limits; val→test gap diagnosed (ml/training/lstm_gap_analysis.py); CRITIC honesty review triaged |
+| H-CHECK | Week 7 gate | PARTIAL | docs/checks/week07.txt and cumulative_week07.txt; waits for owner's H2 Explain-Back ≥ 4/5 and tag |
 
 ## Current week
-Weeks 0–4 complete on the code side (owner delegated the L0 tasks C2, D0, D1 to Claude on 2026-12-06). Owner items open: A5 self-diagnostic, all Explain-Backs and MENTOR quizzes, weekNN-done tags. Weeks 5 (F) and 6 (G) done on the code side. Next: Week 7 (H) DeepLog-style LSTM.
+Weeks 0–4 complete on the code side (owner delegated the L0 tasks C2, D0, D1 to Claude on 2026-12-06). Owner items open: A5 self-diagnostic, all Explain-Backs and MENTOR quizzes, weekNN-done tags. Weeks 5 (F), 6 (G) and 7 (H) done on the code side (Week 7 merged 2026-12-06). Next: Week 8 (I) evaluation harness, fusion, serving and the go/no-go gate with Audit 2.
 
 ## Key measured numbers (update as they appear)
 - HDFS lines: 11,175,629 verified (A3); 575,061 blocks, 2.93% anomalous
@@ -63,7 +69,8 @@ Weeks 0–4 complete on the code side (owner delegated the L0 tasks C2, D0, D1 t
 - Best baseline test F1 (95% CI), HDFS: logistic regression 0.995 [0.993, 0.997], PR-AUC 0.996; RF 0.977, PCA 0.872, IF 0.175; random-guess PR-AUC 0.0146
 - HDFS has only 519 distinct train count vectors; 99.9% of test sessions repeat a train pattern; on the 115 novel test sessions LR F1 0.88, RF 0.50
 - MLP (G3) test F1 mean 0.9953 (seeds 0.9952–0.9955), PR-AUC 0.9997; same 14 misses as LR
-- LSTM test F1 mean ± spread (3 seeds): ?
+- LSTM (H4) test F1 mean 0.714 (seeds 0.702–0.732), PR-AUC 0.688; validation F1 0.904. 463 of 466 test misses are 2-event truncated sessions (all anomalous; invisible without an end-of-session token); FP rate 0.14% → 0.37% with a 2.6x rise of a rare normal ordering
+- LSTM CPU throughput: 597–630 sessions/s one at a time, 12,134–16,137 sessions/s batched; 62,733 parameters
 - Schema-valid rate per LLM role: ?
 - RCA top-1 / top-3 on 24 test incidents (Wilson CI): ?
 - Ingest throughput, p95 ack latency: 4,888 lines/s single client, p95 71 ms (C1 baseline, docs/PERFORMANCE.md)
@@ -95,6 +102,8 @@ Weeks 0–4 complete on the code side (owner delegated the L0 tasks C2, D0, D1 t
 - 2026-12-06: Local development agents: gemma3:4b loops at temperature 0 ("token repeat limit reached"); it runs at temperature 0.2, seed 0, repeat_penalty 1.15.
 - 2026-12-06: HDFS baseline result is reported as two numbers: F1 0.995 on all test sessions and 0.88 on the 115 test sessions whose count vector never occurs in training (leakage_checks.py); the second is the honest estimate for new failure types.
 - 2026-12-06: Week 5 baselines on HDFS only; BGL count-vector baselines skipped (77% UNK test events).
+- 2026-12-06: LSTM training samples windows in proportion to their count (100 steps of 1,024 per epoch) instead of one weighted pass over unique windows (5 steps per epoch; stopped at accuracy 0.35). g swept 1..20 so the optimum is inside the grid.
+- 2026-12-06: The LSTM's test F1 (0.714) is reported as measured and not re-tuned; the end-of-session-token fix becomes a new model name (lstm_eos) with its own single test evaluation if it is built (Week 8 or later). Fusion in Week 8 can cover truncated sessions because PCA and the supervised models catch all of them.
 
 ## Milestone audit 1 (E4, 2026-12-06) — triage
 Raw outputs (verbatim, local models): docs/agents/audits/audit1_critic.md (gemma3:4b),
@@ -127,6 +136,7 @@ Decision: GO for Week 5 (Phase 1 gates all passed; no fix blocks the ML weeks).
 ## Open risks (trigger, mitigation)
 - qwen3:8b (DETECTIVE) needs ~6 GB; with ~2.5 GB free it pages (6 tok/s, 17 s load) → stop Docker/close apps for LLM runs; fallback qwen3:4b already installed.
 - Redaction is regex-based best effort (7 documented gaps as strict xfails) → do not ingest real personal data without review.
+- LSTM truncated-session blind spot (28% of HDFS test anomalies) and g = 9 one step before a recall cliff → do not use the LSTM alone; fuse with a count-vector model (Week 8); retrain/re-tune if the false-positive rate drifts.
 - BGL template drift (77% UNK on test) → any BGL model result is an upper bound on how a stale model behaves; retraining cadence needed.
 - `.gitignore` ignores /data/ (a junction to C:\Users\devpa\LogSentinelData), so the planned data/runbooks/ (Week 11) cannot be re-included → keep runbooks in a tracked folder (e.g. docs/runbooks/) or change the ignore rule then.
 - Low free RAM at idle (0.9 GB of 15.7 GB measured) → close other apps / limit Docker (WSL) memory before running LLMs; re-measure in A2.
@@ -136,6 +146,6 @@ Decision: GO for Week 5 (Phase 1 gates all passed; no fix blocks the ML weeks).
 - none
 
 ## Next 3 actions (with deadlines)
-1. Claude: Week 5 (F0–F4) classical baselines on HDFS under the test ledger; F-CHECK saved — Mon 7 Dec 2026
-2. Claude: Weeks 6–7 (G3 MLP on logs, H1–H4 DeepLog LSTM, model card, five-model table) — Tue 8 Dec 2026
+1. Owner: read docs/LSTM.md and the learning report (reports/LogSentinel_Weeks0-7_Learning_Report.pdf); Explain-Backs for G0, G1, G4, H0, H2 — Sun 13 Dec 2026
+2. Week 8 (I0–I4): one evaluation harness, deterministic fusion (cover the LSTM's truncated-session gap), worker inference, Audit 2 and go/no-go — per masterbook dates
 3. Owner: A5 self-diagnostic, Explain-Backs and MENTOR quizzes for Weeks 0–4, then tags week00-done … week04-done — Sun 20 Dec 2026
