@@ -68,7 +68,7 @@ def engine(test_db_url: str) -> Iterator[Engine]:
     cfg = alembic_config(test_db_url)
     command.downgrade(cfg, "base")
     command.upgrade(cfg, "head")
-    eng = create_engine(test_db_url)
+    eng = create_engine(test_db_url, connect_args={"connect_timeout": 5})
     yield eng
     eng.dispose()
 

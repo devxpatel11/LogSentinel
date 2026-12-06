@@ -14,7 +14,10 @@ from app.core.config import get_settings
 @lru_cache
 def get_engine() -> Engine:
     # pool_pre_ping: drop dead connections (e.g. after a Postgres restart) instead of erroring.
-    return create_engine(get_settings().database_url, pool_pre_ping=True)
+    # connect_timeout: fail fast instead of hanging when the database host is unreachable.
+    return create_engine(
+        get_settings().database_url, pool_pre_ping=True, connect_args={"connect_timeout": 5}
+    )
 
 
 @lru_cache
