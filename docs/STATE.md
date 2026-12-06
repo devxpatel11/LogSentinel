@@ -34,9 +34,15 @@ Last updated: 2026-12-06 (Week 4 E-CHECK done; Audit 1 recorded)
 | E3 | Chaos test | DONE | docs/RELIABILITY.md; worker kill ×3 and Redis restart ×3: 50,000 accepted = 50,000 stored, 0 duplicates, all processed (109 s / 79 s); 4 findings fixed (fork-safe pool, stale heartbeat, overdue schedule, AOF) |
 | E4 | Audit 1 | DONE | docs/agents/audits/audit1_{critic,tester,atlas}.md (local models, verbatim); triage and GO decision in 'Milestone audit 1' below |
 | E-CHECK | Week 4 gate | PARTIAL | docs/checks/week04.txt: all commands pass (228 passed, 1 skipped, 7 xfailed; chaos both modes ok; verify_counts 350,000 = 350,000; leakage 10 pass); cumulative_week04.txt; tag waits for Explain-Back |
+| F0 | Evaluation fundamentals (L0, delegated by owner) | DONE (Explain-Back pending) | docs/EVALUATION.md (always-normal model: accuracy 98.54%, recall 0; PR-AUC vs ROC-AUC; bootstrap); app/ml/evaluate.py; tests/test_evaluate.py |
+| F1 | Supervised baselines | DONE | ml/training/train_baselines.py; HDFS test: logistic regression F1 0.995 [0.993, 0.997], random forest 0.977 [0.972, 0.982]; thresholds from validation; ledger: one final run per model; CRITIC review docs/agents/reviews/week05_f1_critic_leakage.md triaged in docs/BASELINES.md |
+| F2 | Unsupervised detectors | DONE | PCA F1 0.872 [0.861, 0.884], Isolation Forest 0.175 [0.161, 0.189]; docs/figures/HDFS_score_distributions.png + two-sentence overlap description |
+| F3 | MLflow and comparison table | DONE | 53 runs in baselines-HDFS (≥ 12); `make train_baselines` reproduces all four test F1 values exactly (diff 0.0000); docs/BASELINES.md table with CIs and random-guess PR-AUC 0.0146 |
+| F4 | Overfitting experiment (L0, delegated by owner) | DONE (MENTOR grading pending) | ml/training/overfit_experiment.py; docs/figures/HDFS_validation_curves.png, HDFS_learning_curve.png; one-page explanation in docs/BASELINES.md |
+| F-CHECK | Week 5 gate | PARTIAL | docs/checks/week05.txt (228 passed; REPRODUCED; MLflow UI 200 with 53 runs; ledger OK) and cumulative_week05.txt all pass; F1 ≈ 1.0 flagged and explained (ml/training/leakage_checks.py: no leakage, 99.9% of test patterns seen in train, novel-pattern F1 0.88); tag waits for owner's F4 grading and Explain-Back |
 
 ## Current week
-Weeks 0–4 complete on the code side (owner delegated the L0 tasks C2, D0, D1 to Claude on 2026-12-06). Owner items open: A5 self-diagnostic, all Explain-Backs and MENTOR quizzes, weekNN-done tags. Next: Week 5 (F) classical baselines.
+Weeks 0–4 complete on the code side (owner delegated the L0 tasks C2, D0, D1 to Claude on 2026-12-06). Owner items open: A5 self-diagnostic, all Explain-Backs and MENTOR quizzes, weekNN-done tags. Week 5 (F) done on the code side on branch week05-baselines. Next: Week 6 (G3 MLP on log counts), Week 7 (H) LSTM.
 
 ## Key measured numbers (update as they appear)
 - HDFS lines: 11,175,629 verified (A3); 575,061 blocks, 2.93% anomalous
@@ -48,7 +54,8 @@ Weeks 0–4 complete on the code side (owner delegated the L0 tasks C2, D0, D1 t
 - 16 GB model set smoke test (docs/HARDWARE.md): gen tok/s llama3.2:3b 14.8, phi4-mini 12.8, qwen3:4b 11.4, gemma3:4b 11.2, qwen3:8b 6.0 (5.95 GB); all returned valid JSON; nomic-embed-text 768 dims
 - Parser grouping accuracy HDFS 2k: own = 0.9975, drain3 = 0.9975 (16 vs 14 templates); BGL 2k: own = 0.9685, drain3 = 0.9685 (105 vs 120)
 - drain3 throughput on 100,000 raw lines: HDFS 23,774 lines/s, BGL 17,053 lines/s
-- Best baseline test F1 (95% CI): ?
+- Best baseline test F1 (95% CI), HDFS: logistic regression 0.995 [0.993, 0.997], PR-AUC 0.996; RF 0.977, PCA 0.872, IF 0.175; random-guess PR-AUC 0.0146
+- HDFS has only 519 distinct train count vectors; 99.9% of test sessions repeat a train pattern; on the 115 novel test sessions LR F1 0.88, RF 0.50
 - LSTM test F1 mean ± spread (3 seeds): ?
 - Schema-valid rate per LLM role: ?
 - RCA top-1 / top-3 on 24 test incidents (Wilson CI): ?
@@ -79,6 +86,8 @@ Weeks 0–4 complete on the code side (owner delegated the L0 tasks C2, D0, D1 t
 - 2026-12-06: drain3 0.9.11 pins cachetools==4.2.1 while mlflow-skinny needs cachetools>=5: MLflow lives in its own extra ([tracking]) and CI installs it in a separate pip step; pip check warns, both work.
 - 2026-12-06: ML code lives in app/ml (evaluate.py, tracking.py, nn/); training scripts in ml/training/. Test ledger reports/baselines/test_ledger.jsonl enforces one final test evaluation per (dataset, model).
 - 2026-12-06: Local development agents: gemma3:4b loops at temperature 0 ("token repeat limit reached"); it runs at temperature 0.2, seed 0, repeat_penalty 1.15.
+- 2026-12-06: HDFS baseline result is reported as two numbers: F1 0.995 on all test sessions and 0.88 on the 115 test sessions whose count vector never occurs in training (leakage_checks.py); the second is the honest estimate for new failure types.
+- 2026-12-06: Week 5 baselines on HDFS only; BGL count-vector baselines skipped (77% UNK test events).
 
 ## Milestone audit 1 (E4, 2026-12-06) — triage
 Raw outputs (verbatim, local models): docs/agents/audits/audit1_critic.md (gemma3:4b),

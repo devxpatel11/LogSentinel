@@ -1,0 +1,26 @@
+{
+  "pca": {
+    "normal_above_threshold": 0.004332556826203586,
+    "anomalous_below_threshold": 0.0,
+    "median_normal": -4.198828917592666,
+    "median_anomalous": 2.378625428255075
+  },
+  "isolation_forest": {
+    "normal_above_threshold": 0.023612875900042355,
+    "anomalous_below_threshold": 0.7510422870756402,
+    "median_normal": 0.5024891041860059,
+    "median_anomalous": 0.5024891041860059
+  },
+  "logreg": {
+    "normal_above_threshold": 1.7647889312438234e-05,
+    "anomalous_below_threshold": 0.008338296605122097,
+    "median_normal": 3.3164913957467457e-12,
+    "median_anomalous": 1.0
+  },
+  "random_forest": {
+    "normal_above_threshold": 0.0006882676831850911,
+    "anomalous_below_threshold": 0.0,
+    "median_normal": 0.0,
+    "median_anomalous": 1.0
+  }
+}

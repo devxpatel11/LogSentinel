@@ -2,7 +2,11 @@
 # scripts/health_check.sh — cumulative health check (masterbook Appendix B.2).
 # Grows each week; run from repo root; save output to docs/checks/cumulative_weekNN.txt
 set -u
-PY=${PY:-python}
+# project interpreter: .venv on Windows or Linux/macOS, else whatever "python" is (override: PY=...)
+if [ -z "${PY:-}" ]; then
+  for c in .venv/Scripts/python.exe .venv/bin/python; do [ -x "$c" ] && PY=$c && break; done
+  PY=${PY:-python}
+fi
 echo "== git ==";        git log -1 --oneline; git status --short | head
 echo "== stack ==";      docker compose ps 2>&1 | head -20
 echo "== api ==";        curl -s localhost:8000/health || echo "(api not running yet)"; echo
@@ -13,7 +17,7 @@ echo "== data ==";       sha256sum -c docs/data.sha256 2>&1 | tail -3
 echo "== ollama ==";     ollama list 2>&1 | head -10
 echo "== parser =="; $PY ml/training/eval_parser.py --dataset HDFS --parser drain3 --quick; $PY ml/training/eval_parser.py --dataset HDFS --parser own --quick 2>&1 | tail -1
 echo "== counts ==";   $PY scripts/verify_counts.py 2>&1 | tail -8
-# from Week 5:  python ml/evaluate.py --check-only
+echo "== ledger ==";   $PY ml/evaluate.py --check-only
 # from Week 9:  python scripts/llm_smoke.py
 # from Week 12: python scripts/run_e2e.py --n 3
 # from Week 13: python benchmark/score.py --split dev --quick

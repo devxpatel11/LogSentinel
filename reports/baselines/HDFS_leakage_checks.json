@@ -1,0 +1,180 @@
+{
+  "dataset": "HDFS",
+  "permutation": {
+    "val_pr_auc_shuffled_labels": [
+      0.5793330513320896,
+      0.40293256209659645,
+      0.389429463337691,
+      0.24800293258349876,
+      0.788281881334196
+    ],
+    "val_pr_auc_abs_random_projection": [
+      0.3800959848558243,
+      0.09669603746749672,
+      0.1963456329407964,
+      0.7559964476226304,
+      0.5973456682044097
+    ],
+    "val_random_guess_pr_auc": 0.03478616204561065
+  },
+  "single_template_rule": {
+    "column": 33,
+    "template": "Unexpected error trying to delete block <BLK>. BlockInfo not found in volumeMap.",
+    "train_f1": 0.41986111111111113,
+    "val_precision": 1.0,
+    "val_recall": 0.46388402899275183,
+    "val_f1": 0.6337715554037903
+  },
+  "anomaly_only_templates_rule": {
+    "templates": [
+      "writeBlock <BLK> received exception <*>",
+      "PacketResponder <BLK> <NUM> Exception <*>",
+      "writeBlock <BLK> received exception java.io.IOException: Could not read from stream",
+      "Receiving empty packet for block <BLK>",
+      "Exception in receiveBlock for block <BLK> java.io.IOException: Connection reset by peer",
+      "writeBlock <BLK> received exception <*> <*> <*> <*> <*>",
+      "PacketResponder <BLK> <NUM> Exception java.net.SocketTimeoutException: <NUM> millis timeout while waiting for channel to be ready for read. ch : java.nio.channels.SocketChannel[connected local=/<IP>:<NUM> remote=/<IP>:<NUM>]",
+      "PacketResponder <BLK> <NUM> Exception java.io.InterruptedIOException: Interruped while waiting for IO on channel java.nio.channels.SocketChannel[connected local=/<IP>:<NUM> remote=/<IP>:<NUM>]. <NUM> millis timeout left.",
+      "Exception in receiveBlock for block <BLK> <*>",
+      "Changing block file offset of block <BLK> from <NUM> to <NUM> meta file offset to <NUM>",
+      "<IP>:<NUM>:Exception writing block <BLK> to mirror <IP>:<NUM>",
+      "Exception in receiveBlock for block <BLK> java.io.InterruptedIOException: Interruped while waiting for IO on channel java.nio.channels.SocketChannel[connected local=/<IP>:<NUM> remote=/<IP>:<NUM>]. <NUM> millis timeout left.",
+      "writeBlock <BLK> received exception java.io.InterruptedIOException: Interruped while waiting for IO on channel java.nio.channels.SocketChannel[connected local=/<IP>:<NUM> remote=/<IP>:<NUM>]. <NUM> millis timeout left.",
+      "PacketResponder <BLK> <NUM> Exception java.io.IOException: Broken pipe",
+      "writeBlock <BLK> received exception java.io.IOException: Block <BLK> is valid, and cannot be written to.",
+      "<IP>:<NUM>:Failed to transfer <BLK> to <IP>:<NUM> got java.io.IOException: Connection reset by peer",
+      "PacketResponder <BLK> <NUM> Exception java.io.IOException: <*> <*> <*> <*>",
+      "Exception in receiveBlock for block <BLK> java.net.SocketTimeoutException: <NUM> millis timeout while waiting for channel to be ready for write. ch : java.nio.channels.SocketChannel[connected local=/<IP>:<NUM> remote=/<IP>:<NUM>]",
+      "writeBlock <BLK> received exception java.net.SocketTimeoutException: <NUM> millis timeout while waiting for channel to be ready for <*> ch : java.nio.channels.SocketChannel[connected local=/<IP>:<NUM> remote=/<IP>:<NUM>]",
+      "Reopen Block <BLK>",
+      "BLOCK* Removing block <BLK> from neededReplications as it does not belong to any file.",
+      "PendingReplicationMonitor timed out block <BLK>",
+      "writeBlock <BLK> received exception java.io.IOException: <*> <*>",
+      "PacketResponder <BLK> <NUM> Exception java.io.InterruptedIOException: Interruped while waiting for IO on channel java.nio.channels.SocketChannel[closed]. <NUM> millis timeout left."
+    ],
+    "val_precision": 1.0,
+    "val_recall": 0.15746063484128967,
+    "val_f1": 0.27207946447851433
+  },
+  "duplicates": {
+    "distinct_train_vectors": 519,
+    "val": {
+      "sessions": 115017,
+      "seen_in_train_share": 0.9980785449107523,
+      "anomalous_seen_in_train_share": 0.9455136215946014,
+      "logreg": {
+        "seen": {
+          "sessions": 114796,
+          "anomalous": 3783,
+          "precision": 0.9994715984147953,
+          "recall": 1.0,
+          "f1": 0.9997357293868921
+        },
+        "novel": {
+          "sessions": 221,
+          "anomalous": 218,
+          "precision": 0.990909090909091,
+          "recall": 1.0,
+          "f1": 0.995433789954338
+        }
+      },
+      "random_forest": {
+        "seen": {
+          "sessions": 114796,
+          "anomalous": 3783,
+          "precision": 0.9989437549511486,
+          "recall": 1.0,
+          "f1": 0.9994715984147953
+        },
+        "novel": {
+          "sessions": 221,
+          "anomalous": 218,
+          "precision": 0.9864253393665159,
+          "recall": 1.0,
+          "f1": 0.9931662870159453
+        }
+      }
+    },
+    "test": {
+      "sessions": 115007,
+      "seen_in_train_share": 0.9990000608658604,
+      "anomalous_seen_in_train_share": 0.97736748064324,
+      "logreg": {
+        "seen": {
+          "sessions": 114892,
+          "anomalous": 1641,
+          "precision": 0.9987782529016493,
+          "recall": 0.9963436928702011,
+          "f1": 0.9975594874923734
+        },
+        "novel": {
+          "sessions": 115,
+          "anomalous": 38,
+          "precision": 1.0,
+          "recall": 0.7894736842105263,
+          "f1": 0.8823529411764706
+        },
+        "oracle_test_threshold_f1": 0.9979135618479881
+      },
+      "random_forest": {
+        "seen": {
+          "sessions": 114892,
+          "anomalous": 1641,
+          "precision": 0.9993909866017052,
+          "recall": 1.0,
+          "f1": 0.999695400548279
+        },
+        "novel": {
+          "sessions": 115,
+          "anomalous": 38,
+          "precision": 0.33043478260869563,
+          "recall": 1.0,
+          "f1": 0.49673202614379086
+        },
+        "oracle_test_threshold_f1": 0.9991058122205663
+      }
+    }
+  },
+  "rf_top_features": [
+    {
+      "column": 33,
+      "importance": 0.33001343203464223,
+      "template": "Unexpected error trying to delete block <BLK>. BlockInfo not found in volumeMap."
+    },
+    {
+      "column": 5,
+      "importance": 0.16754746833194759,
+      "template": "BLOCK* NameSystem.addStoredBlock: blockMap updated: <IP>:<NUM> is added to <BLK> size <NUM>"
+    },
+    {
+      "column": 21,
+      "importance": 0.07877565102465221,
+      "template": "BLOCK* NameSystem.addStoredBlock: Redundant addStoredBlock request received for <BLK> on <IP>:<NUM> size <NUM>"
+    },
+    {
+      "column": 4,
+      "importance": 0.06663667683693986,
+      "template": "Received block <BLK> of size <NUM> from /<IP>"
+    },
+    {
+      "column": 1,
+      "importance": 0.058761411347966426,
+      "template": "Receiving block <BLK> src: /<IP>:<NUM> dest: /<IP>:<NUM>"
+    },
+    {
+      "column": 34,
+      "importance": 0.05812355528176418,
+      "template": "BLOCK* NameSystem.addStoredBlock: addStoredBlock request received for <BLK> on <IP>:<NUM> size <NUM> But it does not belong to any file."
+    },
+    {
+      "column": 3,
+      "importance": 0.04786622343676739,
+      "template": "PacketResponder <NUM> for block <BLK> <*>"
+    },
+    {
+      "column": 17,
+      "importance": 0.03984772879914964,
+      "template": "Deleting block <BLK> file <*>"
+    }
+  ]
+}
