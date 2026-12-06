@@ -48,3 +48,22 @@ fewer for 8B (measure qwen3:8b in J3 before relying on it). Memory pressure is r
 compression ≈ 2.2 GB while the model was loaded), so close heavy apps before LLM work and keep
 `keep_alive` short so models unload between roles. Re-check whether qwen3:8b fits in J3; fall back to
 qwen3:4b (8 GB set) for DETECTIVE if it swaps.
+
+## 16 GB model set: installed and smoke-tested (2026-12-06)
+
+One log-triage prompt asking for JSON (`format: json`, temperature 0, `num_predict` 120), via the
+Ollama API on 127.0.0.1:11434, CPU only, one model at a time (`keep_alive=0` between models).
+qwen3 models were called with `think: false`.
+
+| Model | Planned role | Load s | Prompt tok/s | Gen tok/s | RAM loaded | Valid JSON | Licence (`ollama show --license`) |
+|------|------|------|------|------|------|------|------|
+| llama3.2:3b | SCOUT; SCRIBE option | 6.54 | 87.8 | 14.8 | 2.57 GB | yes | Llama 3.2 Community License |
+| qwen3:8b | DETECTIVE | 17.14 | 22.8 | 6.0 | 5.95 GB | yes | Apache 2.0 |
+| qwen3:4b | DETECTIVE fallback | 6.09 | 65.4 | 11.4 | 3.19 GB | yes | Apache 2.0 |
+| gemma3:4b | JUDGE | 8.36 | 67.5 | 11.2 | 2.89 GB | yes | Gemma Terms of Use |
+| phi4-mini | JUDGE alt. / SCRIBE | 5.80 | 66.5 | 12.8 | 3.11 GB | yes | MIT |
+| nomic-embed-text | embeddings | — | — | 768-dim vector | 0.39 GB | n/a | Apache 2.0 |
+
+qwen3:8b started with only 2.56 GB free RAM, so Windows paged memory (slow load, 6 tok/s). Decision
+stands (16 GB set) but qwen3:4b is installed as the DETECTIVE fallback; re-measure in J3 with
+Docker stopped and browsers closed.

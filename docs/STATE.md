@@ -36,6 +36,7 @@ Weeks 1–3 (codes B, C, D) complete on the code side (calendar 14 Dec 2026 – 
 - HDFS lines: 11,175,629 verified (A3); 575,061 blocks, 2.93% anomalous
 - BGL lines: 4,747,963 verified (A3); 7.34% alert lines
 - llama3.2:3b on CPU: 14.6 tokens/s generation, 115 tokens/s prompt, 2.6 GB loaded (A2)
+- 16 GB model set smoke test (docs/HARDWARE.md): gen tok/s llama3.2:3b 14.8, phi4-mini 12.8, qwen3:4b 11.4, gemma3:4b 11.2, qwen3:8b 6.0 (5.95 GB); all returned valid JSON; nomic-embed-text 768 dims
 - Parser grouping accuracy HDFS 2k: own = ? (D1), drain3 = 0.9975 (16 vs 14 templates); BGL 2k: own = ?, drain3 = 0.9685 (105 vs 120)
 - drain3 throughput on 100,000 raw lines: HDFS 23,774 lines/s, BGL 17,053 lines/s
 - Best baseline test F1 (95% CI): ?
@@ -61,6 +62,7 @@ Weeks 1–3 (codes B, C, D) complete on the code side (calendar 14 Dec 2026 – 
 - 2026-12-06: CI tests Python 3.11 (Docker image) and 3.12 (laptop) for compatibility; DB tests fail (not skip) in CI when Postgres is missing.
 
 ## Open risks (trigger, mitigation)
+- qwen3:8b (DETECTIVE) needs ~6 GB; with ~2.5 GB free it pages (6 tok/s, 17 s load) → stop Docker/close apps for LLM runs; fallback qwen3:4b already installed.
 - Redaction not active until C2 is written → do not ingest real personal data; SECURITY.md states the gap.
 - `.gitignore` ignores /data/ (a junction to C:\Users\devpa\LogSentinelData), so the planned data/runbooks/ (Week 11) cannot be re-included → keep runbooks in a tracked folder (e.g. docs/runbooks/) or change the ignore rule then.
 - Low free RAM at idle (0.9 GB of 15.7 GB measured) → close other apps / limit Docker (WSL) memory before running LLMs; re-measure in A2.
