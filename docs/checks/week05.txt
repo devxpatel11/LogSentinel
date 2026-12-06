@@ -1,0 +1,51 @@
+# Week 05 gate — run 2026-12-06T13:40Z on branch week05-baselines @ 0659ee3
+
+$ .venv/Scripts/python -m pytest -q
+....................s................................................... [ 30%]
+........................................................................ [ 61%]
+...........................xxxxx.x.......x.............................. [ 91%]
+....................                                                     [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+tests/test_evaluate.py::test_mlflow_helper_logs_and_enforces_test_policy
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+228 passed, 1 skipped, 7 xfailed, 2 warnings in 86.16s (0:01:26)
+(exit 0, 95 s)
+
+$ mingw32-make train_baselines
+.venv/Scripts/python.exe ml/training/train_baselines.py --dataset HDFS --reproduce
+logreg            test F1 0.9952  ledger 0.9952  diff 0.0000
+random_forest     test F1 0.9773  ledger 0.9773  diff 0.0000
+pca               test F1 0.8724  ledger 0.8724  diff 0.0000
+isolation_forest  test F1 0.1752  ledger 0.1752  diff 0.0000
+REPRODUCED
+(exit 0, 33 s)
+
+$ bash mlflow_ui_check.sh   # = mlflow ui --port 5000, checked over its REST API
+UI http status: 200
+experiment baselines-HDFS: 53 runs
+experiment Default: 0 runs
+(exit 0, 28 s)
+
+$ .venv/Scripts/python ml/training/report_baselines.py
+### HDFS (test split: 115,007 sessions, 1,679 anomalous)
+| Model | Type | Chosen config (on validation) | Val PR-AUC | Test precision | Test recall | Test F1 [95% CI] | Test PR-AUC [95% CI] | TP / FP / FN / TN |
+|---|---|---|---:|---:|---:|---|---|---|
+| Logistic regression | supervised | C=1.0 | 0.999 | 0.999 | 0.992 | **0.995** [0.993, 0.997] | 0.996 [0.992, 0.999] | 1665 / 2 / 14 / 113326 |
+| Random forest | supervised | n_estimators=100, max_depth=None | 1.000 | 0.956 | 1.000 | **0.977** [0.972, 0.982] | 1.000 [1.000, 1.000] | 1679 / 78 / 0 / 113250 |
+| PCA reconstruction | unsupervised | variance=0.99 | 0.951 | 0.774 | 1.000 | **0.872** [0.861, 0.884] | 0.934 [0.926, 0.942] | 1679 / 491 / 0 / 112837 |
+| Isolation Forest | unsupervised | n_estimators=100, max_samples=4096 | 0.554 | 0.135 | 0.249 | **0.175** [0.161, 0.189] | 0.073 [0.063, 0.085] | 418 / 2676 / 1261 / 110652 |
+| Random guess (reference) | - | - | - | 0.0146 | - | - | 0.0146 | - |
+Test ledger OK: 4 final models, each evaluated on test exactly once. MLflow runs per experiment: baselines-HDFS: 53 (total 53).
+(exit 0, 10 s)
+
+$ .venv/Scripts/python ml/evaluate.py --check-only
+test ledger OK: 4 final models, each evaluated once; 8 reproduction runs
+(exit 0, 1 s)
+
+$ .venv/Scripts/python -c "import json;d=json.load(open('reports/baselines/HDFS_leakage_checks.json'));print('shuffled-label val PR-AUC',[round(x,2) for x in d['permutation']['val_pr_auc_shuffled_labels']]);print('random-projection val PR-AUC',[round(x,2) for x in d['permutation']['val_pr_auc_abs_random_projection']]);print('test seen-in-train share',round(d['duplicates']['test']['seen_in_train_share'],4));print('novel test F1 logreg',round(d['duplicates']['test']['logreg']['novel']['f1'],3))"
+shuffled-label val PR-AUC [0.58, 0.4, 0.39, 0.25, 0.79]
+random-projection val PR-AUC [0.38, 0.1, 0.2, 0.76, 0.6]
+test seen-in-train share 0.999
+novel test F1 logreg 0.882
+(exit 0, 0 s)

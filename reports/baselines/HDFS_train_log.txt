@@ -1,0 +1,21 @@
+2026/12/06 18:59:35 INFO mlflow.store.db.utils: Creating initial MLflow database tables...
+2026/12/06 18:59:35 INFO mlflow.store.db.utils: Updating database tables
+logreg            {"C": 0.01}                                val PR-AUC 0.9955 F1 0.9890  (4.1s)
+logreg            {"C": 0.1}                                 val PR-AUC 0.9987 F1 0.9995  (3.6s)
+logreg            {"C": 1.0}                                 val PR-AUC 0.9988 F1 0.9995  (4.5s)
+logreg            {"C": 10.0}                                val PR-AUC 0.9988 F1 0.9995  (4.9s)
+==> logreg: test F1 0.9952 [0.9929, 0.9974] PR-AUC 0.9957
+random_forest     {"n_estimators": 100, "max_depth": 10}     val PR-AUC 0.9991 F1 0.9991  (6.6s)
+random_forest     {"n_estimators": 100, "max_depth": null}   val PR-AUC 1.0000 F1 0.9991  (7.0s)
+random_forest     {"n_estimators": 300, "max_depth": 10}     val PR-AUC 0.9991 F1 0.9991  (17.9s)
+random_forest     {"n_estimators": 300, "max_depth": null}   val PR-AUC 1.0000 F1 0.9991  (19.1s)
+==> random_forest: test F1 0.9773 [0.9720, 0.9823] PR-AUC 0.9999
+pca               {"variance": 0.9}                          val PR-AUC 0.9409 F1 0.9432  (1.3s)
+pca               {"variance": 0.95}                         val PR-AUC 0.9159 F1 0.9165  (1.3s)
+pca               {"variance": 0.99}                         val PR-AUC 0.9507 F1 0.9551  (1.3s)
+==> pca: test F1 0.8724 [0.8612, 0.8837] PR-AUC 0.9344
+isolation_forest  {"n_estimators": 100, "max_samples": 256}  val PR-AUC 0.1408 F1 0.3402  (2.1s)
+isolation_forest  {"n_estimators": 100, "max_samples": 4096} val PR-AUC 0.5539 F1 0.6867  (4.3s)
+isolation_forest  {"n_estimators": 300, "max_samples": 256}  val PR-AUC 0.1404 F1 0.3402  (5.6s)
+isolation_forest  {"n_estimators": 300, "max_samples": 4096} val PR-AUC 0.5457 F1 0.6867  (12.4s)
+==> isolation_forest: test F1 0.1752 [0.1607, 0.1885] PR-AUC 0.0729

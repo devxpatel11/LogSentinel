@@ -80,13 +80,14 @@ Public benchmarks come from LogHub (HDFS_v1, BGL). LogHub describes its datasets
 
 | Metric | Value | n | 95% interval |
 |------|------|------|------|
-| Parser grouping accuracy, HDFS 2k | TBD | 2,000 | — |
-| Best classical model test F1 | TBD | | |
+| Parser grouping accuracy, HDFS 2k (drain3 = own SimpleDrain) | 0.9975 | 2,000 lines | — (exact count) |
+| Best classical model test F1, HDFS (logistic regression; PR-AUC 0.996) | 0.995 | 115,007 test sessions (1,679 anomalous) | [0.993, 0.997] bootstrap |
+| Same model on test sessions whose pattern never occurs in training | 0.882 | 115 sessions (38 anomalous) | small n; see docs/BASELINES.md |
 | LSTM test F1 (3 seeds) | TBD | | |
 | Schema-valid rate per role | TBD | | |
 | JUDGE fabrication detection | TBD | 30 | |
 | RCA top-1 / top-3, held-out incidents | TBD | 24 | |
-| Ingest throughput / p95 ack | TBD | | |
+| Ingest throughput / p95 ack (single client, laptop) | 4,888 lines/s / 71 ms | docs/PERFORMANCE.md | — |
 
 ## Limitations
 

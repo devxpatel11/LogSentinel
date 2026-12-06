@@ -1,0 +1,40 @@
+{
+  "logreg": {
+    "config": {
+      "C": 1.0
+    },
+    "seed": 42,
+    "threshold": 0.7340484857559204,
+    "val_f1": 0.9995003747189608,
+    "val_pr_auc": 0.9987726467787404
+  },
+  "random_forest": {
+    "config": {
+      "n_estimators": 100,
+      "max_depth": null
+    },
+    "seed": 42,
+    "threshold": 0.03,
+    "val_f1": 0.9991259832688226,
+    "val_pr_auc": 0.9999902198392601
+  },
+  "pca": {
+    "config": {
+      "variance": 0.99
+    },
+    "seed": 42,
+    "threshold": 0.0001970108423847705,
+    "val_f1": 0.9551205538314633,
+    "val_pr_auc": 0.950748274038977
+  },
+  "isolation_forest": {
+    "config": {
+      "n_estimators": 100,
+      "max_samples": 4096
+    },
+    "seed": 42,
+    "threshold": 0.506508389790394,
+    "val_f1": 0.6867338269207428,
+    "val_pr_auc": 0.5538586755434531
+  }
+}
