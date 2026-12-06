@@ -19,9 +19,10 @@ Features: one count per template per session (44 columns, column 0 = UNK).
 | Random forest | supervised | n_estimators=100, max_depth=None | 1.000 | 0.956 | 1.000 | **0.977** [0.972, 0.982] | 1.000 [1.000, 1.000] | 1679 / 78 / 0 / 113250 |
 | PCA reconstruction | unsupervised | variance=0.99 | 0.951 | 0.774 | 1.000 | **0.872** [0.861, 0.884] | 0.934 [0.926, 0.942] | 1679 / 491 / 0 / 112837 |
 | Isolation Forest | unsupervised | n_estimators=100, max_samples=4096 | 0.554 | 0.135 | 0.249 | **0.175** [0.161, 0.189] | 0.073 [0.063, 0.085] | 418 / 2676 / 1261 / 110652 |
+| MLP (PyTorch, 3 seeds) | supervised | hidden=128, lr=0.001 | - | 0.999 | 0.992 | **0.995** (seeds 0.995 to 0.996; seed 0 CI [0.993, 0.997]) | 1.000 (1.000 to 1.000) | 1665 / 2 / 14 / 113326 (seed 0) |
 | Random guess (reference) | - | - | - | 0.0146 | - | - | 0.0146 | - |
 
-Test ledger OK: 4 final models, each evaluated on test exactly once. MLflow runs per experiment: baselines-HDFS: 53 (total 53).
+Test ledger OK: 7 final models, each evaluated on test exactly once. MLflow runs per experiment: baselines-HDFS: 60 (total 60).
 <!-- AUTO:END -->
 
 ## Reading the table (F1–F3)
@@ -132,6 +133,50 @@ Prediction for far-too-strong regularisation (C = 1e-6 or smaller): every weight
 scores almost constant, PR-AUC falling towards the random-guess 0.035 on validation. What leakage
 would look like on these curves: validation equal to or above training at **every** complexity
 **and** every data size, including 1% of the history. The learning curve rules that out.
+
+## G3 — MLP versus the baselines (Week 6)
+
+`ml/training/train_mlp.py`: input log1p(count) (no fitted scaler, so nothing is learned from
+validation or test), one hidden layer with dropout 0.1, `BCEWithLogitsLoss` with
+`pos_weight` = normal/anomalous ratio of the training split (333,879 / 11,158 = 29.9, so one missed
+anomaly costs as much as about 30 false alarms in the loss), Adam, early stopping on validation
+PR-AUC (patience 3). Tuning budget: 4 configurations (hidden 32 or 128 × learning rate 1e-3 or
+3e-3) on seed 0, the same budget as each baseline. Chosen: hidden 128, lr 1e-3 (validation PR-AUC
+0.9997). Then seeds 0, 1, 2, each with its own validation threshold and one test evaluation
+(ledger names `mlp_seed0..2`). CPU, about 4.3 s per epoch, 9 to 11 epochs.
+
+| Seed | Test F1 [95% CI] | Test PR-AUC | TP / FP / FN | F1 on the 115 novel test sessions |
+|---|---|---|---|---|
+| 0 | 0.9952 [0.9929, 0.9973] | 0.9998 | 1665 / 2 / 14 | 0.882 |
+| 1 | 0.9955 [0.9931, 0.9976] | 0.9997 | 1665 / 1 / 14 | 0.882 |
+| 2 | 0.9952 [0.9927, 0.9975] | 0.9997 | 1665 / 2 / 14 | 0.882 |
+| mean (range) | 0.9953 (0.9952 to 0.9955) | 0.9997 | | |
+
+**Does the MLP beat the random forest? Yes on F1, no on ranking.** Its F1 interval
+[0.993, 0.998] lies entirely above the random forest's [0.972, 0.982]; the forest's lower F1 comes
+from 77 false alarms on novel normal patterns (see above), which the MLP avoids. On PR-AUC the
+forest (1.000) and the MLP (0.9997) are equal for practical purposes.
+**Does it beat logistic regression? No.** The MLP ties it: the F1 intervals overlap almost
+completely, it misses the same 14 anomalies, and it reaches the same 0.882 on the novel sessions.
+The seed spread is tiny (0.0003), so this is not bad luck. The reason is the data, not the
+network: on 44 counts with failure-only templates the classes are already close to linearly
+separable, so a hidden layer has nothing left to learn. A neural network should earn its place
+with information the count vector does not contain, which is the **order** of events (Week 7).
+
+**Fairness of the comparison.** Same chronological split, same features (counts; log1p is a fixed
+transform), same threshold rule (F1-max on validation), same tuning budget (4 configurations), and
+intervals for every model. One difference is disclosed: the MLP uses validation PR-AUC for early
+stopping (choosing the epoch), a mild extra use of validation that the baselines do not get; the
+test split is still untouched until the single final evaluation.
+
+**CRITIC fair-comparison review** (local gemma3:4b, verbatim in
+`docs/agents/reviews/week06_g3_critic_fairness.md`; verdict APPROVE WITH CHANGES, no Blocker).
+Finding 2 (early stopping uses validation) is the asymmetry already disclosed above; its effect is
+bounded because all four MLP configurations reach validation PR-AUC 0.9992 to 0.9997. Finding 3
+(explain `pos_weight`) is accepted: the value and its meaning are now stated; densifying a batch
+changes memory use, not values. Finding 1 is already answered by the protocol (test used once,
+after selection). Finding 4 inverts the logic: a tiny seed spread means the differences between
+models are **not** seed noise.
 
 ## Datasets not used for final baselines
 

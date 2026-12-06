@@ -1,0 +1,58 @@
+# cumulative health check after Week 6 — 2026-12-06T14:03Z
+== git ==
+83f717f Merge week05-baselines: classical baselines, test ledger, MLflow, leakage evidence, F4
+ M docs/BASELINES.md
+ M reports/baselines/HDFS_results.json
+ M reports/baselines/test_ledger.jsonl
+?? app/ml/nn/
+?? docs/LSTM.md
+?? docs/NN.md
+?? docs/agents/reviews/week06_g3_critic_fairness.md
+?? docs/checks/cumulative_week06.txt
+?? docs/checks/week06.txt
+?? docs/figures/g4_init_activation.png
+== stack ==
+NAME                   IMAGE                                 COMMAND                  SERVICE   CREATED       STATUS                   PORTS
+logsentinel-api-1      logsentinel-api                       "uvicorn app.main:ap…"   api       2 hours ago   Up 2 minutes (healthy)   127.0.0.1:8000->8000/tcp
+logsentinel-db-1       pgvector/pgvector:0.8.7-pg19-trixie   "docker-entrypoint.s…"   db        6 hours ago   Up 3 minutes (healthy)   127.0.0.1:5432->5432/tcp
+logsentinel-redis-1    redis:8-alpine                        "docker-entrypoint.s…"   redis     3 hours ago   Up 3 minutes (healthy)   127.0.0.1:6379->6379/tcp
+logsentinel-worker-1   logsentinel-worker                    "python -m app.worke…"   worker    2 hours ago   Up 2 minutes (healthy)   8000/tcp
+== api ==
+{"status":"ok","version":"0.1.0"}
+== lint ==
+All checks passed!
+== tests ==
+    sqlalchemy.orm.configure_mappers()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+228 passed, 1 skipped, 7 xfailed, 2 warnings in 83.25s (0:01:23)
+== migrations ==
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+0004 (head)
+== data ==
+data/samples/HDFS_2k.log_templates.csv: OK
+data/samples/BGL_2k.log: OK
+data/samples/HDFS_2k.log: OK
+== ollama ==
+NAME                       ID              SIZE      MODIFIED     
+qwen3:8b                   500a1f067a9f    5.2 GB    5 hours ago     
+qwen3:4b                   359d7dd4bcda    2.5 GB    5 hours ago     
+phi4-mini:latest           78fad5d182a7    2.5 GB    6 hours ago     
+gemma3:4b                  68ceab7e468a    3.4 GB    6 hours ago     
+nomic-embed-text:latest    0a109f422b47    274 MB    6 hours ago     
+llama3.2:3b                a80c4f17acd5    2.0 GB    19 hours ago    
+== parser ==
+dataset=HDFS parser=drain3 lines=500 grouping_accuracy=1.0 templates_predicted=10 templates_true=10 lines_per_s=29872 quick=True
+dataset=HDFS parser=own lines=500 grouping_accuracy=1.0 templates_predicted=10 templates_true=10 lines_per_s=20736 quick=True
+== counts ==
+  "accepted_events": 350000,
+  "stored_events": 350000,
+  "unprocessed_batches": 0,
+  "batches_with_count_mismatch": 0,
+  "duplicate_keys": 0,
+  "processed_events_without_template": 0,
+  "ok": true
+}
+== ledger ==
+test ledger OK: 7 final models, each evaluated once; 8 reproduction runs
