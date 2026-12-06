@@ -1,0 +1,21 @@
+seed 0: test F1 0.7320 [0.7169, 0.7496] P 0.7419 R 0.7225 PR-AUC 0.6901
+seed 1: test F1 0.7025 [0.6851, 0.7208] P 0.6820 R 0.7242 PR-AUC 0.6821
+seed 2: test F1 0.7076 [0.6891, 0.7231] P 0.6917 R 0.7242 PR-AUC 0.6927
+{
+  "split": "test",
+  "h": 10,
+  "g": 9,
+  "k": 1,
+  "f1_mean": 0.7140412703607882,
+  "f1_min": 0.7024841132293473,
+  "f1_max": 0.732045866022933,
+  "pr_auc_mean": 0.6882769068735389,
+  "pr_auc_min": 0.6820824865553423,
+  "pr_auc_max": 0.692697725174649,
+  "throughput": {
+    "sessions_per_s_single": 629.6,
+    "sessions_per_s_batched": 12134.1,
+    "sessions_measured": 2000
+  },
+  "random_guess_pr_auc": 0.01459911135843905
+}

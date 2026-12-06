@@ -1,0 +1,89 @@
+# Week 07 gate — run 2026-12-06T14:54Z on branch week07-lstm @ 70fa898
+
+$ .venv/Scripts/python -m pytest -q tests/test_windows.py tests/test_detector.py
+....................x                                                    [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+20 passed, 1 xfailed, 1 warning in 12.16s
+(exit 0, 18 s)
+
+$ grep -v 'epoch \|Warn\|warn' reports/lstm/HDFS_train_log.txt   # output of the ONE real run: python ml/training/train_lstm.py --dataset HDFS --seeds 0 1 2
+h=5: 7,090,861 training windows -> 5,276 unique
+  h=5: val next acc 0.9222 (most frequent 0.1632, bigram 0.7138); best g=10 k=1 val F1 0.8961
+h=10: 7,090,861 training windows -> 32,996 unique
+  h=10: val next acc 0.9390 (most frequent 0.1632, bigram 0.7138); best g=9 k=1 val F1 0.9224
+  seed 0: val next acc 0.9390, val F1 0.9224
+  seed 1: val next acc 0.9381, val F1 0.8924
+  seed 2: val next acc 0.9380, val F1 0.8959
+docs\figures\HDFS_lstm_training_curves.png
+{
+  "h": 10,
+  "g": 9,
+  "k": 1,
+  "val_f1_by_seed": {
+    "0": 0.9224394665285511,
+    "1": 0.8923963422272329,
+    "2": 0.8958752515090542
+  }
+}
+EXIT 0
+(exit 0, 1 s)
+
+$ cat reports/lstm/HDFS_test_final_log.txt   # output of the ONE final run: python ml/training/eval_detector.py --dataset HDFS --split test --final
+seed 0: test F1 0.7320 [0.7169, 0.7496] P 0.7419 R 0.7225 PR-AUC 0.6901
+seed 1: test F1 0.7025 [0.6851, 0.7208] P 0.6820 R 0.7242 PR-AUC 0.6821
+seed 2: test F1 0.7076 [0.6891, 0.7231] P 0.6917 R 0.7242 PR-AUC 0.6927
+{
+  "split": "test",
+  "h": 10,
+  "g": 9,
+  "k": 1,
+  "f1_mean": 0.7140412703607882,
+  "f1_min": 0.7024841132293473,
+  "f1_max": 0.732045866022933,
+  "pr_auc_mean": 0.6882769068735389,
+  "pr_auc_min": 0.6820824865553423,
+  "pr_auc_max": 0.692697725174649,
+  "throughput": {
+    "sessions_per_s_single": 629.6,
+    "sessions_per_s_batched": 12134.1,
+    "sessions_measured": 2000
+  },
+  "random_guess_pr_auc": 0.01459911135843905
+}
+(exit 0, 0 s)
+
+$ .venv/Scripts/python ml/training/eval_detector.py --dataset HDFS --split test --final   # re-run: must be REFUSED by the test ledger
+test set already used for the LSTM (see the ledger); refusing
+(exit 1, 12 s)
+
+$ .venv/Scripts/python ml/evaluate.py --check-only
+test ledger OK: 10 final models, each evaluated once; 8 reproduction runs
+(exit 0, 0 s)
+
+$ .venv/Scripts/python ml/training/report_baselines.py
+### HDFS (test split: 115,007 sessions, 1,679 anomalous)
+| Model | Type | Chosen config (on validation) | Val PR-AUC | Test precision | Test recall | Test F1 [95% CI] | Test PR-AUC [95% CI] | TP / FP / FN / TN |
+|---|---|---|---:|---:|---:|---|---|---|
+| Logistic regression | supervised | C=1.0 | 0.999 | 0.999 | 0.992 | **0.995** [0.993, 0.997] | 0.996 [0.992, 0.999] | 1665 / 2 / 14 / 113326 |
+| Random forest | supervised | n_estimators=100, max_depth=None | 1.000 | 0.956 | 1.000 | **0.977** [0.972, 0.982] | 1.000 [1.000, 1.000] | 1679 / 78 / 0 / 113250 |
+| PCA reconstruction | unsupervised | variance=0.99 | 0.951 | 0.774 | 1.000 | **0.872** [0.861, 0.884] | 0.934 [0.926, 0.942] | 1679 / 491 / 0 / 112837 |
+| Isolation Forest | unsupervised | n_estimators=100, max_samples=4096 | 0.554 | 0.135 | 0.249 | **0.175** [0.161, 0.189] | 0.073 [0.063, 0.085] | 418 / 2676 / 1261 / 110652 |
+| MLP (PyTorch, 3 seeds) | supervised | hidden=128, lr=0.001 | - | 0.999 | 0.992 | **0.995** (seeds 0.995 to 0.996; seed 0 CI [0.993, 0.997]) | 1.000 (1.000 to 1.000) | 1665 / 2 / 14 / 113326 (seed 0) |
+| LSTM next-template (3 seeds) | semi-supervised | h=10, g=9, k=1 | - | 0.742 | 0.722 | **0.714** (seeds 0.702 to 0.732; seed 0 CI [0.717, 0.750]) | 0.688 (0.682 to 0.693) | 1213 / 422 / 466 / 112906 (seed 0) |
+| Random guess (reference) | - | - | - | 0.0146 | - | - | 0.0146 | - |
+Test ledger OK: 10 final models, each evaluated on test exactly once. MLflow runs per experiment: baselines-HDFS: 60, lstm-HDFS: 14 (total 74).
+(exit 0, 11 s)
+
+$ .venv/Scripts/python -m pytest -q
+....................s......x............................................ [ 30%]
+........................................................................ [ 60%]
+............................xxxxx.x.......x............................. [ 90%]
+......................                                                   [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+tests/test_evaluate.py::test_mlflow_helper_logs_and_enforces_test_policy
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+229 passed, 1 skipped, 8 xfailed, 2 warnings in 83.76s (0:01:23)
+(exit 0, 93 s)

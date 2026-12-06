@@ -1,0 +1,141 @@
+{
+  "false_positives": [
+    {
+      "session": "blk_6392597803246206016",
+      "length": 19,
+      "worst_rank": 14,
+      "worst_position": 10,
+      "event_at_worst": "BLOCK* NameSystem.allocateBlock: <*> <BLK>",
+      "distinct_templates": [
+        "BLOCK* NameSystem.addStoredBlock: blockMap updated: <IP>:<NUM> is added to <BLK> size <NUM>",
+        "BLOCK* NameSystem.allocateBlock: <*> <BLK>",
+        "BLOCK* NameSystem.delete: <BLK> is added to invalidSet of <IP>:<NUM>",
+        "Deleting block <BLK> file <*>",
+        "PacketResponder <NUM> for block <BLK> <*>",
+        "Received block <BLK> of size <NUM> from /<IP>",
+        "Receiving block <BLK> src: /<IP>:<NUM> dest: /<IP>:<NUM>"
+      ]
+    },
+    {
+      "session": "blk_-5674953323134817920",
+      "length": 19,
+      "worst_rank": 33,
+      "worst_position": 3,
+      "event_at_worst": "Received block <BLK> of size <NUM> from /<IP>",
+      "distinct_templates": [
+        "BLOCK* NameSystem.addStoredBlock: blockMap updated: <IP>:<NUM> is added to <BLK> size <NUM>",
+        "BLOCK* NameSystem.allocateBlock: <*> <BLK>",
+        "BLOCK* NameSystem.delete: <BLK> is added to invalidSet of <IP>:<NUM>",
+        "Deleting block <BLK> file <*>",
+        "PacketResponder <NUM> for block <BLK> <*>",
+        "Received block <BLK> of size <NUM> from /<IP>",
+        "Receiving block <BLK> src: /<IP>:<NUM> dest: /<IP>:<NUM>"
+      ]
+    },
+    {
+      "session": "blk_6195026979817815965",
+      "length": 19,
+      "worst_rank": 14,
+      "worst_position": 11,
+      "event_at_worst": "BLOCK* NameSystem.allocateBlock: <*> <BLK>",
+      "distinct_templates": [
+        "BLOCK* NameSystem.addStoredBlock: blockMap updated: <IP>:<NUM> is added to <BLK> size <NUM>",
+        "BLOCK* NameSystem.allocateBlock: <*> <BLK>",
+        "BLOCK* NameSystem.delete: <BLK> is added to invalidSet of <IP>:<NUM>",
+        "Deleting block <BLK> file <*>",
+        "PacketResponder <NUM> for block <BLK> <*>",
+        "Received block <BLK> of size <NUM> from /<IP>",
+        "Receiving block <BLK> src: /<IP>:<NUM> dest: /<IP>:<NUM>"
+      ]
+    },
+    {
+      "session": "blk_-372772937351487438",
+      "length": 19,
+      "worst_rank": 11,
+      "worst_position": 9,
+      "event_at_worst": "BLOCK* NameSystem.allocateBlock: <*> <BLK>",
+      "distinct_templates": [
+        "BLOCK* NameSystem.addStoredBlock: blockMap updated: <IP>:<NUM> is added to <BLK> size <NUM>",
+        "BLOCK* NameSystem.allocateBlock: <*> <BLK>",
+        "BLOCK* NameSystem.delete: <BLK> is added to invalidSet of <IP>:<NUM>",
+        "Deleting block <BLK> file <*>",
+        "PacketResponder <NUM> for block <BLK> <*>",
+        "Received block <BLK> of size <NUM> from /<IP>",
+        "Receiving block <BLK> src: /<IP>:<NUM> dest: /<IP>:<NUM>"
+      ]
+    },
+    {
+      "session": "blk_5458650935189026346",
+      "length": 19,
+      "worst_rank": 14,
+      "worst_position": 11,
+      "event_at_worst": "BLOCK* NameSystem.allocateBlock: <*> <BLK>",
+      "distinct_templates": [
+        "BLOCK* NameSystem.addStoredBlock: blockMap updated: <IP>:<NUM> is added to <BLK> size <NUM>",
+        "BLOCK* NameSystem.allocateBlock: <*> <BLK>",
+        "BLOCK* NameSystem.delete: <BLK> is added to invalidSet of <IP>:<NUM>",
+        "Deleting block <BLK> file <*>",
+        "PacketResponder <NUM> for block <BLK> <*>",
+        "Received block <BLK> of size <NUM> from /<IP>",
+        "Receiving block <BLK> src: /<IP>:<NUM> dest: /<IP>:<NUM>"
+      ]
+    }
+  ],
+  "false_negatives": [
+    {
+      "session": "blk_-3421045249000458587",
+      "length": 2,
+      "worst_rank": 2,
+      "worst_position": 1,
+      "event_at_worst": "BLOCK* NameSystem.allocateBlock: <*> <BLK>",
+      "distinct_templates": [
+        "BLOCK* NameSystem.allocateBlock: <*> <BLK>",
+        "Receiving block <BLK> src: /<IP>:<NUM> dest: /<IP>:<NUM>"
+      ]
+    },
+    {
+      "session": "blk_-3558864693918944706",
+      "length": 2,
+      "worst_rank": 2,
+      "worst_position": 1,
+      "event_at_worst": "BLOCK* NameSystem.allocateBlock: <*> <BLK>",
+      "distinct_templates": [
+        "BLOCK* NameSystem.allocateBlock: <*> <BLK>",
+        "Receiving block <BLK> src: /<IP>:<NUM> dest: /<IP>:<NUM>"
+      ]
+    },
+    {
+      "session": "blk_5224821048853053062",
+      "length": 2,
+      "worst_rank": 2,
+      "worst_position": 1,
+      "event_at_worst": "BLOCK* NameSystem.allocateBlock: <*> <BLK>",
+      "distinct_templates": [
+        "BLOCK* NameSystem.allocateBlock: <*> <BLK>",
+        "Receiving block <BLK> src: /<IP>:<NUM> dest: /<IP>:<NUM>"
+      ]
+    },
+    {
+      "session": "blk_-5492706360654395850",
+      "length": 2,
+      "worst_rank": 2,
+      "worst_position": 1,
+      "event_at_worst": "BLOCK* NameSystem.allocateBlock: <*> <BLK>",
+      "distinct_templates": [
+        "BLOCK* NameSystem.allocateBlock: <*> <BLK>",
+        "Receiving block <BLK> src: /<IP>:<NUM> dest: /<IP>:<NUM>"
+      ]
+    },
+    {
+      "session": "blk_4595493974934238163",
+      "length": 2,
+      "worst_rank": 2,
+      "worst_position": 1,
+      "event_at_worst": "BLOCK* NameSystem.allocateBlock: <*> <BLK>",
+      "distinct_templates": [
+        "BLOCK* NameSystem.allocateBlock: <*> <BLK>",
+        "Receiving block <BLK> src: /<IP>:<NUM> dest: /<IP>:<NUM>"
+      ]
+    }
+  ]
+}

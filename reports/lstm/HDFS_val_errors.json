@@ -1,0 +1,157 @@
+{
+  "false_positives": [
+    {
+      "session": "blk_-8589710395467361503",
+      "length": 37,
+      "worst_rank": 10,
+      "worst_position": 14,
+      "event_at_worst": "BLOCK* ask <IP>:<NUM> to replicate <BLK> to datanode(s) <IP>:<NUM>",
+      "distinct_templates": [
+        "<IP>:<NUM> Starting thread to transfer block <BLK> to <IP>:<NUM>",
+        "<IP>:<NUM>:Transmitted block <BLK> to /<IP>:<NUM>",
+        "BLOCK* NameSystem.addStoredBlock: blockMap updated: <IP>:<NUM> is added to <BLK> size <NUM>",
+        "BLOCK* NameSystem.allocateBlock: <*> <BLK>",
+        "BLOCK* ask <IP>:<NUM> to replicate <BLK> to datanode(s) <IP>:<NUM>",
+        "Deleting block <BLK> file <*>",
+        "PacketResponder <NUM> for block <BLK> <*>",
+        "Received block <BLK> of size <NUM> from /<IP>",
+        "Received block <BLK> src: /<IP>:<NUM> dest: /<IP>:<NUM> of size <NUM>",
+        "Receiving block <BLK> src: /<IP>:<NUM> dest: /<IP>:<NUM>"
+      ]
+    },
+    {
+      "session": "blk_-4423092046869873689",
+      "length": 37,
+      "worst_rank": 10,
+      "worst_position": 14,
+      "event_at_worst": "BLOCK* ask <IP>:<NUM> to replicate <BLK> to datanode(s) <IP>:<NUM>",
+      "distinct_templates": [
+        "<IP>:<NUM> Starting thread to transfer block <BLK> to <IP>:<NUM>",
+        "<IP>:<NUM>:Transmitted block <BLK> to /<IP>:<NUM>",
+        "BLOCK* NameSystem.addStoredBlock: blockMap updated: <IP>:<NUM> is added to <BLK> size <NUM>",
+        "BLOCK* NameSystem.allocateBlock: <*> <BLK>",
+        "BLOCK* ask <IP>:<NUM> to replicate <BLK> to datanode(s) <IP>:<NUM>",
+        "Deleting block <BLK> file <*>",
+        "PacketResponder <NUM> for block <BLK> <*>",
+        "Received block <BLK> of size <NUM> from /<IP>",
+        "Received block <BLK> src: /<IP>:<NUM> dest: /<IP>:<NUM> of size <NUM>",
+        "Receiving block <BLK> src: /<IP>:<NUM> dest: /<IP>:<NUM>"
+      ]
+    },
+    {
+      "session": "blk_-5323074134287530939",
+      "length": 21,
+      "worst_rank": 10,
+      "worst_position": 14,
+      "event_at_worst": "BLOCK* ask <IP>:<NUM> to replicate <BLK> to datanode(s) <IP>:<NUM>",
+      "distinct_templates": [
+        "<IP>:<NUM> Starting thread to transfer block <BLK> to <IP>:<NUM>",
+        "<IP>:<NUM>:Transmitted block <BLK> to /<IP>:<NUM>",
+        "BLOCK* NameSystem.addStoredBlock: blockMap updated: <IP>:<NUM> is added to <BLK> size <NUM>",
+        "BLOCK* NameSystem.allocateBlock: <*> <BLK>",
+        "BLOCK* ask <IP>:<NUM> to replicate <BLK> to datanode(s) <IP>:<NUM>",
+        "Deleting block <BLK> file <*>",
+        "PacketResponder <NUM> for block <BLK> <*>",
+        "Received block <BLK> of size <NUM> from /<IP>",
+        "Received block <BLK> src: /<IP>:<NUM> dest: /<IP>:<NUM> of size <NUM>",
+        "Receiving block <BLK> src: /<IP>:<NUM> dest: /<IP>:<NUM>"
+      ]
+    },
+    {
+      "session": "blk_8614306252632438958",
+      "length": 37,
+      "worst_rank": 10,
+      "worst_position": 14,
+      "event_at_worst": "BLOCK* ask <IP>:<NUM> to replicate <BLK> to datanode(s) <IP>:<NUM>",
+      "distinct_templates": [
+        "<IP>:<NUM> Starting thread to transfer block <BLK> to <IP>:<NUM>",
+        "<IP>:<NUM>:Transmitted block <BLK> to /<IP>:<NUM>",
+        "BLOCK* NameSystem.addStoredBlock: blockMap updated: <IP>:<NUM> is added to <BLK> size <NUM>",
+        "BLOCK* NameSystem.allocateBlock: <*> <BLK>",
+        "BLOCK* ask <IP>:<NUM> to replicate <BLK> to datanode(s) <IP>:<NUM>",
+        "Deleting block <BLK> file <*>",
+        "PacketResponder <NUM> for block <BLK> <*>",
+        "Received block <BLK> of size <NUM> from /<IP>",
+        "Received block <BLK> src: /<IP>:<NUM> dest: /<IP>:<NUM> of size <NUM>",
+        "Receiving block <BLK> src: /<IP>:<NUM> dest: /<IP>:<NUM>"
+      ]
+    },
+    {
+      "session": "blk_5943475081819999972",
+      "length": 38,
+      "worst_rank": 10,
+      "worst_position": 37,
+      "event_at_worst": "Verification succeeded for <BLK>",
+      "distinct_templates": [
+        "<IP>:<NUM> Starting thread to transfer block <BLK> to <IP>:<NUM>",
+        "<IP>:<NUM>:Transmitted block <BLK> to /<IP>:<NUM>",
+        "BLOCK* NameSystem.addStoredBlock: blockMap updated: <IP>:<NUM> is added to <BLK> size <NUM>",
+        "BLOCK* NameSystem.allocateBlock: <*> <BLK>",
+        "BLOCK* ask <IP>:<NUM> to replicate <BLK> to datanode(s) <IP>:<NUM>",
+        "Deleting block <BLK> file <*>",
+        "PacketResponder <NUM> for block <BLK> <*>",
+        "Received block <BLK> of size <NUM> from /<IP>",
+        "Received block <BLK> src: /<IP>:<NUM> dest: /<IP>:<NUM> of size <NUM>",
+        "Receiving block <BLK> src: /<IP>:<NUM> dest: /<IP>:<NUM>",
+        "Verification succeeded for <BLK>"
+      ]
+    }
+  ],
+  "false_negatives": [
+    {
+      "session": "blk_8780247424142171169",
+      "length": 2,
+      "worst_rank": 2,
+      "worst_position": 1,
+      "event_at_worst": "BLOCK* NameSystem.allocateBlock: <*> <BLK>",
+      "distinct_templates": [
+        "BLOCK* NameSystem.allocateBlock: <*> <BLK>",
+        "Receiving block <BLK> src: /<IP>:<NUM> dest: /<IP>:<NUM>"
+      ]
+    },
+    {
+      "session": "blk_1506697408328732571",
+      "length": 2,
+      "worst_rank": 2,
+      "worst_position": 0,
+      "event_at_worst": "BLOCK* NameSystem.allocateBlock: <*> <BLK>",
+      "distinct_templates": [
+        "BLOCK* NameSystem.allocateBlock: <*> <BLK>",
+        "Receiving block <BLK> src: /<IP>:<NUM> dest: /<IP>:<NUM>"
+      ]
+    },
+    {
+      "session": "blk_7665564724457551479",
+      "length": 2,
+      "worst_rank": 2,
+      "worst_position": 1,
+      "event_at_worst": "BLOCK* NameSystem.allocateBlock: <*> <BLK>",
+      "distinct_templates": [
+        "BLOCK* NameSystem.allocateBlock: <*> <BLK>",
+        "Receiving block <BLK> src: /<IP>:<NUM> dest: /<IP>:<NUM>"
+      ]
+    },
+    {
+      "session": "blk_2863764524369957130",
+      "length": 2,
+      "worst_rank": 2,
+      "worst_position": 1,
+      "event_at_worst": "BLOCK* NameSystem.allocateBlock: <*> <BLK>",
+      "distinct_templates": [
+        "BLOCK* NameSystem.allocateBlock: <*> <BLK>",
+        "Receiving block <BLK> src: /<IP>:<NUM> dest: /<IP>:<NUM>"
+      ]
+    },
+    {
+      "session": "blk_8008952759644369920",
+      "length": 2,
+      "worst_rank": 2,
+      "worst_position": 1,
+      "event_at_worst": "BLOCK* NameSystem.allocateBlock: <*> <BLK>",
+      "distinct_templates": [
+        "BLOCK* NameSystem.allocateBlock: <*> <BLK>",
+        "Receiving block <BLK> src: /<IP>:<NUM> dest: /<IP>:<NUM>"
+      ]
+    }
+  ]
+}
