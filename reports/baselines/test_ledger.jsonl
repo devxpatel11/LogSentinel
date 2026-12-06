@@ -10,3 +10,6 @@
 {"dataset": "HDFS", "model": "random_forest", "run_id": "7aaade0f58e541e697a2f3aba3cd7e31", "purpose": "reproduction", "time": "2026-12-06T13:42:21+00:00", "test_f1": 0.9772991850989522}
 {"dataset": "HDFS", "model": "pca", "run_id": "495078020def4e9280f7254ef2c6742e", "purpose": "reproduction", "time": "2026-12-06T13:42:23+00:00", "test_f1": 0.8724343985450767}
 {"dataset": "HDFS", "model": "isolation_forest", "run_id": "9d3870413ee14c64bd5b8d12293be5e6", "purpose": "reproduction", "time": "2026-12-06T13:42:27+00:00", "test_f1": 0.17515189608212864}
+{"dataset": "HDFS", "model": "mlp_seed0", "run_id": "8aff268898b9415abce89579d24554d8", "purpose": "final", "time": "2026-12-06T13:55:04+00:00", "test_f1": 0.9952181709503886}
+{"dataset": "HDFS", "model": "mlp_seed1", "run_id": "1eefb6a3acb547198f2bf55ad14042c3", "purpose": "final", "time": "2026-12-06T13:56:14+00:00", "test_f1": 0.9955156950672646}
+{"dataset": "HDFS", "model": "mlp_seed2", "run_id": "bdfe17d257f24615ac313acb02bc1f01", "purpose": "final", "time": "2026-12-06T13:57:16+00:00", "test_f1": 0.9952181709503886}
