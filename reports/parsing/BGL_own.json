@@ -1,0 +1,127 @@
+{
+  "dataset": "BGL",
+  "parser": "own",
+  "lines": 2000,
+  "grouping_accuracy": 0.9685,
+  "templates_predicted": 105,
+  "templates_true": 120,
+  "lines_per_s": 53353,
+  "quick": false,
+  "errors": [
+    {
+      "kind": "merged",
+      "message": "program interrupt: illegal instruction......0",
+      "true_template": "program interrupt: illegal instruction......<*>",
+      "pred_cluster_size": 21,
+      "true_group_size": 8,
+      "true_labels_in_pred_cluster": [
+        "E101",
+        "E102",
+        "E103",
+        "E104",
+        "E105"
+      ]
+    },
+    {
+      "kind": "merged",
+      "message": "data store interrupt caused by dcbf.........0",
+      "true_template": "data store interrupt caused by dcbf.........<*>",
+      "pred_cluster_size": 10,
+      "true_group_size": 5,
+      "true_labels_in_pred_cluster": [
+        "E53",
+        "E54"
+      ]
+    },
+    {
+      "kind": "merged",
+      "message": "guaranteed instruction cache block touch.0",
+      "true_template": "guaranteed instruction cache block touch.<*>",
+      "pred_cluster_size": 3,
+      "true_group_size": 2,
+      "true_labels_in_pred_cluster": [
+        "E68",
+        "E69"
+      ]
+    },
+    {
+      "kind": "merged",
+      "message": "icache prefetch depth....................0",
+      "true_template": "icache prefetch depth....................<*>",
+      "pred_cluster_size": 3,
+      "true_group_size": 1,
+      "true_labels_in_pred_cluster": [
+        "E71",
+        "E72"
+      ]
+    },
+    {
+      "kind": "merged",
+      "message": "ciod: Error creating node map from file /p/gb2/cabot/miranda/newmaps/8k_128x64x1_8x4x4.map: No child processes",
+      "true_template": "ciod: Error creating node map from file <*>: No child processes",
+      "pred_cluster_size": 3,
+      "true_group_size": 1,
+      "true_labels_in_pred_cluster": [
+        "E21",
+        "E22",
+        "E23"
+      ]
+    },
+    {
+      "kind": "merged",
+      "message": "1 torus receiver z+ input pipe error(s) (dcr 0x02f0) detected and corrected",
+      "true_template": "<*> torus receiver z+ input pipe error(s) (dcr <*>) detected and corrected",
+      "pred_cluster_size": 4,
+      "true_group_size": 2,
+      "true_labels_in_pred_cluster": [
+        "E10",
+        "E8",
+        "E9"
+      ]
+    },
+    {
+      "kind": "merged",
+      "message": "ciod: duplicate canonical-rank 31 to logical-rank 0 mapping at line 3 of node map file /p/gb2/pakin1/sweep3d-5x5x400-10mk-3mmi-1024pes-sweep/sweep.map",
+      "true_template": "ciod: duplicate canonical-rank <*> to logical-rank <*> mapping at line <*> of node map file /<*>",
+      "pred_cluster_size": 2,
+      "true_group_size": 1,
+      "true_labels_in_pred_cluster": [
+        "E20",
+        "E42"
+      ]
+    },
+    {
+      "kind": "merged",
+      "message": "critical input interrupt (unit=0x0b bit=0x06): warning for torus y+ wire",
+      "true_template": "critical input interrupt (unit=<*> bit=<*>): warning for torus y+ wire",
+      "pred_cluster_size": 2,
+      "true_group_size": 1,
+      "true_labels_in_pred_cluster": [
+        "E44",
+        "E45"
+      ]
+    },
+    {
+      "kind": "merged",
+      "message": "critical input interrupt (unit=0x0b bit=0x0a): warning for torus z+ wire, suppressing further interrupts of same type",
+      "true_template": "critical input interrupt (unit=<*> bit=<*>): warning for torus z+ wire, suppressing further interrupts of same type",
+      "pred_cluster_size": 3,
+      "true_group_size": 2,
+      "true_labels_in_pred_cluster": [
+        "E46",
+        "E47"
+      ]
+    },
+    {
+      "kind": "merged",
+      "message": "ciod: Error reading message prefix on CioStream socket to 172.16.96.116:52839, Connection reset by peer",
+      "true_template": "ciod: Error reading message prefix on CioStream socket to <*>:<*>, Connection reset by peer",
+      "pred_cluster_size": 12,
+      "true_group_size": 4,
+      "true_labels_in_pred_cluster": [
+        "E30",
+        "E32"
+      ]
+    }
+  ]
+}

@@ -19,19 +19,52 @@
 - **Never logged.** The access log records method, path (no query string), status, duration and
   request ID only. Tests assert the raw key and its hash appear in no log line and no table.
 
-## Redaction (C2) — student task, NOT ACTIVE YET
+## Redaction (C2) — ACTIVE
 
-`app/core/redact.py` is the hook: the ingest endpoint calls `redact(line)` on every line before
-storage. Until the student implements it (L0), it returns lines unchanged
-(`REDACTION_IMPLEMENTED = False`). **Known gap: personal data in ingested lines is currently
-stored as sent.** Do not ingest real user data until C2 is done.
+`app/core/redact.py` → `redact(line) -> str`, a pure, deterministic function (no I/O, no LLM). The
+ingest endpoint calls it on every line before storage; `tests/test_ingest.py::
+test_real_redaction_before_storage` proves the stored row is redacted. Deterministic code, not an
+LLM, because a privacy filter must be testable, repeatable, auditable, fast (≈ µs per line) and
+must never send the data anywhere.
 
-To fill in when C2 is done:
-- Patterns and their tags (`<EMAIL>`, `<IP>`, `<TOKEN>`).
-- 30-line table result: __/15 redacted, __/15 unchanged; false positives __, false negatives __.
-- Deliberately not redacted (and why), e.g. internal IPs needed for analysis.
-- Regex redaction is best-effort. Known gaps from CRITIC's attack lines (IPv6, obfuscated
-  addresses like `name [at] host`, tokens split by spaces, unicode look-alikes): ____.
+| Rule (in this order) | Example in → out |
+|---|---|
+| Labelled secrets: `Bearer`/`Basic` schemes, `password=`, `pwd:`, `secret=`, `client_secret=`, `api_key`, `access_token`, `auth_token`, `refresh_token`, `private_key` (also JSON `"api_key": "…"`) | `password=Hunter2!` → `password=<TOKEN>` |
+| Self-describing tokens: JWT (`eyJ….….…`), LogSentinel keys (`lsk_…`), AWS key ids (`AKIA…`) | `lsk_q3Vt…` → `<TOKEN>` |
+| E-mail addresses | `alice@example.com` → `<EMAIL>` |
+| IPv6 (full or `::`-compressed), except `::1` | `2001:db8::1` → `<IP>` |
+| Public IPv4 | `203.0.113.45` → `<IP>` |
+| Hex strings of 32+ characters (session ids, hashes, keys) | `9f86d081…` → `<TOKEN>` |
+
+Labels are kept and only values replaced, so lines stay readable for analysis. Specific rules run
+first so, for example, the domain of an e-mail is not half-replaced by a later rule.
+
+**30-line table (`tests/test_redact.py`, measured 2026-12-06):** 15/15 sensitive lines redacted
+exactly as expected, 15/15 normal lines unchanged → **0 false negatives, 0 false positives** on the
+table. Also checked: idempotent (`redact(redact(x)) == redact(x)`), deterministic, and an 8 KB line
+100 times in < 1 s (no catastrophic backtracking).
+
+**Deliberately NOT redacted, and why:**
+- Internal IPv4 addresses (10/8, 172.16/12, 192.168/16, 127/8, 169.254/16). They identify cluster
+  nodes (HDFS DataNodes are all `10.25x.x.x`), which root-cause analysis needs, and they do not
+  identify a person. The list is explicit because Python's `ipaddress.is_private` also treats the
+  documentation ranges (`203.0.113.0/24`, `198.51.100.0/24`) as private; that was found by the test
+  table and would have leaked those addresses.
+- HDFS block IDs, timestamps, ports, short hex (`0x0b1c2d3e`, 7-char commit ids), MAC addresses
+  (device ids, not people, in this system).
+- Bare numbers: a 4-digit PIN without a label cannot be told apart from a count.
+
+**Best-effort, known gaps (CRITIC attack set: 15 should-redact + 10 must-not-change lines, results
+`52 passed, 7 xfailed`; each gap is a strict xfail, so fixing one makes the test fail and forces this
+list to be updated):**
+- False negatives: obfuscated e-mail (`alice at example dot com`), unicode look-alikes
+  (`example。com` with an ideographic full stop), secrets split by spaces, IPs spelled in words,
+  unlabelled short secrets.
+- False positives: software versions shaped like a public IPv4 (`2.7.1.0`), and text that is a
+  valid IPv6 address (`1::5`).
+- Not covered at all: names, postal addresses, phone numbers, national id numbers. If real user
+  data is ingested, add rules and table lines first; regex redaction reduces risk, it does not
+  guarantee anonymity.
 
 ## Rate limiting (C3)
 

@@ -1,0 +1,22 @@
+{
+  "dataset": "HDFS",
+  "parser": "own",
+  "lines": 2000,
+  "grouping_accuracy": 0.9975,
+  "templates_predicted": 16,
+  "templates_true": 14,
+  "lines_per_s": 65766,
+  "quick": false,
+  "errors": [
+    {
+      "kind": "split",
+      "message": "BLOCK* ask 10.250.18.114:50010 to delete  blk_-5140072410813878235",
+      "true_template": "BLOCK* ask <*>:<*> to delete  blk_<*>",
+      "pred_cluster_size": 2,
+      "true_group_size": 5,
+      "true_labels_in_pred_cluster": [
+        "E4"
+      ]
+    }
+  ]
+}
