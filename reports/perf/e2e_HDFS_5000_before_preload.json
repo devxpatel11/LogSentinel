@@ -1,0 +1,147 @@
+{
+  "dataset": "HDFS",
+  "run": "691a2e2c",
+  "started_at": "2026-12-07T21:44:21.281381+00:00",
+  "lines": 5000,
+  "batch": 500,
+  "batches": 10,
+  "slice_first_line": 9012316,
+  "slice_start": "2008-11-11T07:42:34+00:00",
+  "status_codes": {
+    "202": 10
+  },
+  "ingest_ack_ms": {
+    "n": 10,
+    "sum": 2849.6,
+    "p50": 51.0,
+    "p95": 2126.7,
+    "max": 2126.7
+  },
+  "worker_stage_ms": {
+    "parse.job_total": {
+      "n": 10,
+      "sum": 1883.7,
+      "p50": 187.9,
+      "p95": 274.9,
+      "max": 274.9
+    },
+    "parse.parse": {
+      "n": 10,
+      "sum": 192.9,
+      "p50": 18.2,
+      "p95": 35.6,
+      "max": 35.6
+    },
+    "parse.sessionise": {
+      "n": 10,
+      "sum": 352.7,
+      "p50": 35.8,
+      "p95": 44.8,
+      "max": 44.8
+    },
+    "parse.write": {
+      "n": 10,
+      "sum": 168.8,
+      "p50": 17.3,
+      "p95": 20.9,
+      "max": 20.9
+    },
+    "score.fetch": {
+      "n": 10,
+      "sum": 1767.5,
+      "p50": 169.3,
+      "p95": 208.4,
+      "max": 208.4
+    },
+    "score.job_total": {
+      "n": 10,
+      "sum": 29300.2,
+      "p50": 2858.1,
+      "p95": 3896.0,
+      "max": 3896.0
+    },
+    "score.score_logreg": {
+      "n": 10,
+      "sum": 11625.0,
+      "p50": 1117.1,
+      "p95": 1553.6,
+      "max": 1553.6
+    },
+    "score.score_lstm": {
+      "n": 10,
+      "sum": 15457.4,
+      "p50": 1472.8,
+      "p95": 2084.2,
+      "max": 2084.2
+    },
+    "score.write": {
+      "n": 10,
+      "sum": 448.7,
+      "p50": 43.7,
+      "p95": 59.5,
+      "max": 59.5
+    }
+  },
+  "lines_per_s": {
+    "parse.job_total": 2654.4,
+    "parse.parse": 25920.2,
+    "parse.sessionise": 14176.4,
+    "parse.write": 29620.9,
+    "score.fetch": 2828.9,
+    "score.job_total": 170.6,
+    "score.score_logreg": 430.1,
+    "score.score_lstm": 323.5,
+    "score.write": 11143.3,
+    "ingest.ack": 1754.6
+  },
+  "wall_s": {
+    "ingest": 3.5,
+    "end_to_end": 43.7,
+    "worker_parse_span": 8.932312,
+    "worker_score_span": 32.732752
+  },
+  "rescored_events": 6878,
+  "sessions": 758,
+  "anomaly_score_rows": 1516,
+  "models": {
+    "logreg": 1,
+    "lstm": 1
+  },
+  "memory_peak_mib": {
+    "api": 78.9,
+    "db": 209.9,
+    "redis": 16.4,
+    "worker": 312.8
+  },
+  "memory_samples": 9,
+  "parity": {
+    "logreg": {
+      "compared": 4,
+      "mismatches": 0,
+      "max_abs_diff": 0.0
+    },
+    "lstm": {
+      "compared": 4,
+      "mismatches": 0,
+      "max_abs_diff": 0.0
+    }
+  },
+  "online_quality_complete_blocks": {
+    "complete_blocks": 4,
+    "anomalous": 4,
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0
+  },
+  "checks": {
+    "no_failed_jobs": true,
+    "every_row_tagged_with_active_version": true,
+    "every_session_scored_by_every_model": true,
+    "parity_logreg": true,
+    "parity_lstm": true,
+    "batches_scored": true
+  },
+  "failed_jobs": []
+}

@@ -92,3 +92,26 @@ list to be updated):**
 - Secrets live in `.env` (git-ignored); `.env.example` contains fake values only. CI uses a
   throwaway database password that exists only inside the CI service container.
 - The API container runs as an unprivileged user (uid 10001).
+
+## Model artefacts (I2)
+
+**Risk.** Logistic regression is stored with joblib, i.e. Python **pickle**. Unpickling runs code
+chosen by whoever wrote the file: loading a pickle from an untrusted source is equivalent to
+running their program (scikit-learn "Model persistence" docs, security section). The PyTorch LSTM
+is a `state_dict` loaded with `torch.load(..., weights_only=True)`, which refuses arbitrary objects.
+
+**Controls** (code: `app/ml/serving.py`, `app/ml/registry.py`):
+
+| Control | What it stops |
+|---|---|
+| Artefacts are created **only** by `ml/training/export_models.py` from this repository's own training code; never downloaded, never uploaded through the API | foreign pickles entering the system |
+| Loaded **only** from `MODEL_DIR`; the registry path is resolved and must stay inside it (`resolve_artefact`, test S03) | `../` path tricks in a `model_versions` row |
+| SHA-256 of `model.bin` recorded at registration and **checked before every load** (S03) | a file swapped or corrupted on disk after registration |
+| The worker mounts `./models` **read-only**; the API container has no model mount at all | a compromised worker rewriting a model; the internet-facing process touching pickles |
+| `meta.json` records the scikit-learn version; the loader refuses a mismatch (S13) | a pickle silently mis-loading under another library version |
+| `models/` is git-ignored and excluded from the Docker build context | artefacts leaking into the image or the repository |
+| Only `model_versions` rows written by an operator with DB access can activate a model; there is no API endpoint for it | remote model replacement |
+
+**Residual risk.** Anyone who can write both `MODEL_DIR` and the `model_versions` table (i.e.
+already has host + database access) can still plant a pickle with a matching checksum. Accepted for
+a self-hosted single-operator tool; a signed-artefact scheme or skops format would close it.

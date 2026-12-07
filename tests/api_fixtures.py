@@ -93,8 +93,8 @@ def _truncate(engine: Engine) -> None:
     with engine.begin() as conn:
         conn.execute(
             text(
-                "TRUNCATE log_events, ingest_batches, sources, api_keys, templates, parser_state"
-                " RESTART IDENTITY CASCADE"
+                "TRUNCATE llm_calls, anomaly_scores, model_versions, session_events, log_events, ingest_batches,"
+                " sources, api_keys, templates, parser_state RESTART IDENTITY CASCADE"
             )
         )
 

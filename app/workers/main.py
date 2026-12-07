@@ -24,6 +24,19 @@ from app.workers.sweeper import sweep
 log = logging.getLogger("logsentinel.worker")
 
 
+def _preload() -> None:
+    """Load the active models in the parent so forked work horses inherit them (I3)."""
+    if not get_settings().scoring_enabled:
+        return
+    try:
+        from app.workers.scoring import preload_models
+
+        loaded = preload_models()
+        log.info("models preloaded", extra={"fields": {"models": loaded}})
+    except Exception as exc:  # no models yet / artefact missing: jobs load (or fail) on their own
+        log.warning("model preload failed", extra={"fields": {"error": str(exc)[:200]}})
+
+
 def _sweep_forever(queue: BatchQueue, interval: int, stop: threading.Event) -> None:
     settings = get_settings()
     while not stop.wait(interval):
@@ -31,6 +44,7 @@ def _sweep_forever(queue: BatchQueue, interval: int, stop: threading.Event) -> N
             sweep(get_sessionmaker(), queue, settings)
         except Exception as exc:  # never let the sweeper thread die (DB or Redis briefly down)
             log.warning("sweep failed", extra={"fields": {"error": type(exc).__name__}})
+        _preload()  # cheap when nothing changed (one SELECT); picks up a new active version
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -50,6 +64,7 @@ def main(argv: list[str] | None = None) -> int:
             time.sleep(1)
 
     queue = BatchQueue(connection, settings)
+    _preload()  # before the first fork
     stop = threading.Event()
     threading.Thread(
         target=_sweep_forever, args=(queue, settings.sweep_interval_seconds, stop), daemon=True

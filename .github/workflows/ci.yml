@@ -35,7 +35,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.11", "3.12"]     # compatibility: Docker image uses 3.11, laptop 3.12
+        python-version: ["3.11", "3.12"]     # compatibility: 3.11 = minimum supported; 3.12 = laptop + Docker image
     services:
       # Same image as docker-compose.yml, so CI tests the database we actually run.
       db:

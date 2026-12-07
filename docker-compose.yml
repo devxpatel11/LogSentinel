@@ -67,12 +67,19 @@ services:
     build:
       context: .
       dockerfile: docker/Dockerfile
+      args:
+        INSTALL_ML: "1"   # I2: numpy, scikit-learn, torch (CPU) for score_sessions
     command: ["python", "-m", "app.workers.main"]
     environment:
       API_ENV: ${API_ENV:-dev}
       DATABASE_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
       REDIS_URL: redis://redis:6379/0
       PARSER: ${PARSER:-drain3}
+      MODEL_DIR: /app/models/registry
+    volumes:
+      # I2: versioned model artefacts (built by ml/training/export_models.py, never committed).
+      # Read-only: the worker loads models, it never writes them. SHA-256 checked before loading.
+      - ./models:/app/models:ro
     depends_on:
       db:
         condition: service_healthy

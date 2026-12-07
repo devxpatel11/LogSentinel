@@ -88,3 +88,11 @@ def db_session(engine: Engine) -> Iterator[Session]:
         session.close()
         outer.rollback()
         connection.close()
+
+
+@pytest.fixture(autouse=True)
+def _no_scoring_enqueue(request: pytest.FixtureRequest, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Jobs run by a real RQ worker in tests would enqueue score_sessions against the DEFAULT
+    database; tests that want the chain mark themselves ``@pytest.mark.scoring_chain``."""
+    if request.node.get_closest_marker("scoring_chain") is None:
+        monkeypatch.setattr("app.workers.jobs._enqueue_scoring", lambda bid: None)

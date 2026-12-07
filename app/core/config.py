@@ -46,6 +46,12 @@ class Settings(BaseSettings):
     sweep_interval_seconds: int = 30  # how often the worker looks for unprocessed batches
     sweep_min_age_seconds: int = 60  # only batches older than this (give the queue a chance)
 
+    # --- model serving (I2) ---
+    scoring_enabled: bool = True  # after parsing, the worker scores the sessions a batch touched
+    model_dir: str = "models/registry"  # artefacts are loaded ONLY from here (docs/SECURITY.md)
+    served_models: list[str] = ["logreg", "lstm"]  # names in model_versions that are scored
+    decision_model: str = "logreg"  # the model whose decision counts (docs/FUSION.md)
+
 
 class SettingsError(RuntimeError):
     """Raised when required settings are missing or invalid."""

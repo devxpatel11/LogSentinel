@@ -16,3 +16,5 @@
 {"dataset": "HDFS", "model": "lstm_seed0", "run_id": "e80d8c31834146188243ecc7d7d035dc", "purpose": "final", "time": "2026-12-06T14:40:46+00:00", "test_f1": 0.732045866022933}
 {"dataset": "HDFS", "model": "lstm_seed1", "run_id": "57dd5fc017214f23b9051ae52224b739", "purpose": "final", "time": "2026-12-06T14:41:14+00:00", "test_f1": 0.7024841132293473}
 {"dataset": "HDFS", "model": "lstm_seed2", "run_id": "a0640635c2314daab53db93b54181c38", "purpose": "final", "time": "2026-12-06T14:41:39+00:00", "test_f1": 0.7075938318300844}
+{"dataset": "HDFS", "model": "fusion_logreg_lstm", "run_id": "2434a3ca813a40449adc96c0e99b6cd4", "purpose": "final", "time": "2026-12-07T21:02:15+00:00", "test_f1": 0.9726585223967423}
+{"dataset": "HDFS", "model": "fusion_pca_lstm", "run_id": "4fa435e30e364a638ab0e02d96ff1c1e", "purpose": "final", "time": "2026-12-07T21:02:26+00:00", "test_f1": 0.8610256410256412}
