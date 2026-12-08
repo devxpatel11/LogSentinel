@@ -1,8 +1,9 @@
 # LogSentinel API image (B1). Build from the repository root:
 #   docker build -f docker/Dockerfile -t logsentinel-api .
 
-# Slim official Python base: small image, Debian packages, matches CI's Python 3.11.
-FROM python:3.11-slim
+# Slim official Python base: small image, Debian packages. 3.12 = the laptop Python that trains and
+# exports the model artefacts (I2: numpy 2.5 needs 3.12; a pickle should load where it was saved).
+FROM python:3.12-slim
 
 # No .pyc files, unbuffered stdout (logs appear immediately), no pip cache in the layer.
 ENV PYTHONDONTWRITEBYTECODE=1 \
@@ -21,6 +22,18 @@ COPY pyproject.toml ./
 RUN python -c "import tomllib; d = tomllib.load(open('pyproject.toml', 'rb')); \
 print('\n'.join(d['project']['dependencies']))" > /tmp/requirements.txt \
  && pip install -r /tmp/requirements.txt
+
+# 1b) Inference dependencies, only for the worker image (I2): the worker scores sessions with the
+#     registered models (scikit-learn via joblib, PyTorch CPU). The API never imports them, so its
+#     image stays small. CPU-only torch wheel: no CUDA libraries (~4x smaller). Versions pinned
+#     to the ones the artefacts were exported with (meta.json "libraries"): a pickle is only
+#     guaranteed to load correctly with the scikit-learn version that wrote it, so the loader
+#     refuses a mismatch.
+ARG INSTALL_ML=0
+RUN if [ "$INSTALL_ML" = "1" ]; then \
+      pip install "torch==2.15.0" --index-url https://download.pytorch.org/whl/cpu \
+   && pip install "numpy==2.5.5" "scipy==1.18.1" "scikit-learn==1.9.1" ; \
+    fi
 
 # 2) Application code (changes often, so it comes after the dependency layer).
 COPY README.md alembic.ini ./

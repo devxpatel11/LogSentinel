@@ -9,6 +9,11 @@ the job finished, a retry, or a sweeper requeue). The job is therefore idempoten
 * ``template_id`` and ``processed_at`` are written in ONE transaction, so a crash leaves either
   "not processed" (the next run repeats the work) or "fully processed", never a half state.
 
+The parser sees the MESSAGE of each line, with the log header (date, time, thread, level,
+component) stripped exactly as in the offline pipeline (``app/ml/logformat.py``); the same
+transaction records which session (HDFS block) each event belongs to (``session_events``). After the
+commit a separate job, ``score_sessions(batch_id)``, scores the touched sessions (I2).
+
 Parsing is stateful (the Drain tree lives in the worker's memory and in ``parser_state``). Two
 workers parsing at the same time could each create "cluster 17" for different templates, so the
 parse-and-commit section holds a Postgres advisory lock, and a worker reloads the parser when
@@ -23,11 +28,13 @@ import uuid
 from datetime import datetime
 
 from sqlalchemy import bindparam, func, select, text, update
+from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.orm import Session, sessionmaker
 
 from app.core.config import get_settings
-from app.db.models import IngestBatch, LogEvent, ParserState
+from app.db.models import IngestBatch, LogEvent, ParserState, SessionEvent
 from app.db.template_store import PostgresTemplateStore
+from app.ml.logformat import split_line
 from app.ml.parser import LogParser, get_parser
 
 log = logging.getLogger(__name__)
@@ -97,9 +104,23 @@ def process_batch(
             .where(LogEvent.batch_id == bid)
             .order_by(LogEvent.id)
         ).all()
-        updates = [{"eid": eid, "tid": parser.parse(line).template_id} for eid, line in rows]
+        # Stage timers (I3, docs/PERFORMANCE.md): sessionise = header split + session keys + the
+        # session_events insert; parse = template mining + parser checkpoint; write = template ids.
+        t0 = time.perf_counter()
+        msgs = [split_line(line) for _, line in rows]
+        t1 = time.perf_counter()
+        updates = [
+            {"eid": eid, "tid": parser.parse(m.content).template_id}
+            for (eid, _), m in zip(rows, msgs, strict=True)
+        ]
+        members = [
+            {"session_key": k, "event_id": eid}
+            for (eid, _), m in zip(rows, msgs, strict=True)
+            for k in m.session_keys
+        ]
         parser.checkpoint()  # snapshot first: every committed template_id is in a saved state
         _cache[name] = (_state_version(db, name), parser)
+        t2 = time.perf_counter()
 
         if updates:
             db.connection().execute(
@@ -108,15 +129,52 @@ def process_batch(
                 .values(template_id=bindparam("tid")),
                 updates,
             )
+        t3 = time.perf_counter()
+        if members:
+            db.execute(pg_insert(SessionEvent).values(members).on_conflict_do_nothing())
+        t4 = time.perf_counter()
         db.execute(update(IngestBatch).where(IngestBatch.id == bid).values(processed_at=func.now()))
         db.commit()  # releases the advisory lock (transaction-level)
 
+    if get_settings().scoring_enabled:
+        _enqueue_scoring(bid)
     result = {
         "batch_id": str(bid),
         "status": "processed",
         "events": len(updates),
+        "session_links": len(members),
         "attempt": attempts,
         "ms": round((time.perf_counter() - started) * 1000, 1),
+        "stages_ms": {
+            "sessionise": round((t1 - t0 + t4 - t3) * 1000, 1),
+            "parse": round((t2 - t1) * 1000, 1),
+            "write": round((t3 - t2) * 1000, 1),
+        },
     }
     log.info("batch processed", extra={"fields": result})
     return result
+
+
+def _enqueue_scoring(bid: uuid.UUID) -> None:
+    """Queue ``score_sessions`` as its own job (own retries). Outside RQ (tests, scripts) the caller
+    runs ``score_sessions`` itself. Failure to enqueue is logged, never raised: parsing is done."""
+    from rq import Queue, Retry, get_current_job
+
+    job = get_current_job()
+    if job is None:
+        return
+    try:
+        Queue(job.origin, connection=job.connection).enqueue_call(
+            "app.workers.scoring.score_sessions",
+            args=(str(bid),),
+            job_id=f"score-{bid}",
+            timeout=get_settings().job_timeout_seconds,
+            retry=Retry(max=2, interval=[5, 30]),
+            result_ttl=3600,
+            failure_ttl=7 * 24 * 3600,
+        )
+    except Exception as exc:  # Redis hiccup: scores can be rebuilt with scripts/rescore.py
+        log.warning(
+            "could not enqueue scoring",
+            extra={"fields": {"batch_id": str(bid), "error": type(exc).__name__}},
+        )

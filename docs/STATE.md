@@ -1,5 +1,5 @@
 # LogSentinel — STATE.md
-Last updated: 2026-12-06 (Week 4 E-CHECK done; Audit 1 recorded)
+Last updated: 2026-12-08 (Week 8 I-CHECK; Audit 2 and GATE_W8 recorded)
 
 ## Current status
 | Code | Task | Status (DONE/PARTIAL/BLOCKED/NOT STARTED) | Evidence (file, command, test) |
@@ -52,9 +52,15 @@ Last updated: 2026-12-06 (Week 4 E-CHECK done; Audit 1 recorded)
 | H3 | Top-g detector, tuning on validation, error analysis | DONE | ml/training/eval_detector.py; h = 10, g = 9, k = 1 (g swept 1..20); tests/test_detector.py (6 TESTER tests + 1 strict xfail for the truncated-session limit); 10-session error analysis in docs/LSTM.md §2.7 |
 | H4 | Seeds, timing, model card | DONE | 3 seeds test F1 0.714 (0.702–0.732); throughput 597–630 sessions/s single, 12,134–16,137 batched; docs/LSTM.md model card with 6 limits; val→test gap diagnosed (ml/training/lstm_gap_analysis.py); CRITIC honesty review triaged |
 | H-CHECK | Week 7 gate | PARTIAL | docs/checks/week07.txt and cumulative_week07.txt; waits for owner's H2 Explain-Back ≥ 4/5 and tag |
+| I0 | One evaluation harness, final comparison | DONE | ml/evaluate.py (`--final` re-reads frozen test scores of 12 models, same metrics + bootstrap CIs, first/second-half F1, paired bootstrap); tests/test_evaluate.py; table in docs/BASELINES.md "Week 8 final"; CRITIC audit docs/agents/reviews/week08_i0_critic_evaluation.md triaged |
+| I1 | Score fusion | DONE | ml/training/fuse_scores.py (OR, max, weighted w∈{0.25,0.5,0.75} on validation-CDF-normalised scores; rule and cut-off chosen on validation); tests/test_fusion.py; docs/FUSION.md: LR+LSTM 0.973 < LR 0.995 on test → serve LR alone, LSTM kept as evidence |
+| I2 | Versioned artefacts, inference in the worker | DONE | ml/training/export_models.py (sha256 + library versions in meta.json); app/ml/serving.py, app/ml/registry.py, app/workers/scoring.py; tests/test_serving.py S01–S15 (hash mismatch, sklearn version guard, rescore, preload); docs/SECURITY.md "Model artefacts (I2)" |
+| I3 | End-to-end run and performance | DONE | scripts/e2e_hdfs_slice.py --lines 500000: 6/6 checks true, parity 14,765 blocks 0 mismatches, 251 TP / 0 FP / 1 FN; scripts/perf_report.py; docs/PERFORMANCE.md I3 (bottleneck = scoring, 1,218 lines/s; preload fix 171 → 1,687 lines/s); TESTER perf plan docs/agents/reviews/week08_i3_tester_perf.md (triaged in PERFORMANCE.md); repeat run at the gate check: 1,177 s, score 766 lines/s on a busier laptop, identical results |
+| I4 | Audit 2 and go/no-go | DONE (criterion 5 = owner's Explain-Back, pending) | docs/agents/audits/audit2_{critic,tester,atlas}.md (local models, verbatim); docs/GATE_W8.md: decision GO |
+| I-CHECK | Week 8 gate | PARTIAL (owner's Explain-Back pending) | docs/checks/week08.txt: pytest 252 passed / 1 skipped / 8 xfailed, `evaluate.py --final` (ledger OK, 12 models each evaluated once), e2e 500k re-run 6/6 checks true with identical results, perf_report; docs/checks/cumulative_week08.txt: lint, 252 tests, migrations at head, data checksums, parser, counts (500,000 = 500,000, 0 duplicates), ledger all OK |
 
 ## Current week
-Weeks 0–4 complete on the code side (owner delegated the L0 tasks C2, D0, D1 to Claude on 2026-12-06). Owner items open: A5 self-diagnostic, all Explain-Backs and MENTOR quizzes, weekNN-done tags. Weeks 5 (F), 6 (G) and 7 (H) done on the code side (Week 7 merged 2026-12-06). Next: Week 8 (I) evaluation harness, fusion, serving and the go/no-go gate with Audit 2.
+Weeks 0–4 complete on the code side (owner delegated the L0 tasks C2, D0, D1 to Claude on 2026-12-06). Owner items open: A5 self-diagnostic, all Explain-Backs and MENTOR quizzes, weekNN-done tags. Weeks 5 (F), 6 (G) and 7 (H) done on the code side (Week 7 merged 2026-12-06). Week 8 (I) done on the code side: evaluation harness, fusion decision, serving in the worker, 500,000-line end-to-end run, Audit 2 and GATE_W8 = GO. Next: Week 9 (J) LLM foundations.
 
 ## Key measured numbers (update as they appear)
 - HDFS lines: 11,175,629 verified (A3); 575,061 blocks, 2.93% anomalous
@@ -71,6 +77,7 @@ Weeks 0–4 complete on the code side (owner delegated the L0 tasks C2, D0, D1 t
 - MLP (G3) test F1 mean 0.9953 (seeds 0.9952–0.9955), PR-AUC 0.9997; same 14 misses as LR
 - LSTM (H4) test F1 mean 0.714 (seeds 0.702–0.732), PR-AUC 0.688; validation F1 0.904. 463 of 466 test misses are 2-event truncated sessions (all anomalous; invisible without an end-of-session token); FP rate 0.14% → 0.37% with a 2.6x rise of a rare normal ordering
 - LSTM CPU throughput: 597–630 sessions/s one at a time, 12,134–16,137 sessions/s batched; 62,733 parameters
+- End to end (I3), 500,000 HDFS lines, one worker: 820 s; ingest 7,851 lines/s (p95 ack 131 ms), parse job 1,554 lines/s, score job 1,218 lines/s; worker peak 362 MiB; online = offline scores on 14,765 complete blocks; 251 TP / 0 FP / 1 FN. Repeat run at the Week 8 gate check (2026-12-08, laptop under load): 1,177 s, ingest 5,343 lines/s (p95 148 ms), score job 766 lines/s, identical results (docs/PERFORMANCE.md "Two runs of the same check")
 - Schema-valid rate per LLM role: ?
 - RCA top-1 / top-3 on 24 test incidents (Wilson CI): ?
 - Ingest throughput, p95 ack latency: 4,888 lines/s single client, p95 71 ms (C1 baseline, docs/PERFORMANCE.md)
@@ -104,6 +111,12 @@ Weeks 0–4 complete on the code side (owner delegated the L0 tasks C2, D0, D1 t
 - 2026-12-06: Week 5 baselines on HDFS only; BGL count-vector baselines skipped (77% UNK test events).
 - 2026-12-06: LSTM training samples windows in proportion to their count (100 steps of 1,024 per epoch) instead of one weighted pass over unique windows (5 steps per epoch; stopped at accuracy 0.35). g swept 1..20 so the optimum is inside the grid.
 - 2026-12-06: The LSTM's test F1 (0.714) is reported as measured and not re-tuned; the end-of-session-token fix becomes a new model name (lstm_eos) with its own single test evaluation if it is built (Week 8 or later). Fusion in Week 8 can cover truncated sessions because PCA and the supervised models catch all of them.
+- 2026-12-07: Fusion (I1): no rule beat logistic regression; LR alone is the served decision model and the LSTM is stored as a second score (evidence for incident bundles), not part of the decision (docs/FUSION.md).
+- 2026-12-07: Model artefacts are loaded only after their sha256 matches the registry row and their recorded scikit-learn version matches the installed one (pickles are code; docs/SECURITY.md). The worker image moved to Python 3.12 so numpy 2.5.5 / scikit-learn 1.9.1 / torch 2.15.0 (CPU) match the laptop exactly; CI keeps 3.11 as the minimum supported version.
+- 2026-12-07: The worker parent preloads active models before forking each job (RQ forks a work horse per job, which threw away the in-process cache): scoring 171 → 1,687 lines/s on 5,000 lines.
+- 2026-12-07: Remaining bottleneck (scoring, 1,218 lines/s on 500,000 lines) is left for Week 15: executemany upsert, stored template column, score idle sessions instead of every touched session.
+- 2026-12-08: Week 8 gate decision GO to the LLM phase (docs/GATE_W8.md); criterion 5 (Explain-Back) is the owner's and pending. Week 15 benchmarks use 5 runs per configuration and record free memory, because two runs of the same 500k check differed 1.5x in speed on this laptop (identical results).
+- 2026-12-08: Committed logs and docs carry no absolute user paths (check outputs are rewritten to repo-relative paths; the data folder is written as %USERPROFILE%\LogSentinelData).
 
 ## Milestone audit 1 (E4, 2026-12-06) — triage
 Raw outputs (verbatim, local models): docs/agents/audits/audit1_critic.md (gemma3:4b),
@@ -133,14 +146,29 @@ Gaps found by the Claude review (scheduled):
 3. BGL drift (77% UNK test events) → BGL results are secondary and always carry the caveat.
 Decision: GO for Week 5 (Phase 1 gates all passed; no fix blocks the ML weeks).
 
+## Milestone audit 2 (I4, 2026-12-08) — triage
+Raw outputs (verbatim, qwen3:8b, Docker stopped, one evidence pack of ~7k tokens):
+docs/agents/audits/audit2_critic.md, audit2_tester.md, audit2_atlas.md; the first ATLAS run
+degenerated (invented task rows "D3".."D100") and is kept as audit2_atlas_run1_degenerate.md.
+Full triage in docs/GATE_W8.md. Summary:
+- CRITIC (REJECT): 4 distinct points, all quoted from FUSION.md's own reasons for not serving
+  fusion → agreed and already acted on; its verdict is rejected because fusion is not served.
+- TESTER: A5 not started → agreed (owner's task). "No tests" for evaluation, fusion, serving,
+  end to end → rejected, factually wrong (8 + 8 + 14 tests and the 6 self-checks of the e2e run).
+- ATLAS (GO; 1-4 done, 5 pending) → agreed; its claim that fusion shows the LSTM contributing is
+  rejected (fusion is worse than LR alone).
+Lesson: give agents the file names of the tests, not only the pytest total, and cap the ATLAS
+answer to the gate table, or small models fill gaps with invented rows.
+Decision: GO for Weeks 9-16 with the scope guards in docs/GATE_W8.md.
+
 ## Open risks (trigger, mitigation)
 - qwen3:8b (DETECTIVE) needs ~6 GB; with ~2.5 GB free it pages (6 tok/s, 17 s load) → stop Docker/close apps for LLM runs; fallback qwen3:4b already installed.
 - Redaction is regex-based best effort (7 documented gaps as strict xfails) → do not ingest real personal data without review.
 - LSTM truncated-session blind spot (28% of HDFS test anomalies) and g = 9 one step before a recall cliff → do not use the LSTM alone; fuse with a count-vector model (Week 8); retrain/re-tune if the false-positive rate drifts.
 - BGL template drift (77% UNK on test) → any BGL model result is an upper bound on how a stale model behaves; retraining cadence needed.
-- `.gitignore` ignores /data/ (a junction to C:\Users\devpa\LogSentinelData), so the planned data/runbooks/ (Week 11) cannot be re-included → keep runbooks in a tracked folder (e.g. docs/runbooks/) or change the ignore rule then.
+- `.gitignore` ignores /data/ (a junction to %USERPROFILE%\LogSentinelData), so the planned data/runbooks/ (Week 11) cannot be re-included → keep runbooks in a tracked folder (e.g. docs/runbooks/) or change the ignore rule then.
 - Low free RAM at idle (0.9 GB of 15.7 GB measured) → close other apps / limit Docker (WSL) memory before running LLMs; re-measure in A2.
-- Repository lives inside OneDrive → raw data stored at C:\Users\devpa\LogSentinelData and linked as `data` junction (not synced).
+- Repository lives inside OneDrive → raw data stored at %USERPROFILE%\LogSentinelData and linked as `data` junction (not synced).
 
 ## Blockers
 - none

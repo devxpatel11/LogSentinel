@@ -11,6 +11,11 @@ Most frequent queries and the index that serves each:
 - worker: events of one batch (E0)                 -> index on log_events.batch_id
 - sweeper: batches not yet processed (E0/E3)       -> partial index on ingest_batches.created_at
                                                       WHERE processed_at IS NULL
+- the active version of a model (I2)               -> partial unique index on model_versions.name
+                                                      WHERE active
+- events of one session, sessions of a batch (I2)  -> PK (session_key, event_id) on session_events
+                                                      + index on session_events.event_id
+- latest score of a session per model version (I2) -> unique (session_key, model_version_id)
 """
 
 from __future__ import annotations
@@ -22,6 +27,7 @@ from sqlalchemy import (
     BigInteger,
     Boolean,
     DateTime,
+    Float,
     ForeignKey,
     Index,
     Integer,
@@ -33,6 +39,7 @@ from sqlalchemy import (
     func,
     text,
 )
+from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base
@@ -164,3 +171,68 @@ class LlmCall(Base):
     latency_ms: Mapped[int] = mapped_column(Integer, nullable=False)
     ok: Mapped[bool] = mapped_column(Boolean, nullable=False)
     created_at: Mapped[datetime] = _now_column()
+
+
+class ModelVersion(Base):
+    """A saved model artefact (I2). At most one active version per name (partial unique index)."""
+
+    __tablename__ = "model_versions"
+    __table_args__ = (
+        UniqueConstraint("name", "version", name="uq_model_versions_name_version"),
+        Index(
+            "ux_model_versions_one_active",
+            "name",
+            unique=True,
+            postgresql_where=text("active"),
+        ),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    name: Mapped[str] = mapped_column(String(50), nullable=False)
+    version: Mapped[int] = mapped_column(Integer, nullable=False)
+    path: Mapped[str] = mapped_column(String(300), nullable=False)  # relative to MODEL_DIR
+    artefact_sha256: Mapped[str] = mapped_column(String(64), nullable=False)
+    data_hash: Mapped[str] = mapped_column(String(64), nullable=False)
+    metrics_json: Mapped[dict] = mapped_column(JSONB, nullable=False, server_default="{}")
+    created_at: Mapped[datetime] = _now_column()
+    active: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=text("false"))
+
+
+class SessionEvent(Base):
+    """Event -> session membership (I2). An HDFS line naming several blocks belongs to each."""
+
+    __tablename__ = "session_events"
+    __table_args__ = (Index("ix_session_events_event_id", "event_id"),)
+
+    session_key: Mapped[str] = mapped_column(String(64), primary_key=True)
+    event_id: Mapped[int] = mapped_column(
+        ForeignKey("log_events.id", ondelete="CASCADE"), primary_key=True
+    )
+
+
+class AnomalyScore(Base):
+    """Latest score of a session under one model version (upserted as the session grows)."""
+
+    __tablename__ = "anomaly_scores"
+    __table_args__ = (
+        UniqueConstraint(
+            "session_key", "model_version_id", name="uq_anomaly_scores_session_version"
+        ),
+        Index(
+            "ix_anomaly_scores_flagged",
+            "model_version_id",
+            "scored_at",
+            postgresql_where=text("decision"),
+        ),
+    )
+
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
+    session_key: Mapped[str] = mapped_column(String(64), nullable=False)
+    model_version_id: Mapped[int] = mapped_column(
+        ForeignKey("model_versions.id", ondelete="RESTRICT"), nullable=False
+    )
+    score: Mapped[float] = mapped_column(Float, nullable=False)
+    decision: Mapped[bool] = mapped_column(Boolean, nullable=False)
+    n_events: Mapped[int] = mapped_column(Integer, nullable=False)
+    batch_id: Mapped[uuid.UUID | None] = mapped_column(Uuid, nullable=True)
+    scored_at: Mapped[datetime] = _now_column()

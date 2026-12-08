@@ -51,6 +51,9 @@ include = ["app*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = [
+    "scoring_chain: let process_batch enqueue score_sessions (I2 chain test)",
+]
 
 [tool.ruff]
 line-length = 100

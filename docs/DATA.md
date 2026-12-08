@@ -17,7 +17,7 @@ LogSentinel is a learning and research project, which is exactly the use the Log
 if this project ever became a product, the HDFS and BGL data and any model trained on them would need
 a separate permission check (or replacement data). Every report, README and model card that uses the
 data cites the LogHub paper and links the repository. The raw logs are never committed, uploaded or
-redistributed: they stay in `C:\Users\devpa\LogSentinelData`, and only checksums, line counts, small
+redistributed: they stay in `%USERPROFILE%\LogSentinelData`, and only checksums, line counts, small
 quoted examples and derived numbers appear in the repository. I must not claim more than the data
 supports: HDFS (2008, Amazon EC2 Hadoop) and BGL (2005, a Blue Gene/L supercomputer) are old research
 logs with labels made for specific studies, so a high F1 here shows that a method works on these
@@ -25,7 +25,7 @@ benchmarks, not that it will work on modern production systems or on log formats
 
 ## Files
 
-Local storage: `C:\Users\devpa\LogSentinelData` (outside OneDrive), linked into the repo as the
+Local storage: `%USERPROFILE%\LogSentinelData` (outside OneDrive), linked into the repo as the
 `data` directory junction so masterbook paths such as `data/raw/HDFS_v1/HDFS.log` work.
 
 | File | Download link | Size | Lines (expected) | Lines (measured) | SHA-256 |
