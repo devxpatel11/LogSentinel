@@ -1,0 +1,51 @@
+cProfile of stage 'score' on 10,000 lines of run 28bd1480
+
+== by own time (tottime) ==
+         13129915 function calls (12921095 primitive calls) in 15.529 seconds
+
+   Ordered by: internal time
+   List reduced from 1310 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+      200    2.649    0.013    4.157    0.021 .\.venv\Lib\site-packages\psycopg\connection.py:479(wait)
+   414993    1.140    0.000    1.140    0.000 {method 'sub' of 're.Pattern' objects}
+       20    0.895    0.045    0.895    0.045 {built-in method torch.lstm}
+   338916    0.857    0.000    1.187    0.000 .\.venv\Lib\site-packages\sqlalchemy\sql\coercions.py:323(expect)
+       61    0.657    0.011    0.992    0.016 .\.venv\Lib\site-packages\psycopg\_queries.py:376(_split_query)
+   112478    0.451    0.000    1.358    0.000 .\.venv\Lib\site-packages\sqlalchemy\sql\compiler.py:4363(bindparam_string)
+       40    0.441    0.011    3.582    0.090 .\.venv\Lib\site-packages\sqlalchemy\sql\crud.py:1564(_extend_values_for_multiparams)
+   103686    0.424    0.000    2.225    0.000 .\app\ml\serving.py:60(_column)
+197380/9455    0.371    0.000    3.741    0.000 .\.venv\Lib\site-packages\sqlalchemy\sql\visitors.py:116(_compiler_dispatch)
+   112478    0.340    0.000    1.907    0.000 .\.venv\Lib\site-packages\sqlalchemy\sql\compiler.py:4031(visit_bindparam)
+1401148/1400988    0.322    0.000    0.332    0.000 {built-in method builtins.isinstance}
+   131222    0.294    0.000    1.744    0.000 .\.venv\Lib\site-packages\sqlalchemy\orm\bulk_persistence.py:407(_get_orm_crud_kv_pairs)
+       61    0.244    0.004    1.364    0.022 .\.venv\Lib\site-packages\psycopg\_queries.py:198(_query2pg_nocache)
+    18746    0.243    0.000    3.614    0.000 .\app\ml\serving.py:110(columns)
+   112476    0.241    0.000    2.447    0.000 .\.venv\Lib\site-packages\sqlalchemy\sql\crud.py:520(_create_bind_param)
+
+
+
+== by cumulative time ==
+         13129915 function calls (12921095 primitive calls) in 15.529 seconds
+
+   Ordered by: cumulative time
+   List reduced from 1310 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+       20    0.075    0.004   15.529    0.776 .\app\workers\scoring.py:86(score_sessions)
+      100    0.002    0.000    8.080    0.081 .\.venv\Lib\site-packages\sqlalchemy\orm\session.py:2283(_execute_internal)
+      100    0.001    0.000    8.023    0.080 .\.venv\Lib\site-packages\sqlalchemy\engine\base.py:1450(execute)
+      100    0.000    0.000    8.022    0.080 .\.venv\Lib\site-packages\sqlalchemy\sql\elements.py:525(_execute_on_connection)
+      100    0.002    0.000    8.022    0.080 .\.venv\Lib\site-packages\sqlalchemy\engine\base.py:1664(_execute_clauseelement)
+       60    0.000    0.000    7.851    0.131 .\.venv\Lib\site-packages\sqlalchemy\orm\session.py:2488(execute)
+       40    0.000    0.000    6.579    0.164 .\.venv\Lib\site-packages\sqlalchemy\orm\bulk_persistence.py:1279(orm_execute_statement)
+       40    0.022    0.001    5.043    0.126 .\app\ml\serving.py:113(score)
+      100    0.002    0.000    4.288    0.043 .\.venv\Lib\site-packages\sqlalchemy\engine\base.py:1813(_execute_context)
+      200    2.649    0.013    4.157    0.021 .\.venv\Lib\site-packages\psycopg\connection.py:479(wait)
+      120    0.001    0.000    3.996    0.033 .\.venv\Lib\site-packages\psycopg\cursor.py:100(execute)
+      100    0.002    0.000    3.976    0.040 .\.venv\Lib\site-packages\sqlalchemy\engine\base.py:1872(_exec_single_context)
+      100    0.000    0.000    3.964    0.040 .\.venv\Lib\site-packages\sqlalchemy\engine\default.py:1191(do_execute)
+197380/9455    0.371    0.000    3.741    0.000 .\.venv\Lib\site-packages\sqlalchemy\sql\visitors.py:116(_compiler_dispatch)
+      100    0.001    0.000    3.731    0.037 .\.venv\Lib\site-packages\sqlalchemy\sql\elements.py:695(_compile_w_cache)
+
+

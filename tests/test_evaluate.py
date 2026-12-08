@@ -104,3 +104,17 @@ def test_ledger_is_per_dataset(tmp_path: Path) -> None:
     assert check_ledger(tmp_path / "ledger.jsonl") == {"HDFS/logreg": 1, "BGL/logreg": 1}
     assert final_done("HDFS", "logreg", tmp_path / "ledger.jsonl")
     assert not final_done("HDFS", "pca", tmp_path / "ledger.jsonl")
+
+
+def test_metrics_agree_with_scikit_learn() -> None:
+    """I0 audit: one shared metric implementation, cross-checked against an independent one."""
+    from sklearn.metrics import f1_score, precision_score, recall_score
+
+    rng = np.random.default_rng(0)
+    y = (rng.random(2000) < 0.05).astype(int)
+    scores = rng.random(2000) + 0.6 * y
+    m = evaluate(y, scores, threshold=0.7)
+    pred = (scores >= 0.7).astype(int)
+    assert m.precision == pytest.approx(precision_score(y, pred))
+    assert m.recall == pytest.approx(recall_score(y, pred))
+    assert m.f1 == pytest.approx(f1_score(y, pred))

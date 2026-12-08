@@ -1,0 +1,142 @@
+active models: [('logreg', 1), ('lstm', 1)]
+slice: 500,000 lines from line 9,012,316 (2008-11-11T07:42:34+00:00), read in 3.1 s
+  sent 100 batches
+  sent 200 batches
+  sent 300 batches
+  sent 400 batches
+  sent 500 batches
+  sent 600 batches
+  sent 700 batches
+  sent 800 batches
+  sent 900 batches
+  sent 1000 batches
+ingest done: 500,000 lines in 73.3 s
+  waiting: 828 batches to parse, 1000 to score
+  waiting: 806 batches to parse, 1000 to score
+  waiting: 782 batches to parse, 1000 to score
+  waiting: 760 batches to parse, 1000 to score
+  waiting: 735 batches to parse, 1000 to score
+  waiting: 714 batches to parse, 1000 to score
+  waiting: 689 batches to parse, 1000 to score
+  waiting: 666 batches to parse, 1000 to score
+  waiting: 644 batches to parse, 1000 to score
+  waiting: 621 batches to parse, 1000 to score
+  waiting: 598 batches to parse, 1000 to score
+  waiting: 576 batches to parse, 1000 to score
+  waiting: 551 batches to parse, 1000 to score
+  waiting: 528 batches to parse, 1000 to score
+  waiting: 504 batches to parse, 1000 to score
+  waiting: 479 batches to parse, 1000 to score
+  waiting: 457 batches to parse, 1000 to score
+  waiting: 433 batches to parse, 1000 to score
+  waiting: 409 batches to parse, 1000 to score
+  waiting: 397 batches to parse, 1000 to score
+  waiting: 372 batches to parse, 1000 to score
+  waiting: 348 batches to parse, 1000 to score
+  waiting: 323 batches to parse, 1000 to score
+  waiting: 297 batches to parse, 1000 to score
+  waiting: 273 batches to parse, 1000 to score
+  waiting: 250 batches to parse, 1000 to score
+  waiting: 224 batches to parse, 1000 to score
+  waiting: 200 batches to parse, 1000 to score
+  waiting: 176 batches to parse, 1000 to score
+  waiting: 151 batches to parse, 1000 to score
+  waiting: 127 batches to parse, 1000 to score
+  waiting: 102 batches to parse, 1000 to score
+  waiting: 78 batches to parse, 1000 to score
+  waiting: 54 batches to parse, 1000 to score
+  waiting: 30 batches to parse, 1000 to score
+  waiting: 5 batches to parse, 1000 to score
+  waiting: 0 batches to parse, 804 to score
+  waiting: 0 batches to parse, 774 to score
+  waiting: 0 batches to parse, 737 to score
+  waiting: 0 batches to parse, 702 to score
+  waiting: 0 batches to parse, 664 to score
+  waiting: 0 batches to parse, 628 to score
+  waiting: 0 batches to parse, 592 to score
+  waiting: 0 batches to parse, 572 to score
+  waiting: 0 batches to parse, 555 to score
+  waiting: 0 batches to parse, 542 to score
+  waiting: 0 batches to parse, 526 to score
+  waiting: 0 batches to parse, 511 to score
+  waiting: 0 batches to parse, 496 to score
+  waiting: 0 batches to parse, 481 to score
+  waiting: 0 batches to parse, 467 to score
+  waiting: 0 batches to parse, 453 to score
+  waiting: 0 batches to parse, 438 to score
+  waiting: 0 batches to parse, 423 to score
+  waiting: 0 batches to parse, 407 to score
+  waiting: 0 batches to parse, 393 to score
+  waiting: 0 batches to parse, 378 to score
+  waiting: 0 batches to parse, 363 to score
+  waiting: 0 batches to parse, 349 to score
+  waiting: 0 batches to parse, 333 to score
+  waiting: 0 batches to parse, 315 to score
+  waiting: 0 batches to parse, 288 to score
+  waiting: 0 batches to parse, 252 to score
+  waiting: 0 batches to parse, 221 to score
+  waiting: 0 batches to parse, 188 to score
+  waiting: 0 batches to parse, 167 to score
+  waiting: 0 batches to parse, 137 to score
+  waiting: 0 batches to parse, 114 to score
+  waiting: 0 batches to parse, 93 to score
+  waiting: 0 batches to parse, 66 to score
+  waiting: 0 batches to parse, 43 to score
+  waiting: 0 batches to parse, 17 to score
+{
+  "lines_per_s": {
+    "parse.job_total": 1554.1,
+    "parse.parse": 23522.8,
+    "parse.sessionise": 3166.5,
+    "parse.write": 7662.5,
+    "score.fetch": 9985.1,
+    "score.job_total": 1218.3,
+    "score.score_logreg": 14022.2,
+    "score.score_lstm": 2660.7,
+    "score.write": 3661.4,
+    "ingest.ack": 7851.0
+  },
+  "wall_s": {
+    "ingest": 73.3,
+    "end_to_end": 819.7,
+    "worker_parse_span": 423.596191,
+    "worker_score_span": 809.799139
+  },
+  "memory_peak_mib": {
+    "api": 91.8,
+    "db": 553.3,
+    "redis": 41.3,
+    "worker": 362.0
+  },
+  "parity": {
+    "logreg": {
+      "compared": 14765,
+      "mismatches": 0,
+      "max_abs_diff": 0.0
+    },
+    "lstm": {
+      "compared": 14765,
+      "mismatches": 0,
+      "max_abs_diff": 0.0
+    }
+  },
+  "online_quality_complete_blocks": {
+    "complete_blocks": 14765,
+    "anomalous": 252,
+    "tp": 251,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.996031746031746
+  },
+  "checks": {
+    "no_failed_jobs": true,
+    "every_row_tagged_with_active_version": true,
+    "every_session_scored_by_every_model": true,
+    "parity_logreg": true,
+    "parity_lstm": true,
+    "every_batch_scored": true
+  }
+}
+wrote reports/perf/e2e_HDFS_500000.json
+EXIT 0

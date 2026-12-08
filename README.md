@@ -84,6 +84,9 @@ Public benchmarks come from LogHub (HDFS_v1, BGL). LogHub describes its datasets
 | Best classical model test F1, HDFS (logistic regression; PR-AUC 0.996) | 0.995 | 115,007 test sessions (1,679 anomalous) | [0.993, 0.997] bootstrap |
 | Same model on test sessions whose pattern never occurs in training | 0.882 | 115 sessions (38 anomalous) | small n; see docs/BASELINES.md |
 | LSTM test F1 (3 seeds; no anomaly labels in training) | 0.714 (0.702–0.732) | 115,007 test sessions (1,679 anomalous) | seed 0 [0.717, 0.750] bootstrap; misses are 2-event truncated sessions (docs/LSTM.md) |
+| Served model online (worker), 500,000 HDFS lines end to end | 251 TP / 0 FP / 1 FN on 14,765 complete blocks; offline = online scores for all 14,765 | 57,216 sessions | — (exact counts; docs/PERFORMANCE.md) |
+| Fusion LR + LSTM vs LR alone, test F1 | 0.973 vs 0.995 → LR served alone | 115,007 test sessions | paired difference −0.023 [−0.028, −0.017] (docs/FUSION.md) |
+| Pipeline throughput, one worker (ingest → parse → score) | 820 s and 1,177 s for 500,000 lines in two runs (the second on a busier laptop); slowest stage = scoring, 1,218 and 766 lines/s | 1,000 batches of 500 | two runs, identical results (docs/PERFORMANCE.md) |
 | Schema-valid rate per role | TBD | | |
 | JUDGE fabrication detection | TBD | 30 | |
 | RCA top-1 / top-3, held-out incidents | TBD | 24 | |

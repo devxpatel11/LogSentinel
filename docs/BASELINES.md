@@ -61,6 +61,27 @@ Paired bootstrap of the F1 difference (same 1,000 resamples for both models):
 | Fusion LR + LSTM - Logistic regression | -0.0226 | [-0.0283, -0.0173] | yes |
 <!-- WEEK8-FINAL:END -->
 
+#### CRITIC audit of the final comparison (I0 prompt, local gemma3:4b)
+
+Verbatim: `docs/agents/reviews/week08_i0_critic_evaluation.md` (verdict REJECT). Triage against
+the evidence:
+
+| # | Finding | Decision | Reason |
+|---|---|---|---|
+| 1 | "Test reuse": frozen test scores are re-used | Rejected | Re-reading the scores saved by each model's single test run is not a second test evaluation: no model is re-fitted, re-tuned or re-thresholded after seeing them. The ledger (`--check-only`) proves one final entry per model (12 models, 8 reproduction runs of identical numbers) |
+| 2 | Thresholds should be chosen on test | Rejected | This is the reverse of correct practice: choosing anything on test leaks test labels into the model and inflates the score. Validation exists so test stays unseen |
+| 3 | Paired bootstrap has no intervals | Rejected (factually wrong) | Every paired comparison above has a 95% CI and a yes/no column |
+| 4 | Time split not defined | Accepted, already answered | The split is by session start time at a printed timestamp (2008-11-11T09:23:23Z), with session and anomaly counts per half; made explicit in the table header |
+| 5 | Recomputing all metrics with one code path is bad practice | Rejected | One shared implementation is the point: it removes differences caused by metric code; `tests/test_evaluate.py` checks it against scikit-learn |
+
+What the critic did not answer, so I answer it here: **statistically unconvincing comparisons.**
+LR vs MLP: difference +0.0000 [+0.0000, +0.0000] — the two make the same decisions on test, so
+neither "wins". The three MLP seeds and the three LSTM seeds overlap their own CIs: seed choice is
+noise, not skill. Random forest has the best PR-AUC (1.000) but a lower F1 than LR: better ranking,
+worse frozen threshold — a threshold-choice difference, not a model-quality one. **Unequal
+tuning effort** exists (LSTM 40 validation configs, LR 4), but it favours the model that lost, so
+it cannot explain LR's lead. No Blocker remains; the table stands.
+
 ## Reading the table (F1–F3)
 
 **Best baseline: logistic regression, test F1 0.995 [0.993, 0.997], PR-AUC 0.996** (2 false alarms
