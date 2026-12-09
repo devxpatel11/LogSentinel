@@ -39,6 +39,15 @@ tracking = [
 dl = [
     "torch>=2.3",
 ]
+# Local LLM roles (Weeks 9-10): LiteLLM client, YAML model config, tokenizer experiments.
+# litellm is pinned exactly: releases 1.82.7 and 1.82.8 on PyPI were compromised (supply-chain
+# incident); upgrade only to a checked release and read its changelog first (docs/MODELS.md).
+llm = [
+    "litellm==1.112.3",
+    "PyYAML>=6.0",
+    "tokenizers>=0.20",
+    "huggingface_hub>=0.24",
+]
 dev = [
     "pytest>=8.0",
     "pytest-cov>=5.0",   # coverage (B4)
@@ -58,6 +67,8 @@ markers = [
 [tool.ruff]
 line-length = 100
 target-version = "py311"
+# Agent reviews are verbatim model output; newer ruff also formats code blocks in Markdown.
+extend-exclude = ["docs/agents/reviews"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]
@@ -65,3 +76,7 @@ select = ["E", "F", "I", "B", "UP"]
 [tool.ruff.lint.per-file-ignores]
 # Test modules start with wide test-design tables (TESTER prompts); keep them readable.
 "tests/*" = ["E501"]
+# J0: the 20 log lines are copied verbatim from the datasets; wrapping them would change them.
+"scripts/tokenise_lines.py" = ["E501"]
+# J4: the classification prompt quotes 4 HDFS lines verbatim; wrapping them would change them.
+"scripts/llm_context_experiments.py" = ["E501"]

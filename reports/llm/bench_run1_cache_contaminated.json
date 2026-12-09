@@ -1,0 +1,299 @@
+{
+  "date": "2026-12-08",
+  "prompts": 30,
+  "roles": {
+    "scout": {
+      "model": "llama3.2:3b",
+      "cold": {
+        "wall_s": 8.517234599999938,
+        "total_s": 6.1969341,
+        "load_s": 2.8988904,
+        "prompt_s": 1.780878,
+        "eval_s": 1.510043,
+        "prompt_tokens": 206,
+        "output_tokens": 19
+      },
+      "ollama_ps": "NAME           ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \nllama3.2:3b    a80c4f17acd5    2.6 GB    100% CPU     4096       llamacpp    9 minutes from now",
+      "mem_before": {
+        "free_gb": 8.85,
+        "pagefile_mb": 1737.0
+      },
+      "t0": {
+        "temperature": 0.0,
+        "n": 30,
+        "schema_valid_first": 1.0,
+        "schema_valid_after_retries": 1.0,
+        "schema_valid_ci95": [
+          0.8864829086095221,
+          1.0
+        ],
+        "latency_median_s": 5.905229049999434,
+        "latency_p95_s": 7.252275300001202,
+        "with_retries_p95_s": 7.252275300001202,
+        "tokens_per_s": 14.800592546870636,
+        "prompt_tokens_per_s": 141.35180151582006,
+        "ttft_median_s": 2.4667487,
+        "output_tokens_median": 16.0,
+        "prompt_tokens_median": 352.5
+      },
+      "role_t": {
+        "temperature": 0.0,
+        "n": 30,
+        "schema_valid_first": 1.0,
+        "schema_valid_after_retries": 1.0,
+        "schema_valid_ci95": [
+          0.8864829086095221,
+          1.0
+        ],
+        "latency_median_s": 3.513430050000352,
+        "latency_p95_s": 3.5963405999991664,
+        "with_retries_p95_s": 3.5963405999991664,
+        "tokens_per_s": 14.956576144591837,
+        "prompt_tokens_per_s": 3789.0273260194426,
+        "ttft_median_s": 0.10625595,
+        "output_tokens_median": 16.0,
+        "prompt_tokens_median": 352.5
+      },
+      "mem_after": {
+        "free_gb": 4.83,
+        "pagefile_mb": 1389.0
+      }
+    },
+    "detective": {
+      "model": "qwen3:8b",
+      "cold": {
+        "wall_s": 34.1402466999989,
+        "total_s": 31.9026534,
+        "load_s": 8.9755758,
+        "prompt_s": 9.018834,
+        "eval_s": 13.893012,
+        "prompt_tokens": 319,
+        "output_tokens": 77
+      },
+      "ollama_ps": "NAME           ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \nllama3.2:3b    a80c4f17acd5    2.6 GB    100% CPU     4096       llamacpp    9 minutes from now",
+      "mem_before": {
+        "free_gb": 4.82,
+        "pagefile_mb": 1389.0
+      },
+      "t0": {
+        "temperature": 0.0,
+        "n": 30,
+        "schema_valid_first": 1.0,
+        "schema_valid_after_retries": 1.0,
+        "schema_valid_ci95": [
+          0.8864829086095221,
+          1.0
+        ],
+        "latency_median_s": 28.909997450001356,
+        "latency_p95_s": 38.92349009999998,
+        "with_retries_p95_s": 38.92349009999998,
+        "tokens_per_s": 5.396327503630998,
+        "prompt_tokens_per_s": 40.11585963754662,
+        "ttft_median_s": 20.111962650000002,
+        "output_tokens_median": 37.0,
+        "prompt_tokens_median": 497.0
+      },
+      "role_t": {
+        "temperature": 0.2,
+        "n": 30,
+        "schema_valid_first": 1.0,
+        "schema_valid_after_retries": 1.0,
+        "schema_valid_ci95": [
+          0.8864829086095221,
+          1.0
+        ],
+        "latency_median_s": 29.83958950000033,
+        "latency_p95_s": 32.97059190000073,
+        "with_retries_p95_s": 32.97059190000073,
+        "tokens_per_s": 5.448020634807256,
+        "prompt_tokens_per_s": 38.915444007785226,
+        "ttft_median_s": 20.2725736,
+        "output_tokens_median": 37.5,
+        "prompt_tokens_median": 497.0
+      },
+      "mem_after": {
+        "free_gb": 8.61,
+        "pagefile_mb": 1225.0
+      }
+    },
+    "judge": {
+      "model": "gemma3:4b",
+      "cold": {
+        "wall_s": 22.927042600000277,
+        "total_s": 20.5714612,
+        "load_s": 5.2824821,
+        "prompt_s": 3.014309,
+        "eval_s": 12.258361,
+        "prompt_tokens": 323,
+        "output_tokens": 120
+      },
+      "ollama_ps": "NAME         ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \ngemma3:4b    68ceab7e468a    3.1 GB    100% CPU     8192       llamacpp    4 minutes from now",
+      "mem_before": {
+        "free_gb": 8.46,
+        "pagefile_mb": 1225.0
+      },
+      "t0": {
+        "temperature": 0.0,
+        "n": 30,
+        "schema_valid_first": 1.0,
+        "schema_valid_after_retries": 1.0,
+        "schema_valid_ci95": [
+          0.8864829086095221,
+          1.0
+        ],
+        "latency_median_s": 14.364571950000027,
+        "latency_p95_s": 21.158765800000765,
+        "with_retries_p95_s": 21.158765800000765,
+        "tokens_per_s": 9.673843420727723,
+        "prompt_tokens_per_s": 83.23545213154424,
+        "ttft_median_s": 6.8286624499999995,
+        "output_tokens_median": 41.5,
+        "prompt_tokens_median": 530.5
+      },
+      "role_t": {
+        "temperature": 0.0,
+        "n": 30,
+        "schema_valid_first": 1.0,
+        "schema_valid_after_retries": 1.0,
+        "schema_valid_ci95": [
+          0.8864829086095221,
+          1.0
+        ],
+        "latency_median_s": 7.689776150000398,
+        "latency_p95_s": 11.521835999999894,
+        "with_retries_p95_s": 11.521835999999894,
+        "tokens_per_s": 10.306474448891699,
+        "prompt_tokens_per_s": 1297.535794653113,
+        "ttft_median_s": 0.4206722,
+        "output_tokens_median": 43.0,
+        "prompt_tokens_median": 530.5
+      },
+      "mem_after": {
+        "free_gb": 0.76,
+        "pagefile_mb": 3540.0
+      }
+    },
+    "scribe": {
+      "model": "phi4-mini",
+      "cold": {
+        "wall_s": 22.929103999998915,
+        "total_s": 20.494125,
+        "load_s": 8.703976,
+        "prompt_s": 4.179361,
+        "eval_s": 7.567218,
+        "prompt_tokens": 184,
+        "output_tokens": 74
+      },
+      "ollama_ps": "NAME                ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \nphi4-mini:latest    78fad5d182a7    3.7 GB    100% CPU     8192       llamacpp    4 minutes from now    \ngemma3:4b           68ceab7e468a    3.1 GB    100% CPU     8192       llamacpp    4 minutes from now",
+      "mem_before": {
+        "free_gb": 0.75,
+        "pagefile_mb": 3531.0
+      },
+      "t0": {
+        "temperature": 0.0,
+        "n": 30,
+        "schema_valid_first": 1.0,
+        "schema_valid_after_retries": 1.0,
+        "schema_valid_ci95": [
+          0.8864829086095221,
+          1.0
+        ],
+        "latency_median_s": 9.579774599999837,
+        "latency_p95_s": 12.953649700000824,
+        "with_retries_p95_s": 12.953649700000824,
+        "tokens_per_s": 10.27781324920519,
+        "prompt_tokens_per_s": 115.91203594557807,
+        "ttft_median_s": 2.89462525,
+        "output_tokens_median": 42.5,
+        "prompt_tokens_median": 310.0
+      },
+      "role_t": {
+        "temperature": 0.3,
+        "n": 30,
+        "schema_valid_first": 1.0,
+        "schema_valid_after_retries": 1.0,
+        "schema_valid_ci95": [
+          0.8864829086095221,
+          1.0
+        ],
+        "latency_median_s": 6.0776787499999045,
+        "latency_p95_s": 11.05520179999985,
+        "with_retries_p95_s": 11.05520179999985,
+        "tokens_per_s": 11.792260390367002,
+        "prompt_tokens_per_s": 1973.3024655579711,
+        "ttft_median_s": 0.1682712,
+        "output_tokens_median": 43.0,
+        "prompt_tokens_median": 310.0
+      },
+      "mem_after": {
+        "free_gb": 2.83,
+        "pagefile_mb": 1638.0
+      }
+    }
+  },
+  "pipeline": [
+    {
+      "total_s": 72.1,
+      "steps": {
+        "scout": {
+          "wall_s": 9.93,
+          "load_s": 4.27
+        },
+        "detective": {
+          "wall_s": 37.65,
+          "load_s": 18.85
+        },
+        "judge": {
+          "wall_s": 16.16,
+          "load_s": 5.77
+        },
+        "scribe": {
+          "wall_s": 8.32,
+          "load_s": 0.02
+        }
+      }
+    },
+    {
+      "total_s": 85.4,
+      "steps": {
+        "scout": {
+          "wall_s": 10.43,
+          "load_s": 0.02
+        },
+        "detective": {
+          "wall_s": 42.86,
+          "load_s": 16.45
+        },
+        "judge": {
+          "wall_s": 17.79,
+          "load_s": 0.06
+        },
+        "scribe": {
+          "wall_s": 14.35,
+          "load_s": 4.21
+        }
+      }
+    },
+    {
+      "total_s": 79.5,
+      "steps": {
+        "scout": {
+          "wall_s": 6.89,
+          "load_s": 0.02
+        },
+        "detective": {
+          "wall_s": 37.86,
+          "load_s": 13.77
+        },
+        "judge": {
+          "wall_s": 18.01,
+          "load_s": 0.06
+        },
+        "scribe": {
+          "wall_s": 16.68,
+          "load_s": 4.26
+        }
+      }
+    }
+  ]
+}

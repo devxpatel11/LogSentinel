@@ -170,6 +170,8 @@ class LlmCall(Base):
     completion_tokens: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
     latency_ms: Mapped[int] = mapped_column(Integer, nullable=False)
     ok: Mapped[bool] = mapped_column(Boolean, nullable=False)
+    attempts: Mapped[int] = mapped_column(Integer, nullable=False, default=1, server_default="1")
+    error: Mapped[str | None] = mapped_column(String(60), nullable=True)  # exception type (J2)
     created_at: Mapped[datetime] = _now_column()
 
 

@@ -1,0 +1,73 @@
+# Week 09 gate — run 2026-12-09T18:36Z on branch week09-llm @ dd4457a
+
+$ .venv/Scripts/python -m pytest -q tests/test_attention.py tests/test_llm_client.py
+.......................s...                                              [100%]
+26 passed, 1 skipped in 28.82s
+(exit 0, 41 s)
+
+$ .venv/Scripts/python scripts/llm_smoke.py --down-check
+scout     llama3.2:3b  OK    23.6 s  {"level":"info","component":"dfs.DataNode$DataXceiver"}
+detective qwen3:8b     OK    37.6 s  {"level":"info","component":"DataNode"}
+judge     gemma3:4b    OK    18.1 s  {"level":"warning","component":"dfs"}
+scribe    phi4-mini    OK    14.7 s  {"level":"error","component":"dfs.DataNode$DataXceiver"}
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+down-check OK: LLMUnavailable after 11.4 s (scout: APIConnectionError after 3 attempts: litellm.APIConnectionError: Ollama_chatExcepti)
+(exit 0, 109 s)
+
+$ .venv/Scripts/python scripts/llm_bench.py --out docs/LLM_BENCH.md --resume
+  scribe role_t 12/30 16.0 s ok
+  scribe role_t 13/30 14.8 s ok
+  scribe role_t 14/30 15.1 s ok
+  scribe role_t 15/30 14.1 s ok
+  scribe role_t 16/30 15.8 s ok
+  scribe role_t 17/30 16.0 s ok
+  scribe role_t 18/30 17.1 s ok
+  scribe role_t 19/30 19.8 s ok
+  scribe role_t 20/30 17.4 s ok
+  scribe role_t 21/30 15.2 s ok
+  scribe role_t 22/30 16.8 s ok
+  scribe role_t 23/30 15.5 s ok
+  scribe role_t 24/30 20.8 s ok
+  scribe role_t 25/30 15.4 s ok
+  scribe role_t 26/30 16.3 s ok
+  scribe role_t 27/30 13.1 s ok
+  scribe role_t 28/30 17.7 s ok
+  scribe role_t 29/30 23.2 s ok
+  scribe role_t 30/30 24.0 s ok
+  pipeline 1/3 104.0 s
+  pipeline 2/3 103.3 s
+  pipeline 3/3 91.4 s
+Measured 2026-12-09 on the laptop in docs/HARDWARE.md (CPU only), Docker stopped (checked during the run except for detective, judge, scout, which only had the start check). 30 fixed prompts per role, one call per prompt and temperature, after one excluded warm-up. Command: `python scripts/llm_bench.py --out docs/LLM_BENCH.md`; raw numbers: `reports/llm/bench.json`.
+| Role | Model | Temp | Median s | p95 s | p95 with retries s | Output tok/s | Prompt tok/s | TTFT median s | Schema-valid 1st try | Schema-valid after <= 2 retries [95% CI] |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| scout | llama3.2:3b | 0.0 | 7.2 | 8.5 | 8.5 | 14.3 | 108 | 3.2 | 100% | **100%** [89%, 100%] |
+| scout | llama3.2:3b | 0.0 | 7.1 | 8.6 | 8.6 | 14.4 | 108 | 3.2 | 100% | **100%** [89%, 100%] |
+| detective | qwen3:8b | 0.0 | 33.2 | 35.8 | 35.8 | 6.0 | 37 | 23.6 | 100% | **100%** [89%, 100%] |
+| detective | qwen3:8b | 0.2 | 33.5 | 35.5 | 35.5 | 6.0 | 37 | 23.9 | 100% | **100%** [89%, 100%] |
+| judge | gemma3:4b | 0.0 | 20.1 | 24.0 | 24.0 | 11.1 | 77 | 13.4 | 100% | **100%** [89%, 100%] |
+| judge | gemma3:4b | 0.0 | 19.9 | 24.2 | 24.2 | 11.1 | 77 | 13.4 | 100% | **100%** [89%, 100%] |
+| scribe | phi4-mini | 0.0 | 17.9 | 24.8 | 24.8 | 8.3 | 85 | 9.9 | 100% | **100%** [89%, 100%] |
+| scribe | phi4-mini | 0.3 | 16.2 | 23.2 | 23.2 | 9.1 | 95 | 8.9 | 100% | **100%** [89%, 100%] |
+Calls that failed at the transport level (counted as not schema-valid): none.
+| Role | Cold call s (load s) | Size in RAM (`ollama ps`) | Free RAM before / after GB | Page file before / after MB |
+|---|---|---|---|---|
+| scout | 11.7 (4.9) | 2.6 GB | 5.8 / 2.41 | 3153.0 / 2634.0 |
+| detective | 37.1 (12.3) | 6.7 GB | 5.67 / 6.96 | 2635.0 / 2206.0 |
+| judge | 26.4 (8.1) | 3.1 GB | 7.0 / 5.98 | 2206.0 / 2050.0 |
+| scribe | 19.2 (5.5) | 3.7 GB | 5.14 / 6.33 | 1194.0 / 985.0 |
+Pipeline (scout -> detective -> judge -> scribe, configured keep_alive, role temperatures), 3 excerpts:
+- run 1: **104.0 s** total: scout 11.9 s (load 6.1 s), detective 49.92 s (load 28.41 s), judge 19.89 s (load 8.42 s), scribe 15.68 s (load 7.01 s)
+- run 2: **103.3 s** total: scout 7.13 s (load 0.02 s), detective 40.3 s (load 14.48 s), judge 30.02 s (load 8.39 s), scribe 17.03 s (load 6.69 s)
+- run 3: **91.4 s** total: scout 6.59 s (load 0.02 s), detective 34.39 s (load 11.69 s), judge 24.42 s (load 8.07 s), scribe 19.95 s (load 7.06 s)
+Rejection rules: schema-valid after <= 2 retries < 90%, or p95 > 120 s. No role rejected.
+(exit 0, 1444 s)
+
+$ ollama ps
+NAME           ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              
+llama3.2:3b    a80c4f17acd5    2.6 GB    100% CPU     4096       llamacpp    8 minutes from now    
+(exit 0, 0 s)

@@ -1,5 +1,5 @@
 # LogSentinel — STATE.md
-Last updated: 2026-12-08 (Week 8 I-CHECK; Audit 2 and GATE_W8 recorded)
+Last updated: 2026-12-09 (Week 9 J-CHECK)
 
 ## Current status
 | Code | Task | Status (DONE/PARTIAL/BLOCKED/NOT STARTED) | Evidence (file, command, test) |
@@ -58,9 +58,15 @@ Last updated: 2026-12-08 (Week 8 I-CHECK; Audit 2 and GATE_W8 recorded)
 | I3 | End-to-end run and performance | DONE | scripts/e2e_hdfs_slice.py --lines 500000: 6/6 checks true, parity 14,765 blocks 0 mismatches, 251 TP / 0 FP / 1 FN; scripts/perf_report.py; docs/PERFORMANCE.md I3 (bottleneck = scoring, 1,218 lines/s; preload fix 171 → 1,687 lines/s); TESTER perf plan docs/agents/reviews/week08_i3_tester_perf.md (triaged in PERFORMANCE.md); repeat run at the gate check: 1,177 s, score 766 lines/s on a busier laptop, identical results |
 | I4 | Audit 2 and go/no-go | DONE (criterion 5 = owner's Explain-Back, pending) | docs/agents/audits/audit2_{critic,tester,atlas}.md (local models, verbatim); docs/GATE_W8.md: decision GO |
 | I-CHECK | Week 8 gate | PARTIAL (owner's Explain-Back pending) | docs/checks/week08.txt: pytest 252 passed / 1 skipped / 8 xfailed, `evaluate.py --final` (ledger OK, 12 models each evaluated once), e2e 500k re-run 6/6 checks true with identical results, perf_report; docs/checks/cumulative_week08.txt: lint, 252 tests, migrations at head, data checksums, parser, counts (500,000 = 500,000, 0 duplicates), ledger all OK |
+| J0 | Tokenisation on real log lines (L0, delegated by owner) | DONE (Explain-Back pending) | scripts/tokenise_lines.py → reports/llm/tokenisation.{json,md}; docs/LLM_NOTES.md §1 (block IDs, IPs and numbers split into many tokens; prediction rule written down); tests/test_tokens.py |
+| J1 | Embeddings and attention by hand (L0, delegated by owner) | DONE (Explain-Back pending) | app/ml/attention.py; tests/test_attention.py (12 TESTER tests: shapes, rows sum to 1, causal mask, scaling, stability, matches torch scaled_dot_product_attention); scripts/embed_similarity.py → reports/llm/embeddings_similarity.json; LLM_NOTES.md §2-3; TESTER review docs/agents/reviews/week09_j1_tester_attention.md triaged |
+| J2 | Four models via Ollama + LiteLLM, client and config | DONE | configs/models.yaml, app/llm/config.py, app/llm/client.py (retries, timeout, one llm_calls row per call incl. errors, migration 0006, context-overflow guard L13); tests/test_llm_client.py (13, mocked); scripts/llm_smoke.py: 4/4 roles OK + Ollama-down check → LLMUnavailable after 9.5 s; docs/MODELS.md (licences read with `ollama show --license`) |
+| J3 | Latency, memory, structured-output reliability | DONE | scripts/llm_bench.py; docs/LLM_BENCH.md (gate run 4, Docker stopped; docs/checks/week09.txt): every role 100% schema-valid after ≤ 2 retries [89%, 100%], max p95 35.8 s (detective), pipeline 91-104 s per tiny incident; run 1 discarded (prompt cache), run 2 discarded (Ollama stall), run 3 kept for comparison; pipeline keep_alive experiment reports/llm/pipeline_*.json; TESTER + CRITIC reviews triaged in LLM_BENCH.md |
+| J4 | Context window and sampling experiments (L0, delegated by owner) | DONE (Explain-Back pending) | scripts/llm_context_experiments.py → reports/llm/context_experiments.json; LLM_NOTES.md §4-5: needle 60/60 up to 9,536 tokens, silent truncation at num_ctx 2048 (start cut), temperature sweep 0/0.2/0.8 → 0/2/5 answers changed; bundle limit 40 lines / 1,500 tokens |
+| J-CHECK | Week 9 gate | PARTIAL (owner's two Explain-Backs and ATLAS check pending) | docs/checks/week09.txt: attention + client tests pass, smoke 4/4, bench complete (all roles ≥ 90%), `ollama ps`; decisions recorded below (model set, bundle size, keep_alive) |
 
 ## Current week
-Weeks 0–4 complete on the code side (owner delegated the L0 tasks C2, D0, D1 to Claude on 2026-12-06). Owner items open: A5 self-diagnostic, all Explain-Backs and MENTOR quizzes, weekNN-done tags. Weeks 5 (F), 6 (G) and 7 (H) done on the code side (Week 7 merged 2026-12-06). Week 8 (I) done on the code side: evaluation harness, fusion decision, serving in the worker, 500,000-line end-to-end run, Audit 2 and GATE_W8 = GO. Next: Week 9 (J) LLM foundations.
+Weeks 0-8 done on the code side (merged). Week 9 (J: tokens, attention, four local models, benchmark, context experiments) done on the code side on 2026-12-09. Owner items open: A5 self-diagnostic, all Explain-Backs and MENTOR quizzes, ATLAS weekly checks, weekNN-done tags. Next: Week 10 (K) taxonomy, evidence bundles and SCOUT.
 
 ## Key measured numbers (update as they appear)
 - HDFS lines: 11,175,629 verified (A3); 575,061 blocks, 2.93% anomalous
@@ -78,7 +84,9 @@ Weeks 0–4 complete on the code side (owner delegated the L0 tasks C2, D0, D1 t
 - LSTM (H4) test F1 mean 0.714 (seeds 0.702–0.732), PR-AUC 0.688; validation F1 0.904. 463 of 466 test misses are 2-event truncated sessions (all anomalous; invisible without an end-of-session token); FP rate 0.14% → 0.37% with a 2.6x rise of a rare normal ordering
 - LSTM CPU throughput: 597–630 sessions/s one at a time, 12,134–16,137 sessions/s batched; 62,733 parameters
 - End to end (I3), 500,000 HDFS lines, one worker: 820 s; ingest 7,851 lines/s (p95 ack 131 ms), parse job 1,554 lines/s, score job 1,218 lines/s; worker peak 362 MiB; online = offline scores on 14,765 complete blocks; 251 TP / 0 FP / 1 FN. Repeat run at the Week 8 gate check (2026-12-08, laptop under load): 1,177 s, ingest 5,343 lines/s (p95 148 ms), score job 766 lines/s, identical results (docs/PERFORMANCE.md "Two runs of the same check")
-- Schema-valid rate per LLM role: ?
+- Schema-valid rate per LLM role (J3, 30 prompts × 2 temperatures, after ≤ 2 retries): scout 100%, detective 100%, judge 100%, scribe 100% (each [89%, 100%] Wilson); first try also 100%
+- LLM latency per call on tiny prompts (J3 gate run 4, Docker stopped): median scout 7.2 s, detective 33.2 s, judge 20.1 s, scribe 17.9 s; p95 max 35.8 s; run 3 gave 8.5 / 39.9 / 15.9 / 9.5 s (run-to-run variation up to 1.9x for scribe); one incident through all four roles 1.5-1.75 min (86-104 s); RAM loaded: scout 2.6 GB, detective 6.7 GB, judge 3.1 GB, scribe 3.7 GB
+- Context (J4): needle found 60/60 up to 9,536 tokens; silent start-truncation when the prompt exceeds num_ctx; 9,500 tokens ≈ 3 min per call
 - RCA top-1 / top-3 on 24 test incidents (Wilson CI): ?
 - Ingest throughput, p95 ack latency: 4,888 lines/s single client, p95 71 ms (C1 baseline, docs/PERFORMANCE.md)
 - Test coverage: 92% (Week 1), 96% (Week 2, 62 tests), 94% (Week 3, 79 passed + 20 skipped student-parser tests)
@@ -117,6 +125,11 @@ Weeks 0–4 complete on the code side (owner delegated the L0 tasks C2, D0, D1 t
 - 2026-12-07: Remaining bottleneck (scoring, 1,218 lines/s on 500,000 lines) is left for Week 15: executemany upsert, stored template column, score idle sessions instead of every touched session.
 - 2026-12-08: Week 8 gate decision GO to the LLM phase (docs/GATE_W8.md); criterion 5 (Explain-Back) is the owner's and pending. Week 15 benchmarks use 5 runs per configuration and record free memory, because two runs of the same 500k check differed 1.5x in speed on this laptop (identical results).
 - 2026-12-08: Committed logs and docs carry no absolute user paths (check outputs are rewritten to repo-relative paths; the data folder is written as %USERPROFILE%\LogSentinelData).
+- 2026-12-08: Week 9 model set kept as installed: SCOUT llama3.2:3b, DETECTIVE qwen3:8b (think off), JUDGE gemma3:4b, SCRIBE phi4-mini; no role rejected by the J3 rules (schema-valid ≥ 90%, p95 within limit) (docs/LLM_BENCH.md, docs/MODELS.md).
+- 2026-12-08: Every LLM call goes through app/llm/client.py: JSON schema, ≤ 2 retries, timeout, per-call log row (llm_calls, migration 0006), and a context guard that refuses prompts that cannot fit num_ctx, because Ollama silently cuts the start of an over-long prompt (J4, docs/LLM_NOTES.md).
+- 2026-12-08: Evidence bundles are capped at 40 lines and 1,500 tokens (J0/J4 measurements: speed falls with prompt length; 9,500 tokens ≈ 3 min per call on this laptop).
+- 2026-12-09: Benchmark protocol: Docker stopped, one warm-up call per role, temperature 0 and the role temperature, seed fixed, free RAM and `ollama ps` recorded; a run disturbed by another load or a stalled call is re-measured, not averaged in (runs 1, 2, a stalled SCRIBE pass in run 4 and a run-4 attempt during which Docker Desktop started itself are kept as evidence only; the script now records Docker at every memory check).
+- 2026-12-09: keep_alive: SCOUT 10m (runs on every incident); DETECTIVE, JUDGE, SCRIBE 0 (unload after use). Keeping JUDGE/SCRIBE loaded pushed DETECTIVE into paging: pipeline 104-274 s → 86-95 s per incident (reports/llm/pipeline_*.json).
 
 ## Milestone audit 1 (E4, 2026-12-06) — triage
 Raw outputs (verbatim, local models): docs/agents/audits/audit1_critic.md (gemma3:4b),
@@ -162,7 +175,10 @@ answer to the gate table, or small models fill gaps with invented rows.
 Decision: GO for Weeks 9-16 with the scope guards in docs/GATE_W8.md.
 
 ## Open risks (trigger, mitigation)
-- qwen3:8b (DETECTIVE) needs ~6 GB; with ~2.5 GB free it pages (6 tok/s, 17 s load) → stop Docker/close apps for LLM runs; fallback qwen3:4b already installed.
+- qwen3:8b (DETECTIVE) is 6.7 GB in RAM; with other models loaded free RAM fell to 0.6 GB and one DETECTIVE call took 213 s → keep_alive 0 for DETECTIVE/JUDGE/SCRIBE, stop Docker for LLM runs; fallback qwen3:4b, then fewer retries.
+- Ollama does not cancel a request when the client times out; a stalled call kept the model busy (run 2: one SCRIBE call 1 h 2 min) → Week 11-12 orchestrator must `ollama stop <model>` after a timeout before retrying.
+- LLM latency varies between identical runs on this laptop (SCOUT ~40%, SCRIBE 1.9× between runs 3 and 4; Docker Desktop can start itself mid-run, so the benchmark now records it) → compare configurations only within one run; report medians of ≥ 2 runs.
+- Docker Desktop starts itself (at login, and once in the middle of benchmark run 4) and takes ~2.5 GB → check `docker info` before any timed LLM run; llm_bench.py flags it in the report.
 - Redaction is regex-based best effort (7 documented gaps as strict xfails) → do not ingest real personal data without review.
 - LSTM truncated-session blind spot (28% of HDFS test anomalies) and g = 9 one step before a recall cliff → do not use the LSTM alone; fuse with a count-vector model (Week 8); retrain/re-tune if the false-positive rate drifts.
 - BGL template drift (77% UNK on test) → any BGL model result is an upper bound on how a stale model behaves; retraining cadence needed.
@@ -174,6 +190,6 @@ Decision: GO for Weeks 9-16 with the scope guards in docs/GATE_W8.md.
 - none
 
 ## Next 3 actions (with deadlines)
-1. Owner: read docs/LSTM.md and the learning report (reports/LogSentinel_Weeks0-7_Learning_Report.pdf); Explain-Backs for G0, G1, G4, H0, H2 — Sun 13 Dec 2026
-2. Week 8 (I0–I4): one evaluation harness, deterministic fusion (cover the LSTM's truncated-session gap), worker inference, Audit 2 and go/no-go — per masterbook dates
-3. Owner: A5 self-diagnostic, Explain-Backs and MENTOR quizzes for Weeks 0–4, then tags week00-done … week04-done — Sun 20 Dec 2026
+1. Owner: Explain-Backs and MENTOR quiz for Week 9 (J0-J4) and the Week 9 ATLAS check — Sun 20 Dec 2026
+2. Week 10 (K): taxonomy, schemas, evidence bundles, SCOUT, labelled benchmark, injection hardening — per masterbook dates
+3. Owner: A5 self-diagnostic, open Explain-Backs for Weeks 0-8, then the weekNN-done tags — Sun 27 Dec 2026

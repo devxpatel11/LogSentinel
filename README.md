@@ -87,7 +87,7 @@ Public benchmarks come from LogHub (HDFS_v1, BGL). LogHub describes its datasets
 | Served model online (worker), 500,000 HDFS lines end to end | 251 TP / 0 FP / 1 FN on 14,765 complete blocks; offline = online scores for all 14,765 | 57,216 sessions | — (exact counts; docs/PERFORMANCE.md) |
 | Fusion LR + LSTM vs LR alone, test F1 | 0.973 vs 0.995 → LR served alone | 115,007 test sessions | paired difference −0.023 [−0.028, −0.017] (docs/FUSION.md) |
 | Pipeline throughput, one worker (ingest → parse → score) | 820 s and 1,177 s for 500,000 lines in two runs (the second on a busier laptop); slowest stage = scoring, 1,218 and 766 lines/s | 1,000 batches of 500 | two runs, identical results (docs/PERFORMANCE.md) |
-| Schema-valid rate per role | TBD | | |
+| Schema-valid JSON per LLM role (SCOUT, DETECTIVE, JUDGE, SCRIBE; ≤ 2 retries) | 100% for every role (also 100% on the first try); median 7-33 s per call on CPU | 30 prompts × 2 temperatures per role | [89%, 100%] Wilson per row (docs/LLM_BENCH.md) |
 | JUDGE fabrication detection | TBD | 30 | |
 | RCA top-1 / top-3, held-out incidents | TBD | 24 | |
 | Ingest throughput / p95 ack (single client, laptop) | 4,888 lines/s / 71 ms | docs/PERFORMANCE.md | — |

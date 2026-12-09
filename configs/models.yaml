@@ -1,0 +1,66 @@
+# Runtime LLM roles (J2). Loaded by app/llm/config.py; every field is validated on load.
+# Model set: masterbook Part 4, 16 GB RAM column (laptop: 15.7 GB, CPU only; docs/HARDWARE.md).
+# Licences: docs/MODELS.md. Measured latency / RAM / schema-valid rate: docs/LLM_BENCH.md.
+#
+#   model        LiteLLM model string; "ollama_chat/" = Ollama's /api/chat endpoint (LiteLLM docs)
+#   temperature  0 for roles whose output is a decision; small > 0 only for prose (SCRIBE)
+#   top_p        nucleus sampling cut-off (irrelevant at temperature 0, kept explicit)
+#   num_ctx      context window Ollama allocates; prompt + output must fit (J4: longer input is
+#                truncated silently from the start). KV-cache RAM grows with it.
+#   max_tokens   output cap (LiteLLM name; becomes Ollama's num_predict)
+#   timeout_s    per attempt; transport retries (at most 2) are added on top
+#   keep_alive   how long Ollama keeps the model in RAM after a call (J3 decision)
+#   seed         fixed sampling seed (Ollama option) for reproducible runs
+#   chars_per_token  lowest average characters per token of this model on log text (J0,
+#                reports/llm/tokenisation.json); the client warns when a prompt may not fit
+
+api_base_env: OLLAMA_API_BASE        # environment variable; default below if unset
+api_base_default: http://localhost:11434
+
+roles:
+  scout:
+    model: ollama_chat/llama3.2:3b
+    temperature: 0.0
+    top_p: 1.0
+    num_ctx: 4096
+    max_tokens: 200
+    timeout_s: 120
+    keep_alive: 10m        # 2.6 GB; runs on every incident, so it stays loaded (J3 pipeline test)
+    seed: 0
+    chars_per_token: 2.18
+  detective:
+    model: ollama_chat/qwen3:8b
+    temperature: 0.2
+    top_p: 0.9
+    num_ctx: 8192
+    max_tokens: 1200
+    timeout_s: 600
+    keep_alive: 0          # 6.7 GB in RAM (ollama ps): unload right after use (J3)
+    seed: 0
+    chars_per_token: 1.53
+    think: false           # Qwen3 "thinking" off for JSON roles (Ollama `think` option)
+  judge:
+    model: ollama_chat/gemma3:4b     # different family from DETECTIVE (Part 4)
+    temperature: 0.0
+    top_p: 1.0
+    num_ctx: 8192
+    max_tokens: 400
+    timeout_s: 300
+    keep_alive: 0          # was 5m; kept loaded it pushed DETECTIVE into paging (J3, LLM_BENCH.md)
+    seed: 0
+    chars_per_token: 1.40
+  scribe:
+    model: ollama_chat/phi4-mini
+    temperature: 0.3
+    top_p: 0.9
+    num_ctx: 8192
+    max_tokens: 1200
+    timeout_s: 600
+    keep_alive: 0          # was 5m; same reason as JUDGE
+    seed: 0
+    chars_per_token: 2.21
+
+embeddings:
+  model: nomic-embed-text
+  prefix_document: "search_document: "
+  prefix_query: "search_query: "

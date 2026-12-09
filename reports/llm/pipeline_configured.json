@@ -1,0 +1,133 @@
+{
+  "date": "2026-12-09",
+  "keep_alive": {
+    "scout": "10m",
+    "detective": 0,
+    "judge": "5m",
+    "scribe": "5m"
+  },
+  "runs": [
+    {
+      "total_s": 104.5,
+      "steps": {
+        "scout": {
+          "wall_s": 13.13,
+          "load_s": 5.82,
+          "free_gb_before": 2.69,
+          "loaded_before": []
+        },
+        "detective": {
+          "wall_s": 42.71,
+          "load_s": 22.39,
+          "free_gb_before": 0.67,
+          "loaded_before": [
+            "llama3.2:3b"
+          ]
+        },
+        "judge": {
+          "wall_s": 19.31,
+          "load_s": 7.81,
+          "free_gb_before": 6.75,
+          "loaded_before": [
+            "llama3.2:3b"
+          ]
+        },
+        "scribe": {
+          "wall_s": 20.95,
+          "load_s": 10.1,
+          "free_gb_before": 2.57,
+          "loaded_before": [
+            "llama3.2:3b",
+            "gemma3:4b"
+          ]
+        }
+      }
+    },
+    {
+      "total_s": 123.7,
+      "steps": {
+        "scout": {
+          "wall_s": 9.81,
+          "load_s": 0.04,
+          "free_gb_before": 0.95,
+          "loaded_before": [
+            "llama3.2:3b",
+            "phi4-mini:latest",
+            "gemma3:4b"
+          ]
+        },
+        "detective": {
+          "wall_s": 67.4,
+          "load_s": 41.0,
+          "free_gb_before": 0.61,
+          "loaded_before": [
+            "llama3.2:3b",
+            "phi4-mini:latest",
+            "gemma3:4b"
+          ]
+        },
+        "judge": {
+          "wall_s": 18.14,
+          "load_s": 0.1,
+          "free_gb_before": 6.16,
+          "loaded_before": [
+            "llama3.2:3b",
+            "gemma3:4b"
+          ]
+        },
+        "scribe": {
+          "wall_s": 18.96,
+          "load_s": 7.09,
+          "free_gb_before": 1.53,
+          "loaded_before": [
+            "llama3.2:3b",
+            "gemma3:4b"
+          ]
+        }
+      }
+    },
+    {
+      "total_s": 274.4,
+      "steps": {
+        "scout": {
+          "wall_s": 9.17,
+          "load_s": 0.11,
+          "free_gb_before": 1.51,
+          "loaded_before": [
+            "llama3.2:3b",
+            "phi4-mini:latest",
+            "gemma3:4b"
+          ]
+        },
+        "detective": {
+          "wall_s": 212.73,
+          "load_s": 24.23,
+          "free_gb_before": 1.11,
+          "loaded_before": [
+            "llama3.2:3b",
+            "phi4-mini:latest",
+            "gemma3:4b"
+          ]
+        },
+        "judge": {
+          "wall_s": 18.28,
+          "load_s": 0.06,
+          "free_gb_before": 3.99,
+          "loaded_before": [
+            "llama3.2:3b",
+            "gemma3:4b"
+          ]
+        },
+        "scribe": {
+          "wall_s": 27.26,
+          "load_s": 12.1,
+          "free_gb_before": 2.62,
+          "loaded_before": [
+            "llama3.2:3b",
+            "gemma3:4b"
+          ]
+        }
+      }
+    }
+  ]
+}
