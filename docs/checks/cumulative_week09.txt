@@ -1,0 +1,54 @@
+== git ==
+3ee590f Exclude verbatim agent reviews from ruff (newer ruff formats Markdown code blocks)
+?? docs/checks/cumulative_week09.txt
+== stack ==
+NAME                   IMAGE                                 COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+logsentinel-api-1      logsentinel-api                       "uvicorn app.main:ap…"   api       38 seconds ago   Up 33 seconds (healthy)   127.0.0.1:8000->8000/tcp
+logsentinel-db-1       pgvector/pgvector:0.8.7-pg19-trixie   "docker-entrypoint.s…"   db        3 days ago       Up 4 minutes (healthy)    127.0.0.1:5432->5432/tcp
+logsentinel-redis-1    redis:8-alpine                        "docker-entrypoint.s…"   redis     3 days ago       Up 4 minutes (healthy)    127.0.0.1:6379->6379/tcp
+logsentinel-worker-1   logsentinel-worker                    "python -m app.worke…"   worker    38 seconds ago   Up 33 seconds (healthy)   8000/tcp
+== api ==
+{"status":"ok","version":"0.1.0"}
+== lint ==
+All checks passed!
+== tests ==
+  .\.venv\Lib\site-packages\mlflow\store\tracking\sqlalchemy_store.py:356: SADeprecationWarning: The ``noload`` loader strategy is deprecated and will be removed in a future release.  This option produces incorrect results by returning ``None`` for related items. (deprecated since: 2.1)
+    sqlalchemy.orm.configure_mappers()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+281 passed, 1 skipped, 8 xfailed, 1 warning in 140.53s (0:02:20)
+== migrations ==
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+0006 (head)
+== data ==
+data/samples/HDFS_2k.log_templates.csv: OK
+data/samples/BGL_2k.log: OK
+data/samples/HDFS_2k.log: OK
+== ollama ==
+NAME                       ID              SIZE      MODIFIED   
+qwen3:8b                   500a1f067a9f    5.2 GB    3 days ago    
+qwen3:4b                   359d7dd4bcda    2.5 GB    3 days ago    
+phi4-mini:latest           78fad5d182a7    2.5 GB    3 days ago    
+gemma3:4b                  68ceab7e468a    3.4 GB    3 days ago    
+nomic-embed-text:latest    0a109f422b47    274 MB    3 days ago    
+llama3.2:3b                a80c4f17acd5    2.0 GB    4 days ago    
+== parser ==
+dataset=HDFS parser=drain3 lines=500 grouping_accuracy=1.0 templates_predicted=10 templates_true=10 lines_per_s=31614 quick=True
+dataset=HDFS parser=own lines=500 grouping_accuracy=1.0 templates_predicted=10 templates_true=10 lines_per_s=61767 quick=True
+== counts ==
+  "accepted_events": 500000,
+  "stored_events": 500000,
+  "unprocessed_batches": 0,
+  "batches_with_count_mismatch": 0,
+  "duplicate_keys": 0,
+  "processed_events_without_template": 0,
+  "ok": true
+}
+== ledger ==
+test ledger OK: 12 final models, each evaluated once; 8 reproduction runs
+== llm smoke ==
+scout     llama3.2:3b  OK    33.1 s  {"level":"info","component":"dfs.DataNode$DataXceiver"}
+detective qwen3:8b     OK    54.3 s  {"level":"info","component":"DataNode"}
+judge     gemma3:4b    OK    20.6 s  {"level":"warning","component":"dfs"}
+scribe    phi4-mini    OK    13.9 s  {"level":"error","component":"dfs.DataNode$DataXceiver"}
