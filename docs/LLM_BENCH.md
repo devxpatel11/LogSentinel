@@ -67,7 +67,7 @@ faster than another unless the gap is clearly larger than 2×.
 ## keep_alive decision (pipeline experiment)
 
 `keep_alive` is how long Ollama keeps a model in RAM after a call. Keeping it saves the load
-time (4-24 s) next time, but the four models need 2.6 + 6.7 + 3.1 + 3.7 ≈ 16 GB and the laptop
+time (4-28 s) next time, but the four models need 2.6 + 6.7 + 3.1 + 3.7 ≈ 16 GB and the laptop
 has 15.7 GB, of which only about 5-6.5 GB is free with Docker stopped. Run 3 showed DETECTIVE
 taking 145-158 s in pipeline runs 2-3 instead of 46 s in run 1. To test the explanation
 (paging), the pipeline was re-run 3 times with each setting, recording free RAM and the loaded
