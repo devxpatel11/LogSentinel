@@ -1,0 +1,218 @@
+{
+  "second_labeller": "qwen3:8b",
+  "n": 30,
+  "raw_agreement": 0.7666666666666667,
+  "kappa": 0.7083333333333333,
+  "items": [
+    {
+      "incident_id": "inc-2874e86555e2",
+      "source": "BGL",
+      "silver": "application_error",
+      "second": "application_error",
+      "seconds": 142.9
+    },
+    {
+      "incident_id": "inc-f37635b23b02",
+      "source": "BGL",
+      "silver": "configuration",
+      "second": "configuration",
+      "seconds": 38.5
+    },
+    {
+      "incident_id": "inc-2098b2bac4bb",
+      "source": "BGL",
+      "silver": "network",
+      "second": "unknown",
+      "seconds": 13.7
+    },
+    {
+      "incident_id": "inc-c2cc472c3b10",
+      "source": "BGL",
+      "silver": "storage",
+      "second": "storage",
+      "seconds": 13.2
+    },
+    {
+      "incident_id": "inc-0e3009ef815e",
+      "source": "HDFS",
+      "silver": "unknown",
+      "second": "storage",
+      "seconds": 55.4
+    },
+    {
+      "incident_id": "inc-55b426c99647",
+      "source": "BGL",
+      "silver": "application_error",
+      "second": "application_error",
+      "seconds": 18.5
+    },
+    {
+      "incident_id": "inc-fc3a892dab36",
+      "source": "BGL",
+      "silver": "configuration",
+      "second": "configuration",
+      "seconds": 17.0
+    },
+    {
+      "incident_id": "inc-8bb7b917eb8f",
+      "source": "BGL",
+      "silver": "network",
+      "second": "network",
+      "seconds": 15.9
+    },
+    {
+      "incident_id": "inc-0858f429c398",
+      "source": "HDFS",
+      "silver": "storage",
+      "second": "storage",
+      "seconds": 53.6
+    },
+    {
+      "incident_id": "inc-c9e4d8fd6294",
+      "source": "BGL",
+      "silver": "unknown",
+      "second": "application_error",
+      "seconds": 50.7
+    },
+    {
+      "incident_id": "inc-a341cb7425c6",
+      "source": "BGL",
+      "silver": "application_error",
+      "second": "application_error",
+      "seconds": 11.6
+    },
+    {
+      "incident_id": "inc-848ed5ff27f2",
+      "source": "BGL",
+      "silver": "configuration",
+      "second": "configuration",
+      "seconds": 20.6
+    },
+    {
+      "incident_id": "inc-f7c834e30654",
+      "source": "BGL",
+      "silver": "network",
+      "second": "network",
+      "seconds": 16.0
+    },
+    {
+      "incident_id": "inc-f16a388045e6",
+      "source": "HDFS",
+      "silver": "storage",
+      "second": "storage",
+      "seconds": 95.0
+    },
+    {
+      "incident_id": "inc-8de479b4b313",
+      "source": "BGL",
+      "silver": "unknown",
+      "second": "application_error",
+      "seconds": 16.2
+    },
+    {
+      "incident_id": "inc-8291dbf354ff",
+      "source": "BGL",
+      "silver": "application_error",
+      "second": "application_error",
+      "seconds": 11.6
+    },
+    {
+      "incident_id": "inc-c44e8d714aee",
+      "source": "BGL",
+      "silver": "configuration",
+      "second": "configuration",
+      "seconds": 19.3
+    },
+    {
+      "incident_id": "inc-aedefde41067",
+      "source": "BGL",
+      "silver": "network",
+      "second": "application_error",
+      "seconds": 25.2
+    },
+    {
+      "incident_id": "inc-a8faefb6128f",
+      "source": "HDFS",
+      "silver": "storage",
+      "second": "storage",
+      "seconds": 44.4
+    },
+    {
+      "incident_id": "inc-2569ee577d7a",
+      "source": "BGL",
+      "silver": "unknown",
+      "second": "unknown",
+      "seconds": 65.9
+    },
+    {
+      "incident_id": "inc-aec89c6625f1",
+      "source": "BGL",
+      "silver": "application_error",
+      "second": "application_error",
+      "seconds": 22.7
+    },
+    {
+      "incident_id": "inc-bfc18c2e59f5",
+      "source": "BGL",
+      "silver": "configuration",
+      "second": "configuration",
+      "seconds": 35.6
+    },
+    {
+      "incident_id": "inc-1b6a2ef0ef8c",
+      "source": "BGL",
+      "silver": "network",
+      "second": "network",
+      "seconds": 13.8
+    },
+    {
+      "incident_id": "inc-4f4a4d9d7214",
+      "source": "BGL",
+      "silver": "storage",
+      "second": "storage",
+      "seconds": 13.5
+    },
+    {
+      "incident_id": "inc-c96df8411c55",
+      "source": "BGL",
+      "silver": "unknown",
+      "second": "application_error",
+      "seconds": 46.1
+    },
+    {
+      "incident_id": "inc-d1e8adabbd8f",
+      "source": "BGL",
+      "silver": "application_error",
+      "second": "application_error",
+      "seconds": 82.2
+    },
+    {
+      "incident_id": "inc-dc42857fa759",
+      "source": "BGL",
+      "silver": "configuration",
+      "second": "configuration",
+      "seconds": 33.6
+    },
+    {
+      "incident_id": "inc-8e0fb0fb37a9",
+      "source": "BGL",
+      "silver": "network",
+      "second": "network",
+      "seconds": 23.7
+    },
+    {
+      "incident_id": "inc-c5e72f7c1382",
+      "source": "HDFS",
+      "silver": "storage",
+      "second": "storage",
+      "seconds": 56.0
+    },
+    {
+      "incident_id": "inc-e3add8279b3e",
+      "source": "BGL",
+      "silver": "unknown",
+      "second": "application_error",
+      "seconds": 107.2
+    }
+  ]
+}

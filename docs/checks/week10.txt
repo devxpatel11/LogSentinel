@@ -1,0 +1,58 @@
+# Week 10 gate — run 2026-12-09T19:03Z on branch week09-llm @ dd4457a
+
+$ .venv/Scripts/python -m pytest -q tests/test_schemas.py tests/test_bundle.py tests/test_scout.py tests/test_injection.py
+.....................................................ssssssssss.         [100%]
+54 passed, 10 skipped in 10.55s
+(exit 0, 15 s)
+
+$ .venv/Scripts/python scripts/eval_scout.py --split dev
+[96/111] unknown              -> network                7.8 s
+[97/111] network              -> network                8.7 s
+[98/111] unknown              -> network                7.4 s
+prompt may exceed num_ctx
+[99/111] network              -> unknown               19.7 s
+prompt may exceed num_ctx
+[100/111] network              -> storage               18.8 s
+prompt may exceed num_ctx
+[101/111] unknown              -> storage               18.4 s
+prompt may exceed num_ctx
+[102/111] unknown              -> storage               19.8 s
+[103/111] unknown              -> network                7.5 s
+prompt may exceed num_ctx
+[104/111] storage              -> storage               17.6 s
+prompt may exceed num_ctx
+[105/111] storage              -> storage               18.1 s
+prompt may exceed num_ctx
+[106/111] unknown              -> storage               19.7 s
+prompt may exceed num_ctx
+[107/111] unknown              -> storage               18.3 s
+prompt may exceed num_ctx
+[108/111] storage              -> storage               17.8 s
+prompt may exceed num_ctx
+[109/111] storage              -> storage               17.3 s
+prompt may exceed num_ctx
+[110/111] storage              -> storage               20.3 s
+prompt may exceed num_ctx
+[111/111] storage              -> storage               17.4 s
+SCOUT (llama3.2:3b) on **dev** (111 bundles, tag `dev`): macro-F1 **0.698**, accuracy 0.667, schema-valid after <= 2 retries 100.0% [95% Wilson 96.7%, 100.0%] (first attempt 100.0%), latency median 8.4 s / p95 21.5 s. Prompt version `8e86a3b6ff113f72`. (95% bootstrap CI macro-F1 [0.539, 0.801], accuracy [0.577, 0.748])
+| Class | Support | Precision | Recall [95% Wilson] | F1 |
+|---|---:|---:|---:|---:|
+| application_error | 25 | 0.86 | 0.72 [0.52, 0.86] | 0.78 |
+| configuration | 4 | 1.00 | 0.50 [0.15, 0.85] | 0.67 |
+| network | 39 | 0.81 | 0.54 [0.39, 0.68] | 0.65 |
+| storage | 16 | 0.70 | 1.00 [0.81, 1.00] | 0.82 |
+| unknown | 27 | 0.53 | 0.63 [0.44, 0.78] | 0.58 |
+Confusion (rows = gold, columns = predicted):
+| gold \ pred | application_error | configuration | dependency_failure | network | storage | unknown |
+|---|---:|---:|---:|---:|---:|---:|
+| application_error | 18 | 0 | 0 | 0 | 0 | 7 |
+| configuration | 2 | 2 | 0 | 0 | 0 | 0 |
+| dependency_failure | 0 | 0 | 0 | 0 | 0 | 0 |
+| network | 1 | 0 | 7 | 21 | 2 | 8 |
+| storage | 0 | 0 | 0 | 0 | 16 | 0 |
+| unknown | 0 | 0 | 0 | 5 | 5 | 17 |
+(exit 0, 1334 s)
+
+$ .venv/Scripts/python scripts/eval_scout.py --split heldout --final
+held-out already evaluated (reports/scout/heldout_final.json); refusing
+(exit 2, 1 s)

@@ -1,0 +1,8 @@
+Time window: {start} to {end}
+Anomalous sessions: {n_sessions}
+Top templates (template: count, score):
+{top_templates}
+<<<LOGS
+{numbered_lines}
+LOGS>>>
+Return the JSON object only.

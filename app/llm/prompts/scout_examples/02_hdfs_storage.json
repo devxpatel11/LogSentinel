@@ -1,0 +1,123 @@
+{
+ "bundle": {
+  "incident_id": "inc-a8faefb6128f",
+  "window_start": "2008-11-09T20:35:21Z",
+  "window_end": "2008-11-09T21:38:38Z",
+  "n_sessions": 1,
+  "session_ids": [
+   "blk_-3544583377289625738"
+  ],
+  "top_templates": [
+   {
+    "template": "BLOCK* NameSystem.allocateBlock: /mnt/hadoop/mapred/system/job_200811092030_0001/job.xml. <BLK>",
+    "count": 1,
+    "score": 15.539
+   },
+   {
+    "template": "Unexpected error trying to delete block <BLK>. BlockInfo not found in volumeMap.",
+    "count": 1,
+    "score": 7.611
+   },
+   {
+    "template": "Deleting block <BLK> file /mnt/hadoop/dfs/data/current/<BLK>",
+    "count": 3,
+    "score": 5.15
+   },
+   {
+    "template": "<IP>:<NUM> Served block <BLK> to /<IP>",
+    "count": 203,
+    "score": 3.264
+   },
+   {
+    "template": "BLOCK* NameSystem.delete: <BLK> is added to invalidSet of <IP>:<NUM>",
+    "count": 3,
+    "score": 2.083
+   },
+   {
+    "template": "Received block <BLK> of size <NUM> from /<IP>",
+    "count": 3,
+    "score": 1.882
+   },
+   {
+    "template": "PacketResponder <NUM> for block <BLK> terminating",
+    "count": 3,
+    "score": 1.882
+   },
+   {
+    "template": "BLOCK* NameSystem.addStoredBlock: blockMap updated: <IP>:<NUM> is added to <BLK> size <NUM>",
+    "count": 3,
+    "score": 1.875
+   },
+   {
+    "template": "Receiving block <BLK> src: /<IP>:<NUM> dest: /<IP>:<NUM>",
+    "count": 3,
+    "score": 1.873
+   }
+  ],
+  "lines": [
+   {
+    "id": 1,
+    "text": "081109 203521 29 INFO dfs.FSNamesystem: BLOCK* NameSystem.allocateBlock: /mnt/hadoop/mapred/system/job_200811092030_0001/job.xml. blk_-3544583377289625738",
+    "session_id": "blk_-3544583377289625738",
+    "repeats": 1
+   },
+   {
+    "id": 2,
+    "text": "081109 203521 145 INFO dfs.DataNode$DataXceiver: Receiving block blk_-3544583377289625738 src: /<IP-1>:39325 dest: /<IP-1>:50010",
+    "session_id": "blk_-3544583377289625738",
+    "repeats": 3
+   },
+   {
+    "id": 3,
+    "text": "081109 203522 147 INFO dfs.DataNode$PacketResponder: PacketResponder 2 for block blk_-3544583377289625738 terminating",
+    "session_id": "blk_-3544583377289625738",
+    "repeats": 3
+   },
+   {
+    "id": 4,
+    "text": "081109 203522 147 INFO dfs.DataNode$PacketResponder: Received block blk_-3544583377289625738 of size 11971 from /<IP-1>",
+    "session_id": "blk_-3544583377289625738",
+    "repeats": 3
+   },
+   {
+    "id": 5,
+    "text": "081109 203523 148 INFO dfs.DataNode$DataXceiver: <IP-2>:50010 Served block blk_-3544583377289625738 to /<IP-1>",
+    "session_id": "blk_-3544583377289625738",
+    "repeats": 203
+   },
+   {
+    "id": 6,
+    "text": "081109 203523 29 INFO dfs.FSNamesystem: BLOCK* NameSystem.addStoredBlock: blockMap updated: <IP-3>:50010 is added to blk_-3544583377289625738 size 11971",
+    "session_id": "blk_-3544583377289625738",
+    "repeats": 3
+   },
+   {
+    "id": 7,
+    "text": "081109 213809 32 INFO dfs.FSNamesystem: BLOCK* NameSystem.delete: blk_-3544583377289625738 is added to invalidSet of <IP-2>:50010",
+    "session_id": "blk_-3544583377289625738",
+    "repeats": 3
+   },
+   {
+    "id": 8,
+    "text": "081109 213811 19 INFO dfs.FSDataset: Deleting block blk_-3544583377289625738 file /mnt/hadoop/dfs/data/current/blk_-3544583377289625738",
+    "session_id": "blk_-3544583377289625738",
+    "repeats": 3
+   },
+   {
+    "id": 9,
+    "text": "081109 213838 19 WARN dfs.FSDataset: Unexpected error trying to delete block blk_-3544583377289625738. BlockInfo not found in volumeMap.",
+    "session_id": "blk_-3544583377289625738",
+    "repeats": 1
+   }
+  ],
+  "token_count": 1063
+ },
+ "reply": {
+  "category": "storage",
+  "needs_analysis": false,
+  "key_line_ids": [
+   9,
+   8
+  ]
+ }
+}
