@@ -1,0 +1,353 @@
+{
+  "date": "2026-12-09",
+  "prompts": 30,
+  "roles": {
+    "scout": {
+      "model": "llama3.2:3b",
+      "cold": {
+        "wall_s": 11.73004629999923,
+        "total_s": 8.7761374,
+        "load_s": 4.8941537,
+        "prompt_s": 2.320199,
+        "eval_s": 1.509386,
+        "prompt_tokens": 206,
+        "output_tokens": 19
+      },
+      "ollama_ps": "NAME           ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL                   \nllama3.2:3b    a80c4f17acd5    2.6 GB    100% CPU     4096       llamacpp    About a minute from now",
+      "mem_before": {
+        "free_gb": 5.8,
+        "pagefile_mb": 3153.0
+      },
+      "t0": {
+        "temperature": 0.0,
+        "n": 30,
+        "schema_valid_first": 1.0,
+        "schema_valid_after_retries": 1.0,
+        "schema_valid_ci95": [
+          0.8864829086095221,
+          1.0
+        ],
+        "latency_median_s": 7.200125150004169,
+        "latency_p95_s": 8.456218099992839,
+        "with_retries_p95_s": 8.456218099992839,
+        "tokens_per_s": 14.332217790802833,
+        "prompt_tokens_per_s": 108.30435320189588,
+        "ttft_median_s": 3.2362374000000003,
+        "output_tokens_median": 16.0,
+        "prompt_tokens_median": 352.5,
+        "errors": []
+      },
+      "role_t": {
+        "temperature": 0.0,
+        "n": 30,
+        "schema_valid_first": 1.0,
+        "schema_valid_after_retries": 1.0,
+        "schema_valid_ci95": [
+          0.8864829086095221,
+          1.0
+        ],
+        "latency_median_s": 7.0915559499990195,
+        "latency_p95_s": 8.600193599995691,
+        "with_retries_p95_s": 8.600193599995691,
+        "tokens_per_s": 14.431003712708025,
+        "prompt_tokens_per_s": 108.24590729654838,
+        "ttft_median_s": 3.2375558499999997,
+        "output_tokens_median": 16.0,
+        "prompt_tokens_median": 352.5,
+        "errors": []
+      },
+      "mem_after": {
+        "free_gb": 2.41,
+        "pagefile_mb": 2634.0
+      }
+    },
+    "detective": {
+      "model": "qwen3:8b",
+      "cold": {
+        "wall_s": 37.11210880000726,
+        "total_s": 34.3515553,
+        "load_s": 12.3483588,
+        "prompt_s": 8.771098,
+        "eval_s": 13.176836,
+        "prompt_tokens": 319,
+        "output_tokens": 77
+      },
+      "ollama_ps": "NAME        ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL                   \nqwen3:8b    500a1f067a9f    6.7 GB    100% CPU     8192       llamacpp    About a minute from now",
+      "mem_before": {
+        "free_gb": 5.67,
+        "pagefile_mb": 2635.0
+      },
+      "t0": {
+        "temperature": 0.0,
+        "n": 30,
+        "schema_valid_first": 1.0,
+        "schema_valid_after_retries": 1.0,
+        "schema_valid_ci95": [
+          0.8864829086095221,
+          1.0
+        ],
+        "latency_median_s": 33.15215270000044,
+        "latency_p95_s": 35.76013929999317,
+        "with_retries_p95_s": 35.76013929999317,
+        "tokens_per_s": 6.028056384064396,
+        "prompt_tokens_per_s": 37.006577285827774,
+        "ttft_median_s": 23.6001206,
+        "output_tokens_median": 37.0,
+        "prompt_tokens_median": 497.0,
+        "errors": []
+      },
+      "role_t": {
+        "temperature": 0.2,
+        "n": 30,
+        "schema_valid_first": 1.0,
+        "schema_valid_after_retries": 1.0,
+        "schema_valid_ci95": [
+          0.8864829086095221,
+          1.0
+        ],
+        "latency_median_s": 33.46547430000646,
+        "latency_p95_s": 35.4829391999956,
+        "with_retries_p95_s": 35.4829391999956,
+        "tokens_per_s": 6.021310726023727,
+        "prompt_tokens_per_s": 37.025813571820116,
+        "ttft_median_s": 23.86934095,
+        "output_tokens_median": 37.5,
+        "prompt_tokens_median": 497.0,
+        "errors": []
+      },
+      "mem_after": {
+        "free_gb": 6.96,
+        "pagefile_mb": 2206.0
+      }
+    },
+    "judge": {
+      "model": "gemma3:4b",
+      "cold": {
+        "wall_s": 26.433785599991097,
+        "total_s": 23.6597093,
+        "load_s": 8.1032632,
+        "prompt_s": 4.230488,
+        "eval_s": 11.263393,
+        "prompt_tokens": 323,
+        "output_tokens": 120
+      },
+      "ollama_ps": "NAME         ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL                   \ngemma3:4b    68ceab7e468a    3.1 GB    100% CPU     8192       llamacpp    About a minute from now",
+      "mem_before": {
+        "free_gb": 7.0,
+        "pagefile_mb": 2206.0
+      },
+      "t0": {
+        "temperature": 0.0,
+        "n": 30,
+        "schema_valid_first": 1.0,
+        "schema_valid_after_retries": 1.0,
+        "schema_valid_ci95": [
+          0.8864829086095221,
+          1.0
+        ],
+        "latency_median_s": 20.11015000000043,
+        "latency_p95_s": 24.00679869999294,
+        "with_retries_p95_s": 24.00679869999294,
+        "tokens_per_s": 11.094568175650215,
+        "prompt_tokens_per_s": 77.02520891129899,
+        "ttft_median_s": 13.3643794,
+        "output_tokens_median": 41.5,
+        "prompt_tokens_median": 530.5,
+        "errors": []
+      },
+      "role_t": {
+        "temperature": 0.0,
+        "n": 30,
+        "schema_valid_first": 1.0,
+        "schema_valid_after_retries": 1.0,
+        "schema_valid_ci95": [
+          0.8864829086095221,
+          1.0
+        ],
+        "latency_median_s": 19.904110450006556,
+        "latency_p95_s": 24.168870599998627,
+        "with_retries_p95_s": 24.168870599998627,
+        "tokens_per_s": 11.062525066289105,
+        "prompt_tokens_per_s": 77.27635213535847,
+        "ttft_median_s": 13.39434975,
+        "output_tokens_median": 41.5,
+        "prompt_tokens_median": 530.5,
+        "errors": []
+      },
+      "mem_after": {
+        "free_gb": 5.98,
+        "pagefile_mb": 2050.0
+      }
+    },
+    "scribe": {
+      "model": "phi4-mini",
+      "cold": {
+        "wall_s": 23.26852120000001,
+        "total_s": 20.8978888,
+        "load_s": 8.4487519,
+        "prompt_s": 2.228046,
+        "eval_s": 10.20379,
+        "prompt_tokens": 184,
+        "output_tokens": 74
+      },
+      "ollama_ps": "NAME                ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL                   \nphi4-mini:latest    78fad5d182a7    3.7 GB    100% CPU     8192       llamacpp    About a minute from now",
+      "mem_before": {
+        "free_gb": 4.45,
+        "pagefile_mb": 871.0
+      },
+      "t0": {
+        "temperature": 0.0,
+        "n": 30,
+        "schema_valid_first": 1.0,
+        "schema_valid_after_retries": 1.0,
+        "schema_valid_ci95": [
+          0.8864829086095221,
+          1.0
+        ],
+        "latency_median_s": 24.739377549999972,
+        "latency_p95_s": 36.84493650000002,
+        "with_retries_p95_s": 36.84493650000002,
+        "tokens_per_s": 8.003930822138399,
+        "prompt_tokens_per_s": 72.26318031533623,
+        "ttft_median_s": 16.156919199999997,
+        "output_tokens_median": 42.5,
+        "prompt_tokens_median": 310.0,
+        "errors": []
+      },
+      "role_t": {
+        "temperature": 0.3,
+        "n": 30,
+        "schema_valid_first": 1.0,
+        "schema_valid_after_retries": 1.0,
+        "schema_valid_ci95": [
+          0.8864829086095221,
+          1.0
+        ],
+        "latency_median_s": 17.791730549999897,
+        "latency_p95_s": 21.377462100000002,
+        "with_retries_p95_s": 21.377462100000002,
+        "tokens_per_s": 9.219372458004326,
+        "prompt_tokens_per_s": 88.61256217460388,
+        "ttft_median_s": 9.7428936,
+        "output_tokens_median": 44.0,
+        "prompt_tokens_median": 310.0,
+        "errors": []
+      },
+      "mem_after": {
+        "free_gb": 5.63,
+        "pagefile_mb": 1060.0
+      }
+    }
+  },
+  "pipeline": [
+    {
+      "total_s": 122.5,
+      "steps": {
+        "scout": {
+          "wall_s": 11.91,
+          "load_s": 6.0,
+          "free_gb_before": 5.62,
+          "loaded_before": []
+        },
+        "detective": {
+          "wall_s": 69.81,
+          "load_s": 39.38,
+          "free_gb_before": 3.11,
+          "loaded_before": [
+            "llama3.2:3b"
+          ]
+        },
+        "judge": {
+          "wall_s": 19.74,
+          "load_s": 8.02,
+          "free_gb_before": 5.76,
+          "loaded_before": [
+            "llama3.2:3b"
+          ]
+        },
+        "scribe": {
+          "wall_s": 15.16,
+          "load_s": 6.55,
+          "free_gb_before": 5.56,
+          "loaded_before": [
+            "llama3.2:3b"
+          ]
+        }
+      }
+    },
+    {
+      "total_s": 118.5,
+      "steps": {
+        "scout": {
+          "wall_s": 7.2,
+          "load_s": 0.02,
+          "free_gb_before": 5.52,
+          "loaded_before": [
+            "llama3.2:3b"
+          ]
+        },
+        "detective": {
+          "wall_s": 50.1,
+          "load_s": 22.17,
+          "free_gb_before": 5.42,
+          "loaded_before": [
+            "llama3.2:3b"
+          ]
+        },
+        "judge": {
+          "wall_s": 27.98,
+          "load_s": 8.53,
+          "free_gb_before": 5.85,
+          "loaded_before": [
+            "llama3.2:3b"
+          ]
+        },
+        "scribe": {
+          "wall_s": 20.82,
+          "load_s": 6.99,
+          "free_gb_before": 5.67,
+          "loaded_before": [
+            "llama3.2:3b"
+          ]
+        }
+      }
+    },
+    {
+      "total_s": 133.4,
+      "steps": {
+        "scout": {
+          "wall_s": 9.73,
+          "load_s": 0.02,
+          "free_gb_before": 5.5,
+          "loaded_before": [
+            "llama3.2:3b"
+          ]
+        },
+        "detective": {
+          "wall_s": 64.51,
+          "load_s": 41.14,
+          "free_gb_before": 4.67,
+          "loaded_before": [
+            "llama3.2:3b"
+          ]
+        },
+        "judge": {
+          "wall_s": 24.44,
+          "load_s": 7.78,
+          "free_gb_before": 6.85,
+          "loaded_before": [
+            "llama3.2:3b"
+          ]
+        },
+        "scribe": {
+          "wall_s": 21.22,
+          "load_s": 6.28,
+          "free_gb_before": 6.72,
+          "loaded_before": [
+            "llama3.2:3b"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,200 @@
+{
+  "lines": [
+    [
+      "HDFS",
+      "081109 203518 143 INFO dfs.DataNode$DataXceiver: Receiving block blk_-1608999687919862906 src: /10.250.19.102:54106 dest: /10.250.19.102:50010"
+    ],
+    [
+      "HDFS",
+      "081109 203519 145 INFO dfs.DataNode$PacketResponder: PacketResponder 1 for block blk_-1608999687919862906 terminating"
+    ],
+    [
+      "HDFS",
+      "081109 203523 148 INFO dfs.DataNode$DataXceiver: 10.250.11.100:50010 Served block blk_-3544583377289625738 to /10.250.19.102"
+    ],
+    [
+      "HDFS",
+      "081109 203633 147 INFO dfs.DataNode$DataXceiver: writeBlock blk_-3102267849859399193 received exception java.net.SocketTimeoutException"
+    ],
+    [
+      "HDFS",
+      "081109 203552 13 INFO dfs.DataBlockScanner: Verification succeeded for blk_-9073992586687739851"
+    ],
+    [
+      "BGL",
+      "KERNDTLB 1117955293 2005.06.05 R20-M0-N2-C:J10-U11 2005-06-05-00.08.13.410695 R20-M0-N2-C:J10-U11 RAS KERNEL FATAL data TLB error interrupt"
+    ],
+    [
+      "BGL",
+      "- 1117839085 2005.06.03 R20-M1-N5-C:J17-U01 2005-06-03-15.51.25.712950 R20-M1-N5-C:J17-U01 RAS KERNEL INFO generating core.304"
+    ],
+    [
+      "BGL",
+      "KERNMNTF 1123108534 2005.08.03 R00-M0-NC-I:J18-U11 2005-08-03-15.35.34.555500 R00-M0-NC-I:J18-U11 RAS KERNEL FATAL Lustre mount FAILED : bglio11 : block_id : location"
+    ],
+    [
+      "BGL",
+      "KERNMC 1117961699 2005.06.05 R11-M0-NB-C:J07-U11 2005-06-05-01.54.59.497454 R11-M0-NB-C:J07-U11 RAS KERNEL FATAL machine check interrupt"
+    ],
+    [
+      "BGL",
+      "- 1117838570 2005.06.03 R02-M1-N0-C:J12-U11 2005-06-03-15.42.50.363779 R02-M1-N0-C:J12-U11 RAS KERNEL INFO instruction cache parity error corrected"
+    ],
+    [
+      "long IDs",
+      "081109 203529 29 INFO dfs.FSNamesystem: BLOCK* NameSystem.allocateBlock: /user/root/rand/_temporary/_task_200811092030_0001_m_000079_0/part-00079. blk_7854771516489510256"
+    ],
+    [
+      "long IDs",
+      "081109 204524 19 INFO dfs.FSDataset: Deleting block blk_-8213344449220111733 file /mnt/hadoop/dfs/data/current/subdir39/blk_-8213344449220111733"
+    ],
+    [
+      "long IDs",
+      "081109 203519 29 INFO dfs.FSNamesystem: BLOCK* NameSystem.addStoredBlock: blockMap updated: 10.250.10.6:50010 is added to blk_-1608999687919862906 size 91178"
+    ],
+    [
+      "long IDs",
+      "- 1117839710 2005.06.03 R16-M1-N2-C:J17-U01 2005-06-03-16.01.50.945374 R16-M1-N2-C:J17-U01 RAS KERNEL INFO CE sym 0, at 0x0b8580c0, mask 0x10"
+    ],
+    [
+      "long IDs",
+      "APPREAD 1117869872 2005.06.04 R23-M1-N8-I:J18-U11 2005-06-04-00.24.32.398284 R23-M1-N8-I:J18-U11 RAS APP FATAL ciod: failed to read message prefix on control stream (CioStream socket to 172.16.96.116:33399"
+    ],
+    [
+      "English",
+      "The storage node stopped responding, so the cluster copied its data to other machines."
+    ],
+    [
+      "English",
+      "After the configuration change, the service could no longer connect to its database."
+    ],
+    [
+      "English",
+      "Most errors happened during the night, when the backup job was running."
+    ],
+    [
+      "English",
+      "Please restart the worker and check whether the queue becomes empty again."
+    ],
+    [
+      "English",
+      "The team agreed that the alert was a false alarm caused by a planned maintenance window."
+    ]
+  ],
+  "counts": {
+    "qwen3": [
+      94,
+      53,
+      85,
+      56,
+      46,
+      93,
+      90,
+      103,
+      90,
+      89,
+      95,
+      80,
+      84,
+      108,
+      123,
+      16,
+      15,
+      14,
+      13,
+      17
+    ],
+    "phi4-mini": [
+      53,
+      31,
+      47,
+      34,
+      25,
+      65,
+      60,
+      75,
+      62,
+      61,
+      59,
+      47,
+      53,
+      77,
+      85,
+      16,
+      15,
+      14,
+      13,
+      17
+    ],
+    "llama3.2:3b": [
+      54,
+      31,
+      48,
+      34,
+      25,
+      66,
+      61,
+      75,
+      63,
+      62,
+      57,
+      46,
+      53,
+      78,
+      87,
+      16,
+      15,
+      14,
+      13,
+      17
+    ],
+    "gemma3:4b": [
+      96,
+      56,
+      87,
+      61,
+      49,
+      102,
+      99,
+      112,
+      97,
+      98,
+      102,
+      87,
+      87,
+      117,
+      131,
+      16,
+      15,
+      14,
+      13,
+      17
+    ]
+  },
+  "chars_per_token": {
+    "HDFS": {
+      "qwen3": 1.9305881348228118,
+      "phi4-mini": 3.3724649878081014,
+      "llama3.2:3b": 3.3515489493288357,
+      "gemma3:4b": 1.8291260003153325
+    },
+    "BGL": {
+      "qwen3": 1.5338141291440819,
+      "phi4-mini": 2.2110358648930832,
+      "llama3.2:3b": 2.1829331221102772,
+      "gemma3:4b": 1.4039354167158897
+    },
+    "long IDs": {
+      "qwen3": 1.6861487050960735,
+      "phi4-mini": 2.6300766814864023,
+      "llama3.2:3b": 2.6478338441351474,
+      "gemma3:4b": 1.5792900965841212
+    },
+    "English": {
+      "qwen3": 5.383041370394311,
+      "phi4-mini": 5.383041370394311,
+      "llama3.2:3b": 5.383041370394311,
+      "gemma3:4b": 5.383041370394311
+    }
+  }
+}

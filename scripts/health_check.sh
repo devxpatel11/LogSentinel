@@ -18,6 +18,6 @@ echo "== ollama ==";     ollama list 2>&1 | head -10
 echo "== parser =="; $PY ml/training/eval_parser.py --dataset HDFS --parser drain3 --quick; $PY ml/training/eval_parser.py --dataset HDFS --parser own --quick 2>&1 | tail -1
 echo "== counts ==";   $PY scripts/verify_counts.py 2>&1 | tail -8
 echo "== ledger ==";   $PY ml/evaluate.py --check-only
-# from Week 9:  python scripts/llm_smoke.py
+echo "== llm smoke ==";  $PY scripts/llm_smoke.py 2>&1 | grep -E "OK|FAIL|down-check" | tail -6   # from Week 9
 # from Week 12: python scripts/run_e2e.py --n 3
 # from Week 13: python benchmark/score.py --split dev --quick

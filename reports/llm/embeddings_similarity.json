@@ -1,0 +1,80 @@
+{
+  "model": "nomic-embed-text",
+  "dimension": 768,
+  "seconds": 4.55,
+  "wins": 10,
+  "pairs": [
+    {
+      "topic": "disk full",
+      "related": 0.8334879296306412,
+      "unrelated_topic": "memory",
+      "unrelated": 0.7040448704826984,
+      "ok": true
+    },
+    {
+      "topic": "memory",
+      "related": 0.7840700278762373,
+      "unrelated_topic": "db down",
+      "unrelated": 0.6542132176436729,
+      "ok": true
+    },
+    {
+      "topic": "db down",
+      "related": 0.8273485387445518,
+      "unrelated_topic": "network latency",
+      "unrelated": 0.6951068058474192,
+      "ok": true
+    },
+    {
+      "topic": "network latency",
+      "related": 0.8029418252748298,
+      "unrelated_topic": "bad config",
+      "unrelated": 0.654829761443575,
+      "ok": true
+    },
+    {
+      "topic": "bad config",
+      "related": 0.8126971125221573,
+      "unrelated_topic": "cpu",
+      "unrelated": 0.6970502261735642,
+      "ok": true
+    },
+    {
+      "topic": "cpu",
+      "related": 0.8549021338446512,
+      "unrelated_topic": "dependency 5xx",
+      "unrelated": 0.7279562038395587,
+      "ok": true
+    },
+    {
+      "topic": "dependency 5xx",
+      "related": 0.8236412929880443,
+      "unrelated_topic": "pool exhausted",
+      "unrelated": 0.7700904696883742,
+      "ok": true
+    },
+    {
+      "topic": "pool exhausted",
+      "related": 0.8579306653428863,
+      "unrelated_topic": "security",
+      "unrelated": 0.689599084399599,
+      "ok": true
+    },
+    {
+      "topic": "security",
+      "related": 0.8381924088072378,
+      "unrelated_topic": "hdfs block",
+      "unrelated": 0.7300381566486228,
+      "ok": true
+    },
+    {
+      "topic": "hdfs block",
+      "related": 0.8702764443865685,
+      "unrelated_topic": "disk full",
+      "unrelated": 0.7066212031426995,
+      "ok": true
+    }
+  ],
+  "mean_related": 0.8305488379417806,
+  "mean_all_other": 0.7072311605412964
+}

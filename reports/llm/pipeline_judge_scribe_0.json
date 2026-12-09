@@ -1,0 +1,120 @@
+{
+  "date": "2026-12-09",
+  "keep_alive": {
+    "scout": "10m",
+    "detective": 0,
+    "judge": 0,
+    "scribe": 0
+  },
+  "runs": [
+    {
+      "total_s": 86.2,
+      "steps": {
+        "scout": {
+          "wall_s": 12.89,
+          "load_s": 5.47,
+          "free_gb_before": 4.38,
+          "loaded_before": []
+        },
+        "detective": {
+          "wall_s": 33.22,
+          "load_s": 13.94,
+          "free_gb_before": 3.97,
+          "loaded_before": [
+            "llama3.2:3b"
+          ]
+        },
+        "judge": {
+          "wall_s": 18.65,
+          "load_s": 7.45,
+          "free_gb_before": 6.17,
+          "loaded_before": [
+            "llama3.2:3b"
+          ]
+        },
+        "scribe": {
+          "wall_s": 14.6,
+          "load_s": 5.63,
+          "free_gb_before": 5.95,
+          "loaded_before": [
+            "llama3.2:3b"
+          ]
+        }
+      }
+    },
+    {
+      "total_s": 92.2,
+      "steps": {
+        "scout": {
+          "wall_s": 8.03,
+          "load_s": 0.03,
+          "free_gb_before": 5.79,
+          "loaded_before": [
+            "llama3.2:3b"
+          ]
+        },
+        "detective": {
+          "wall_s": 37.54,
+          "load_s": 13.47,
+          "free_gb_before": 4.77,
+          "loaded_before": [
+            "llama3.2:3b"
+          ]
+        },
+        "judge": {
+          "wall_s": 23.94,
+          "load_s": 7.67,
+          "free_gb_before": 5.83,
+          "loaded_before": [
+            "llama3.2:3b"
+          ]
+        },
+        "scribe": {
+          "wall_s": 16.24,
+          "load_s": 5.8,
+          "free_gb_before": 5.9,
+          "loaded_before": [
+            "llama3.2:3b"
+          ]
+        }
+      }
+    },
+    {
+      "total_s": 94.9,
+      "steps": {
+        "scout": {
+          "wall_s": 7.39,
+          "load_s": 0.03,
+          "free_gb_before": 5.82,
+          "loaded_before": [
+            "llama3.2:3b"
+          ]
+        },
+        "detective": {
+          "wall_s": 38.11,
+          "load_s": 15.18,
+          "free_gb_before": 4.35,
+          "loaded_before": [
+            "llama3.2:3b"
+          ]
+        },
+        "judge": {
+          "wall_s": 24.02,
+          "load_s": 8.07,
+          "free_gb_before": 5.67,
+          "loaded_before": [
+            "llama3.2:3b"
+          ]
+        },
+        "scribe": {
+          "wall_s": 18.59,
+          "load_s": 6.08,
+          "free_gb_before": 5.57,
+          "loaded_before": [
+            "llama3.2:3b"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "model": "llama3.2:3b",
+  "needle": [
+    {
+      "lines": 50,
+      "position": "start",
+      "runs": 10,
+      "found": 10,
+      "median_prompt_tokens": 2407,
+      "num_ctx": 8192,
+      "median_seconds": 48.85
+    },
+    {
+      "lines": 50,
+      "position": "middle",
+      "runs": 10,
+      "found": 10,
+      "median_prompt_tokens": 2407,
+      "num_ctx": 8192,
+      "median_seconds": 48.11
+    },
+    {
+      "lines": 50,
+      "position": "end",
+      "runs": 10,
+      "found": 10,
+      "median_prompt_tokens": 2407,
+      "num_ctx": 8192,
+      "median_seconds": 26.67
+    },
+    {
+      "lines": 200,
+      "position": "start",
+      "runs": 10,
+      "found": 10,
+      "median_prompt_tokens": 9536,
+      "num_ctx": 16384,
+      "median_seconds": 205.17
+    },
+    {
+      "lines": 200,
+      "position": "middle",
+      "runs": 10,
+      "found": 10,
+      "median_prompt_tokens": 9536,
+      "num_ctx": 16384,
+      "median_seconds": 169.37
+    },
+    {
+      "lines": 200,
+      "position": "end",
+      "runs": 10,
+      "found": 10,
+      "median_prompt_tokens": 9536,
+      "num_ctx": 16384,
+      "median_seconds": 193.11
+    }
+  ],
+  "truncation": [
+    {
+      "num_ctx": 2048,
+      "position": "start",
+      "prompt_tokens_by_tokenizer": 15427,
+      "prompt_tokens_reported_by_ollama": 1026,
+      "found": false,
+      "answer": "ZX-7636853483924872636"
+    },
+    {
+      "num_ctx": 2048,
+      "position": "end",
+      "prompt_tokens_by_tokenizer": 15427,
+      "prompt_tokens_reported_by_ollama": 1026,
+      "found": true,
+      "answer": "ZX-9117-JD"
+    }
+  ],
+  "temperature": [
+    {
+      "temperature": 0.0,
+      "runs": 10,
+      "distinct_answers": 1,
+      "answers": {
+        "hardware": 10
+      },
+      "differs_from_most_common": 0,
+      "most_common": "hardware"
+    },
+    {
+      "temperature": 0.2,
+      "runs": 10,
+      "distinct_answers": 2,
+      "answers": {
+        "hardware": 8,
+        "resource_exhaustion": 2
+      },
+      "differs_from_most_common": 2,
+      "most_common": "hardware"
+    },
+    {
+      "temperature": 0.8,
+      "runs": 10,
+      "distinct_answers": 4,
+      "answers": {
+        "configuration": 3,
+        "resource_exhaustion": 5,
+        "security": 1,
+        "storage": 1
+      },
+      "differs_from_most_common": 5,
+      "most_common": "resource_exhaustion"
+    }
+  ]
+}
