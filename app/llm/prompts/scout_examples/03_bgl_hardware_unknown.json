@@ -1,0 +1,45 @@
+{
+ "bundle": {
+  "incident_id": "inc-fe5cace65445",
+  "window_start": "2005-07-27T19:25:13Z",
+  "window_end": "2005-07-27T19:25:13Z",
+  "n_sessions": 1,
+  "session_ids": [
+   "R36-M1-N6-C:J07-U11"
+  ],
+  "top_templates": [
+   {
+    "template": "machine check interrupt (bit=<HEX>): Torus/Tree/GI read error <NUM>",
+    "count": 1,
+    "score": 14.298
+   },
+   {
+    "template": "generating core.3710",
+    "count": 1,
+    "score": 10.875
+   }
+  ],
+  "lines": [
+   {
+    "id": 1,
+    "text": "1122492313 2005.07.27 R36-M1-N6-C:J07-U11 2005-07-27-12.25.13.280684 R36-M1-N6-C:J07-U11 RAS KERNEL INFO generating core.3710",
+    "session_id": "R36-M1-N6-C:J07-U11",
+    "repeats": 1
+   },
+   {
+    "id": 2,
+    "text": "1122492313 2005.07.27 R36-M1-N6-C:J07-U11 2005-07-27-12.25.13.264430 R36-M1-N6-C:J07-U11 RAS KERNEL FATAL machine check interrupt (bit=0x09): Torus/Tree/GI read error 0",
+    "session_id": "R36-M1-N6-C:J07-U11",
+    "repeats": 1
+   }
+  ],
+  "token_count": 334
+ },
+ "reply": {
+  "category": "unknown",
+  "needs_analysis": true,
+  "key_line_ids": [
+   2
+  ]
+ }
+}

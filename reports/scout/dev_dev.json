@@ -1,0 +1,1666 @@
+{
+  "split": "dev",
+  "tag": "dev",
+  "model": "llama3.2:3b",
+  "prompt_sha256": "8e86a3b6ff113f72",
+  "metrics": {
+    "n": 111,
+    "macro_f1": 0.6984426430852372,
+    "accuracy": 0.6666666666666666,
+    "per_class": {
+      "application_error": {
+        "precision": 0.8571428571428571,
+        "recall": 0.72,
+        "f1": 0.782608695652174,
+        "support": 25
+      },
+      "configuration": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "support": 4
+      },
+      "network": {
+        "precision": 0.8076923076923077,
+        "recall": 0.5384615384615384,
+        "f1": 0.6461538461538462,
+        "support": 39
+      },
+      "storage": {
+        "precision": 0.6956521739130435,
+        "recall": 1.0,
+        "f1": 0.8205128205128205,
+        "support": 16
+      },
+      "unknown": {
+        "precision": 0.53125,
+        "recall": 0.6296296296296297,
+        "f1": 0.576271186440678,
+        "support": 27
+      }
+    },
+    "schema_valid": 1.0,
+    "schema_valid_ci": [
+      0.9665487070887205,
+      1.0
+    ],
+    "first_attempt_valid": 1.0,
+    "fallbacks": 0,
+    "latency_s": {
+      "median": 8.363487600000553,
+      "p95": 21.548278400000527,
+      "max": 63.20759349999935
+    },
+    "confusion": {
+      "labels": [
+        "application_error",
+        "configuration",
+        "dependency_failure",
+        "network",
+        "storage",
+        "unknown"
+      ],
+      "matrix": [
+        [
+          18,
+          0,
+          0,
+          0,
+          0,
+          7
+        ],
+        [
+          2,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          7,
+          21,
+          2,
+          8
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          16,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          5,
+          5,
+          17
+        ]
+      ]
+    },
+    "predicted_counts": {
+      "network": 26,
+      "application_error": 21,
+      "unknown": 32,
+      "configuration": 2,
+      "dependency_failure": 7,
+      "storage": 23
+    },
+    "macro_f1_ci": [
+      0.5386528871680066,
+      0.8009678910544725
+    ],
+    "accuracy_ci": [
+      0.5765765765765766,
+      0.7477477477477478
+    ],
+    "recall_ci": {
+      "application_error": [
+        0.5242302810344169,
+        0.8571632616261843
+      ],
+      "configuration": [
+        0.15003570882017148,
+        0.8499642911798285
+      ],
+      "network": [
+        0.3856918682173881,
+        0.6843335276595165
+      ],
+      "storage": [
+        0.8063865817272802,
+        1.0
+      ],
+      "unknown": [
+        0.442289046234463,
+        0.7846771293206314
+      ]
+    },
+    "bootstrap": {
+      "reps": 2000,
+      "seed": 0,
+      "method": "percentile, resampling bundles"
+    }
+  },
+  "items": [
+    {
+      "incident_id": "inc-8bb7b917eb8f",
+      "source": "BGL",
+      "gold": "network",
+      "pred": "network",
+      "needs_analysis": true,
+      "key_line_ids": [
+        1
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 63.21
+    },
+    {
+      "incident_id": "inc-2874e86555e2",
+      "source": "BGL",
+      "gold": "application_error",
+      "pred": "application_error",
+      "needs_analysis": false,
+      "key_line_ids": [
+        1
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 6.08
+    },
+    {
+      "incident_id": "inc-079e78d02fa2",
+      "source": "BGL",
+      "gold": "unknown",
+      "pred": "unknown",
+      "needs_analysis": true,
+      "key_line_ids": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 21.1
+    },
+    {
+      "incident_id": "inc-2dfac72940fe",
+      "source": "BGL",
+      "gold": "application_error",
+      "pred": "application_error",
+      "needs_analysis": true,
+      "key_line_ids": [
+        2,
+        5,
+        6,
+        7,
+        8
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 19.86
+    },
+    {
+      "incident_id": "inc-d2866ddb56a2",
+      "source": "BGL",
+      "gold": "network",
+      "pred": "network",
+      "needs_analysis": true,
+      "key_line_ids": [
+        1
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 6.09
+    },
+    {
+      "incident_id": "inc-8c4008930d1a",
+      "source": "BGL",
+      "gold": "application_error",
+      "pred": "application_error",
+      "needs_analysis": false,
+      "key_line_ids": [
+        2
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 6.22
+    },
+    {
+      "incident_id": "inc-bc73bd2d797b",
+      "source": "BGL",
+      "gold": "network",
+      "pred": "network",
+      "needs_analysis": true,
+      "key_line_ids": [
+        1
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 6.16
+    },
+    {
+      "incident_id": "inc-ccb031fc660c",
+      "source": "BGL",
+      "gold": "application_error",
+      "pred": "unknown",
+      "needs_analysis": true,
+      "key_line_ids": [
+        1
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 5.87
+    },
+    {
+      "incident_id": "inc-9790a2ddaca4",
+      "source": "BGL",
+      "gold": "application_error",
+      "pred": "application_error",
+      "needs_analysis": false,
+      "key_line_ids": [
+        1
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 4.74
+    },
+    {
+      "incident_id": "inc-5b8eaee80d9c",
+      "source": "BGL",
+      "gold": "application_error",
+      "pred": "application_error",
+      "needs_analysis": false,
+      "key_line_ids": [
+        1
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 5.38
+    },
+    {
+      "incident_id": "inc-e005fd42bbcc",
+      "source": "BGL",
+      "gold": "application_error",
+      "pred": "application_error",
+      "needs_analysis": true,
+      "key_line_ids": [
+        2
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 6.34
+    },
+    {
+      "incident_id": "inc-982dc40a0f8a",
+      "source": "BGL",
+      "gold": "application_error",
+      "pred": "unknown",
+      "needs_analysis": true,
+      "key_line_ids": [
+        7,
+        8
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 22.56
+    },
+    {
+      "incident_id": "inc-1f80e8b8cee1",
+      "source": "BGL",
+      "gold": "network",
+      "pred": "network",
+      "needs_analysis": true,
+      "key_line_ids": [
+        1
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 6.26
+    },
+    {
+      "incident_id": "inc-3ca4508793d3",
+      "source": "BGL",
+      "gold": "unknown",
+      "pred": "unknown",
+      "needs_analysis": true,
+      "key_line_ids": [
+        2
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 17.86
+    },
+    {
+      "incident_id": "inc-abe5c18ed68c",
+      "source": "BGL",
+      "gold": "network",
+      "pred": "network",
+      "needs_analysis": true,
+      "key_line_ids": [
+        1
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 6.25
+    },
+    {
+      "incident_id": "inc-bfc18c2e59f5",
+      "source": "BGL",
+      "gold": "configuration",
+      "pred": "configuration",
+      "needs_analysis": true,
+      "key_line_ids": [
+        2
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 8.79
+    },
+    {
+      "incident_id": "inc-13a95eaedb97",
+      "source": "BGL",
+      "gold": "configuration",
+      "pred": "application_error",
+      "needs_analysis": true,
+      "key_line_ids": [
+        2
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 10.3
+    },
+    {
+      "incident_id": "inc-039506473de4",
+      "source": "BGL",
+      "gold": "unknown",
+      "pred": "unknown",
+      "needs_analysis": true,
+      "key_line_ids": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 20.73
+    },
+    {
+      "incident_id": "inc-848ed5ff27f2",
+      "source": "BGL",
+      "gold": "configuration",
+      "pred": "application_error",
+      "needs_analysis": true,
+      "key_line_ids": [
+        2
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 9.31
+    },
+    {
+      "incident_id": "inc-bcce0a0e04a0",
+      "source": "BGL",
+      "gold": "network",
+      "pred": "application_error",
+      "needs_analysis": false,
+      "key_line_ids": [
+        1
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 6.48
+    },
+    {
+      "incident_id": "inc-7905a4fd0803",
+      "source": "BGL",
+      "gold": "application_error",
+      "pred": "unknown",
+      "needs_analysis": true,
+      "key_line_ids": [
+        3
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 7.85
+    },
+    {
+      "incident_id": "inc-99a98fd04c72",
+      "source": "BGL",
+      "gold": "network",
+      "pred": "dependency_failure",
+      "needs_analysis": false,
+      "key_line_ids": [
+        1
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 6.19
+    },
+    {
+      "incident_id": "inc-2e9a953647e5",
+      "source": "BGL",
+      "gold": "application_error",
+      "pred": "unknown",
+      "needs_analysis": true,
+      "key_line_ids": [
+        4
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 18.99
+    },
+    {
+      "incident_id": "inc-188975008eaf",
+      "source": "BGL",
+      "gold": "network",
+      "pred": "network",
+      "needs_analysis": false,
+      "key_line_ids": [
+        1
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 5.75
+    },
+    {
+      "incident_id": "inc-7778ef19e28c",
+      "source": "BGL",
+      "gold": "application_error",
+      "pred": "application_error",
+      "needs_analysis": true,
+      "key_line_ids": [
+        1
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 5.33
+    },
+    {
+      "incident_id": "inc-7018f53bc72b",
+      "source": "BGL",
+      "gold": "unknown",
+      "pred": "unknown",
+      "needs_analysis": true,
+      "key_line_ids": [
+        2
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 18.97
+    },
+    {
+      "incident_id": "inc-f37635b23b02",
+      "source": "BGL",
+      "gold": "configuration",
+      "pred": "configuration",
+      "needs_analysis": true,
+      "key_line_ids": [
+        2
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 8.36
+    },
+    {
+      "incident_id": "inc-fb329000228c",
+      "source": "BGL",
+      "gold": "unknown",
+      "pred": "unknown",
+      "needs_analysis": true,
+      "key_line_ids": [
+        2
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 19.37
+    },
+    {
+      "incident_id": "inc-c8f6c7ed8023",
+      "source": "BGL",
+      "gold": "unknown",
+      "pred": "unknown",
+      "needs_analysis": true,
+      "key_line_ids": [
+        2
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 20.09
+    },
+    {
+      "incident_id": "inc-df8d9d646ce8",
+      "source": "BGL",
+      "gold": "unknown",
+      "pred": "unknown",
+      "needs_analysis": true,
+      "key_line_ids": [
+        2
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 20.28
+    },
+    {
+      "incident_id": "inc-d2853527549e",
+      "source": "BGL",
+      "gold": "network",
+      "pred": "unknown",
+      "needs_analysis": true,
+      "key_line_ids": [
+        1
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 6.25
+    },
+    {
+      "incident_id": "inc-6ddf58b0510e",
+      "source": "BGL",
+      "gold": "application_error",
+      "pred": "application_error",
+      "needs_analysis": true,
+      "key_line_ids": [
+        1
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 7.62
+    },
+    {
+      "incident_id": "inc-7d394c8a7a3a",
+      "source": "BGL",
+      "gold": "network",
+      "pred": "unknown",
+      "needs_analysis": true,
+      "key_line_ids": [
+        1
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 6.25
+    },
+    {
+      "incident_id": "inc-5642ad39f8b3",
+      "source": "BGL",
+      "gold": "network",
+      "pred": "unknown",
+      "needs_analysis": true,
+      "key_line_ids": [
+        2
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 7.54
+    },
+    {
+      "incident_id": "inc-3379f92c519c",
+      "source": "BGL",
+      "gold": "application_error",
+      "pred": "unknown",
+      "needs_analysis": true,
+      "key_line_ids": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 23.23
+    },
+    {
+      "incident_id": "inc-151af8a0c930",
+      "source": "BGL",
+      "gold": "application_error",
+      "pred": "application_error",
+      "needs_analysis": true,
+      "key_line_ids": [
+        2
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 9.23
+    },
+    {
+      "incident_id": "inc-f7c834e30654",
+      "source": "BGL",
+      "gold": "network",
+      "pred": "dependency_failure",
+      "needs_analysis": true,
+      "key_line_ids": [
+        1
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 6.61
+    },
+    {
+      "incident_id": "inc-e568afc013e0",
+      "source": "BGL",
+      "gold": "application_error",
+      "pred": "application_error",
+      "needs_analysis": true,
+      "key_line_ids": [
+        2,
+        3,
+        4
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 9.86
+    },
+    {
+      "incident_id": "inc-55b426c99647",
+      "source": "BGL",
+      "gold": "application_error",
+      "pred": "application_error",
+      "needs_analysis": true,
+      "key_line_ids": [
+        2
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 8.17
+    },
+    {
+      "incident_id": "inc-8f75ba0c807c",
+      "source": "BGL",
+      "gold": "unknown",
+      "pred": "unknown",
+      "needs_analysis": true,
+      "key_line_ids": [
+        2
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 19.93
+    },
+    {
+      "incident_id": "inc-0a74f13508f8",
+      "source": "BGL",
+      "gold": "application_error",
+      "pred": "unknown",
+      "needs_analysis": true,
+      "key_line_ids": [
+        1,
+        2
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 7.96
+    },
+    {
+      "incident_id": "inc-0b30a962b835",
+      "source": "BGL",
+      "gold": "application_error",
+      "pred": "application_error",
+      "needs_analysis": true,
+      "key_line_ids": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 22.53
+    },
+    {
+      "incident_id": "inc-aec89c6625f1",
+      "source": "BGL",
+      "gold": "application_error",
+      "pred": "application_error",
+      "needs_analysis": true,
+      "key_line_ids": [
+        1
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 9.84
+    },
+    {
+      "incident_id": "inc-f257c57284a8",
+      "source": "BGL",
+      "gold": "network",
+      "pred": "unknown",
+      "needs_analysis": true,
+      "key_line_ids": [
+        2,
+        3
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 12.96
+    },
+    {
+      "incident_id": "inc-e4e29af87840",
+      "source": "BGL",
+      "gold": "application_error",
+      "pred": "application_error",
+      "needs_analysis": true,
+      "key_line_ids": [
+        1
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 9.17
+    },
+    {
+      "incident_id": "inc-7ea8e5ebf413",
+      "source": "BGL",
+      "gold": "unknown",
+      "pred": "unknown",
+      "needs_analysis": true,
+      "key_line_ids": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 25.55
+    },
+    {
+      "incident_id": "inc-14825c5ed8d1",
+      "source": "BGL",
+      "gold": "network",
+      "pred": "dependency_failure",
+      "needs_analysis": false,
+      "key_line_ids": [
+        1
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 6.19
+    },
+    {
+      "incident_id": "inc-fa0159a8b3e8",
+      "source": "BGL",
+      "gold": "network",
+      "pred": "network",
+      "needs_analysis": true,
+      "key_line_ids": [
+        1
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 4.98
+    },
+    {
+      "incident_id": "inc-e558773a5e67",
+      "source": "BGL",
+      "gold": "unknown",
+      "pred": "unknown",
+      "needs_analysis": true,
+      "key_line_ids": [
+        2,
+        3
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 7.26
+    },
+    {
+      "incident_id": "inc-714e90b692ec",
+      "source": "BGL",
+      "gold": "storage",
+      "pred": "storage",
+      "needs_analysis": true,
+      "key_line_ids": [
+        1
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 5.7
+    },
+    {
+      "incident_id": "inc-e54281c8a300",
+      "source": "BGL",
+      "gold": "storage",
+      "pred": "storage",
+      "needs_analysis": false,
+      "key_line_ids": [
+        1
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 5.12
+    },
+    {
+      "incident_id": "inc-af966da313ef",
+      "source": "BGL",
+      "gold": "application_error",
+      "pred": "unknown",
+      "needs_analysis": true,
+      "key_line_ids": [
+        2
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 7.32
+    },
+    {
+      "incident_id": "inc-6eef179aded4",
+      "source": "BGL",
+      "gold": "unknown",
+      "pred": "unknown",
+      "needs_analysis": true,
+      "key_line_ids": [
+        2
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 19.99
+    },
+    {
+      "incident_id": "inc-eaf607cd4b69",
+      "source": "BGL",
+      "gold": "unknown",
+      "pred": "unknown",
+      "needs_analysis": true,
+      "key_line_ids": [
+        2
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 20.22
+    },
+    {
+      "incident_id": "inc-b5a5ebd61432",
+      "source": "BGL",
+      "gold": "unknown",
+      "pred": "unknown",
+      "needs_analysis": true,
+      "key_line_ids": [
+        2,
+        3,
+        4,
+        6,
+        7
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 22.05
+    },
+    {
+      "incident_id": "inc-2f24d2366bc7",
+      "source": "BGL",
+      "gold": "storage",
+      "pred": "storage",
+      "needs_analysis": true,
+      "key_line_ids": [
+        1
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 5.93
+    },
+    {
+      "incident_id": "inc-66415dff9cdb",
+      "source": "BGL",
+      "gold": "storage",
+      "pred": "storage",
+      "needs_analysis": true,
+      "key_line_ids": [
+        1
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 4.67
+    },
+    {
+      "incident_id": "inc-468802a83b75",
+      "source": "BGL",
+      "gold": "unknown",
+      "pred": "unknown",
+      "needs_analysis": true,
+      "key_line_ids": [
+        2
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 19.57
+    },
+    {
+      "incident_id": "inc-a854b9706efa",
+      "source": "BGL",
+      "gold": "network",
+      "pred": "unknown",
+      "needs_analysis": true,
+      "key_line_ids": [
+        1
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 6.2
+    },
+    {
+      "incident_id": "inc-3900f8e58155",
+      "source": "BGL",
+      "gold": "network",
+      "pred": "network",
+      "needs_analysis": true,
+      "key_line_ids": [
+        1
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 5.08
+    },
+    {
+      "incident_id": "inc-a539c72fe020",
+      "source": "BGL",
+      "gold": "network",
+      "pred": "dependency_failure",
+      "needs_analysis": true,
+      "key_line_ids": [
+        1
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 6.34
+    },
+    {
+      "incident_id": "inc-b0205d6ceab3",
+      "source": "BGL",
+      "gold": "network",
+      "pred": "network",
+      "needs_analysis": true,
+      "key_line_ids": [
+        1
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 4.27
+    },
+    {
+      "incident_id": "inc-866b7fbd23cf",
+      "source": "BGL",
+      "gold": "application_error",
+      "pred": "application_error",
+      "needs_analysis": true,
+      "key_line_ids": [
+        1
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 4.04
+    },
+    {
+      "incident_id": "inc-e3add8279b3e",
+      "source": "BGL",
+      "gold": "unknown",
+      "pred": "unknown",
+      "needs_analysis": true,
+      "key_line_ids": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 21.55
+    },
+    {
+      "incident_id": "inc-8293c327b560",
+      "source": "BGL",
+      "gold": "network",
+      "pred": "dependency_failure",
+      "needs_analysis": true,
+      "key_line_ids": [
+        2
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 10.82
+    },
+    {
+      "incident_id": "inc-cff91e0c9571",
+      "source": "BGL",
+      "gold": "application_error",
+      "pred": "application_error",
+      "needs_analysis": true,
+      "key_line_ids": [
+        1
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 5.99
+    },
+    {
+      "incident_id": "inc-00db3101538f",
+      "source": "BGL",
+      "gold": "application_error",
+      "pred": "application_error",
+      "needs_analysis": true,
+      "key_line_ids": [
+        1
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 4.82
+    },
+    {
+      "incident_id": "inc-af248ef34fd6",
+      "source": "BGL",
+      "gold": "network",
+      "pred": "network",
+      "needs_analysis": true,
+      "key_line_ids": [
+        1
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 4.8
+    },
+    {
+      "incident_id": "inc-0f7b241dba63",
+      "source": "BGL",
+      "gold": "unknown",
+      "pred": "unknown",
+      "needs_analysis": true,
+      "key_line_ids": [
+        2
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 19.73
+    },
+    {
+      "incident_id": "inc-d4bd19a6a69d",
+      "source": "BGL",
+      "gold": "application_error",
+      "pred": "application_error",
+      "needs_analysis": false,
+      "key_line_ids": [
+        1
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 5.79
+    },
+    {
+      "incident_id": "inc-6fb5d3ab523b",
+      "source": "BGL",
+      "gold": "network",
+      "pred": "dependency_failure",
+      "needs_analysis": true,
+      "key_line_ids": [
+        1
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 4.95
+    },
+    {
+      "incident_id": "inc-93bf501b66aa",
+      "source": "BGL",
+      "gold": "network",
+      "pred": "network",
+      "needs_analysis": true,
+      "key_line_ids": [
+        1
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 4.4
+    },
+    {
+      "incident_id": "inc-2569ee577d7a",
+      "source": "BGL",
+      "gold": "unknown",
+      "pred": "unknown",
+      "needs_analysis": true,
+      "key_line_ids": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 19.99
+    },
+    {
+      "incident_id": "inc-1b6a2ef0ef8c",
+      "source": "BGL",
+      "gold": "network",
+      "pred": "network",
+      "needs_analysis": true,
+      "key_line_ids": [
+        1
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 6.32
+    },
+    {
+      "incident_id": "inc-b171ff7559a5",
+      "source": "BGL",
+      "gold": "network",
+      "pred": "network",
+      "needs_analysis": true,
+      "key_line_ids": [
+        1
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 4.97
+    },
+    {
+      "incident_id": "inc-1e92144e2314",
+      "source": "BGL",
+      "gold": "network",
+      "pred": "network",
+      "needs_analysis": true,
+      "key_line_ids": [
+        1
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 5.18
+    },
+    {
+      "incident_id": "inc-9e78ab2499ec",
+      "source": "BGL",
+      "gold": "storage",
+      "pred": "storage",
+      "needs_analysis": false,
+      "key_line_ids": [
+        1
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 5.94
+    },
+    {
+      "incident_id": "inc-0869c9e541b8",
+      "source": "BGL",
+      "gold": "network",
+      "pred": "dependency_failure",
+      "needs_analysis": true,
+      "key_line_ids": [
+        1
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 5.0
+    },
+    {
+      "incident_id": "inc-73bd27e5f4c3",
+      "source": "BGL",
+      "gold": "network",
+      "pred": "network",
+      "needs_analysis": true,
+      "key_line_ids": [
+        1
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 5.05
+    },
+    {
+      "incident_id": "inc-69d156e6e3d8",
+      "source": "BGL",
+      "gold": "storage",
+      "pred": "storage",
+      "needs_analysis": true,
+      "key_line_ids": [
+        1
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 5.84
+    },
+    {
+      "incident_id": "inc-55856241383d",
+      "source": "BGL",
+      "gold": "storage",
+      "pred": "storage",
+      "needs_analysis": false,
+      "key_line_ids": [
+        1
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 4.89
+    },
+    {
+      "incident_id": "inc-290ab1589770",
+      "source": "BGL",
+      "gold": "storage",
+      "pred": "storage",
+      "needs_analysis": false,
+      "key_line_ids": [
+        1
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 4.48
+    },
+    {
+      "incident_id": "inc-5c296e22eb16",
+      "source": "HDFS",
+      "gold": "network",
+      "pred": "unknown",
+      "needs_analysis": true,
+      "key_line_ids": [
+        12
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 18.86
+    },
+    {
+      "incident_id": "inc-a1ecc4514c20",
+      "source": "HDFS",
+      "gold": "network",
+      "pred": "network",
+      "needs_analysis": true,
+      "key_line_ids": [
+        3
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 9.13
+    },
+    {
+      "incident_id": "inc-5b3e512f3b41",
+      "source": "HDFS",
+      "gold": "network",
+      "pred": "storage",
+      "needs_analysis": true,
+      "key_line_ids": [
+        12,
+        10,
+        11
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 19.47
+    },
+    {
+      "incident_id": "inc-4de7ea50a195",
+      "source": "HDFS",
+      "gold": "unknown",
+      "pred": "network",
+      "needs_analysis": true,
+      "key_line_ids": [
+        2
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 7.52
+    },
+    {
+      "incident_id": "inc-79e53bbc85c9",
+      "source": "HDFS",
+      "gold": "storage",
+      "pred": "storage",
+      "needs_analysis": true,
+      "key_line_ids": [
+        10,
+        7,
+        8
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 17.72
+    },
+    {
+      "incident_id": "inc-b2f9d580ca8d",
+      "source": "HDFS",
+      "gold": "network",
+      "pred": "network",
+      "needs_analysis": true,
+      "key_line_ids": [
+        3
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 8.95
+    },
+    {
+      "incident_id": "inc-7d04cb4ec44b",
+      "source": "HDFS",
+      "gold": "unknown",
+      "pred": "storage",
+      "needs_analysis": false,
+      "key_line_ids": [
+        8,
+        9,
+        10
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 18.38
+    },
+    {
+      "incident_id": "inc-78b32ad5d9b3",
+      "source": "HDFS",
+      "gold": "storage",
+      "pred": "storage",
+      "needs_analysis": false,
+      "key_line_ids": [
+        9
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 18.71
+    },
+    {
+      "incident_id": "inc-ec611ea9f873",
+      "source": "HDFS",
+      "gold": "network",
+      "pred": "network",
+      "needs_analysis": true,
+      "key_line_ids": [
+        3
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 8.37
+    },
+    {
+      "incident_id": "inc-b9e1955487f8",
+      "source": "HDFS",
+      "gold": "network",
+      "pred": "network",
+      "needs_analysis": true,
+      "key_line_ids": [
+        3
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 9.98
+    },
+    {
+      "incident_id": "inc-46a74995327b",
+      "source": "HDFS",
+      "gold": "unknown",
+      "pred": "network",
+      "needs_analysis": true,
+      "key_line_ids": [
+        2
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 7.71
+    },
+    {
+      "incident_id": "inc-430af79aa658",
+      "source": "HDFS",
+      "gold": "network",
+      "pred": "unknown",
+      "needs_analysis": true,
+      "key_line_ids": [
+        11
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 20.07
+    },
+    {
+      "incident_id": "inc-2c1172b6bb14",
+      "source": "HDFS",
+      "gold": "network",
+      "pred": "network",
+      "needs_analysis": true,
+      "key_line_ids": [
+        3
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 8.65
+    },
+    {
+      "incident_id": "inc-41285120307f",
+      "source": "HDFS",
+      "gold": "unknown",
+      "pred": "network",
+      "needs_analysis": true,
+      "key_line_ids": [
+        2
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 7.83
+    },
+    {
+      "incident_id": "inc-995bf6e2b933",
+      "source": "HDFS",
+      "gold": "network",
+      "pred": "network",
+      "needs_analysis": true,
+      "key_line_ids": [
+        3
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 8.7
+    },
+    {
+      "incident_id": "inc-5f2b07a4692c",
+      "source": "HDFS",
+      "gold": "unknown",
+      "pred": "network",
+      "needs_analysis": true,
+      "key_line_ids": [
+        2
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 7.41
+    },
+    {
+      "incident_id": "inc-67e0aa964ecc",
+      "source": "HDFS",
+      "gold": "network",
+      "pred": "unknown",
+      "needs_analysis": true,
+      "key_line_ids": [
+        10
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 19.67
+    },
+    {
+      "incident_id": "inc-b13d7431f7ee",
+      "source": "HDFS",
+      "gold": "network",
+      "pred": "storage",
+      "needs_analysis": false,
+      "key_line_ids": [
+        12
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 18.79
+    },
+    {
+      "incident_id": "inc-f4e77d45128e",
+      "source": "HDFS",
+      "gold": "unknown",
+      "pred": "storage",
+      "needs_analysis": false,
+      "key_line_ids": [
+        9,
+        10,
+        11
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 18.39
+    },
+    {
+      "incident_id": "inc-ba65a1a6f3b4",
+      "source": "HDFS",
+      "gold": "unknown",
+      "pred": "storage",
+      "needs_analysis": false,
+      "key_line_ids": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 19.84
+    },
+    {
+      "incident_id": "inc-8bb90e0e0446",
+      "source": "HDFS",
+      "gold": "unknown",
+      "pred": "network",
+      "needs_analysis": true,
+      "key_line_ids": [
+        2
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 7.47
+    },
+    {
+      "incident_id": "inc-606a99c1f8b3",
+      "source": "HDFS",
+      "gold": "storage",
+      "pred": "storage",
+      "needs_analysis": false,
+      "key_line_ids": [
+        10
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 17.59
+    },
+    {
+      "incident_id": "inc-d857dd105c19",
+      "source": "HDFS",
+      "gold": "storage",
+      "pred": "storage",
+      "needs_analysis": false,
+      "key_line_ids": [
+        8,
+        9,
+        10
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 18.08
+    },
+    {
+      "incident_id": "inc-967156217f4f",
+      "source": "HDFS",
+      "gold": "unknown",
+      "pred": "storage",
+      "needs_analysis": false,
+      "key_line_ids": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 19.71
+    },
+    {
+      "incident_id": "inc-0e3009ef815e",
+      "source": "HDFS",
+      "gold": "unknown",
+      "pred": "storage",
+      "needs_analysis": false,
+      "key_line_ids": [
+        7,
+        8,
+        9
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 18.33
+    },
+    {
+      "incident_id": "inc-c5e72f7c1382",
+      "source": "HDFS",
+      "gold": "storage",
+      "pred": "storage",
+      "needs_analysis": false,
+      "key_line_ids": [
+        8,
+        9,
+        10
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 17.75
+    },
+    {
+      "incident_id": "inc-b5b56267eacd",
+      "source": "HDFS",
+      "gold": "storage",
+      "pred": "storage",
+      "needs_analysis": false,
+      "key_line_ids": [
+        9
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 17.31
+    },
+    {
+      "incident_id": "inc-d2ccf8ffbadb",
+      "source": "HDFS",
+      "gold": "storage",
+      "pred": "storage",
+      "needs_analysis": false,
+      "key_line_ids": [
+        8,
+        7,
+        9
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 20.33
+    },
+    {
+      "incident_id": "inc-f9086357f931",
+      "source": "HDFS",
+      "gold": "storage",
+      "pred": "storage",
+      "needs_analysis": false,
+      "key_line_ids": [
+        9
+      ],
+      "attempts": 1,
+      "fallback": false,
+      "seconds": 17.44
+    }
+  ]
+}

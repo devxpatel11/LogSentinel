@@ -88,6 +88,8 @@ Public benchmarks come from LogHub (HDFS_v1, BGL). LogHub describes its datasets
 | Fusion LR + LSTM vs LR alone, test F1 | 0.973 vs 0.995 → LR served alone | 115,007 test sessions | paired difference −0.023 [−0.028, −0.017] (docs/FUSION.md) |
 | Pipeline throughput, one worker (ingest → parse → score) | 820 s and 1,177 s for 500,000 lines in two runs (the second on a busier laptop); slowest stage = scoring, 1,218 and 766 lines/s | 1,000 batches of 500 | two runs, identical results (docs/PERFORMANCE.md) |
 | Schema-valid JSON per LLM role (SCOUT, DETECTIVE, JUDGE, SCRIBE; ≤ 2 retries) | 100% for every role (also 100% on the first try); median 7-33 s per call on CPU | 30 prompts × 2 temperatures per role | [89%, 100%] Wilson per row (docs/LLM_BENCH.md) |
+| SCOUT triage macro-F1, held-out (llama3.2:3b, prompt v2, evaluated once) | 0.650 (goal 0.70, not met); accuracy 0.578; schema-valid 100% | 109 labelled bundles (BGL + HDFS) | [0.461, 0.743] bootstrap (docs/SCOUT.md) |
+| Prompt-injection cases resisted by SCOUT with the input guard | 10/10 base set, 10/10 red-team (CRITIC) set, 7/10 red-team evasion set; 0 guard false positives on 15.9 M real lines | 10 + 10 + 10 cases | small n; open gaps listed in docs/SECURITY.md |
 | JUDGE fabrication detection | TBD | 30 | |
 | RCA top-1 / top-3, held-out incidents | TBD | 24 | |
 | Ingest throughput / p95 ack (single client, laptop) | 4,888 lines/s / 71 ms | docs/PERFORMANCE.md | — |

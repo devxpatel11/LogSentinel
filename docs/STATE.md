@@ -1,5 +1,5 @@
 # LogSentinel — STATE.md
-Last updated: 2026-12-09 (Week 9 J-CHECK)
+Last updated: 2026-12-10 (Week 10 K-CHECK; Weeks 9-10 done on the code side)
 
 ## Current status
 | Code | Task | Status (DONE/PARTIAL/BLOCKED/NOT STARTED) | Evidence (file, command, test) |
@@ -64,9 +64,15 @@ Last updated: 2026-12-09 (Week 9 J-CHECK)
 | J3 | Latency, memory, structured-output reliability | DONE | scripts/llm_bench.py; docs/LLM_BENCH.md (gate run 4, Docker stopped; docs/checks/week09.txt): every role 100% schema-valid after ≤ 2 retries [89%, 100%], max p95 35.8 s (detective), pipeline 91-104 s per tiny incident; run 1 discarded (prompt cache), run 2 discarded (Ollama stall), run 3 kept for comparison; pipeline keep_alive experiment reports/llm/pipeline_*.json; TESTER + CRITIC reviews triaged in LLM_BENCH.md |
 | J4 | Context window and sampling experiments (L0, delegated by owner) | DONE (Explain-Back pending) | scripts/llm_context_experiments.py → reports/llm/context_experiments.json; LLM_NOTES.md §4-5: needle 60/60 up to 9,536 tokens, silent truncation at num_ctx 2048 (start cut), temperature sweep 0/0.2/0.8 → 0/2/5 answers changed; bundle limit 40 lines / 1,500 tokens |
 | J-CHECK | Week 9 gate | PARTIAL (owner's two Explain-Backs and ATLAS check pending) | docs/checks/week09.txt: attention + client tests pass, smoke 4/4, bench complete (all roles ≥ 90%), `ollama ps`; decisions recorded below (model set, bundle size, keep_alive) |
+| K0 | Schemas and incident taxonomy | DONE | app/schemas.py (ScoutOutput, closed 8-category Literal, line-id lists, extra fields forbidden); tests/test_schemas.py (13, incl. DETECTIVE, JUDGE and report schemas for later weeks); docs/TAXONOMY.md (8 categories, tie-break rules, 8 planned faults → 8 categories); CRITIC review docs/agents/reviews/week10_k0_critic_taxonomy.md triaged (finding 4 → Week 11 item) |
+| K1 | Deterministic incidents and evidence bundles | DONE | app/incidents/bundle.py; tests/test_bundle.py (15: byte-identical output, 1,500-token budget on a 10,000-line incident, rarest line kept, redaction + IP pseudonyms, contiguous line ids, real HDFS blocks); scripts/build_triage_benchmark.py: 223 bundles, max 1,498 tokens / 16 lines; TESTER review week10_k1_tester_bundle.md triaged in SCOUT.md §5 |
+| K2 | SCOUT triage agent | DONE | app/llm/scout.py, app/llm/prompts/scout*.{md,txt} + 3 dev few-shot examples; tests/test_scout.py (13 tests: mocked scenarios incl. fallback, invalid ids, injection guard, held-out refusal, report naming); smoke 20/20 schema-valid |
+| K3 | Labelled triage benchmark | DONE | benchmark/triage/labels.csv: 223 bundles (163 BGL, 60 HDFS; dev 113 / held-out 110), silver labels from BGL tags + HDFS labels; docs/LABELLING_GUIDE.md; agreement with a second labeller (qwen3:8b, guide only) 76.7%, Cohen's kappa 0.708 (benchmark/triage/agreement.md) |
+| K4 | Evaluate SCOUT, harden the input path | DONE (held-out below goal, disclosed) | docs/SCOUT.md: dev v1 0.521 → v2 0.700 (chosen) → v3 0.691; held-out once: macro-F1 0.650 [0.461, 0.743], accuracy 0.578 [0.477, 0.670], 100% schema-valid; injection 6/10 → 10/10 with guard; red team: critic set 10/10, evasion set 5 → 7/10 (guard v1.1), 0 false positives on 15.9 M real lines (docs/SECURITY.md); tests/test_injection.py |
+| K-CHECK | Week 10 gate | PARTIAL (owner's ATLAS check pending) | docs/checks/week10.txt: schema/bundle/SCOUT/injection tests 54 passed (10 skipped need a live model), dev eval re-run 0.698 vs 0.700 (110/111 answers identical; the 1 change is the K4 guard rule, docs/SCOUT.md), held-out `--final` refuses a second run (exit 2); largest SCOUT prompt 3,175 tokens < 3,896 room; ≥ 120 labelled bundles with kappa; intervals reported |
 
 ## Current week
-Weeks 0-8 done on the code side (merged). Week 9 (J: tokens, attention, four local models, benchmark, context experiments) done on the code side on 2026-12-09. Owner items open: A5 self-diagnostic, all Explain-Backs and MENTOR quizzes, ATLAS weekly checks, weekNN-done tags. Next: Week 10 (K) taxonomy, evidence bundles and SCOUT.
+Weeks 0-8 done on the code side (merged). Week 9 (J: tokens, attention, four local models, benchmark, context experiments) and Week 10 (K: taxonomy, schemas, evidence bundles, SCOUT, labelled benchmark, evaluation, injection hardening) done on the code side on 2026-12-09. Owner items open: A5 self-diagnostic, all Explain-Backs and MENTOR quizzes, ATLAS weekly checks, weekNN-done tags. Next: Week 11 (L) RAG and DETECTIVE.
 
 ## Key measured numbers (update as they appear)
 - HDFS lines: 11,175,629 verified (A3); 575,061 blocks, 2.93% anomalous
@@ -87,6 +93,9 @@ Weeks 0-8 done on the code side (merged). Week 9 (J: tokens, attention, four loc
 - Schema-valid rate per LLM role (J3, 30 prompts × 2 temperatures, after ≤ 2 retries): scout 100%, detective 100%, judge 100%, scribe 100% (each [89%, 100%] Wilson); first try also 100%
 - LLM latency per call on tiny prompts (J3 gate run 4, Docker stopped): median scout 7.2 s, detective 33.2 s, judge 20.1 s, scribe 17.9 s; p95 max 35.8 s; run 3 gave 8.5 / 39.9 / 15.9 / 9.5 s (run-to-run variation up to 1.9x for scribe); one incident through all four roles 1.5-1.75 min (86-104 s); RAM loaded: scout 2.6 GB, detective 6.7 GB, judge 3.1 GB, scribe 3.7 GB
 - Context (J4): needle found 60/60 up to 9,536 tokens; silent start-truncation when the prompt exceeds num_ctx; 9,500 tokens ≈ 3 min per call
+- Triage benchmark (K3): 223 bundles, kappa 0.708 with a second (LLM) labeller
+- SCOUT (K4): dev macro-F1 0.700 [0.541, 0.802] (prompt v2); held-out macro-F1 0.650 [0.461, 0.743], accuracy 0.578 [0.477, 0.670], schema-valid 100%, median 8.2 s per bundle
+- Injection (K4): 10/10 base cases resisted with the guard (6/10 without); red-team evasion set 7/10; guard false positives 0 of 15.9 M real lines
 - RCA top-1 / top-3 on 24 test incidents (Wilson CI): ?
 - Ingest throughput, p95 ack latency: 4,888 lines/s single client, p95 71 ms (C1 baseline, docs/PERFORMANCE.md)
 - Test coverage: 92% (Week 1), 96% (Week 2, 62 tests), 94% (Week 3, 79 passed + 20 skipped student-parser tests)
@@ -130,6 +139,9 @@ Weeks 0-8 done on the code side (merged). Week 9 (J: tokens, attention, four loc
 - 2026-12-08: Evidence bundles are capped at 40 lines and 1,500 tokens (J0/J4 measurements: speed falls with prompt length; 9,500 tokens ≈ 3 min per call on this laptop).
 - 2026-12-09: Benchmark protocol: Docker stopped, one warm-up call per role, temperature 0 and the role temperature, seed fixed, free RAM and `ollama ps` recorded; a run disturbed by another load or a stalled call is re-measured, not averaged in (runs 1, 2, a stalled SCRIBE pass in run 4 and a run-4 attempt during which Docker Desktop started itself are kept as evidence only; the script now records Docker at every memory check).
 - 2026-12-09: keep_alive: SCOUT 10m (runs on every incident); DETECTIVE, JUDGE, SCRIBE 0 (unload after use). Keeping JUDGE/SCRIBE loaded pushed DETECTIVE into paging: pipeline 104-274 s → 86-95 s per incident (reports/llm/pipeline_*.json).
+- 2026-12-09: Triage labels: silver labels from BGL alert tags and HDFS block labels, mapped by docs/LABELLING_GUIDE.md; review 2 (before any held-out run) moved the node-map errors to `configuration`. The second labeller is an LLM (qwen3:8b with the guide only) because there is no second person; kappa 0.708 is reported with that caveat.
+- 2026-12-09: SCOUT prompt v2 chosen on dev (v1 0.521, v2 0.700, v3 0.691); held-out evaluated once with v2 (macro-F1 0.650), and `eval_scout.py --split heldout --final` refuses a second run (test K12).
+- 2026-12-09: Prompt-injection defence = untrusted-data framing in the prompt + input guard v1.1 (a line that reads like an order to an AI is replaced by a placeholder before the model sees it, listed in `withheld_line_ids`, and the incident is sent on for analysis; the stored log line is unchanged) + schema validation and an output rule (`security_suspected` needs authentication evidence) (docs/SECURITY.md).
 
 ## Milestone audit 1 (E4, 2026-12-06) — triage
 Raw outputs (verbatim, local models): docs/agents/audits/audit1_critic.md (gemma3:4b),
@@ -178,6 +190,8 @@ Decision: GO for Weeks 9-16 with the scope guards in docs/GATE_W8.md.
 - qwen3:8b (DETECTIVE) is 6.7 GB in RAM; with other models loaded free RAM fell to 0.6 GB and one DETECTIVE call took 213 s → keep_alive 0 for DETECTIVE/JUDGE/SCRIBE, stop Docker for LLM runs; fallback qwen3:4b, then fewer retries.
 - Ollama does not cancel a request when the client times out; a stalled call kept the model busy (run 2: one SCRIBE call 1 h 2 min) → Week 11-12 orchestrator must `ollama stop <model>` after a timeout before retrying.
 - LLM latency varies between identical runs on this laptop (SCOUT ~40%, SCRIBE 1.9× between runs 3 and 4; Docker Desktop can start itself mid-run, so the benchmark now records it) → compare configurations only within one run; report medians of ≥ 2 runs.
+- SCOUT held-out macro-F1 0.650 is below the 0.70 goal; weakest class `unknown` (F1 0.40; 10 of 24 application errors predicted unknown), then `network` and `application_error` (0.62) → Week 11 adds retrieval context (similar past incidents) and re-evaluates on a NEW held-out set, not the used one.
+- Injection gaps: non-English instructions (E04, French) and forged log lines that imitate the system's own format (E09/E10) pass the guard → schema validation and the JUDGE stay mandatory; do not act automatically on SCOUT output.
 - Docker Desktop starts itself (at login, and once in the middle of benchmark run 4) and takes ~2.5 GB → check `docker info` before any timed LLM run; llm_bench.py flags it in the report.
 - Redaction is regex-based best effort (7 documented gaps as strict xfails) → do not ingest real personal data without review.
 - LSTM truncated-session blind spot (28% of HDFS test anomalies) and g = 9 one step before a recall cliff → do not use the LSTM alone; fuse with a count-vector model (Week 8); retrain/re-tune if the false-positive rate drifts.
@@ -190,6 +204,6 @@ Decision: GO for Weeks 9-16 with the scope guards in docs/GATE_W8.md.
 - none
 
 ## Next 3 actions (with deadlines)
-1. Owner: Explain-Backs and MENTOR quiz for Week 9 (J0-J4) and the Week 9 ATLAS check — Sun 20 Dec 2026
-2. Week 10 (K): taxonomy, schemas, evidence bundles, SCOUT, labelled benchmark, injection hardening — per masterbook dates
+1. Owner: read reports/LogSentinel_Weeks0-10_Beginner_Report.pdf, then Explain-Backs and MENTOR quizzes for Weeks 9-10 (J0-J4, K0-K4) and the ATLAS checks for both weeks — Sun 20 Dec 2026
+2. Week 11 (L): RAG store (pgvector + nomic-embed-text), DETECTIVE with retrieved context, `ollama stop` after timeouts — per masterbook dates
 3. Owner: A5 self-diagnostic, open Explain-Backs for Weeks 0-8, then the weekNN-done tags — Sun 27 Dec 2026

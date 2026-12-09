@@ -1,0 +1,56 @@
+{
+ "bundle": {
+  "incident_id": "inc-64affb1ec670",
+  "window_start": "2008-11-09T20:57:16Z",
+  "window_end": "2008-11-09T20:57:19Z",
+  "n_sessions": 1,
+  "session_ids": [
+   "blk_-538729649018967168"
+  ],
+  "top_templates": [
+   {
+    "template": "BLOCK* NameSystem.allocateBlock: /user/root/rand/_temporary/_task_200811092030_0001_m_000653_0/part-00653. <BLK>",
+    "count": 1,
+    "score": 13.288
+   },
+   {
+    "template": "writeBlock <BLK> received exception java.io.IOException: Could not read from stream",
+    "count": 1,
+    "score": 8.153
+   },
+   {
+    "template": "Receiving block <BLK> src: /<IP>:<NUM> dest: /<IP>:<NUM>",
+    "count": 2,
+    "score": 1.873
+   }
+  ],
+  "lines": [
+   {
+    "id": 1,
+    "text": "081109 205716 32 INFO dfs.FSNamesystem: BLOCK* NameSystem.allocateBlock: /user/root/rand/_temporary/_task_200811092030_0001_m_000653_0/part-00653. blk_-538729649018967168",
+    "session_id": "blk_-538729649018967168",
+    "repeats": 1
+   },
+   {
+    "id": 2,
+    "text": "081109 205716 960 INFO dfs.DataNode$DataXceiver: Receiving block blk_-538729649018967168 src: /<IP-1>:56158 dest: /<IP-1>:50010",
+    "session_id": "blk_-538729649018967168",
+    "repeats": 2
+   },
+   {
+    "id": 3,
+    "text": "081109 205719 960 INFO dfs.DataNode$DataXceiver: writeBlock blk_-538729649018967168 received exception java.io.IOException: Could not read from stream",
+    "session_id": "blk_-538729649018967168",
+    "repeats": 1
+   }
+  ],
+  "token_count": 457
+ },
+ "reply": {
+  "category": "network",
+  "needs_analysis": true,
+  "key_line_ids": [
+   3
+  ]
+ }
+}
