@@ -47,6 +47,13 @@ services:
       # Inside the Compose network the services are reached by name, not localhost.
       DATABASE_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
       REDIS_URL: redis://redis:6379/0
+      # L1: /v1/runbooks/search embeds the query with Ollama running on the host (not in Compose:
+      # models are large and Ollama uses the host CPU directly). host-gateway makes the name work
+      # on Linux too; Docker Desktop defines it already. (Not OLLAMA_API_BASE from .env: that one
+      # is localhost, which inside a container is the container itself.)
+      OLLAMA_API_BASE: ${OLLAMA_API_BASE_DOCKER:-http://host.docker.internal:11434}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     ports:
       - "127.0.0.1:8000:8000"
     depends_on:

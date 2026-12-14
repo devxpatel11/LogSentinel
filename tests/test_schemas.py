@@ -12,10 +12,14 @@ confidence 1.2 and an extra field are all rejected.
 | C07 | bundle line ids not 1..n / window reversed       | rejected        |
 | C08 | Detective: duplicate hypothesis ids; 4 hypotheses| rejected        |
 | C09 | Judge: verdict for unknown hypothesis            | rejected        |
-| C10 | Judge: best hypothesis not "supported"           | rejected        |
+| C10 | Judge reply: verdict outside the 3 values; long reason | rejected  |
 | C11 | runbook chunk not retrieved                      | rejected        |
-| C12 | JSON schema given to the LLM has no system fields| no "fallback"   |
-| C13 | Report: valid; empty action                      | accepted / rejected |
+| C12 | JSON schema given to the LLM has no system fields| no "fallback", no "id" |
+| C13 | Report: valid; severity outside the enum         | accepted / rejected |
+
+Week 11-12 change: DETECTIVE's reply follows the masterbook prompt (no id, no category: ids are
+assigned by code, the category comes from SCOUT); JUDGE judges one claim at a time with the
+masterbook's three verdicts; SCRIBE returns Markdown and code builds the ticket fields.
 """
 
 from __future__ import annotations
@@ -28,10 +32,12 @@ from pydantic import ValidationError
 from app.schemas import (
     Category,
     DetectiveOutput,
+    DetectiveReply,
     EvidenceBundle,
     Hypothesis,
     JudgeOutput,
-    ReportOutput,
+    JudgeReply,
+    Report,
     ScoutOutput,
     ScoutReply,
 )
@@ -52,7 +58,7 @@ def bundle(**over):  # type: ignore[no-untyped-def]
 
 
 def hyp(**over):  # type: ignore[no-untyped-def]
-    return {"id": "H1", "category": "network", "cause": "socket timeouts between datanodes",
+    return {"id": "H1", "cause": "socket timeouts between datanodes",
             "evidence_line_ids": [1, 2], "confidence": 0.7} | over  # fmt: skip
 
 
@@ -88,8 +94,10 @@ def test_c04_confidence_range(c: float) -> None:
     [
         (ScoutReply, {"category": "network", "needs_analysis": True, "explanation": "x"}),
         (Hypothesis, hyp(note="extra")),
-        (ReportOutput, {"title": "Disk full", "category": "storage", "summary": "x" * 30,
-                        "root_cause": "disk full", "confidence": 0.5, "markdown": "#"}),
+        (JudgeReply, {"verdict": "supported", "reason": "line 1 says so", "score": 1}),
+        (Report, {"incident_id": "inc-0123456789ab", "title": "Disk full", "category": "storage",
+                  "severity": "high", "markdown": "x" * 30, "verified_cause": True,
+                  "source": "scribe", "confidence": 0.5}),
     ],
 )  # fmt: skip
 def test_c05_extra_field(model, data) -> None:  # type: ignore[no-untyped-def]
@@ -130,13 +138,12 @@ def test_c09_judge_unknown_hypothesis() -> None:
         JudgeOutput.model_validate(data, context={"hypothesis_ids": {"H1"}})
 
 
-def test_c10_judge_best_must_be_supported() -> None:
-    data = {"verdicts": [{"hypothesis_id": "H1", "verdict": "contradicted", "reason": "no"
-                          " evidence"}], "best_hypothesis_id": "H1"}  # fmt: skip
-    with pytest.raises(ValidationError, match="supported"):
-        JudgeOutput.model_validate(data, context={"hypothesis_ids": {"H1"}})
-    data["verdicts"][0]["verdict"] = "supported"
-    assert JudgeOutput.model_validate(data, context={"hypothesis_ids": {"H1"}}).best_hypothesis_id
+def test_c10_judge_reply_vocabulary() -> None:
+    assert JudgeReply.model_validate({"verdict": "partial", "reason": "only line 2"}).verdict
+    for bad in ({"verdict": "contradicted", "reason": "no"},
+                {"verdict": "supported", "reason": "x" * 301}):  # fmt: skip
+        with pytest.raises(ValidationError):
+            JudgeReply.model_validate(bad)
 
 
 def test_c11_runbook_chunk_must_be_retrieved() -> None:
@@ -150,13 +157,14 @@ def test_c12_llm_schema_has_no_system_fields() -> None:
     assert set(props) == {"category", "needs_analysis", "key_line_ids"}
     assert "fallback" in ScoutOutput.model_json_schema()["properties"]
     assert ScoutReply.model_json_schema()["additionalProperties"] is False
+    hyp_props = DetectiveReply.model_json_schema()["$defs"]["HypothesisReply"]["properties"]
+    assert set(hyp_props) == {"cause", "evidence_line_ids", "runbook_chunk_ids", "confidence"}
 
 
 def test_c13_report() -> None:
-    ok = {"title": "Datanode write failures", "category": "network",
-          "summary": "Several writes timed out between datanodes in five minutes.",
-          "root_cause": "network timeouts", "evidence_line_ids": [1], "actions": ["check NIC"],
-          "confidence": 0.6}  # fmt: skip
-    assert ReportOutput.model_validate(ok, context=CTX).category is Category.network
-    with pytest.raises(ValidationError, match="3..200"):
-        ReportOutput.model_validate(ok | {"actions": [""]}, context=CTX)
+    ok = {"incident_id": "inc-0123456789ab", "title": "Disk full on db", "category": "storage",
+          "severity": "high", "markdown": "## Summary\nWrites failed.", "verified_cause": True,
+          "source": "scribe"}  # fmt: skip
+    assert Report.model_validate(ok).severity == "high"
+    with pytest.raises(ValidationError):
+        Report.model_validate(ok | {"severity": "urgent"})

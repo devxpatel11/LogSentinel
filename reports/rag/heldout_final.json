@@ -1,0 +1,1213 @@
+{
+  "split": "heldout",
+  "n_queries": 25,
+  "results": {
+    "tfidf": {
+      "n_answerable": 20,
+      "n_no_answer": 5,
+      "recall@5": 0.9167,
+      "mrr": 0.975,
+      "cutoff": 0.2084,
+      "answerable_passing_cutoff": 0.95,
+      "no_answer_correct": 1.0,
+      "cutoff_accuracy": 0.96
+    },
+    "embedding": {
+      "n_answerable": 20,
+      "n_no_answer": 5,
+      "recall@5": 0.8917,
+      "mrr": 0.925,
+      "cutoff": 0.6314,
+      "answerable_passing_cutoff": 0.9,
+      "no_answer_correct": 1.0,
+      "cutoff_accuracy": 0.92
+    },
+    "hybrid": {
+      "n_answerable": 20,
+      "n_no_answer": 5,
+      "recall@5": 0.9417,
+      "mrr": 1.0,
+      "cutoff": 0.4328,
+      "answerable_passing_cutoff": 0.95,
+      "no_answer_correct": 1.0,
+      "cutoff_accuracy": 0.96
+    }
+  },
+  "chosen_method": "hybrid",
+  "per_query": {
+    "q02": {
+      "tfidf": [
+        [
+          "pg-conn-refused-01",
+          0.4554
+        ],
+        [
+          "docker-dns-compose-01",
+          0.1572
+        ],
+        [
+          "pg-server-closed-01",
+          0.13
+        ]
+      ],
+      "embedding": [
+        [
+          "pg-conn-refused-01",
+          0.7952
+        ],
+        [
+          "pg-host-resolve-01",
+          0.7359
+        ],
+        [
+          "pg-auth-01",
+          0.7274
+        ]
+      ],
+      "hybrid": [
+        [
+          "pg-conn-refused-01",
+          0.6253
+        ],
+        [
+          "pg-server-closed-01",
+          0.4211
+        ],
+        [
+          "pg-host-resolve-01",
+          0.4188
+        ]
+      ],
+      "relevant": [
+        "pg-conn-refused-01"
+      ]
+    },
+    "q04": {
+      "tfidf": [
+        [
+          "pg-host-resolve-01",
+          0.3735
+        ],
+        [
+          "disk-enospc-01",
+          0.1723
+        ],
+        [
+          "docker-dns-compose-01",
+          0.149
+        ]
+      ],
+      "embedding": [
+        [
+          "pg-host-resolve-01",
+          0.7877
+        ],
+        [
+          "pool-stale-connections-01",
+          0.7186
+        ],
+        [
+          "redis-conn-refused-01",
+          0.7141
+        ]
+      ],
+      "hybrid": [
+        [
+          "pg-host-resolve-01",
+          0.5806
+        ],
+        [
+          "pool-stale-connections-01",
+          0.4227
+        ],
+        [
+          "disk-enospc-01",
+          0.4039
+        ]
+      ],
+      "relevant": [
+        "config-after-deploy-01",
+        "config-env-01",
+        "pg-host-resolve-01"
+      ]
+    },
+    "q06": {
+      "tfidf": [
+        [
+          "pg-auth-01",
+          0.3667
+        ],
+        [
+          "docker-cpu-limit-01",
+          0.0939
+        ],
+        [
+          "pool-stale-connections-01",
+          0.0866
+        ]
+      ],
+      "embedding": [
+        [
+          "pg-auth-01",
+          0.6211
+        ],
+        [
+          "app-worker-died-01",
+          0.5696
+        ],
+        [
+          "pg-host-resolve-01",
+          0.5693
+        ]
+      ],
+      "hybrid": [
+        [
+          "pg-auth-01",
+          0.4939
+        ],
+        [
+          "pg-host-resolve-01",
+          0.322
+        ],
+        [
+          "pool-stale-connections-01",
+          0.307
+        ]
+      ],
+      "relevant": [
+        "pg-auth-01"
+      ]
+    },
+    "q08": {
+      "tfidf": [
+        [
+          "pg-too-many-clients-01",
+          0.261
+        ],
+        [
+          "pool-exhausted-01",
+          0.1471
+        ],
+        [
+          "pool-sizing-01",
+          0.0929
+        ]
+      ],
+      "embedding": [
+        [
+          "pg-auth-01",
+          0.6553
+        ],
+        [
+          "pg-too-many-clients-01",
+          0.6544
+        ],
+        [
+          "pool-exhausted-01",
+          0.6486
+        ]
+      ],
+      "hybrid": [
+        [
+          "pg-too-many-clients-01",
+          0.4577
+        ],
+        [
+          "pool-exhausted-01",
+          0.3979
+        ],
+        [
+          "pool-sizing-01",
+          0.3678
+        ]
+      ],
+      "relevant": [
+        "pg-too-many-clients-01"
+      ]
+    },
+    "q10": {
+      "tfidf": [
+        [
+          "redis-maxmemory-01",
+          0.1349
+        ],
+        [
+          "pg-disk-full-01",
+          0.122
+        ],
+        [
+          "pg-conn-refused-01",
+          0.1107
+        ]
+      ],
+      "embedding": [
+        [
+          "rabbitmq-alarm-01",
+          0.6327
+        ],
+        [
+          "pg-disk-full-01",
+          0.6271
+        ],
+        [
+          "disk-enospc-01",
+          0.623
+        ]
+      ],
+      "hybrid": [
+        [
+          "pg-disk-full-01",
+          0.3746
+        ],
+        [
+          "redis-maxmemory-01",
+          0.3679
+        ],
+        [
+          "pg-conn-refused-01",
+          0.3324
+        ]
+      ],
+      "relevant": [
+        "disk-enospc-01",
+        "pg-disk-full-01"
+      ]
+    },
+    "q12": {
+      "tfidf": [
+        [
+          "pg-wal-disk-panic-01",
+          0.2363
+        ],
+        [
+          "pg-auth-01",
+          0.1733
+        ],
+        [
+          "pg-too-many-clients-01",
+          0.0886
+        ]
+      ],
+      "embedding": [
+        [
+          "pg-wal-disk-panic-01",
+          0.7077
+        ],
+        [
+          "pg-auth-01",
+          0.6999
+        ],
+        [
+          "app-worker-died-01",
+          0.6795
+        ]
+      ],
+      "hybrid": [
+        [
+          "pg-wal-disk-panic-01",
+          0.472
+        ],
+        [
+          "pg-auth-01",
+          0.4366
+        ],
+        [
+          "pg-host-resolve-01",
+          0.3649
+        ]
+      ],
+      "relevant": [
+        "pg-server-closed-01",
+        "pg-wal-disk-panic-01"
+      ]
+    },
+    "q14": {
+      "tfidf": [
+        [
+          "pg-lock-wait-01",
+          0.307
+        ],
+        [
+          "app-restart-mid-traffic-01",
+          0.1149
+        ],
+        [
+          "pool-exhausted-01",
+          0.0777
+        ]
+      ],
+      "embedding": [
+        [
+          "pg-lock-wait-01",
+          0.7142
+        ],
+        [
+          "pg-long-transaction-01",
+          0.641
+        ],
+        [
+          "app-slow-all-endpoints-01",
+          0.6253
+        ]
+      ],
+      "hybrid": [
+        [
+          "pg-lock-wait-01",
+          0.5106
+        ],
+        [
+          "app-restart-mid-traffic-01",
+          0.3601
+        ],
+        [
+          "pool-exhausted-01",
+          0.3513
+        ]
+      ],
+      "relevant": [
+        "pg-lock-wait-01"
+      ]
+    },
+    "q16": {
+      "tfidf": [
+        [
+          "pg-statement-timeout-01",
+          0.4483
+        ],
+        [
+          "net-latency-db-01",
+          0.0918
+        ],
+        [
+          "dep-timeout-01",
+          0.0821
+        ]
+      ],
+      "embedding": [
+        [
+          "pg-statement-timeout-01",
+          0.7983
+        ],
+        [
+          "dep-timeout-01",
+          0.6187
+        ],
+        [
+          "pg-long-transaction-01",
+          0.614
+        ]
+      ],
+      "hybrid": [
+        [
+          "pg-statement-timeout-01",
+          0.6233
+        ],
+        [
+          "dep-timeout-01",
+          0.3504
+        ],
+        [
+          "net-latency-db-01",
+          0.3135
+        ]
+      ],
+      "relevant": [
+        "pg-statement-timeout-01"
+      ]
+    },
+    "q18": {
+      "tfidf": [
+        [
+          "pool-exhausted-01",
+          0.3071
+        ],
+        [
+          "pool-sizing-01",
+          0.1994
+        ],
+        [
+          "dep-timeout-01",
+          0.1499
+        ]
+      ],
+      "embedding": [
+        [
+          "pool-exhausted-01",
+          0.7818
+        ],
+        [
+          "pool-sizing-01",
+          0.7776
+        ],
+        [
+          "dep-timeout-01",
+          0.7093
+        ]
+      ],
+      "hybrid": [
+        [
+          "pool-exhausted-01",
+          0.5445
+        ],
+        [
+          "pool-sizing-01",
+          0.4885
+        ],
+        [
+          "dep-timeout-01",
+          0.4296
+        ]
+      ],
+      "relevant": [
+        "pool-exhausted-01",
+        "pool-sizing-01"
+      ]
+    },
+    "q20": {
+      "tfidf": [
+        [
+          "pool-stale-connections-01",
+          0.3443
+        ],
+        [
+          "config-after-deploy-01",
+          0.1241
+        ],
+        [
+          "pg-host-resolve-01",
+          0.1228
+        ]
+      ],
+      "embedding": [
+        [
+          "pool-stale-connections-01",
+          0.7567
+        ],
+        [
+          "app-worker-died-01",
+          0.72
+        ],
+        [
+          "pg-conn-refused-01",
+          0.7129
+        ]
+      ],
+      "hybrid": [
+        [
+          "pool-stale-connections-01",
+          0.5505
+        ],
+        [
+          "config-after-deploy-01",
+          0.4139
+        ],
+        [
+          "pg-server-closed-01",
+          0.4098
+        ]
+      ],
+      "relevant": [
+        "pool-stale-connections-01"
+      ]
+    },
+    "q22": {
+      "tfidf": [
+        [
+          "redis-maxmemory-01",
+          0.2163
+        ],
+        [
+          "app-worker-died-01",
+          0.1384
+        ],
+        [
+          "docker-oom-killed-01",
+          0.1105
+        ]
+      ],
+      "embedding": [
+        [
+          "docker-oom-killed-01",
+          0.7083
+        ],
+        [
+          "redis-maxmemory-01",
+          0.7011
+        ],
+        [
+          "app-memory-growth-01",
+          0.6762
+        ]
+      ],
+      "hybrid": [
+        [
+          "redis-maxmemory-01",
+          0.4587
+        ],
+        [
+          "docker-oom-killed-01",
+          0.4094
+        ],
+        [
+          "app-memory-growth-01",
+          0.3731
+        ]
+      ],
+      "relevant": [
+        "redis-maxmemory-01"
+      ]
+    },
+    "q24": {
+      "tfidf": [
+        [
+          "docker-oom-killed-01",
+          0.2236
+        ],
+        [
+          "app-event-loop-blocked-01",
+          0.0951
+        ],
+        [
+          "app-memory-growth-01",
+          0.0891
+        ]
+      ],
+      "embedding": [
+        [
+          "docker-oom-killed-01",
+          0.7334
+        ],
+        [
+          "app-worker-died-01",
+          0.5911
+        ],
+        [
+          "linux-oom-killer-01",
+          0.5882
+        ]
+      ],
+      "hybrid": [
+        [
+          "docker-oom-killed-01",
+          0.4785
+        ],
+        [
+          "app-memory-growth-01",
+          0.3355
+        ],
+        [
+          "app-worker-died-01",
+          0.3346
+        ]
+      ],
+      "relevant": [
+        "docker-oom-killed-01",
+        "linux-oom-killer-01"
+      ]
+    },
+    "q26": {
+      "tfidf": [
+        [
+          "app-slow-all-endpoints-01",
+          0.3093
+        ],
+        [
+          "net-latency-db-01",
+          0.2015
+        ],
+        [
+          "docker-cpu-limit-01",
+          0.1987
+        ]
+      ],
+      "embedding": [
+        [
+          "app-slow-all-endpoints-01",
+          0.7702
+        ],
+        [
+          "net-latency-db-01",
+          0.7617
+        ],
+        [
+          "pg-lock-wait-01",
+          0.6865
+        ]
+      ],
+      "hybrid": [
+        [
+          "app-slow-all-endpoints-01",
+          0.5397
+        ],
+        [
+          "net-latency-db-01",
+          0.4816
+        ],
+        [
+          "docker-cpu-limit-01",
+          0.4349
+        ]
+      ],
+      "relevant": [
+        "app-slow-all-endpoints-01",
+        "docker-cpu-limit-01"
+      ]
+    },
+    "q28": {
+      "tfidf": [
+        [
+          "docker-cpu-limit-01",
+          0.3701
+        ],
+        [
+          "app-event-loop-blocked-01",
+          0.2438
+        ],
+        [
+          "app-slow-all-endpoints-01",
+          0.2276
+        ]
+      ],
+      "embedding": [
+        [
+          "docker-cpu-limit-01",
+          0.7069
+        ],
+        [
+          "docker-oom-killed-01",
+          0.6927
+        ],
+        [
+          "app-slow-all-endpoints-01",
+          0.6784
+        ]
+      ],
+      "hybrid": [
+        [
+          "docker-cpu-limit-01",
+          0.5385
+        ],
+        [
+          "app-event-loop-blocked-01",
+          0.4601
+        ],
+        [
+          "app-slow-all-endpoints-01",
+          0.453
+        ]
+      ],
+      "relevant": [
+        "docker-cpu-limit-01"
+      ]
+    },
+    "q30": {
+      "tfidf": [
+        [
+          "app-restart-mid-traffic-01",
+          0.2785
+        ],
+        [
+          "app-worker-died-01",
+          0.2003
+        ],
+        [
+          "docker-oom-killed-01",
+          0.1906
+        ]
+      ],
+      "embedding": [
+        [
+          "app-restart-mid-traffic-01",
+          0.7737
+        ],
+        [
+          "config-after-deploy-01",
+          0.7014
+        ],
+        [
+          "config-env-01",
+          0.6293
+        ]
+      ],
+      "hybrid": [
+        [
+          "app-restart-mid-traffic-01",
+          0.5261
+        ],
+        [
+          "config-after-deploy-01",
+          0.4326
+        ],
+        [
+          "app-worker-died-01",
+          0.399
+        ]
+      ],
+      "relevant": [
+        "app-restart-mid-traffic-01",
+        "app-worker-died-01"
+      ]
+    },
+    "q32": {
+      "tfidf": [
+        [
+          "docker-restart-policy-01",
+          0.3367
+        ],
+        [
+          "redis-conn-refused-01",
+          0.0876
+        ],
+        [
+          "app-memory-growth-01",
+          0.0874
+        ]
+      ],
+      "embedding": [
+        [
+          "docker-restart-policy-01",
+          0.8349
+        ],
+        [
+          "docker-oom-killed-01",
+          0.7668
+        ],
+        [
+          "docker-disk-usage-01",
+          0.7164
+        ]
+      ],
+      "hybrid": [
+        [
+          "docker-restart-policy-01",
+          0.5858
+        ],
+        [
+          "docker-oom-killed-01",
+          0.418
+        ],
+        [
+          "app-memory-growth-01",
+          0.4005
+        ]
+      ],
+      "relevant": [
+        "docker-restart-policy-01"
+      ]
+    },
+    "q34": {
+      "tfidf": [
+        [
+          "dep-http-5xx-01",
+          0.2661
+        ],
+        [
+          "docker-restart-policy-01",
+          0.0815
+        ],
+        [
+          "config-env-01",
+          0.0714
+        ]
+      ],
+      "embedding": [
+        [
+          "dep-http-5xx-01",
+          0.679
+        ],
+        [
+          "nginx-413-01",
+          0.5992
+        ],
+        [
+          "pool-exhausted-01",
+          0.5926
+        ]
+      ],
+      "hybrid": [
+        [
+          "dep-http-5xx-01",
+          0.4725
+        ],
+        [
+          "config-env-01",
+          0.3219
+        ],
+        [
+          "redis-conn-refused-01",
+          0.3138
+        ]
+      ],
+      "relevant": [
+        "dep-http-5xx-01"
+      ]
+    },
+    "q36": {
+      "tfidf": [
+        [
+          "dep-retry-storm-01",
+          0.4747
+        ],
+        [
+          "redis-conn-refused-01",
+          0.1403
+        ],
+        [
+          "app-restart-mid-traffic-01",
+          0.1009
+        ]
+      ],
+      "embedding": [
+        [
+          "dep-retry-storm-01",
+          0.7974
+        ],
+        [
+          "pg-server-closed-01",
+          0.6784
+        ],
+        [
+          "dep-timeout-01",
+          0.6712
+        ]
+      ],
+      "hybrid": [
+        [
+          "dep-retry-storm-01",
+          0.6361
+        ],
+        [
+          "redis-conn-refused-01",
+          0.3862
+        ],
+        [
+          "app-restart-mid-traffic-01",
+          0.3843
+        ]
+      ],
+      "relevant": [
+        "dep-retry-storm-01"
+      ]
+    },
+    "q38": {
+      "tfidf": [
+        [
+          "net-latency-db-01",
+          0.2847
+        ],
+        [
+          "app-slow-all-endpoints-01",
+          0.112
+        ],
+        [
+          "pg-conn-refused-01",
+          0.1037
+        ]
+      ],
+      "embedding": [
+        [
+          "net-latency-db-01",
+          0.7099
+        ],
+        [
+          "pool-sizing-01",
+          0.6814
+        ],
+        [
+          "app-slow-all-endpoints-01",
+          0.6806
+        ]
+      ],
+      "hybrid": [
+        [
+          "net-latency-db-01",
+          0.4973
+        ],
+        [
+          "app-slow-all-endpoints-01",
+          0.3963
+        ],
+        [
+          "redis-latency-01",
+          0.3692
+        ]
+      ],
+      "relevant": [
+        "net-latency-db-01"
+      ]
+    },
+    "q40": {
+      "tfidf": [
+        [
+          "config-env-01",
+          0.4246
+        ],
+        [
+          "docker-restart-policy-01",
+          0.155
+        ],
+        [
+          "pg-host-resolve-01",
+          0.1549
+        ]
+      ],
+      "embedding": [
+        [
+          "config-env-01",
+          0.7273
+        ],
+        [
+          "pool-stale-connections-01",
+          0.7118
+        ],
+        [
+          "docker-restart-policy-01",
+          0.698
+        ]
+      ],
+      "hybrid": [
+        [
+          "config-env-01",
+          0.576
+        ],
+        [
+          "docker-restart-policy-01",
+          0.4265
+        ],
+        [
+          "pg-host-resolve-01",
+          0.4113
+        ]
+      ],
+      "relevant": [
+        "config-after-deploy-01",
+        "config-env-01"
+      ]
+    },
+    "n06": {
+      "tfidf": [
+        [
+          "disk-enospc-01",
+          0.1505
+        ],
+        [
+          "hdfs-datanode-dead-01",
+          0.1418
+        ],
+        [
+          "app-worker-died-01",
+          0.134
+        ]
+      ],
+      "embedding": [
+        [
+          "pg-auth-01",
+          0.6068
+        ],
+        [
+          "nginx-413-01",
+          0.5971
+        ],
+        [
+          "redis-conn-refused-01",
+          0.5933
+        ]
+      ],
+      "hybrid": [
+        [
+          "pg-server-closed-01",
+          0.3578
+        ],
+        [
+          "nginx-413-01",
+          0.3564
+        ],
+        [
+          "pg-auth-01",
+          0.3511
+        ]
+      ],
+      "relevant": []
+    },
+    "n07": {
+      "tfidf": [
+        [
+          "linux-oom-killer-01",
+          0.1487
+        ],
+        [
+          "rabbitmq-alarm-01",
+          0.1071
+        ],
+        [
+          "pg-conn-refused-01",
+          0.0228
+        ]
+      ],
+      "embedding": [
+        [
+          "rabbitmq-alarm-01",
+          0.5009
+        ],
+        [
+          "hdfs-block-replication-01",
+          0.4899
+        ],
+        [
+          "pg-disk-full-01",
+          0.4822
+        ]
+      ],
+      "hybrid": [
+        [
+          "rabbitmq-alarm-01",
+          0.304
+        ],
+        [
+          "linux-oom-killer-01",
+          0.2957
+        ],
+        [
+          "hdfs-block-replication-01",
+          0.2492
+        ]
+      ],
+      "relevant": []
+    },
+    "n08": {
+      "tfidf": [
+        [
+          "app-event-loop-blocked-01",
+          0.1278
+        ],
+        [
+          "app-memory-growth-01",
+          0.0
+        ],
+        [
+          "app-restart-mid-traffic-01",
+          0.0
+        ]
+      ],
+      "embedding": [
+        [
+          "dep-http-5xx-01",
+          0.5314
+        ],
+        [
+          "nginx-413-01",
+          0.52
+        ],
+        [
+          "pg-server-closed-01",
+          0.5174
+        ]
+      ],
+      "hybrid": [
+        [
+          "app-event-loop-blocked-01",
+          0.2927
+        ],
+        [
+          "dep-http-5xx-01",
+          0.2657
+        ],
+        [
+          "nginx-413-01",
+          0.26
+        ]
+      ],
+      "relevant": []
+    },
+    "n09": {
+      "tfidf": [
+        [
+          "pg-auth-01",
+          0.1615
+        ],
+        [
+          "tls-cert-expired-01",
+          0.1276
+        ],
+        [
+          "config-after-deploy-01",
+          0.1229
+        ]
+      ],
+      "embedding": [
+        [
+          "config-env-01",
+          0.5734
+        ],
+        [
+          "tls-cert-expired-01",
+          0.5687
+        ],
+        [
+          "app-worker-died-01",
+          0.5514
+        ]
+      ],
+      "hybrid": [
+        [
+          "tls-cert-expired-01",
+          0.3481
+        ],
+        [
+          "pg-auth-01",
+          0.3469
+        ],
+        [
+          "config-after-deploy-01",
+          0.3324
+        ]
+      ],
+      "relevant": []
+    },
+    "n10": {
+      "tfidf": [
+        [
+          "linux-oom-killer-01",
+          0.1253
+        ],
+        [
+          "pg-wal-disk-panic-01",
+          0.1118
+        ],
+        [
+          "pg-disk-full-01",
+          0.1116
+        ]
+      ],
+      "embedding": [
+        [
+          "app-restart-mid-traffic-01",
+          0.579
+        ],
+        [
+          "config-env-01",
+          0.5634
+        ],
+        [
+          "docker-dns-compose-01",
+          0.5624
+        ]
+      ],
+      "hybrid": [
+        [
+          "linux-oom-killer-01",
+          0.3305
+        ],
+        [
+          "pg-wal-disk-panic-01",
+          0.3272
+        ],
+        [
+          "docker-dns-compose-01",
+          0.322
+        ]
+      ],
+      "relevant": []
+    }
+  }
+}

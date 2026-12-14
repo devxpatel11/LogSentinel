@@ -1,5 +1,5 @@
 # LogSentinel — STATE.md
-Last updated: 2026-12-10 (Week 10 K-CHECK; Weeks 9-10 done on the code side)
+Last updated: 2026-12-14 (Week 11 L-CHECK)
 
 ## Current status
 | Code | Task | Status (DONE/PARTIAL/BLOCKED/NOT STARTED) | Evidence (file, command, test) |
@@ -70,9 +70,15 @@ Last updated: 2026-12-10 (Week 10 K-CHECK; Weeks 9-10 done on the code side)
 | K3 | Labelled triage benchmark | DONE | benchmark/triage/labels.csv: 223 bundles (163 BGL, 60 HDFS; dev 113 / held-out 110), silver labels from BGL tags + HDFS labels; docs/LABELLING_GUIDE.md; agreement with a second labeller (qwen3:8b, guide only) 76.7%, Cohen's kappa 0.708 (benchmark/triage/agreement.md) |
 | K4 | Evaluate SCOUT, harden the input path | DONE (held-out below goal, disclosed) | docs/SCOUT.md: dev v1 0.521 → v2 0.700 (chosen) → v3 0.691; held-out once: macro-F1 0.650 [0.461, 0.743], accuracy 0.578 [0.477, 0.670], 100% schema-valid; injection 6/10 → 10/10 with guard; red team: critic set 10/10, evasion set 5 → 7/10 (guard v1.1), 0 false positives on 15.9 M real lines (docs/SECURITY.md); tests/test_injection.py |
 | K-CHECK | Week 10 gate | PARTIAL (owner's ATLAS check pending) | docs/checks/week10.txt: schema/bundle/SCOUT/injection tests 54 passed (10 skipped need a live model), dev eval re-run 0.698 vs 0.700 (110/111 answers identical; the 1 change is the K4 guard rule, docs/SCOUT.md), held-out `--final` refuses a second run (exit 2); largest SCOUT prompt 3,175 tokens < 3,896 room; ≥ 120 labelled bundles with kappa; intervals reported |
+| L0 | Runbook corpus | DONE (owner's source reading pending) | runbooks/*.md: 42 chunks (34 fault, 8 distractors), 80-158 words, 4 sections, own words; all 42 source URLs HTTP 200 on 2026-12-14; tests/test_retrieval_metrics.py corpus checks incl. destructive-wording guard; CRITIC review (2 parts, qwen3:8b) triaged in docs/RAG.md §1 (10 findings, none accepted, reasons given) |
+| L1 | Embed, store and search with pgvector | DONE | migration 0007 (runbook_chunks, vector(768), HNSW cosine), app/rag/{corpus,embed,store}.py, scripts/ingest_runbooks.py (sha256 incremental; 3/3 sanity queries); GET /v1/runbooks/search tested in tests/test_rag_store.py and live in Docker (api → Ollama on the host) |
+| L2 | Retrieval evaluation against a baseline | DONE | benchmark/retrieval/queries.csv (dev 25 / held-out 25, incl. 10 no-answer); dev: TF-IDF / embedding / hybrid recall@5 0.933 / 0.983 / 1.000; hybrid chosen by the predeclared rule; held-out once: recall@5 0.942, MRR 1.000, cut-off accuracy 0.960 (cut-off 0.4328, k 3, configs/retrieval.yaml); second held-out run refused |
+| L3 | DETECTIVE root-cause agent | DONE | app/llm/detective.py, prompts/detective*.{md,txt}, app/llm/citations.py; tests/test_detective.py + tests/test_citation_checker.py; dev 20 BGL bundles: schema-valid 20/20, citation-valid 20/20 [0.84, 1.00], median 48.7 s; 5 HDFS: 5/5; 5 hallucination patterns in docs/RAG.md §4 |
+| L4 | (OPT) Similar past incidents | DONE (code; measurement in Week 13) | app/rag/memory.py, migration 0008 (incident_memory, confirmed causes only), tests/test_memory.py; off by default; the keep/drop decision needs incidents with confirmed causes → ablation on Week 13 dev fault incidents |
+| L-CHECK | Week 11 gate | PARTIAL (owner's source reading and ATLAS check pending) | docs/checks/week11.txt |
 
 ## Current week
-Weeks 0-8 done on the code side (merged). Week 9 (J: tokens, attention, four local models, benchmark, context experiments) and Week 10 (K: taxonomy, schemas, evidence bundles, SCOUT, labelled benchmark, evaluation, injection hardening) done on the code side on 2026-12-09. Owner items open: A5 self-diagnostic, all Explain-Backs and MENTOR quizzes, ATLAS weekly checks, weekNN-done tags. Next: Week 11 (L) RAG and DETECTIVE.
+Weeks 0-10 done on the code side (merged). Week 11 (L: runbooks, pgvector retrieval, DETECTIVE, similar past incidents) done on the code side on 2026-12-14. Owner items open: A5 self-diagnostic, all Explain-Backs and MENTOR quizzes, ATLAS weekly checks, opening the 42 runbook sources, weekNN-done tags. Next: Week 12 (M) JUDGE, SCRIBE and the orchestrator.
 
 ## Key measured numbers (update as they appear)
 - HDFS lines: 11,175,629 verified (A3); 575,061 blocks, 2.93% anomalous
@@ -96,6 +102,8 @@ Weeks 0-8 done on the code side (merged). Week 9 (J: tokens, attention, four loc
 - Triage benchmark (K3): 223 bundles, kappa 0.708 with a second (LLM) labeller
 - SCOUT (K4): dev macro-F1 0.700 [0.541, 0.802] (prompt v2); held-out macro-F1 0.650 [0.461, 0.743], accuracy 0.578 [0.477, 0.670], schema-valid 100%, median 8.2 s per bundle
 - Injection (K4): 10/10 base cases resisted with the guard (6/10 without); red-team evasion set 7/10; guard false positives 0 of 15.9 M real lines
+- Runbook retrieval (L2), held-out once, hybrid: recall@5 0.942, MRR 1.000, cut-off accuracy 0.960 (TF-IDF 0.917 / 0.975 / 0.960; embedding 0.892 / 0.925 / 0.920)
+- DETECTIVE (L3) dev: schema- and citation-valid 20/20 BGL [0.84, 1.00] and 5/5 HDFS on the first attempt; median 48.7 s (BGL), 89.4 s (HDFS); 0/20 BGL bundles had a runbook above the cut-off (corpus targets the demo stack)
 - RCA top-1 / top-3 on 24 test incidents (Wilson CI): ?
 - Ingest throughput, p95 ack latency: 4,888 lines/s single client, p95 71 ms (C1 baseline, docs/PERFORMANCE.md)
 - Test coverage: 92% (Week 1), 96% (Week 2, 62 tests), 94% (Week 3, 79 passed + 20 skipped student-parser tests)
@@ -141,6 +149,9 @@ Weeks 0-8 done on the code side (merged). Week 9 (J: tokens, attention, four loc
 - 2026-12-09: keep_alive: SCOUT 10m (runs on every incident); DETECTIVE, JUDGE, SCRIBE 0 (unload after use). Keeping JUDGE/SCRIBE loaded pushed DETECTIVE into paging: pipeline 104-274 s → 86-95 s per incident (reports/llm/pipeline_*.json).
 - 2026-12-09: Triage labels: silver labels from BGL alert tags and HDFS block labels, mapped by docs/LABELLING_GUIDE.md; review 2 (before any held-out run) moved the node-map errors to `configuration`. The second labeller is an LLM (qwen3:8b with the guide only) because there is no second person; kappa 0.708 is reported with that caveat.
 - 2026-12-09: SCOUT prompt v2 chosen on dev (v1 0.521, v2 0.700, v3 0.691); held-out evaluated once with v2 (macro-F1 0.650), and `eval_scout.py --split heldout --final` refuses a second run (test K12).
+- 2026-12-14: Runbooks live in the tracked folder runbooks/ (not data/runbooks/, which .gitignore hides). Retrieval = hybrid 0.5·embedding + 0.5·TF-IDF, cut-off 0.4328, k = 3, chosen on dev by a rule fixed before evaluation; the corpus is frozen after the held-out run (CRITIC wording changes declined, docs/RAG.md).
+- 2026-12-14: DETECTIVE's reply schema follows the masterbook prompt (cause, cited lines, runbook ids, confidence); ids H1-H3 are assigned by code and the category comes from SCOUT. JUDGE and SCRIBE schemas were revised in the same contract change (verdicts supported/partial/unsupported; Markdown report + code-built ticket fields).
+- 2026-12-14: The API container reaches Ollama on the host through host.docker.internal (OLLAMA_API_BASE_DOCKER overrides); Ollama is not containerised (model size, CPU).
 - 2026-12-09: Prompt-injection defence = untrusted-data framing in the prompt + input guard v1.1 (a line that reads like an order to an AI is replaced by a placeholder before the model sees it, listed in `withheld_line_ids`, and the incident is sent on for analysis; the stored log line is unchanged) + schema validation and an output rule (`security_suspected` needs authentication evidence) (docs/SECURITY.md).
 
 ## Milestone audit 1 (E4, 2026-12-06) — triage
@@ -196,7 +207,8 @@ Decision: GO for Weeks 9-16 with the scope guards in docs/GATE_W8.md.
 - Redaction is regex-based best effort (7 documented gaps as strict xfails) → do not ingest real personal data without review.
 - LSTM truncated-session blind spot (28% of HDFS test anomalies) and g = 9 one step before a recall cliff → do not use the LSTM alone; fuse with a count-vector model (Week 8); retrain/re-tune if the false-positive rate drifts.
 - BGL template drift (77% UNK on test) → any BGL model result is an upper bound on how a stale model behaves; retraining cadence needed.
-- `.gitignore` ignores /data/ (a junction to %USERPROFILE%\LogSentinelData), so the planned data/runbooks/ (Week 11) cannot be re-included → keep runbooks in a tracked folder (e.g. docs/runbooks/) or change the ignore rule then.
+- DETECTIVE never received a runbook on the public BGL/HDFS dev bundles (their faults are not in the demo-stack corpus) → the value of RAG is measured only by the Week 13 no-RAG ablation on demo-stack incidents.
+- DETECTIVE hallucination patterns (restating the symptom as the cause, speculation from routine lines, padding citations) → JUDGE (Week 12) checks every claim against only its cited lines.
 - Low free RAM at idle (0.9 GB of 15.7 GB measured) → close other apps / limit Docker (WSL) memory before running LLMs; re-measure in A2.
 - Repository lives inside OneDrive → raw data stored at %USERPROFILE%\LogSentinelData and linked as `data` junction (not synced).
 
@@ -204,6 +216,6 @@ Decision: GO for Weeks 9-16 with the scope guards in docs/GATE_W8.md.
 - none
 
 ## Next 3 actions (with deadlines)
-1. Owner: read reports/LogSentinel_Weeks0-10_Beginner_Report.pdf, then Explain-Backs and MENTOR quizzes for Weeks 9-10 (J0-J4, K0-K4) and the ATLAS checks for both weeks — Sun 20 Dec 2026
-2. Week 11 (L): RAG store (pgvector + nomic-embed-text), DETECTIVE with retrieved context, `ollama stop` after timeouts — per masterbook dates
+1. Owner: open the 42 runbook source URLs (docs/RAG.md §1), Explain-Backs and MENTOR quizzes for Weeks 9-11, ATLAS checks — Sun 27 Dec 2026
+2. Week 12 (M): JUDGE (one call per claim, cited lines only), SCRIBE with fact check, deterministic orchestrator, 30-incident end-to-end run and the kill criterion — per masterbook dates
 3. Owner: A5 self-diagnostic, open Explain-Backs for Weeks 0-8, then the weekNN-done tags — Sun 27 Dec 2026

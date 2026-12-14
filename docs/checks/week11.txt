@@ -1,0 +1,34 @@
+# Week 11 gate — run 2026-12-14T11:48Z on the Week 11 tree (staging worktree for branch week11-rag, parent 24add2a)
+
+$ PYTHONPATH=. ./.venv/Scripts/python.exe -m pytest -q -p no:cacheprovider tests/test_retrieval_metrics.py tests/test_citation_checker.py tests/test_detective.py
+...............................                                          [100%]
+31 passed in 3.74s
+(exit 0, 7 s)
+
+$ PYTHONPATH=. ./.venv/Scripts/python.exe scripts/ingest_runbooks.py
+corpus 42 chunks (8 distractors); embedded 0 in 0.0 s; removed 0; index exported: 42 vectors -> reports/rag/runbook_index.json
+  sanity OK   'QueuePool limit of size 5 overflow 5 reached, connection tim' -> pool-sizing-01 (0.760), pool-exhausted-01 (0.746), pg-too-many-clients-01 (0.707)
+  sanity OK   'could not extend file: No space left on device' -> pg-disk-full-01 (0.719), disk-enospc-01 (0.704), docker-disk-usage-01 (0.678)
+  sanity OK   'Child process died, then Started server process' -> app-worker-died-01 (0.826), linux-oom-killer-01 (0.710), docker-oom-killed-01 (0.671)
+sanity queries: 3/3 expected chunk in top 3
+(exit 0, 9 s)
+
+$ PYTHONPATH=. ./.venv/Scripts/python.exe scripts/eval_retrieval.py --split heldout
+refused: the held-out evaluation already ran (reports\rag\heldout_final.json); it is evaluated once.
+(exit 2, 1 s)
+
+
+$ PYTHONPATH=. ./.venv/Scripts/python.exe scripts/eval_detective.py --split dev --tag gate   (Docker stopped; report name dev_gate so the recorded dev run is not overwritten)
+prompt may exceed num_ctx
+# DETECTIVE on 20 dev_gate bundles (ollama_chat/qwen3:8b)
+
+| Measure | Value | 95% Wilson |
+|---|---|---|
+| schema valid after retries | 20/20 = 1.00 | [0.84, 1.00] |
+| citation valid after retries | 20/20 = 1.00 | [0.84, 1.00] |
+| valid first attempt | 20/20 = 1.00 | [0.84, 1.00] |
+
+Attempts: 20 (schema-invalid 0, citation-invalid 0); bundles with a runbook chunk above the cut-off: 0/20; median DETECTIVE time 45.1 s.
+(exit 0, 20 bundles)
+Comparison with the recorded run (reports/detective/dev.json): SCOUT category identical 20/20, DETECTIVE hypotheses identical 20/20 (temperature 0.2, fixed seed); median time 45.1 s vs 48.7 s.
+Note: "prompt may exceed num_ctx" is the client's pessimistic warning (characters / the role's lowest measured characters-per-token), printed for one bundle in both the recorded and the gate run; the hard refusal (characters / 6) did not trigger and the answer was valid.

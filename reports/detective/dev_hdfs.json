@@ -1,0 +1,340 @@
+{
+  "split": "dev",
+  "n": 5,
+  "model": "ollama_chat/qwen3:8b",
+  "schema_valid_after_retries": {
+    "k": 5,
+    "n": 5,
+    "rate": 1.0,
+    "wilson95": [
+      0.5655,
+      1.0
+    ]
+  },
+  "citation_valid_after_retries": {
+    "k": 5,
+    "n": 5,
+    "rate": 1.0,
+    "wilson95": [
+      0.5655,
+      1.0
+    ]
+  },
+  "valid_first_attempt": {
+    "k": 5,
+    "n": 5,
+    "rate": 1.0,
+    "wilson95": [
+      0.5655,
+      1.0
+    ]
+  },
+  "attempts_total": 5,
+  "schema_invalid_attempts": 0,
+  "citation_invalid_attempts": 0,
+  "with_runbook": 1,
+  "detective_s_median": 89.4,
+  "rows": [
+    {
+      "incident_id": "inc-5c296e22eb16",
+      "source": "HDFS",
+      "label": "network",
+      "scout_category": "unknown",
+      "runbook_ids": [],
+      "runbook_scores": [],
+      "scout_s": 31.2,
+      "retrieval_s": 2.65,
+      "valid": true,
+      "stats": {
+        "attempts": 1,
+        "schema_invalid": 0,
+        "citation_invalid": 0,
+        "problems": [],
+        "kinds": [
+          "ok"
+        ]
+      },
+      "hypotheses": [
+        {
+          "cause": "A block was incorrectly added to the DataNode, leading to inconsistencies in the block management system.",
+          "evidence_line_ids": [
+            12
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.9,
+          "id": "H1"
+        },
+        {
+          "cause": "The block was being deleted from the filesystem but was still referenced in the NameSystem, causing a conflict.",
+          "evidence_line_ids": [
+            10,
+            11,
+            12
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.7,
+          "id": "H2"
+        },
+        {
+          "cause": "A block was being served to a DataNode, but the block was already marked as invalid, leading to a data inconsistency.",
+          "evidence_line_ids": [
+            6,
+            9
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.5,
+          "id": "H3"
+        }
+      ],
+      "detective_s": 93.2,
+      "lines": {
+        "1": "081109 204734 28 INFO dfs.FSNamesystem: BLOCK* NameSystem.allocateBlock: /user/root/rand/_temporary/_task_200811092030_0001_m_000406_0/part-00406. blk_-7390710706320943439",
+        "2": "081109 204734 593 INFO dfs.DataNode$DataXceiver: Receiving block blk_-7390710706320943439 src: /<IP-1>:40265 dest: /<IP-1>:50010",
+        "3": "081109 204933 29 INFO dfs.FSNamesystem: BLOCK* NameSystem.addStoredBlock: blockMap updated: <IP-2>:50010 is added to blk_-7390710706320943439 size 67108864",
+        "4": "081109 204933 526 INFO dfs.DataNode$PacketResponder: PacketResponder 0 for block blk_-7390710706320943439 terminating",
+        "5": "081109 204933 526 INFO dfs.DataNode$PacketResponder: Received block blk_-7390710706320943439 of size 67108864 from /<IP-3>",
+        "6": "081109 215212 2761 WARN dfs.DataNode$DataXceiver: <IP-2>:50010:Got exception while serving blk_-7390710706320943439 to /<IP-4>:",
+        "7": "081109 215306 2935 INFO dfs.DataNode$DataXceiver: <IP-3>:50010 Served block blk_-7390710706320943439 to /<IP-5>",
+        "8": "081109 231228 13 INFO dfs.DataBlockScanner: Verification succeeded for blk_-7390710706320943439",
+        "9": "081110 103059 30 INFO dfs.FSNamesystem: BLOCK* NameSystem.delete: blk_-7390710706320943439 is added to invalidSet of <IP-1>:50010",
+        "10": "081110 103241 18 INFO dfs.FSDataset: Deleting block blk_-7390710706320943439 file /mnt/hadoop/dfs/data/current/subdir7/blk_-7390710706320943439",
+        "11": "081110 103505 19 INFO dfs.FSDataset: Deleting block blk_-7390710706320943439 file /mnt/hadoop/dfs/data/current/subdir55/blk_-7390710706320943439",
+        "12": "081110 104628 27 INFO dfs.FSNamesystem: BLOCK* NameSystem.addStoredBlock: addStoredBlock request received for blk_-7390710706320943439 on <IP-2>:50010 size 67108864 But it does not belong to any file.",
+        "13": "081110 104741 19 INFO dfs.FSDataset: Deleting block blk_-7390710706320943439 file /mnt/hadoop/dfs/data/current/blk_-7390710706320943439"
+      }
+    },
+    {
+      "incident_id": "inc-a1ecc4514c20",
+      "source": "HDFS",
+      "label": "network",
+      "scout_category": "network",
+      "runbook_ids": [],
+      "runbook_scores": [],
+      "scout_s": 9.1,
+      "retrieval_s": 2.84,
+      "valid": true,
+      "stats": {
+        "attempts": 1,
+        "schema_invalid": 0,
+        "citation_invalid": 0,
+        "problems": [],
+        "kinds": [
+          "ok"
+        ]
+      },
+      "hypotheses": [
+        {
+          "cause": "A network issue is preventing the DataNode from reading the data stream for block blk_475530984696578501.",
+          "evidence_line_ids": [
+            3
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.8,
+          "id": "H1"
+        },
+        {
+          "cause": "The DataNode is unable to establish a stable connection to receive the block, possibly due to a network interruption or firewall rule blocking the communication.",
+          "evidence_line_ids": [
+            2,
+            3
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.6,
+          "id": "H2"
+        }
+      ],
+      "detective_s": 57.3,
+      "lines": {
+        "1": "081109 210650 27 INFO dfs.FSNamesystem: BLOCK* NameSystem.allocateBlock: /user/root/rand/_temporary/_task_200811092030_0001_m_001067_0/part-01067. blk_475530984696578501",
+        "2": "081109 210650 1316 INFO dfs.DataNode$DataXceiver: Receiving block blk_475530984696578501 src: /<IP-1>:42546 dest: /<IP-1>:50010",
+        "3": "081109 210652 1316 INFO dfs.DataNode$DataXceiver: writeBlock blk_475530984696578501 received exception java.io.IOException: Could not read from stream"
+      }
+    },
+    {
+      "incident_id": "inc-5b3e512f3b41",
+      "source": "HDFS",
+      "label": "network",
+      "scout_category": "storage",
+      "runbook_ids": [],
+      "runbook_scores": [],
+      "scout_s": 20.1,
+      "retrieval_s": 2.92,
+      "valid": true,
+      "stats": {
+        "attempts": 1,
+        "schema_invalid": 0,
+        "citation_invalid": 0,
+        "problems": [],
+        "kinds": [
+          "ok"
+        ]
+      },
+      "hypotheses": [
+        {
+          "cause": "The block deletion failed because the block information was not found in the volumeMap, indicating a possible data inconsistency or corruption.",
+          "evidence_line_ids": [
+            12
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.9,
+          "id": "H1"
+        },
+        {
+          "cause": "The block was previously added to the invalidSet, suggesting it was marked for deletion but the system failed to properly remove it from storage.",
+          "evidence_line_ids": [
+            9,
+            10,
+            11
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.7,
+          "id": "H2"
+        },
+        {
+          "cause": "The block was successfully verified before deletion, but the deletion process encountered an unexpected error, possibly due to a race condition or incomplete state synchronization.",
+          "evidence_line_ids": [
+            8,
+            12
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.5,
+          "id": "H3"
+        }
+      ],
+      "detective_s": 125.8,
+      "lines": {
+        "1": "081109 211534 32 INFO dfs.FSNamesystem: BLOCK* NameSystem.allocateBlock: /user/root/rand/_temporary/_task_200811092030_0001_m_001514_0/part-01514. blk_9047593030233623852",
+        "2": "081109 211535 1669 INFO dfs.DataNode$DataXceiver: Receiving block blk_9047593030233623852 src: /<IP-1>:53567 dest: /<IP-1>:50010",
+        "3": "081109 211608 31 INFO dfs.FSNamesystem: BLOCK* NameSystem.addStoredBlock: blockMap updated: <IP-2>:50010 is added to blk_9047593030233623852 size 67108864",
+        "4": "081109 211608 1670 INFO dfs.DataNode$PacketResponder: PacketResponder 2 for block blk_9047593030233623852 terminating",
+        "5": "081109 211608 1670 INFO dfs.DataNode$PacketResponder: Received block blk_9047593030233623852 of size 67108864 from /<IP-1>",
+        "6": "081109 223232 3610 WARN dfs.DataNode$DataXceiver: <IP-2>:50010:Got exception while serving blk_9047593030233623852 to /<IP-3>:",
+        "7": "081109 223513 3554 INFO dfs.DataNode$DataXceiver: <IP-1>:50010 Served block blk_9047593030233623852 to /<IP-1>",
+        "8": "081110 081121 13 INFO dfs.DataBlockScanner: Verification succeeded for blk_9047593030233623852",
+        "9": "081110 103113 30 INFO dfs.FSNamesystem: BLOCK* NameSystem.delete: blk_9047593030233623852 is added to invalidSet of <IP-2>:50010",
+        "10": "081110 103153 19 INFO dfs.FSDataset: Deleting block blk_9047593030233623852 file /mnt/hadoop/dfs/data/current/subdir4/blk_9047593030233623852",
+        "11": "081110 103751 19 INFO dfs.FSDataset: Deleting block blk_9047593030233623852 file /mnt/hadoop/dfs/data/current/subdir62/blk_9047593030233623852",
+        "12": "081110 103806 19 WARN dfs.FSDataset: Unexpected error trying to delete block blk_9047593030233623852. BlockInfo not found in volumeMap.",
+        "13": "081110 103816 19 INFO dfs.FSDataset: Deleting block blk_9047593030233623852 file /mnt/hadoop/dfs/data/current/subdir21/blk_9047593030233623852"
+      }
+    },
+    {
+      "incident_id": "inc-4de7ea50a195",
+      "source": "HDFS",
+      "label": "unknown",
+      "scout_category": "network",
+      "runbook_ids": [],
+      "runbook_scores": [],
+      "scout_s": 9.5,
+      "retrieval_s": 2.55,
+      "valid": true,
+      "stats": {
+        "attempts": 1,
+        "schema_invalid": 0,
+        "citation_invalid": 0,
+        "problems": [],
+        "kinds": [
+          "ok"
+        ]
+      },
+      "hypotheses": [
+        {
+          "cause": "A data node is receiving a block from another data node, indicating potential network communication between nodes.",
+          "evidence_line_ids": [
+            2
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.8,
+          "id": "H1"
+        },
+        {
+          "cause": "The data node might be experiencing issues with block transfer due to network congestion or misconfiguration.",
+          "evidence_line_ids": [
+            2
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.5,
+          "id": "H2"
+        }
+      ],
+      "detective_s": 51.4,
+      "lines": {
+        "1": "081109 212459 35 INFO dfs.FSNamesystem: BLOCK* NameSystem.allocateBlock: /user/root/rand/_temporary/_task_200811092030_0001_m_001701_0/part-01701. blk_5041202061128915005",
+        "2": "081109 212459 2033 INFO dfs.DataNode$DataXceiver: Receiving block blk_5041202061128915005 src: /<IP-1>:45659 dest: /<IP-1>:50010"
+      }
+    },
+    {
+      "incident_id": "inc-79e53bbc85c9",
+      "source": "HDFS",
+      "label": "storage",
+      "scout_category": "storage",
+      "runbook_ids": [
+        "hdfs-block-replication-01"
+      ],
+      "runbook_scores": [
+        0.4342
+      ],
+      "scout_s": 19.8,
+      "retrieval_s": 2.72,
+      "valid": true,
+      "stats": {
+        "attempts": 1,
+        "schema_invalid": 0,
+        "citation_invalid": 0,
+        "problems": [],
+        "kinds": [
+          "ok"
+        ]
+      },
+      "hypotheses": [
+        {
+          "cause": "A DataNode failed during block transfer, leading to block deletion attempts and replication errors.",
+          "evidence_line_ids": [
+            7,
+            8,
+            9,
+            10
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.8,
+          "id": "H1"
+        },
+        {
+          "cause": "A disk error occurred on the DataNode, causing the block deletion to fail and triggering a warning.",
+          "evidence_line_ids": [
+            10
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.6,
+          "id": "H2"
+        },
+        {
+          "cause": "Network interruptions disrupted the block transfer, leading to incomplete replication and block deletion attempts.",
+          "evidence_line_ids": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.5,
+          "id": "H3"
+        }
+      ],
+      "detective_s": 89.4,
+      "lines": {
+        "1": "081109 213401 27 INFO dfs.FSNamesystem: BLOCK* NameSystem.allocateBlock: /user/root/rand/_temporary/_task_200811092030_0001_m_001940_1/part-01940. blk_1351772134921376191",
+        "2": "081109 213401 2326 INFO dfs.DataNode$DataXceiver: Receiving block blk_1351772134921376191 src: /<IP-1>:58907 dest: /<IP-1>:50010",
+        "3": "081109 213432 28 INFO dfs.FSNamesystem: BLOCK* NameSystem.addStoredBlock: blockMap updated: <IP-2>:50010 is added to blk_1351772134921376191 size 67108864",
+        "4": "081109 213432 2328 INFO dfs.DataNode$PacketResponder: PacketResponder 1 for block blk_1351772134921376191 terminating",
+        "5": "081109 213432 2328 INFO dfs.DataNode$PacketResponder: Received block blk_1351772134921376191 of size 67108864 from /<IP-1>",
+        "6": "081109 213816 34 INFO dfs.FSNamesystem: BLOCK* NameSystem.delete: blk_1351772134921376191 is added to invalidSet of <IP-1>:50010",
+        "7": "081109 213816 19 INFO dfs.FSDataset: Deleting block blk_1351772134921376191 file /mnt/hadoop/dfs/data/current/subdir6/blk_1351772134921376191",
+        "8": "081109 213831 19 INFO dfs.FSDataset: Deleting block blk_1351772134921376191 file /mnt/hadoop/dfs/data/current/subdir59/blk_1351772134921376191",
+        "9": "081109 213836 19 INFO dfs.FSDataset: Deleting block blk_1351772134921376191 file /mnt/hadoop/dfs/data/current/subdir62/blk_1351772134921376191",
+        "10": "081109 213837 19 WARN dfs.FSDataset: Unexpected error trying to delete block blk_1351772134921376191. BlockInfo not found in volumeMap."
+      }
+    }
+  ]
+}

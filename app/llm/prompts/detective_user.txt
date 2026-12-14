@@ -1,0 +1,6 @@
+Triage: category={category}; needs_analysis={needs_analysis}; key lines={key_line_ids}
+<<<LOGS
+{numbered_lines}
+LOGS>>>
+{runbook_section}
+Return the JSON object only.
