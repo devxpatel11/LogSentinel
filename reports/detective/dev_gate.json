@@ -1,0 +1,972 @@
+{
+  "split": "dev",
+  "n": 20,
+  "model": "ollama_chat/qwen3:8b",
+  "schema_valid_after_retries": {
+    "k": 20,
+    "n": 20,
+    "rate": 1.0,
+    "wilson95": [
+      0.8389,
+      1.0
+    ]
+  },
+  "citation_valid_after_retries": {
+    "k": 20,
+    "n": 20,
+    "rate": 1.0,
+    "wilson95": [
+      0.8389,
+      1.0
+    ]
+  },
+  "valid_first_attempt": {
+    "k": 20,
+    "n": 20,
+    "rate": 1.0,
+    "wilson95": [
+      0.8389,
+      1.0
+    ]
+  },
+  "attempts_total": 20,
+  "schema_invalid_attempts": 0,
+  "citation_invalid_attempts": 0,
+  "with_runbook": 0,
+  "detective_s_median": 45.1,
+  "rows": [
+    {
+      "incident_id": "inc-8bb7b917eb8f",
+      "source": "BGL",
+      "label": "network",
+      "scout_category": "network",
+      "runbook_ids": [],
+      "runbook_scores": [],
+      "scout_s": 43.4,
+      "retrieval_s": 2.56,
+      "valid": true,
+      "stats": {
+        "attempts": 1,
+        "schema_invalid": 0,
+        "citation_invalid": 0,
+        "problems": [],
+        "kinds": [
+          "ok"
+        ]
+      },
+      "hypotheses": [
+        {
+          "cause": "A network connection failure occurred due to the application being unable to read the message prefix from the control stream.",
+          "evidence_line_ids": [
+            1
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.9,
+          "id": "H1"
+        }
+      ],
+      "detective_s": 46.4,
+      "lines": {
+        "1": "1117869872 2005.06.04 R04-M1-N4-I:J18-U01 2005-06-04-00.24.32.481570 R04-M1-N4-I:J18-U01 RAS APP FATAL ciod: failed to read message prefix on control stream (CioStream socket to <IP-1>:33570"
+      }
+    },
+    {
+      "incident_id": "inc-2874e86555e2",
+      "source": "BGL",
+      "label": "application_error",
+      "scout_category": "application_error",
+      "runbook_ids": [],
+      "runbook_scores": [],
+      "scout_s": 7.4,
+      "retrieval_s": 2.68,
+      "valid": true,
+      "stats": {
+        "attempts": 1,
+        "schema_invalid": 0,
+        "citation_invalid": 0,
+        "problems": [],
+        "kinds": [
+          "ok"
+        ]
+      },
+      "hypotheses": [
+        {
+          "cause": "A data TLB error interrupt occurred in the RAS KERNEL, potentially causing a critical system failure.",
+          "evidence_line_ids": [
+            1
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.9,
+          "id": "H1"
+        }
+      ],
+      "detective_s": 39.8,
+      "lines": {
+        "1": "1117955293 2005.06.05 R20-M0-N2-C:J10-U11 2005-06-05-00.08.13.410695 R20-M0-N2-C:J10-U11 RAS KERNEL FATAL data TLB error interrupt"
+      }
+    },
+    {
+      "incident_id": "inc-079e78d02fa2",
+      "source": "BGL",
+      "label": "unknown",
+      "scout_category": "unknown",
+      "runbook_ids": [],
+      "runbook_scores": [],
+      "scout_s": 22.8,
+      "retrieval_s": 2.78,
+      "valid": true,
+      "stats": {
+        "attempts": 1,
+        "schema_invalid": 0,
+        "citation_invalid": 0,
+        "problems": [],
+        "kinds": [
+          "ok"
+        ]
+      },
+      "hypotheses": [
+        {
+          "cause": "A machine check interrupt caused a fatal kernel error, likely due to hardware or memory issues.",
+          "evidence_line_ids": [
+            1,
+            3,
+            4,
+            5,
+            6
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.8,
+          "id": "H1"
+        },
+        {
+          "cause": "The system encountered a problem state indicating a user-space issue, possibly related to memory corruption or invalid memory access.",
+          "evidence_line_ids": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.6,
+          "id": "H2"
+        },
+        {
+          "cause": "The presence of hexadecimal values like 1eeeeeee and ffffffff in the log lines suggests potential memory corruption or invalid memory access.",
+          "evidence_line_ids": [
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.5,
+          "id": "H3"
+        }
+      ],
+      "detective_s": 125.8,
+      "lines": {
+        "1": "1117961699 2005.06.05 R11-M0-NB-C:J07-U11 2005-06-05-01.54.59.497454 R11-M0-NB-C:J07-U11 RAS KERNEL FATAL machine check interrupt",
+        "2": "1117961702 2005.06.05 R11-M0-NB-C:J07-U11 2005-06-05-01.55.02.035320 R11-M0-NB-C:J07-U11 RAS KERNEL FATAL problem state (0=sup,1=usr).......1",
+        "3": "1117961705 2005.06.05 R11-M0-NB-C:J07-U11 2005-06-05-01.55.05.268280 R11-M0-NB-C:J07-U11 RAS KERNEL FATAL 4:0037f084 5:00460000 6:00000000 7:00000000",
+        "4": "1117961705 2005.06.05 R11-M0-NB-C:J07-U11 2005-06-05-01.55.05.550684 R11-M0-NB-C:J07-U11 RAS KERNEL FATAL 12:0045fd88 13:1eeeeeee 14:ffffffff 15:ffffffff",
+        "5": "1117961705 2005.06.05 R11-M0-NB-C:J07-U11 2005-06-05-01.55.05.409885 R11-M0-NB-C:J07-U11 RAS KERNEL FATAL 8:009f7120 9:00002670 10:009741e0 11:00000000",
+        "6": "1117961705 2005.06.05 R11-M0-NB-C:J07-U11 2005-06-05-01.55.05.079275 R11-M0-NB-C:J07-U11 RAS KERNEL FATAL 0:00000000 1:1fefff30 2:1eeeeeee 3:00000000",
+        "7": "1117961705 2005.06.05 R11-M0-NB-C:J07-U11 2005-06-05-01.55.05.894626 R11-M0-NB-C:J07-U11 RAS KERNEL FATAL 20:00000000 21:00000000 22:00000000 23:1fefff40",
+        "8": "1117961706 2005.06.05 R11-M0-NB-C:J07-U11 2005-06-05-01.55.06.038502 R11-M0-NB-C:J07-U11 RAS KERNEL FATAL 24:1fefff40 25:0000000a 26:1fefff60 27:009741e0",
+        "9": "1117961706 2005.06.05 R11-M0-NB-C:J07-U11 2005-06-05-01.55.06.523162 R11-M0-NB-C:J07-U11 RAS KERNEL FATAL lr:003625f0 cr:20000000 xer:00000002 ctr:0037f084"
+      }
+    },
+    {
+      "incident_id": "inc-2dfac72940fe",
+      "source": "BGL",
+      "label": "application_error",
+      "scout_category": "application_error",
+      "runbook_ids": [],
+      "runbook_scores": [],
+      "scout_s": 22.6,
+      "retrieval_s": 2.87,
+      "valid": true,
+      "stats": {
+        "attempts": 1,
+        "schema_invalid": 0,
+        "citation_invalid": 0,
+        "problems": [],
+        "kinds": [
+          "ok"
+        ]
+      },
+      "hypotheses": [
+        {
+          "cause": "A kernel-level memory access violation occurred due to invalid instruction addresses.",
+          "evidence_line_ids": [
+            2,
+            5,
+            6,
+            7,
+            8
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.8,
+          "id": "H1"
+        },
+        {
+          "cause": "Multiple systems experienced a kernel-level fatal error, possibly due to a shared hardware or software issue.",
+          "evidence_line_ids": [
+            1,
+            3,
+            4,
+            5,
+            6
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.6,
+          "id": "H2"
+        },
+        {
+          "cause": "The system is encountering a data TLB error, which may indicate a hardware memory issue or misconfiguration.",
+          "evidence_line_ids": [
+            1,
+            3,
+            4,
+            5,
+            6
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.5,
+          "id": "H3"
+        }
+      ],
+      "detective_s": 90.4,
+      "lines": {
+        "1": "1117984204 2005.06.05 R36-M1-N4-C:J15-U01 2005-06-05-08.10.04.474333 R36-M1-N4-C:J15-U01 RAS KERNEL FATAL data TLB error interrupt",
+        "2": "1117984220 2005.06.05 R36-M1-N4-C:J15-U01 2005-06-05-08.10.20.442699 R36-M1-N4-C:J15-U01 RAS KERNEL FATAL instruction address: 0x0000df30",
+        "3": "1117984251 2005.06.05 R35-M1-N9-C:J03-U01 2005-06-05-08.10.51.722629 R35-M1-N9-C:J03-U01 RAS KERNEL FATAL 4:0000000e 5:000865b0 6:1fea7b68 7:0008948c",
+        "4": "1117984252 2005.06.05 R36-M1-N4-C:J15-U01 2005-06-05-08.10.52.507572 R36-M1-N4-C:J15-U01 RAS KERNEL FATAL 8:29f5fd40 9:00000000 10:00090000 11:0000003c",
+        "5": "1117984252 2005.06.05 R31-M0-N9-C:J07-U01 2005-06-05-08.10.52.699715 R31-M0-N9-C:J07-U01 RAS KERNEL FATAL 8:2ddd5c80 9:00000000 10:00090000 11:0000003c",
+        "6": "1117984252 2005.06.05 R32-M0-N5-C:J05-U01 2005-06-05-08.10.52.815058 R32-M0-N5-C:J05-U01 RAS KERNEL FATAL 8:3f5fe8d0 9:00000000 10:00090000 11:0000003c",
+        "7": "1117984252 2005.06.05 R33-M0-NE-C:J03-U01 2005-06-05-08.10.52.670552 R33-M0-NE-C:J03-U01 RAS KERNEL FATAL 8:3f7e5d94 9:00000000 10:00090000 11:0000003c",
+        "8": "1117984252 2005.06.05 R30-M0-NB-C:J05-U01 2005-06-05-08.10.52.786434 R30-M0-NB-C:J05-U01 RAS KERNEL FATAL 8:4a147cc8 9:00000000 10:00090000 11:0000003c"
+      }
+    },
+    {
+      "incident_id": "inc-d2866ddb56a2",
+      "source": "BGL",
+      "label": "network",
+      "scout_category": "network",
+      "runbook_ids": [],
+      "runbook_scores": [],
+      "scout_s": 7.4,
+      "retrieval_s": 2.64,
+      "valid": true,
+      "stats": {
+        "attempts": 1,
+        "schema_invalid": 0,
+        "citation_invalid": 0,
+        "problems": [],
+        "kinds": [
+          "ok"
+        ]
+      },
+      "hypotheses": [
+        {
+          "cause": "A network connection failure occurred due to the inability to read the message prefix on the control stream from the specified IP address.",
+          "evidence_line_ids": [
+            1
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.9,
+          "id": "H1"
+        }
+      ],
+      "detective_s": 41.4,
+      "lines": {
+        "1": "1118287280 2005.06.08 R30-M0-N0-I:J18-U01 2005-06-08-20.21.20.910281 R30-M0-N0-I:J18-U01 RAS APP FATAL ciod: failed to read message prefix on control stream (CioStream socket to <IP-1>:37939"
+      }
+    },
+    {
+      "incident_id": "inc-8c4008930d1a",
+      "source": "BGL",
+      "label": "application_error",
+      "scout_category": "application_error",
+      "runbook_ids": [],
+      "runbook_scores": [],
+      "scout_s": 7.4,
+      "retrieval_s": 2.61,
+      "valid": true,
+      "stats": {
+        "attempts": 1,
+        "schema_invalid": 0,
+        "citation_invalid": 0,
+        "problems": [],
+        "kinds": [
+          "ok"
+        ]
+      },
+      "hypotheses": [
+        {
+          "cause": "A hardware error occurred due to a data TLB error interrupt, which may indicate a memory or cache issue.",
+          "evidence_line_ids": [
+            1
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.8,
+          "id": "H1"
+        },
+        {
+          "cause": "A machine check interrupt was triggered due to an L2 DCU read error, suggesting a potential hardware failure in the memory subsystem.",
+          "evidence_line_ids": [
+            2
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.7,
+          "id": "H2"
+        }
+      ],
+      "detective_s": 48.3,
+      "lines": {
+        "1": "1118535464 2005.06.11 R30-M0-N9-C:J16-U01 2005-06-11-17.17.44.898186 R30-M0-N9-C:J16-U01 RAS KERNEL FATAL data TLB error interrupt",
+        "2": "1118535464 2005.06.11 R30-M0-N9-C:J16-U01 2005-06-11-17.17.44.605961 R30-M0-N9-C:J16-U01 RAS KERNEL FATAL machine check interrupt (bit=0x10): L2 DCU read error"
+      }
+    },
+    {
+      "incident_id": "inc-bc73bd2d797b",
+      "source": "BGL",
+      "label": "network",
+      "scout_category": "network",
+      "runbook_ids": [],
+      "runbook_scores": [],
+      "scout_s": 6.5,
+      "retrieval_s": 2.64,
+      "valid": true,
+      "stats": {
+        "attempts": 1,
+        "schema_invalid": 0,
+        "citation_invalid": 0,
+        "problems": [],
+        "kinds": [
+          "ok"
+        ]
+      },
+      "hypotheses": [
+        {
+          "cause": "A network connection failure occurred due to the inability to read the message prefix on the control stream from the specified IP address.",
+          "evidence_line_ids": [
+            1
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.8,
+          "id": "H1"
+        }
+      ],
+      "detective_s": 35.3,
+      "lines": {
+        "1": "1118697650 2005.06.13 R10-M0-N0-I:J18-U01 2005-06-13-14.20.50.409020 R10-M0-N0-I:J18-U01 RAS APP FATAL ciod: failed to read message prefix on control stream (CioStream socket to <IP-1>:45464"
+      }
+    },
+    {
+      "incident_id": "inc-ccb031fc660c",
+      "source": "BGL",
+      "label": "application_error",
+      "scout_category": "unknown",
+      "runbook_ids": [],
+      "runbook_scores": [],
+      "scout_s": 6.1,
+      "retrieval_s": 2.51,
+      "valid": true,
+      "stats": {
+        "attempts": 1,
+        "schema_invalid": 0,
+        "citation_invalid": 0,
+        "problems": [],
+        "kinds": [
+          "ok"
+        ]
+      },
+      "hypotheses": [
+        {
+          "cause": "A fatal data storage interrupt occurred due to a hardware or kernel-level issue.",
+          "evidence_line_ids": [
+            1
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.8,
+          "id": "H1"
+        }
+      ],
+      "detective_s": 33.6,
+      "lines": {
+        "1": "1118709380 2005.06.13 R10-M0-N5-C:J09-U11 2005-06-13-17.36.20.973743 R10-M0-N5-C:J09-U11 RAS KERNEL FATAL data storage interrupt"
+      }
+    },
+    {
+      "incident_id": "inc-9790a2ddaca4",
+      "source": "BGL",
+      "label": "application_error",
+      "scout_category": "application_error",
+      "runbook_ids": [],
+      "runbook_scores": [],
+      "scout_s": 6.3,
+      "retrieval_s": 2.53,
+      "valid": true,
+      "stats": {
+        "attempts": 1,
+        "schema_invalid": 0,
+        "citation_invalid": 0,
+        "problems": [],
+        "kinds": [
+          "ok"
+        ]
+      },
+      "hypotheses": [
+        {
+          "cause": "A fatal data storage interrupt occurred due to a hardware or kernel-level issue.",
+          "evidence_line_ids": [
+            1
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.9,
+          "id": "H1"
+        }
+      ],
+      "detective_s": 35.0,
+      "lines": {
+        "1": "1118765123 2005.06.14 R10-M0-N5-C:J03-U01 2005-06-14-09.05.23.606834 R10-M0-N5-C:J03-U01 RAS KERNEL FATAL data storage interrupt"
+      }
+    },
+    {
+      "incident_id": "inc-5b8eaee80d9c",
+      "source": "BGL",
+      "label": "application_error",
+      "scout_category": "application_error",
+      "runbook_ids": [],
+      "runbook_scores": [],
+      "scout_s": 6.8,
+      "retrieval_s": 2.48,
+      "valid": true,
+      "stats": {
+        "attempts": 1,
+        "schema_invalid": 0,
+        "citation_invalid": 0,
+        "problems": [],
+        "kinds": [
+          "ok"
+        ]
+      },
+      "hypotheses": [
+        {
+          "cause": "A fatal data storage interrupt occurred due to a hardware or kernel-level issue.",
+          "evidence_line_ids": [
+            1
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.9,
+          "id": "H1"
+        }
+      ],
+      "detective_s": 34.1,
+      "lines": {
+        "1": "1118767675 2005.06.14 R10-M0-N5-C:J09-U11 2005-06-14-09.47.55.878393 R10-M0-N5-C:J09-U11 RAS KERNEL FATAL data storage interrupt"
+      }
+    },
+    {
+      "incident_id": "inc-e005fd42bbcc",
+      "source": "BGL",
+      "label": "application_error",
+      "scout_category": "application_error",
+      "runbook_ids": [],
+      "runbook_scores": [],
+      "scout_s": 7.0,
+      "retrieval_s": 2.48,
+      "valid": true,
+      "stats": {
+        "attempts": 1,
+        "schema_invalid": 0,
+        "citation_invalid": 0,
+        "problems": [],
+        "kinds": [
+          "ok"
+        ]
+      },
+      "hypotheses": [
+        {
+          "cause": "A kernel-level panic occurred due to an internal error in the RAS system, leading to a critical failure.",
+          "evidence_line_ids": [
+            1,
+            2
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.8,
+          "id": "H1"
+        },
+        {
+          "cause": "The system experienced a fatal error in the RAS kernel, which caused the execution to stop abruptly.",
+          "evidence_line_ids": [
+            2
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.6,
+          "id": "H2"
+        }
+      ],
+      "detective_s": 45.1,
+      "lines": {
+        "1": "1118772918 2005.06.14 R26-M0-N2-C:J03-U01 2005-06-14-11.15.18.657332 R26-M0-N2-C:J03-U01 RAS KERNEL FATAL rts internal error",
+        "2": "1118772977 2005.06.14 R26-M0-NB-C:J03-U01 2005-06-14-11.16.17.291791 R26-M0-NB-C:J03-U01 RAS KERNEL FATAL rts panic! - stopping execution"
+      }
+    },
+    {
+      "incident_id": "inc-982dc40a0f8a",
+      "source": "BGL",
+      "label": "application_error",
+      "scout_category": "unknown",
+      "runbook_ids": [],
+      "runbook_scores": [],
+      "scout_s": 19.4,
+      "retrieval_s": 2.77,
+      "valid": true,
+      "stats": {
+        "attempts": 1,
+        "schema_invalid": 0,
+        "citation_invalid": 0,
+        "problems": [],
+        "kinds": [
+          "ok"
+        ]
+      },
+      "hypotheses": [
+        {
+          "cause": "A retransmission error in the torus sender caused multiple fatal interrupts, leading to a system panic.",
+          "evidence_line_ids": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.8,
+          "id": "H1"
+        },
+        {
+          "cause": "The system experienced a panic due to a critical error in the retransmission process, possibly related to hardware or communication issues.",
+          "evidence_line_ids": [
+            8
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.6,
+          "id": "H2"
+        },
+        {
+          "cause": "The retransmission errors in multiple torus senders may have triggered a cascading failure, leading to a system-wide panic.",
+          "evidence_line_ids": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.5,
+          "id": "H3"
+        }
+      ],
+      "detective_s": 83.4,
+      "lines": {
+        "1": "1118901735 2005.06.15 R27-M0-NF-C:J16-U11 2005-06-15-23.02.15.628920 R27-M0-NF-C:J16-U11 RAS KERNEL INFO 1 tree receiver 2 in re-synch state event(s) (dcr 0x019a) detected",
+        "2": "1118901736 2005.06.15 R27-M0-NC-C:J02-U11 2005-06-15-23.02.16.115794 R27-M0-NC-C:J02-U11 RAS KERNEL FATAL external input interrupt (unit=0x02 bit=0x09): torus sender x+ retransmission error was corrected",
+        "3": "1118901736 2005.06.15 R25-M0-N4-C:J13-U11 2005-06-15-23.02.16.289370 R25-M0-N4-C:J13-U11 RAS KERNEL FATAL external input interrupt (unit=0x02 bit=0x0b): torus sender y+ retransmission error was corrected",
+        "4": "1118901736 2005.06.15 R27-M0-N6-C:J02-U01 2005-06-15-23.02.16.821049 R27-M0-N6-C:J02-U01 RAS KERNEL FATAL external input interrupt (unit=0x02 bit=0x0c): torus sender y- retransmission error was corrected",
+        "5": "1118901736 2005.06.15 R27-M1-N8-C:J11-U01 2005-06-15-23.02.16.752014 R27-M1-N8-C:J11-U01 RAS KERNEL FATAL external input interrupt (unit=0x02 bit=0x0d): torus sender z+ retransmission error was corrected",
+        "6": "1118901736 2005.06.15 R26-M0-NE-C:J16-U11 2005-06-15-23.02.16.370645 R26-M0-NE-C:J16-U11 RAS KERNEL FATAL external input interrupt (unit=0x02 bit=0x0e): torus sender z- retransmission error was corrected",
+        "7": "1118901738 2005.06.15 R27-M0-NB-C:J09-U01 2005-06-15-23.02.18.898844 R27-M0-NB-C:J09-U01 RAS KERNEL FATAL external input interrupt (unit=0x02 bit=0x0a): torus sender x- retransmission error was corrected",
+        "8": "1118901741 2005.06.15 R25-M0-N4-C:J13-U11 2005-06-15-23.02.21.751981 R25-M0-N4-C:J13-U11 RAS KERNEL FATAL rts panic! - stopping execution"
+      }
+    },
+    {
+      "incident_id": "inc-1f80e8b8cee1",
+      "source": "BGL",
+      "label": "network",
+      "scout_category": "network",
+      "runbook_ids": [],
+      "runbook_scores": [],
+      "scout_s": 6.6,
+      "retrieval_s": 2.45,
+      "valid": true,
+      "stats": {
+        "attempts": 1,
+        "schema_invalid": 0,
+        "citation_invalid": 0,
+        "problems": [],
+        "kinds": [
+          "ok"
+        ]
+      },
+      "hypotheses": [
+        {
+          "cause": "A network connection failure occurred due to the application being unable to read the message prefix from the control stream.",
+          "evidence_line_ids": [
+            1
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.9,
+          "id": "H1"
+        }
+      ],
+      "detective_s": 34.1,
+      "lines": {
+        "1": "1118958636 2005.06.16 R06-M0-NC-I:J18-U01 2005-06-16-14.50.36.549226 R06-M0-NC-I:J18-U01 RAS APP FATAL ciod: failed to read message prefix on control stream (CioStream socket to <IP-1>:50047"
+      }
+    },
+    {
+      "incident_id": "inc-3ca4508793d3",
+      "source": "BGL",
+      "label": "unknown",
+      "scout_category": "unknown",
+      "runbook_ids": [],
+      "runbook_scores": [],
+      "scout_s": 18.6,
+      "retrieval_s": 2.71,
+      "valid": true,
+      "stats": {
+        "attempts": 1,
+        "schema_invalid": 0,
+        "citation_invalid": 0,
+        "problems": [],
+        "kinds": [
+          "ok"
+        ]
+      },
+      "hypotheses": [
+        {
+          "cause": "A hardware failure or memory corruption occurred, leading to a fatal kernel error on the system.",
+          "evidence_line_ids": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.8,
+          "id": "H1"
+        },
+        {
+          "cause": "A kernel-level issue, possibly related to memory management or hardware interaction, caused the fatal error.",
+          "evidence_line_ids": [
+            1,
+            6,
+            7,
+            8
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.6,
+          "id": "H2"
+        },
+        {
+          "cause": "A system-level crash or unexpected interrupt triggered the fatal kernel error, but the exact cause is unclear without further diagnostics.",
+          "evidence_line_ids": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.4,
+          "id": "H3"
+        }
+      ],
+      "detective_s": 83.2,
+      "lines": {
+        "1": "1119084015 2005.06.18 R33-M0-N9-C:J09-U11 2005-06-18-01.40.15.255630 R33-M0-N9-C:J09-U11 RAS KERNEL FATAL machine check interrupt",
+        "2": "1119084023 2005.06.18 R33-M0-N9-C:J09-U11 2005-06-18-01.40.23.597564 R33-M0-N9-C:J09-U11 RAS KERNEL FATAL 0:01360ec8 1:0fea05d0 2:1eeeeeee 3:01300fc8",
+        "3": "1119084023 2005.06.18 R33-M0-N9-C:J09-U11 2005-06-18-01.40.23.879117 R33-M0-N9-C:J09-U11 RAS KERNEL FATAL 4:01360ef0 5:01360ef0 6:00323350 7:00323648",
+        "4": "1119084024 2005.06.18 R33-M0-N9-C:J09-U11 2005-06-18-01.40.24.318875 R33-M0-N9-C:J09-U11 RAS KERNEL FATAL 12:000001ff 13:1eeeeeee 14:0fee0b88 15:0000003a",
+        "5": "1119084024 2005.06.18 R33-M0-N9-C:J09-U11 2005-06-18-01.40.24.870360 R33-M0-N9-C:J09-U11 RAS KERNEL FATAL 24:00c7a218 25:003223e0 26:00c7a368 27:01d56830",
+        "6": "1119084024 2005.06.18 R33-M0-N9-C:J09-U11 2005-06-18-01.40.24.039966 R33-M0-N9-C:J09-U11 RAS KERNEL FATAL 8:01360ec8 9:01300fc8 10:000001ff 11:00000006",
+        "7": "1119084024 2005.06.18 R33-M0-N9-C:J09-U11 2005-06-18-01.40.24.590750 R33-M0-N9-C:J09-U11 RAS KERNEL FATAL 20:0fea0700 21:000000ff 22:0000000d 23:00c80d80",
+        "8": "1119084024 2005.06.18 R33-M0-N9-C:J09-U11 2005-06-18-01.40.24.472771 R33-M0-N9-C:J09-U11 RAS KERNEL FATAL 16:0fee0b9c 17:00000848 18:00000069 19:0000006a"
+      }
+    },
+    {
+      "incident_id": "inc-abe5c18ed68c",
+      "source": "BGL",
+      "label": "network",
+      "scout_category": "network",
+      "runbook_ids": [],
+      "runbook_scores": [],
+      "scout_s": 6.4,
+      "retrieval_s": 2.53,
+      "valid": true,
+      "stats": {
+        "attempts": 1,
+        "schema_invalid": 0,
+        "citation_invalid": 0,
+        "problems": [],
+        "kinds": [
+          "ok"
+        ]
+      },
+      "hypotheses": [
+        {
+          "cause": "A network connection failure occurred due to the application being unable to read the message prefix from the control stream.",
+          "evidence_line_ids": [
+            1
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.9,
+          "id": "H1"
+        }
+      ],
+      "detective_s": 35.7,
+      "lines": {
+        "1": "1119256859 2005.06.20 R01-M0-N4-I:J18-U11 2005-06-20-01.40.59.998274 R01-M0-N4-I:J18-U11 RAS APP FATAL ciod: failed to read message prefix on control stream (CioStream socket to <IP-1>:57524"
+      }
+    },
+    {
+      "incident_id": "inc-bfc18c2e59f5",
+      "source": "BGL",
+      "label": "configuration",
+      "scout_category": "configuration",
+      "runbook_ids": [],
+      "runbook_scores": [],
+      "scout_s": 8.8,
+      "retrieval_s": 2.72,
+      "valid": true,
+      "stats": {
+        "attempts": 1,
+        "schema_invalid": 0,
+        "citation_invalid": 0,
+        "problems": [],
+        "kinds": [
+          "ok"
+        ]
+      },
+      "hypotheses": [
+        {
+          "cause": "The node map file is corrupted or incomplete, leading to an unexpected EOF error.",
+          "evidence_line_ids": [
+            1
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.8,
+          "id": "H1"
+        },
+        {
+          "cause": "The application failed to create the node map due to a system-level error related to child processes.",
+          "evidence_line_ids": [
+            2
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.7,
+          "id": "H2"
+        }
+      ],
+      "detective_s": 45.1,
+      "lines": {
+        "1": "1119319442 2005.06.20 R10-M0-N0-I:J18-U01 2005-06-20-19.04.02.285154 R10-M0-N0-I:J18-U01 RAS KERNEL INFO ciod: Unexpected eof at line 8193 of node map file /p/gb2/cabot/miranda/newmaps/8k_128x64x1_8x4x4.map",
+        "2": "1119319450 2005.06.20 R10-M0-N0-I:J18-U01 2005-06-20-19.04.10.041391 R10-M0-N0-I:J18-U01 RAS APP FATAL ciod: Error creating node map from file /p/gb2/cabot/miranda/newmaps/8k_128x64x1_8x4x4.map: No child processes"
+      }
+    },
+    {
+      "incident_id": "inc-13a95eaedb97",
+      "source": "BGL",
+      "label": "configuration",
+      "scout_category": "application_error",
+      "runbook_ids": [],
+      "runbook_scores": [],
+      "scout_s": 8.4,
+      "retrieval_s": 2.55,
+      "valid": true,
+      "stats": {
+        "attempts": 1,
+        "schema_invalid": 0,
+        "citation_invalid": 0,
+        "problems": [],
+        "kinds": [
+          "ok"
+        ]
+      },
+      "hypotheses": [
+        {
+          "cause": "The application failed to allocate memory due to an invalid node map file configuration.",
+          "evidence_line_ids": [
+            2
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.8,
+          "id": "H1"
+        },
+        {
+          "cause": "The node map file may have incorrect dimensions leading to memory allocation failure.",
+          "evidence_line_ids": [
+            1,
+            2
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.6,
+          "id": "H2"
+        }
+      ],
+      "detective_s": 44.2,
+      "lines": {
+        "1": "1119457523 2005.06.22 R30-M0-N4-I:J18-U01 2005-06-22-09.25.23.970609 R30-M0-N4-I:J18-U01 RAS KERNEL INFO ciod: X coordinate 8 exceeds physical dimension 8 at line 4097 of node map file /p/gb2/draeger/benchmark/dat16k_062205/map16k_bipartyz",
+        "2": "1119457525 2005.06.22 R30-M0-N4-I:J18-U01 2005-06-22-09.25.25.694322 R30-M0-N4-I:J18-U01 RAS APP FATAL ciod: Error creating node map from file /p/gb2/draeger/benchmark/dat16k_062205/map16k_bipartyz: Cannot allocate memory"
+      }
+    },
+    {
+      "incident_id": "inc-039506473de4",
+      "source": "BGL",
+      "label": "unknown",
+      "scout_category": "unknown",
+      "runbook_ids": [],
+      "runbook_scores": [],
+      "scout_s": 19.3,
+      "retrieval_s": 2.74,
+      "valid": true,
+      "stats": {
+        "attempts": 1,
+        "schema_invalid": 0,
+        "citation_invalid": 0,
+        "problems": [],
+        "kinds": [
+          "ok"
+        ]
+      },
+      "hypotheses": [
+        {
+          "cause": "A hardware failure or memory corruption is causing the machine check interrupt and kernel fatal errors.",
+          "evidence_line_ids": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.8,
+          "id": "H1"
+        },
+        {
+          "cause": "The system is experiencing a kernel-level crash due to invalid memory access or data corruption.",
+          "evidence_line_ids": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.6,
+          "id": "H2"
+        },
+        {
+          "cause": "The machine check interrupt indicates a critical hardware error, possibly related to memory or CPU components.",
+          "evidence_line_ids": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.5,
+          "id": "H3"
+        }
+      ],
+      "detective_s": 88.6,
+      "lines": {
+        "1": "1119533449 2005.06.23 R05-M1-N2-C:J06-U11 2005-06-23-06.30.49.655479 R05-M1-N2-C:J06-U11 RAS KERNEL FATAL machine check interrupt",
+        "2": "1119533452 2005.06.23 R05-M1-N2-C:J06-U11 2005-06-23-06.30.52.744848 R05-M1-N2-C:J06-U11 RAS KERNEL FATAL 0:0000001c 1:1feffe10 2:1eeeeeee 3:00000000",
+        "3": "1119533452 2005.06.23 R05-M1-N2-C:J06-U11 2005-06-23-06.30.52.825020 R05-M1-N2-C:J06-U11 RAS KERNEL FATAL 4:0043e7e4 5:00530000 6:00000000 7:00000010",
+        "4": "1119533452 2005.06.23 R05-M1-N2-C:J06-U11 2005-06-23-06.30.52.985813 R05-M1-N2-C:J06-U11 RAS KERNEL FATAL 12:00534a58 13:1eeeeeee 14:ffffffff 15:ffffffff",
+        "5": "1119533452 2005.06.23 R05-M1-N2-C:J06-U11 2005-06-23-06.30.52.904576 R05-M1-N2-C:J06-U11 RAS KERNEL FATAL 8:05bd2790 9:b1151000 10:fff09d8c 11:b1151000",
+        "6": "1119533453 2005.06.23 R05-M1-N2-C:J06-U11 2005-06-23-06.30.53.221742 R05-M1-N2-C:J06-U11 RAS KERNEL FATAL 24:1fefff40 25:0000000f 26:1fefff60 27:006927d0",
+        "7": "1119533453 2005.06.23 R05-M1-N2-C:J06-U11 2005-06-23-06.30.53.319301 R05-M1-N2-C:J06-U11 RAS KERNEL FATAL 28:300046b0 29:00000000 30:05bd26d0 31:1fefff60",
+        "8": "1119533453 2005.06.23 R05-M1-N2-C:J06-U11 2005-06-23-06.30.53.488494 R05-M1-N2-C:J06-U11 RAS KERNEL FATAL lr:004222c4 cr:20000020 xer:00000002 ctr:0043e7e4"
+      }
+    },
+    {
+      "incident_id": "inc-848ed5ff27f2",
+      "source": "BGL",
+      "label": "configuration",
+      "scout_category": "application_error",
+      "runbook_ids": [],
+      "runbook_scores": [],
+      "scout_s": 9.9,
+      "retrieval_s": 3.03,
+      "valid": true,
+      "stats": {
+        "attempts": 1,
+        "schema_invalid": 0,
+        "citation_invalid": 0,
+        "problems": [],
+        "kinds": [
+          "ok"
+        ]
+      },
+      "hypotheses": [
+        {
+          "cause": "The application failed to create a node map due to insufficient memory allocation.",
+          "evidence_line_ids": [
+            1
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.8,
+          "id": "H1"
+        },
+        {
+          "cause": "The node map file contains an invalid coordinate that exceeds the physical dimension, causing an error.",
+          "evidence_line_ids": [
+            2
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.7,
+          "id": "H2"
+        }
+      ],
+      "detective_s": 63.0,
+      "lines": {
+        "1": "1119571430 2005.06.23 R22-M1-N0-I:J18-U01 2005-06-23-17.03.50.459783 R22-M1-N0-I:J18-U01 RAS APP FATAL ciod: Error creating node map from file /home/fgygi/qb/test/h2o/h2o512/txyz1024.map: Cannot allocate memory",
+        "2": "1119571430 2005.06.23 R22-M1-N0-I:J18-U01 2005-06-23-17.03.50.119365 R22-M1-N0-I:J18-U01 RAS KERNEL INFO ciod: X coordinate 8 exceeds physical dimension 8 at line 17 of node map file /home/fgygi/qb/test/h2o/h2o512/txyz1024.map"
+      }
+    },
+    {
+      "incident_id": "inc-bcce0a0e04a0",
+      "source": "BGL",
+      "label": "network",
+      "scout_category": "application_error",
+      "runbook_ids": [],
+      "runbook_scores": [],
+      "scout_s": 9.9,
+      "retrieval_s": 2.98,
+      "valid": true,
+      "stats": {
+        "attempts": 1,
+        "schema_invalid": 0,
+        "citation_invalid": 0,
+        "problems": [],
+        "kinds": [
+          "ok"
+        ]
+      },
+      "hypotheses": [
+        {
+          "cause": "A socket closure error occurred in the MailboxMonitor service, leading to a fatal application error.",
+          "evidence_line_ids": [
+            1
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.9,
+          "id": "H1"
+        }
+      ],
+      "detective_s": 52.9,
+      "lines": {
+        "1": "1119975388 2005.06.28 R20-M1-NC-I:J18-U11 2005-06-28-09.16.28.083256 R20-M1-NC-I:J18-U11 RAS KERNEL FATAL MailboxMonitor::serviceMailboxes() lib_ido_error: -1019 socket closed"
+      }
+    }
+  ]
+}

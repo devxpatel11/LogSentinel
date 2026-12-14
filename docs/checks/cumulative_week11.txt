@@ -1,0 +1,64 @@
+# Cumulative health check — Week 11 tree (staging worktree for branch week11-rag), 2026-12-14T12:15Z
+== git ==
+24add2a Add Weeks 0-10 beginner report (PDF): what was used, why and how, in simple terms
+ M app/db/models.py
+ M app/main.py
+ M app/schemas.py
+ M docker-compose.yml
+ M docs/API.md
+ M docs/STATE.md
+ M docs/openapi.json
+ M pyproject.toml
+ M tests/api_fixtures.py
+ M tests/test_schemas.py
+== stack ==
+NAME                   IMAGE                                 COMMAND                  SERVICE   CREATED          STATUS                        PORTS
+logsentinel-api-1      logsentinel-api                       "uvicorn app.main:ap…"   api       13 seconds ago   Up 11 seconds (healthy)       127.0.0.1:8000->8000/tcp
+logsentinel-db-1       pgvector/pgvector:0.8.7-pg19-trixie   "docker-entrypoint.s…"   db        8 days ago       Up About a minute (healthy)   127.0.0.1:5432->5432/tcp
+logsentinel-redis-1    redis:8-alpine                        "docker-entrypoint.s…"   redis     8 days ago       Up About a minute (healthy)   127.0.0.1:6379->6379/tcp
+logsentinel-worker-1   logsentinel-worker                    "python -m app.worke…"   worker    4 days ago       Up About a minute (healthy)   8000/tcp
+== api ==
+{"status":"ok","version":"0.1.0"}
+== lint ==
+All checks passed!
+== tests ==
+  .\.venv\Lib\site-packages\mlflow\store\tracking\sqlalchemy_store.py:356: SADeprecationWarning: The ``noload`` loader strategy is deprecated and will be removed in a future release.  This option produces incorrect results by returning ``None`` for related items. (deprecated since: 2.1)
+    sqlalchemy.orm.configure_mappers()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+376 passed, 12 skipped, 8 xfailed, 1 warning in 123.05s (0:02:03)
+== migrations ==
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+0008 (head)
+== data ==
+data/samples/HDFS_2k.log_templates.csv: OK
+data/samples/BGL_2k.log: OK
+data/samples/HDFS_2k.log: OK
+== ollama ==
+NAME                       ID              SIZE      MODIFIED   
+qwen3:8b                   500a1f067a9f    5.2 GB    8 days ago    
+qwen3:4b                   359d7dd4bcda    2.5 GB    8 days ago    
+phi4-mini:latest           78fad5d182a7    2.5 GB    8 days ago    
+gemma3:4b                  68ceab7e468a    3.4 GB    8 days ago    
+nomic-embed-text:latest    0a109f422b47    274 MB    8 days ago    
+llama3.2:3b                a80c4f17acd5    2.0 GB    8 days ago    
+== parser ==
+dataset=HDFS parser=drain3 lines=500 grouping_accuracy=1.0 templates_predicted=10 templates_true=10 lines_per_s=31624 quick=True
+dataset=HDFS parser=own lines=500 grouping_accuracy=1.0 templates_predicted=10 templates_true=10 lines_per_s=32338 quick=True
+== counts ==
+  "accepted_events": 500000,
+  "stored_events": 500000,
+  "unprocessed_batches": 0,
+  "batches_with_count_mismatch": 0,
+  "duplicate_keys": 0,
+  "processed_events_without_template": 0,
+  "ok": true
+}
+== ledger ==
+test ledger OK: 12 final models, each evaluated once; 8 reproduction runs
+== llm smoke ==
+scout     llama3.2:3b  OK    25.9 s  {"level":"info","component":"dfs.DataNode$DataXceiver"}
+detective qwen3:8b     OK    69.9 s  {"level":"info","component":"DataNode"}
+judge     gemma3:4b    OK    18.6 s  {"level":"warning","component":"dfs"}
+scribe    phi4-mini    OK    13.7 s  {"level":"error","component":"dfs.DataNode$DataXceiver"}

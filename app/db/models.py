@@ -23,6 +23,7 @@ from __future__ import annotations
 import uuid
 from datetime import datetime
 
+from pgvector.sqlalchemy import Vector
 from sqlalchemy import (
     BigInteger,
     Boolean,
@@ -238,3 +239,38 @@ class AnomalyScore(Base):
     n_events: Mapped[int] = mapped_column(Integer, nullable=False)
     batch_id: Mapped[uuid.UUID | None] = mapped_column(Uuid, nullable=True)
     scored_at: Mapped[datetime] = _now_column()
+
+
+class RunbookChunk(Base):
+    """One runbook chunk and its embedding (L1). Exact or HNSW cosine search (app/rag/store.py)."""
+
+    __tablename__ = "runbook_chunks"
+
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    component: Mapped[str] = mapped_column(String(40), nullable=False)
+    kind: Mapped[str] = mapped_column(String(20), nullable=False)  # fault | distractor
+    title: Mapped[str] = mapped_column(String(200), nullable=False)
+    text: Mapped[str] = mapped_column(Text, nullable=False)
+    source_url: Mapped[str] = mapped_column(String(300), nullable=False)
+    sha256: Mapped[str] = mapped_column(String(64), nullable=False)  # of text: skip re-embedding
+    # 768 = nomic-embed-text's output size (Ollama model page), checked again in app/rag/embed.py
+    embedding: Mapped[list[float]] = mapped_column(Vector(768), nullable=False)
+    model: Mapped[str] = mapped_column(String(100), nullable=False)
+    updated_at: Mapped[datetime] = _now_column()
+
+
+class IncidentMemory(Base):
+    """A resolved incident with a USER-CONFIRMED cause (L4, optional past-incident context).
+
+    Only rows with ``confirmed_cause`` are ever retrieved: an unconfirmed model conclusion fed back
+    as "memory" would let one wrong answer reinforce itself (docs/RAG.md, L4).
+    """
+
+    __tablename__ = "incident_memory"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    incident_id: Mapped[str] = mapped_column(String(20), nullable=False, unique=True)
+    summary: Mapped[str] = mapped_column(String(1000), nullable=False)
+    confirmed_cause: Mapped[str | None] = mapped_column(String(400), nullable=True)
+    embedding: Mapped[list[float]] = mapped_column(Vector(768), nullable=False)
+    created_at: Mapped[datetime] = _now_column()

@@ -1,0 +1,9 @@
+{
+  "method": "hybrid",
+  "cutoffs": {
+    "tfidf": 0.2084,
+    "embedding": 0.6314,
+    "hybrid": 0.4328
+  },
+  "k": 3
+}

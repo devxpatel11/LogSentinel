@@ -1,0 +1,51 @@
+qid,split,query,relevant
+q01,dev,"psycopg.OperationalError: connection to server at ""db"" (<IP-1>), port 5432 failed: Connection refused",pg-conn-refused-01
+q02,heldout,"ERROR db: Is the server running on that host and accepting TCP/IP connections?",pg-conn-refused-01
+q03,dev,"could not translate host name ""postgres-main"" to address: Name or service not known",pg-host-resolve-01;config-env-01;docker-dns-compose-01
+q04,heldout,"after a redeploy every database request fails with Temporary failure in name resolution",pg-host-resolve-01;config-env-01;config-after-deploy-01
+q05,dev,"FATAL: password authentication failed for user ""app""",pg-auth-01
+q06,heldout,"FATAL: database ""shop"" does not exist",pg-auth-01
+q07,dev,"FATAL: sorry, too many clients already",pg-too-many-clients-01
+q08,heldout,"remaining connection slots are reserved for roles with the SUPERUSER attribute",pg-too-many-clients-01
+q09,dev,"ERROR: could not extend file ""base/16384/16402"": No space left on device HINT: Check free disk space.",pg-disk-full-01;disk-enospc-01
+q10,heldout,"insert into orders failed with DiskFull while reads still work",pg-disk-full-01;disk-enospc-01
+q11,dev,"PANIC: could not write to file ""pg_wal/xlogtemp.88"": No space left on device",pg-wal-disk-panic-01
+q12,heldout,"FATAL: the database system is in recovery mode",pg-wal-disk-panic-01;pg-server-closed-01
+q13,dev,"queries on table items hang and pg_stat_activity shows wait_event_type Lock",pg-lock-wait-01
+q14,heldout,"plain SELECT blocked behind an ALTER TABLE that runs during traffic",pg-lock-wait-01
+q15,dev,"many database sessions idle in transaction for 20 minutes",pg-long-transaction-01
+q16,heldout,"canceling statement due to statement timeout",pg-statement-timeout-01
+q17,dev,"server closed the connection unexpectedly This probably means the server terminated abnormally",pg-server-closed-01;pool-stale-connections-01
+q18,heldout,"sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 5 reached, connection timed out, timeout 3.00",pool-exhausted-01;pool-sizing-01
+q19,dev,"requests wait for a database connection from the pool and fail after 30 seconds",pool-exhausted-01;pool-sizing-01
+q20,heldout,"first request after the database restarted fails with OperationalError, then requests work",pool-stale-connections-01
+q21,dev,"redis.exceptions.ConnectionError: Error 111 connecting to redis:6379. Connection refused.",redis-conn-refused-01
+q22,heldout,"OOM command not allowed when used memory > 'maxmemory'",redis-maxmemory-01
+q23,dev,"cache GET takes 300 ms and SLOWLOG shows KEYS *",redis-latency-01
+q24,heldout,"container exited with code 137, OOMKilled true",docker-oom-killed-01;linux-oom-killer-01
+q25,dev,"kernel: Out of memory: Killed process 4121 (python)",linux-oom-killer-01;docker-oom-killed-01
+q26,heldout,"all endpoints slow including /health while database query times are normal",app-slow-all-endpoints-01;docker-cpu-limit-01
+q27,dev,"WARNING runtime: event loop lag 850 ms (threshold 200 ms)",app-event-loop-blocked-01;docker-cpu-limit-01;app-slow-all-endpoints-01
+q28,heldout,"a busy loop process uses 100% CPU inside the app container",docker-cpu-limit-01
+q29,dev,"INFO uvicorn.error: Child process [57] died",app-worker-died-01
+q30,heldout,"Application startup complete appears in the middle of traffic without a deploy",app-restart-mid-traffic-01;app-worker-died-01
+q31,dev,"WARNING runtime: rss_mb=231 close to memory limit_mb=256",app-memory-growth-01;docker-oom-killed-01
+q32,heldout,"container keeps restarting every few seconds and its restart count increases",docker-restart-policy-01
+q33,dev,"upstream pricing service returned HTTP 503 Service Unavailable",dep-http-5xx-01
+q34,heldout,"502 Bad Gateway from the payments API",dep-http-5xx-01
+q35,dev,"httpx.ReadTimeout calling the inventory service",dep-timeout-01
+q36,heldout,"clients retry immediately and load on the service triples during the outage",dep-retry-storm-01
+q37,dev,"WARNING db: slow query select_items took 640 ms (threshold 300 ms) while database CPU is idle",net-latency-db-01
+q38,heldout,"every database round trip adds 400 ms but cache calls are still fast",net-latency-db-01
+q39,dev,"docker system df shows 40 GB of unused images",docker-disk-usage-01
+q40,heldout,"right after the restart: invalid value for setting DB_PORT",config-env-01;config-after-deploy-01
+n01,dev,"Kubernetes pod stuck in ImagePullBackOff",
+n02,dev,"npm ERR! code ERESOLVE unable to resolve dependency tree",
+n03,dev,"user clicked the logout button",
+n04,dev,"Elasticsearch cluster health is red with unassigned shards",
+n05,dev,"CUDA out of memory while training the model on the GPU",
+n06,heldout,"payment declined by the card issuer",
+n07,heldout,"Kafka consumer group is rebalancing",
+n08,heldout,"GET /favicon.ico 404",
+n09,heldout,"Windows Update failed with error 0x80070005",
+n10,heldout,"cron: (CRON) info (No MTA installed, discarding output)",

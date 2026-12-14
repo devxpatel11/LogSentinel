@@ -2,7 +2,7 @@
 
 Pipeline:  anomaly_scores --(K1 builder)--> EvidenceBundle --SCOUT--> ScoutOutput
            --DETECTIVE--> DetectiveOutput (Hypothesis x 1..3) --JUDGE--> JudgeOutput
-           --SCRIBE--> ReportOutput
+           --SCRIBE--> Report (Markdown + code-built ticket fields)
 
 Rules that hold for every model here:
 * ``extra="forbid"``: an unknown field is an error (an LLM adding "explanation" is caught).
@@ -126,12 +126,13 @@ class ScoutOutput(ScoutReply):
 
 
 # ---- DETECTIVE ---------------------------------------------------------------------------------
-class Hypothesis(Strict):
-    id: str = Field(pattern=r"^H[1-3]$")
-    category: Category
+# Week 11 (L3): the LLM-facing reply follows the masterbook DETECTIVE prompt exactly (cause, cited
+# lines, runbook ids, confidence); hypothesis ids H1..H3 are assigned by code in ranked order, and
+# the category comes from SCOUT, so the model is not asked for either.
+class HypothesisReply(Strict):
     cause: str = Field(min_length=10, max_length=400)
-    evidence_line_ids: list[LineId] = Field(min_length=1, max_length=10)
-    runbook_chunk_ids: list[str] = Field(default_factory=list, max_length=5)
+    evidence_line_ids: list[LineId] = Field(min_length=1, max_length=5)
+    runbook_chunk_ids: list[str] = Field(default_factory=list, max_length=3)
     confidence: Confidence
 
     @field_validator("evidence_line_ids")
@@ -148,8 +149,20 @@ class Hypothesis(Strict):
         return v
 
 
+class DetectiveReply(Strict):
+    """What the DETECTIVE model must return (and the JSON schema it is given)."""
+
+    hypotheses: list[HypothesisReply] = Field(min_length=1, max_length=3)
+
+
+class Hypothesis(HypothesisReply):
+    id: str = Field(pattern=r"^H[1-3]$")  # rank order assigned by code: H1 = most likely
+
+
 class DetectiveOutput(Strict):
     hypotheses: list[Hypothesis] = Field(min_length=1, max_length=3)
+    attempts: int = Field(default=1, ge=1, le=3)
+    runbook_ids_provided: list[str] = Field(default_factory=list, max_length=3)
 
     @model_validator(mode="after")
     def _unique(self) -> DetectiveOutput:
@@ -160,21 +173,29 @@ class DetectiveOutput(Strict):
 
 
 # ---- JUDGE -------------------------------------------------------------------------------------
+# Week 12 (M0): one call per hypothesis; JUDGE sees only the claim and the raw lines it cites.
 class Verdict(StrEnum):
-    supported = "supported"
-    contradicted = "contradicted"
-    insufficient_evidence = "insufficient_evidence"
+    supported = "supported"  # the lines directly show or strongly imply the claim
+    partial = "partial"  # only part of the claim, or weakly
+    unsupported = "unsupported"  # unrelated, contradicting, or not shown by the lines
+
+
+class JudgeReply(Strict):
+    """What the JUDGE model must return for ONE claim."""
+
+    verdict: Verdict
+    reason: str = Field(min_length=3, max_length=300)  # prompt asks for at most 25 words
 
 
 class HypothesisVerdict(Strict):
     hypothesis_id: str = Field(pattern=r"^H[1-3]$")
     verdict: Verdict
-    reason: str = Field(min_length=5, max_length=300)
+    reason: str = Field(min_length=3, max_length=300)
+    fallback: bool = False  # True = JUDGE gave no valid answer; treated as unsupported
 
 
 class JudgeOutput(Strict):
     verdicts: list[HypothesisVerdict] = Field(min_length=1, max_length=3)
-    best_hypothesis_id: str | None = Field(default=None, pattern=r"^H[1-3]$")
 
     @model_validator(mode="after")
     def _known(self, info: ValidationInfo) -> JudgeOutput:
@@ -184,32 +205,26 @@ class JudgeOutput(Strict):
         known = (info.context or {}).get("hypothesis_ids")
         if known is not None and set(ids) - set(known):
             raise ValueError(f"verdicts for unknown hypotheses {sorted(set(ids) - set(known))}")
-        if self.best_hypothesis_id is not None:
-            best = next((v for v in self.verdicts if v.hypothesis_id == self.best_hypothesis_id),
-                        None)  # fmt: skip
-            if best is None or best.verdict != Verdict.supported:
-                raise ValueError("best_hypothesis_id must be a hypothesis judged 'supported'")
         return self
 
 
 # ---- SCRIBE ------------------------------------------------------------------------------------
-class ReportOutput(Strict):
-    title: str = Field(min_length=5, max_length=120)
+# Week 12 (M1): SCRIBE writes Markdown only; ticket fields (title, severity) are set by code and
+# severity comes from a deterministic rule on the anomaly score, never from a model.
+class Severity(StrEnum):
+    low = "low"
+    medium = "medium"
+    high = "high"
+    critical = "critical"
+
+
+class Report(Strict):
+    incident_id: str = Field(pattern=r"^inc-[0-9a-f]{12}$")
+    title: str = Field(min_length=5, max_length=160)
     category: Category
-    summary: str = Field(min_length=20, max_length=1200)
-    root_cause: str = Field(min_length=5, max_length=600)
-    evidence_line_ids: list[LineId] = Field(default_factory=list, max_length=10)
-    actions: list[str] = Field(default_factory=list, max_length=5)
-    confidence: Confidence
-
-    @field_validator("evidence_line_ids")
-    @classmethod
-    def _cited(cls, v: list[int], info: ValidationInfo) -> list[int]:
-        return _check_cited(v, info, "evidence_line_ids")
-
-    @field_validator("actions")
-    @classmethod
-    def _actions(cls, v: list[str]) -> list[str]:
-        if any(not 3 <= len(a) <= 200 for a in v):
-            raise ValueError("each action must be 3..200 characters")
-        return v
+    severity: Severity
+    markdown: str = Field(min_length=20, max_length=6000)
+    verified_cause: bool  # at least one hypothesis judged supported or partial
+    source: Literal["scribe", "deterministic"]  # deterministic = SCRIBE failed its fact check
+    fact_check_violations: list[str] = Field(default_factory=list, max_length=50)
+    attempts: int = Field(default=1, ge=0, le=2)

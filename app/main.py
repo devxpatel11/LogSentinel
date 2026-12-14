@@ -13,7 +13,7 @@ import redis
 from fastapi import FastAPI
 
 from app import __version__
-from app.api import auth, health, ingest
+from app.api import auth, health, ingest, runbooks
 from app.core.config import Settings, get_settings
 from app.core.errors import install_error_handlers
 from app.core.limits import BodySizeLimitMiddleware
@@ -52,6 +52,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(health.router)
     app.include_router(auth.router)
     app.include_router(ingest.router)
+    app.include_router(runbooks.router)
 
     # add_middleware puts each new middleware OUTSIDE the previous ones.
     app.add_middleware(BodySizeLimitMiddleware, max_bytes=settings.max_body_bytes)

@@ -101,3 +101,24 @@ KEY=$(python scripts/create_api_key.py --name demo)
 curl -s -X POST localhost:8000/v1/ingest -H "X-API-Key: $KEY" \
      -H "Content-Type: application/json" -d @tests/data/batch_small.json
 ```
+
+### `GET /v1/runbooks/search` — search the runbook corpus (auth, rate-limited; Week 11, L1)
+
+Query: `q` (1–500 characters, the text to match), `k` (1–20, default 5). The query is embedded
+with `nomic-embed-text` (Ollama) and compared with the stored runbook chunks by cosine similarity
+(pgvector). This endpoint is a debugging aid: it uses the embedding score only; the analysis
+pipeline uses the hybrid score and the cut-off described in `docs/RAG.md`.
+
+```json
+{"query": "could not extend file: No space left on device",
+ "hits": [{"id": "pg-disk-full-01", "title": "Database data disk full (No space left on device)",
+           "component": "postgresql",
+           "source_url": "https://www.postgresql.org/docs/current/diskusage.html",
+           "distance": 0.281424, "similarity": 0.718576}]}
+```
+
+In Docker Compose the API reaches Ollama on the host at `host.docker.internal:11434`
+(`OLLAMA_API_BASE_DOCKER` overrides it).
+
+Errors: 401, 422, 429; **503** `embeddings_unavailable` when Ollama cannot be reached.
+

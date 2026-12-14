@@ -1,0 +1,7 @@
+# Runbook retrieval used by DETECTIVE (L2). Chosen on the 25 DEV queries only
+# (reports/rag/dev_choice.json, scripts/eval_retrieval.py); held-out results: docs/RAG.md.
+method: hybrid        # 0.5 * embedding cosine + 0.5 * TF-IDF cosine (alpha fixed before evaluation)
+alpha: 0.5
+cutoff: 0.4328        # below this, DETECTIVE is told "no relevant runbook found"
+k: 3                  # at most 3 chunks reach DETECTIVE
+max_query_lines: 5    # incident query = up to 5 key / error-like evidence lines
