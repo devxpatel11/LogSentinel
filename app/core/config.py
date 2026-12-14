@@ -52,6 +52,13 @@ class Settings(BaseSettings):
     served_models: list[str] = ["logreg", "lstm"]  # names in model_versions that are scored
     decision_model: str = "logreg"  # the model whose decision counts (docs/FUSION.md)
 
+    # --- incident analysis (M2) ---
+    analysis_enabled: bool = True  # a new incident enqueues the multi-agent analysis job
+    scribe_enabled: bool = False  # Week 12 gate: SCRIBE below the kill line, report built by code
+    analysis_queue_name: str = "analysis"  # own queue + own worker: minutes-long LLM jobs must
+    # never block log parsing on the ingest queue
+    analysis_timeout_seconds: int = 900  # one deadline per incident (orchestrator -> FALLBACK)
+
 
 class SettingsError(RuntimeError):
     """Raised when required settings are missing or invalid."""

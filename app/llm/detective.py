@@ -27,7 +27,7 @@ from typing import Any
 
 from app.llm.citations import check_citations
 from app.llm.client import LLMOutputError, call
-from app.llm.scout import neutralise, shown
+from app.llm.scout import neutralise, shown, withheld_line_ids
 from app.rag.incident import RetrievedChunk
 from app.rag.memory import PastIncident, past_section
 from app.schemas import DetectiveOutput, DetectiveReply, EvidenceBundle, Hypothesis, ScoutOutput
@@ -138,7 +138,9 @@ def run_detective(
         try:
             reply = llm("detective", messages, DetectiveReply, **call_kwargs)
             raw = reply.model_dump_json()
-            problems = check_citations(reply, bundle.line_ids(), chunk_ids)
+            problems = check_citations(
+                reply, bundle.line_ids(), chunk_ids, withheld_line_ids(bundle)
+            )
             if not problems:
                 stats["kinds"].append("ok")
                 return DetectiveRun(to_output(reply, attempt, chunk_ids), stats)

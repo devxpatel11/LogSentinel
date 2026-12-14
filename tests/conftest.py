@@ -96,3 +96,12 @@ def _no_scoring_enqueue(request: pytest.FixtureRequest, monkeypatch: pytest.Monk
     database; tests that want the chain mark themselves ``@pytest.mark.scoring_chain``."""
     if request.node.get_closest_marker("scoring_chain") is None:
         monkeypatch.setattr("app.workers.jobs._enqueue_scoring", lambda bid: None)
+
+
+@pytest.fixture(autouse=True)
+def _no_model_unload(monkeypatch: pytest.MonkeyPatch) -> list[tuple[str, str]]:
+    """A simulated timeout must not unload a model on the real Ollama of the machine running the
+    tests; the calls are recorded instead (tests/test_llm_client.py checks them)."""
+    calls: list[tuple[str, str]] = []
+    monkeypatch.setattr("app.llm.client.unload_model", lambda m, b: calls.append((m, b)))
+    return calls

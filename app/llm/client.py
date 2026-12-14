@@ -28,9 +28,11 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 import re
 import time
 from collections.abc import Callable
+from contextvars import ContextVar
 from typing import Any, TypeVar
 
 from pydantic import BaseModel, ValidationError
@@ -38,10 +40,16 @@ from pydantic import BaseModel, ValidationError
 from app.llm.config import ModelsConfig, Role, RoleConfig, get_models_config
 
 log = logging.getLogger(__name__)
+# LiteLLM downloads a model price list from GitHub when it is first imported; offline or behind a
+# slow network that costs ~20 s per attempt (seen in Week 12: Ollama-down fallback took 43 s).
+# All models are local, so use the copy bundled with the package and make no outbound request.
+os.environ.setdefault("LITELLM_LOCAL_MODEL_COST_MAP", "True")
 T = TypeVar("T", bound=BaseModel)
 MAX_TRANSPORT_RETRIES = 2
 THINK_BLOCK = re.compile(r"<think>.*?</think>", re.S)
 MAX_CHARS_PER_TOKEN = 6.0  # J0: no text group needed more than 5.4 characters per token
+# M2: the orchestrator sets the incident being analysed, so each llm_calls row is linked to it
+current_incident: ContextVar[str | None] = ContextVar("current_incident", default=None)
 
 
 class LLMError(Exception):
@@ -80,6 +88,32 @@ def _transport_errors() -> tuple[type[BaseException], ...]:
     )
 
 
+def _is_timeout(exc: BaseException) -> bool:
+    import litellm
+
+    return isinstance(exc, (litellm.exceptions.Timeout, TimeoutError))
+
+
+def unload_model(model: str, api_base: str) -> None:
+    """Ask Ollama to unload ``model`` now (what ``ollama stop`` does: keep_alive 0).
+
+    A client timeout does not cancel the generation inside Ollama (Week 9 run 2: one stalled call
+    kept the model busy for an hour), so a retry would queue behind the stalled request. Best
+    effort: any error is logged and ignored; the retry or the fallback proceeds either way.
+    """
+    if not model.startswith("ollama"):
+        return
+    name = model.split("/", 1)[-1]
+    try:
+        import httpx
+
+        httpx.post(f"{api_base.rstrip('/')}/api/generate", json={"model": name, "keep_alive": 0},
+                   timeout=5.0)  # fmt: skip
+        log.warning("model unloaded after a timeout", extra={"fields": {"model": name}})
+    except Exception as exc:
+        log.warning("unload after timeout failed", extra={"fields": {"error": type(exc).__name__}})
+
+
 def schema_format(schema: type[BaseModel]) -> dict:
     return {
         "type": "json_schema",
@@ -107,7 +141,8 @@ def _record(sessions, role: str, model: str, usage: dict, ms: float, ok: bool, a
         with sessions() as db:
             db.add(LlmCall(role=role, model=model, prompt_tokens=usage.get("prompt_tokens", 0),
                            completion_tokens=usage.get("completion_tokens", 0),
-                           latency_ms=int(ms), ok=ok, attempts=attempts, error=error))  # fmt: skip
+                           latency_ms=int(ms), ok=ok, attempts=attempts, error=error,
+                           incident_id=current_incident.get()))  # fmt: skip
             db.commit()
     except Exception as exc:  # accounting must never mask the call's own outcome
         log.warning("llm_calls row not written", extra={"fields": {"error": type(exc).__name__}})
@@ -181,7 +216,8 @@ def call(
             sessions = get_sessionmaker()
         except Exception:  # no DATABASE_URL (e.g. a laptop script): call still works
             sessions = None
-    kw = request_kwargs(cfg, (config or get_models_config()).api_base)
+    api_base = (config or get_models_config()).api_base
+    kw = request_kwargs(cfg, api_base)
     if schema is not None:
         kw["response_format"] = schema_format(schema)
 
@@ -205,6 +241,8 @@ def call(
                 if not isinstance(exc, transport):
                     error = type(exc).__name__
                     raise LLMBadRequest(f"{role}: {type(exc).__name__}: {str(exc)[:300]}") from exc
+                if _is_timeout(exc):
+                    unload_model(cfg.model, api_base)  # free the model before retrying
                 if attempts > MAX_TRANSPORT_RETRIES:
                     error = type(exc).__name__
                     raise LLMUnavailable(

@@ -36,6 +36,8 @@ from app.llm.client import (
 )
 from app.llm.config import DEFAULT_PATH, load_models_config
 
+REAL_UNLOAD = client.unload_model  # captured before the autouse fixture replaces it
+
 
 class Ping(BaseModel):
     model_config = ConfigDict(extra="forbid")
@@ -199,3 +201,31 @@ def test_l13_context_overflow_refused_before_sending(caplog) -> None:  # type: i
         call("scout", maybe, Ping, completion=Fake(reply('{"ok": true, "word": "x"}')),
              sessions=None, config=cfg)  # fmt: skip
     assert "prompt may exceed num_ctx" in caplog.text
+
+
+def test_l14_timeout_unloads_the_model_before_retrying(_no_model_unload) -> None:  # type: ignore[no-untyped-def]
+    """Ollama keeps generating after the client gives up, so a timeout unloads the model (what
+    `ollama stop` does) before the retry; a refused connection does not (nothing is running)."""
+    f = Fake(timeout(), reply('{"ok": true, "word": "x"}'))
+    assert call("scout", MSG, Ping, completion=f, sessions=None).ok
+    assert [m for m, _ in _no_model_unload] == ["ollama_chat/llama3.2:3b"]
+    err = litellm.exceptions.APIConnectionError("refused", llm_provider="ollama", model="m")
+    with pytest.raises(LLMUnavailable):
+        call("scout", MSG, Ping, completion=Fake(err, err, err), sessions=None)
+    assert len(_no_model_unload) == 1
+
+
+def test_l15_unload_request(monkeypatch: pytest.MonkeyPatch) -> None:
+    sent: list[tuple[str, dict]] = []
+    import httpx
+
+    monkeypatch.setattr(httpx, "post", lambda url, json, timeout: sent.append((url, json)))
+    REAL_UNLOAD("ollama_chat/qwen3:8b", "http://127.0.0.1:11434/")
+    REAL_UNLOAD("openai/gpt-x", "http://127.0.0.1:11434")  # not Ollama: nothing sent
+    assert sent == [("http://127.0.0.1:11434/api/generate", {"model": "qwen3:8b", "keep_alive": 0})]
+
+    def boom(*a, **k):  # type: ignore[no-untyped-def]
+        raise httpx.ConnectError("down")
+
+    monkeypatch.setattr(httpx, "post", boom)
+    REAL_UNLOAD("ollama_chat/qwen3:8b", "http://127.0.0.1:9")  # errors are swallowed

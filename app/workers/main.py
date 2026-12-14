@@ -51,6 +51,11 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--burst", action="store_true", help="exit when the queue is empty")
     ap.add_argument("--simple", action="store_true", help="no fork (Windows / debugging)")
+    ap.add_argument(
+        "--analysis",
+        action="store_true",
+        help="serve the incident-analysis queue (LLM jobs) instead of ingest",
+    )
     args = ap.parse_args(argv)
 
     settings = get_settings()
@@ -63,16 +68,26 @@ def main(argv: list[str] | None = None) -> int:
         except Exception:
             time.sleep(1)
 
-    queue = BatchQueue(connection, settings)
-    _preload()  # before the first fork
     stop = threading.Event()
-    threading.Thread(
-        target=_sweep_forever, args=(queue, settings.sweep_interval_seconds, stop), daemon=True
-    ).start()
-
     worker_cls = SimpleWorker if args.simple else Worker
-    worker = worker_cls([queue.queue], connection=connection)
-    log.info("worker starting", extra={"fields": {"queue": settings.queue_name}})
+    if args.analysis:
+        from rq import Queue
+
+        from app.orchestrator.sweeper import sweep_incidents_forever
+
+        rq_queue = Queue(settings.analysis_queue_name, connection=connection)
+        threading.Thread(
+            target=sweep_incidents_forever, args=(connection, stop), daemon=True
+        ).start()
+    else:
+        queue = BatchQueue(connection, settings)
+        _preload()  # before the first fork
+        threading.Thread(
+            target=_sweep_forever, args=(queue, settings.sweep_interval_seconds, stop), daemon=True
+        ).start()
+        rq_queue = queue.queue
+    worker = worker_cls([rq_queue], connection=connection)
+    log.info("worker starting", extra={"fields": {"queue": rq_queue.name}})
     try:
         worker.work(burst=args.burst, with_scheduler=True, logging_level=settings.log_level)
     finally:

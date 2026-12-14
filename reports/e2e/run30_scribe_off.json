@@ -1,0 +1,2657 @@
+{
+  "run_at": "2026-12-15 00:36",
+  "scribe_enabled": false,
+  "models": {
+    "scout": "llama3.2:3b",
+    "detective": "qwen3:8b",
+    "judge": "gemma3:4b",
+    "scribe": "phi4-mini"
+  },
+  "summary": {
+    "n": 30,
+    "states": {
+      "DONE": 30
+    },
+    "per_role_valid": {
+      "scout": {
+        "k": 30,
+        "n": 30,
+        "rate": 1.0,
+        "wilson95": [
+          0.8865,
+          1.0
+        ]
+      },
+      "detective": {
+        "k": 30,
+        "n": 30,
+        "rate": 1.0,
+        "wilson95": [
+          0.8865,
+          1.0
+        ]
+      },
+      "judge": {
+        "k": 58,
+        "n": 58,
+        "rate": 1.0,
+        "wilson95": [
+          0.9379,
+          1.0
+        ]
+      },
+      "scribe": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "wilson95": [
+          0.0,
+          1.0
+        ]
+      }
+    },
+    "below_kill_line": [],
+    "median_s": 86.5,
+    "p90_s": 169.7,
+    "max_s": 195.5,
+    "verified_cause": {
+      "k": 30,
+      "n": 30,
+      "rate": 1.0,
+      "wilson95": [
+        0.8865,
+        1.0
+      ]
+    },
+    "detective_rounds": {
+      "1": 30
+    },
+    "with_runbook": 0
+  },
+  "rows": [
+    {
+      "incident_id": "inc-8bb7b917eb8f",
+      "source": "BGL",
+      "label": "network",
+      "category": "network",
+      "state": "DONE",
+      "error": null,
+      "seconds": 102.97,
+      "runbook_ids": [],
+      "hypotheses": [
+        {
+          "cause": "A network connection failure occurred due to the application being unable to read the message prefix from the control stream.",
+          "evidence_line_ids": [
+            1
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.9,
+          "id": "H1"
+        }
+      ],
+      "verdicts": [
+        {
+          "hypothesis_id": "H1",
+          "verdict": "supported",
+          "reason": "The log line explicitly states 'failed to read message prefix on control stream' matching the claim's description.",
+          "fallback": false
+        }
+      ],
+      "verified_cause": true,
+      "report_source": "deterministic",
+      "fact_check_violations": [],
+      "report": "## Summary\nAnomalous log activity in category network between 2005-06-04T07:24:32+00:00 and 2005-06-04T07:25:33+00:00 (510 sessions). This report was generated without a language model.\n\n## Most likely cause\n- A network connection failure occurred due to the application being unable to read the message prefix from the control stream.\n\n## Evidence\n- H1: lines [1]\n\n## Suggested next steps\n- No runbook guidance available.\n\n## Uncertainty\nThis report was built by code from the verified facts; the SCRIBE model is switched off (it failed the Week 12 reliability gate).",
+      "trace": [
+        "TRIAGE",
+        "ANALYSE",
+        "VERIFY",
+        "REPORT",
+        "DONE"
+      ],
+      "stats": {
+        "scout": {
+          "fallback": false,
+          "attempts": 1
+        },
+        "detective": [
+          {
+            "attempts": 1,
+            "schema_invalid": 0,
+            "citation_invalid": 0,
+            "problems": [],
+            "kinds": [
+              "ok"
+            ]
+          }
+        ],
+        "judge": {
+          "calls": 1,
+          "invalid": 0,
+          "fallbacks": 0
+        },
+        "scribe": {
+          "enabled": false,
+          "source": "deterministic",
+          "attempts": 0,
+          "violations": 0
+        },
+        "detective_rounds": 1
+      }
+    },
+    {
+      "incident_id": "inc-2874e86555e2",
+      "source": "BGL",
+      "label": "application_error",
+      "category": "application_error",
+      "state": "DONE",
+      "error": null,
+      "seconds": 57.09,
+      "runbook_ids": [],
+      "hypotheses": [
+        {
+          "cause": "A data TLB error interrupt occurred in the RAS KERNEL, potentially causing a critical system failure.",
+          "evidence_line_ids": [
+            1
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.9,
+          "id": "H1"
+        }
+      ],
+      "verdicts": [
+        {
+          "hypothesis_id": "H1",
+          "verdict": "supported",
+          "reason": "The log line explicitly states 'data TLB error interrupt' within the RAS KERNEL, matching the claim's description.",
+          "fallback": false
+        }
+      ],
+      "verified_cause": true,
+      "report_source": "deterministic",
+      "fact_check_violations": [],
+      "report": "## Summary\nAnomalous log activity in category application_error between 2005-06-05T07:08:13+00:00 and 2005-06-05T07:10:06+00:00 (76 sessions). This report was generated without a language model.\n\n## Most likely cause\n- A data TLB error interrupt occurred in the RAS KERNEL, potentially causing a critical system failure.\n\n## Evidence\n- H1: lines [1]\n\n## Suggested next steps\n- No runbook guidance available.\n\n## Uncertainty\nThis report was built by code from the verified facts; the SCRIBE model is switched off (it failed the Week 12 reliability gate).",
+      "trace": [
+        "TRIAGE",
+        "ANALYSE",
+        "VERIFY",
+        "REPORT",
+        "DONE"
+      ],
+      "stats": {
+        "scout": {
+          "fallback": false,
+          "attempts": 1
+        },
+        "detective": [
+          {
+            "attempts": 1,
+            "schema_invalid": 0,
+            "citation_invalid": 0,
+            "problems": [],
+            "kinds": [
+              "ok"
+            ]
+          }
+        ],
+        "judge": {
+          "calls": 1,
+          "invalid": 0,
+          "fallbacks": 0
+        },
+        "scribe": {
+          "enabled": false,
+          "source": "deterministic",
+          "attempts": 0,
+          "violations": 0
+        },
+        "detective_rounds": 1
+      }
+    },
+    {
+      "incident_id": "inc-079e78d02fa2",
+      "source": "BGL",
+      "label": "unknown",
+      "category": "unknown",
+      "state": "DONE",
+      "error": null,
+      "seconds": 195.52,
+      "runbook_ids": [],
+      "hypotheses": [
+        {
+          "cause": "A machine check interrupt caused a fatal kernel error, likely due to hardware or memory issues.",
+          "evidence_line_ids": [
+            1,
+            3,
+            4,
+            5,
+            6
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.8,
+          "id": "H1"
+        },
+        {
+          "cause": "The system encountered a problem state indicating a user-space issue, possibly related to memory corruption or invalid memory access.",
+          "evidence_line_ids": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.6,
+          "id": "H2"
+        },
+        {
+          "cause": "The presence of hexadecimal values like 1eeeeeee and ffffffff in the log lines suggests potential memory corruption or invalid memory access.",
+          "evidence_line_ids": [
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.5,
+          "id": "H3"
+        }
+      ],
+      "verdicts": [
+        {
+          "hypothesis_id": "H1",
+          "verdict": "supported",
+          "reason": "Lines contain 'machine check interrupt' and 'RAS KERNEL FATAL', directly indicating a machine check causing a fatal kernel error.",
+          "fallback": false
+        },
+        {
+          "hypothesis_id": "H2",
+          "verdict": "partial",
+          "reason": "Lines show 'RAS KERNEL FATAL' and memory addresses, suggesting a kernel issue, not a user-space problem directly.",
+          "fallback": false
+        },
+        {
+          "hypothesis_id": "H3",
+          "verdict": "partial",
+          "reason": "Lines contain '1eeeeeee' and 'ffffffff', hexadecimal values, but lack context about memory access or corruption.",
+          "fallback": false
+        }
+      ],
+      "verified_cause": true,
+      "report_source": "deterministic",
+      "fact_check_violations": [],
+      "report": "## Summary\nAnomalous log activity in category unknown between 2005-06-05T08:54:59+00:00 and 2005-06-05T08:55:06+00:00 (1 sessions). This report was generated without a language model.\n\n## Most likely cause\n- A machine check interrupt caused a fatal kernel error, likely due to hardware or memory issues.\n- The system encountered a problem state indicating a user-space issue, possibly related to memory corruption or invalid memory access. (partially supported)\n- The presence of hexadecimal values like 1eeeeeee and ffffffff in the log lines suggests potential memory corruption or invalid memory access. (partially supported)\n\n## Evidence\n- H1: lines [1, 3, 4, 5, 6]\n- H2: lines [2, 3, 4, 5, 6]\n- H3: lines [3, 4, 5, 6, 7]\n\n## Suggested next steps\n- No runbook guidance available.\n\n## Uncertainty\nSome or all of the cause is not fully supported by the cited lines. This report was built by code from the verified facts; the SCRIBE model is switched off (it failed the Week 12 reliability gate).",
+      "trace": [
+        "TRIAGE",
+        "ANALYSE",
+        "VERIFY",
+        "REPORT",
+        "DONE"
+      ],
+      "stats": {
+        "scout": {
+          "fallback": false,
+          "attempts": 1
+        },
+        "detective": [
+          {
+            "attempts": 1,
+            "schema_invalid": 0,
+            "citation_invalid": 0,
+            "problems": [],
+            "kinds": [
+              "ok"
+            ]
+          }
+        ],
+        "judge": {
+          "calls": 3,
+          "invalid": 0,
+          "fallbacks": 0
+        },
+        "scribe": {
+          "enabled": false,
+          "source": "deterministic",
+          "attempts": 0,
+          "violations": 0
+        },
+        "detective_rounds": 1
+      }
+    },
+    {
+      "incident_id": "inc-2dfac72940fe",
+      "source": "BGL",
+      "label": "application_error",
+      "category": "application_error",
+      "state": "DONE",
+      "error": null,
+      "seconds": 190.89,
+      "runbook_ids": [],
+      "hypotheses": [
+        {
+          "cause": "A kernel-level memory access violation occurred due to invalid instruction addresses.",
+          "evidence_line_ids": [
+            2,
+            5,
+            6,
+            7,
+            8
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.8,
+          "id": "H1"
+        },
+        {
+          "cause": "Multiple systems experienced a kernel-level fatal error, possibly due to a shared hardware or software issue.",
+          "evidence_line_ids": [
+            1,
+            3,
+            4,
+            5,
+            6
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.6,
+          "id": "H2"
+        },
+        {
+          "cause": "The system is encountering a data TLB error, which may indicate a hardware memory issue or misconfiguration.",
+          "evidence_line_ids": [
+            1,
+            3,
+            4,
+            5,
+            6
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.5,
+          "id": "H3"
+        }
+      ],
+      "verdicts": [
+        {
+          "hypothesis_id": "H1",
+          "verdict": "partial",
+          "reason": "The lines show 'instruction address' and 'KERNEL FATAL', but don't explicitly state 'invalid instruction addresses' causing the violation.",
+          "fallback": false
+        },
+        {
+          "hypothesis_id": "H2",
+          "verdict": "partial",
+          "reason": "Lines show 'RAS KERNEL FATAL' and 'TLB error interrupt', suggesting a kernel issue, but no hardware/software correlation is stated.",
+          "fallback": false
+        },
+        {
+          "hypothesis_id": "H3",
+          "verdict": "supported",
+          "reason": "All lines contain 'data TLB error interrupt', directly indicating the error described in the claim.",
+          "fallback": false
+        }
+      ],
+      "verified_cause": true,
+      "report_source": "deterministic",
+      "fact_check_violations": [],
+      "report": "## Summary\nAnomalous log activity in category application_error between 2005-06-05T15:10:04+00:00 and 2005-06-05T15:11:04+00:00 (55 sessions). This report was generated without a language model.\n\n## Most likely cause\n- The system is encountering a data TLB error, which may indicate a hardware memory issue or misconfiguration.\n- A kernel-level memory access violation occurred due to invalid instruction addresses. (partially supported)\n- Multiple systems experienced a kernel-level fatal error, possibly due to a shared hardware or software issue. (partially supported)\n\n## Evidence\n- H3: lines [1, 3, 4, 5, 6]\n- H1: lines [2, 5, 6, 7, 8]\n- H2: lines [1, 3, 4, 5, 6]\n\n## Suggested next steps\n- No runbook guidance available.\n\n## Uncertainty\nSome or all of the cause is not fully supported by the cited lines. This report was built by code from the verified facts; the SCRIBE model is switched off (it failed the Week 12 reliability gate).",
+      "trace": [
+        "TRIAGE",
+        "ANALYSE",
+        "VERIFY",
+        "REPORT",
+        "DONE"
+      ],
+      "stats": {
+        "scout": {
+          "fallback": false,
+          "attempts": 1
+        },
+        "detective": [
+          {
+            "attempts": 1,
+            "schema_invalid": 0,
+            "citation_invalid": 0,
+            "problems": [],
+            "kinds": [
+              "ok"
+            ]
+          }
+        ],
+        "judge": {
+          "calls": 3,
+          "invalid": 0,
+          "fallbacks": 0
+        },
+        "scribe": {
+          "enabled": false,
+          "source": "deterministic",
+          "attempts": 0,
+          "violations": 0
+        },
+        "detective_rounds": 1
+      }
+    },
+    {
+      "incident_id": "inc-d2866ddb56a2",
+      "source": "BGL",
+      "label": "network",
+      "category": "network",
+      "state": "DONE",
+      "error": null,
+      "seconds": 62.03,
+      "runbook_ids": [],
+      "hypotheses": [
+        {
+          "cause": "A network connection failure occurred due to the inability to read the message prefix on the control stream from the specified IP address.",
+          "evidence_line_ids": [
+            1
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.9,
+          "id": "H1"
+        }
+      ],
+      "verdicts": [
+        {
+          "hypothesis_id": "H1",
+          "verdict": "supported",
+          "reason": "The log line explicitly states 'failed to read message prefix on control stream (CioStream socket)'",
+          "fallback": false
+        }
+      ],
+      "verified_cause": true,
+      "report_source": "deterministic",
+      "fact_check_violations": [],
+      "report": "## Summary\nAnomalous log activity in category network between 2005-06-09T03:21:20+00:00 and 2005-06-09T03:21:23+00:00 (124 sessions). This report was generated without a language model.\n\n## Most likely cause\n- A network connection failure occurred due to the inability to read the message prefix on the control stream from the specified IP address.\n\n## Evidence\n- H1: lines [1]\n\n## Suggested next steps\n- No runbook guidance available.\n\n## Uncertainty\nThis report was built by code from the verified facts; the SCRIBE model is switched off (it failed the Week 12 reliability gate).",
+      "trace": [
+        "TRIAGE",
+        "ANALYSE",
+        "VERIFY",
+        "REPORT",
+        "DONE"
+      ],
+      "stats": {
+        "scout": {
+          "fallback": false,
+          "attempts": 1
+        },
+        "detective": [
+          {
+            "attempts": 1,
+            "schema_invalid": 0,
+            "citation_invalid": 0,
+            "problems": [],
+            "kinds": [
+              "ok"
+            ]
+          }
+        ],
+        "judge": {
+          "calls": 1,
+          "invalid": 0,
+          "fallbacks": 0
+        },
+        "scribe": {
+          "enabled": false,
+          "source": "deterministic",
+          "attempts": 0,
+          "violations": 0
+        },
+        "detective_rounds": 1
+      }
+    },
+    {
+      "incident_id": "inc-8c4008930d1a",
+      "source": "BGL",
+      "label": "application_error",
+      "category": "application_error",
+      "state": "DONE",
+      "error": null,
+      "seconds": 86.12,
+      "runbook_ids": [],
+      "hypotheses": [
+        {
+          "cause": "A hardware error occurred due to a data TLB error interrupt, which may indicate a memory or cache issue.",
+          "evidence_line_ids": [
+            1
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.8,
+          "id": "H1"
+        },
+        {
+          "cause": "A machine check interrupt was triggered due to an L2 DCU read error, suggesting a potential hardware failure in the memory subsystem.",
+          "evidence_line_ids": [
+            2
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.7,
+          "id": "H2"
+        }
+      ],
+      "verdicts": [
+        {
+          "hypothesis_id": "H1",
+          "verdict": "supported",
+          "reason": "The log line explicitly states 'data TLB error interrupt', directly supporting the claim's description of a hardware error.",
+          "fallback": false
+        },
+        {
+          "hypothesis_id": "H2",
+          "verdict": "supported",
+          "reason": "The log shows 'L2 DCU read error' which directly indicates the cause of the machine check interrupt.",
+          "fallback": false
+        }
+      ],
+      "verified_cause": true,
+      "report_source": "deterministic",
+      "fact_check_violations": [],
+      "report": "## Summary\nAnomalous log activity in category application_error between 2005-06-12T00:17:44+00:00 and 2005-06-12T00:19:44+00:00 (1 sessions). This report was generated without a language model.\n\n## Most likely cause\n- A hardware error occurred due to a data TLB error interrupt, which may indicate a memory or cache issue.\n- A machine check interrupt was triggered due to an L2 DCU read error, suggesting a potential hardware failure in the memory subsystem.\n\n## Evidence\n- H1: lines [1]\n- H2: lines [2]\n\n## Suggested next steps\n- No runbook guidance available.\n\n## Uncertainty\nThis report was built by code from the verified facts; the SCRIBE model is switched off (it failed the Week 12 reliability gate).",
+      "trace": [
+        "TRIAGE",
+        "ANALYSE",
+        "VERIFY",
+        "REPORT",
+        "DONE"
+      ],
+      "stats": {
+        "scout": {
+          "fallback": false,
+          "attempts": 1
+        },
+        "detective": [
+          {
+            "attempts": 1,
+            "schema_invalid": 0,
+            "citation_invalid": 0,
+            "problems": [],
+            "kinds": [
+              "ok"
+            ]
+          }
+        ],
+        "judge": {
+          "calls": 2,
+          "invalid": 0,
+          "fallbacks": 0
+        },
+        "scribe": {
+          "enabled": false,
+          "source": "deterministic",
+          "attempts": 0,
+          "violations": 0
+        },
+        "detective_rounds": 1
+      }
+    },
+    {
+      "incident_id": "inc-bc73bd2d797b",
+      "source": "BGL",
+      "label": "network",
+      "category": "network",
+      "state": "DONE",
+      "error": null,
+      "seconds": 62.91,
+      "runbook_ids": [],
+      "hypotheses": [
+        {
+          "cause": "A network connection failure occurred due to the inability to read the message prefix on the control stream from the specified IP address.",
+          "evidence_line_ids": [
+            1
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.8,
+          "id": "H1"
+        }
+      ],
+      "verdicts": [
+        {
+          "hypothesis_id": "H1",
+          "verdict": "supported",
+          "reason": "The log line explicitly states 'failed to read message prefix on control stream (CioStream socket)'",
+          "fallback": false
+        }
+      ],
+      "verified_cause": true,
+      "report_source": "deterministic",
+      "fact_check_violations": [],
+      "report": "## Summary\nAnomalous log activity in category network between 2005-06-13T21:20:50+00:00 and 2005-06-13T21:20:58+00:00 (254 sessions). This report was generated without a language model.\n\n## Most likely cause\n- A network connection failure occurred due to the inability to read the message prefix on the control stream from the specified IP address.\n\n## Evidence\n- H1: lines [1]\n\n## Suggested next steps\n- No runbook guidance available.\n\n## Uncertainty\nThis report was built by code from the verified facts; the SCRIBE model is switched off (it failed the Week 12 reliability gate).",
+      "trace": [
+        "TRIAGE",
+        "ANALYSE",
+        "VERIFY",
+        "REPORT",
+        "DONE"
+      ],
+      "stats": {
+        "scout": {
+          "fallback": false,
+          "attempts": 1
+        },
+        "detective": [
+          {
+            "attempts": 1,
+            "schema_invalid": 0,
+            "citation_invalid": 0,
+            "problems": [],
+            "kinds": [
+              "ok"
+            ]
+          }
+        ],
+        "judge": {
+          "calls": 1,
+          "invalid": 0,
+          "fallbacks": 0
+        },
+        "scribe": {
+          "enabled": false,
+          "source": "deterministic",
+          "attempts": 0,
+          "violations": 0
+        },
+        "detective_rounds": 1
+      }
+    },
+    {
+      "incident_id": "inc-ccb031fc660c",
+      "source": "BGL",
+      "label": "application_error",
+      "category": "unknown",
+      "state": "DONE",
+      "error": null,
+      "seconds": 57.0,
+      "runbook_ids": [],
+      "hypotheses": [
+        {
+          "cause": "A fatal data storage interrupt occurred due to a hardware or kernel-level issue.",
+          "evidence_line_ids": [
+            1
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.8,
+          "id": "H1"
+        }
+      ],
+      "verdicts": [
+        {
+          "hypothesis_id": "H1",
+          "verdict": "supported",
+          "reason": "The log line 'RAS KERNEL FATAL data storage interrupt' directly states a fatal storage interrupt.",
+          "fallback": false
+        }
+      ],
+      "verified_cause": true,
+      "report_source": "deterministic",
+      "fact_check_violations": [],
+      "report": "## Summary\nAnomalous log activity in category unknown between 2005-06-14T00:36:20+00:00 and 2005-06-14T00:38:20+00:00 (3938 sessions). This report was generated without a language model.\n\n## Most likely cause\n- A fatal data storage interrupt occurred due to a hardware or kernel-level issue.\n\n## Evidence\n- H1: lines [1]\n\n## Suggested next steps\n- No runbook guidance available.\n\n## Uncertainty\nThis report was built by code from the verified facts; the SCRIBE model is switched off (it failed the Week 12 reliability gate).",
+      "trace": [
+        "TRIAGE",
+        "ANALYSE",
+        "VERIFY",
+        "REPORT",
+        "DONE"
+      ],
+      "stats": {
+        "scout": {
+          "fallback": false,
+          "attempts": 1
+        },
+        "detective": [
+          {
+            "attempts": 1,
+            "schema_invalid": 0,
+            "citation_invalid": 0,
+            "problems": [],
+            "kinds": [
+              "ok"
+            ]
+          }
+        ],
+        "judge": {
+          "calls": 1,
+          "invalid": 0,
+          "fallbacks": 0
+        },
+        "scribe": {
+          "enabled": false,
+          "source": "deterministic",
+          "attempts": 0,
+          "violations": 0
+        },
+        "detective_rounds": 1
+      }
+    },
+    {
+      "incident_id": "inc-9790a2ddaca4",
+      "source": "BGL",
+      "label": "application_error",
+      "category": "application_error",
+      "state": "DONE",
+      "error": null,
+      "seconds": 58.31,
+      "runbook_ids": [],
+      "hypotheses": [
+        {
+          "cause": "A fatal data storage interrupt occurred due to a hardware or kernel-level issue.",
+          "evidence_line_ids": [
+            1
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.9,
+          "id": "H1"
+        }
+      ],
+      "verdicts": [
+        {
+          "hypothesis_id": "H1",
+          "verdict": "supported",
+          "reason": "The log line explicitly states 'data storage interrupt' and 'RAS KERNEL FATAL', aligning with the claim's description.",
+          "fallback": false
+        }
+      ],
+      "verified_cause": true,
+      "report_source": "deterministic",
+      "fact_check_violations": [],
+      "report": "## Summary\nAnomalous log activity in category application_error between 2005-06-14T16:05:23+00:00 and 2005-06-14T16:07:48+00:00 (4655 sessions). This report was generated without a language model.\n\n## Most likely cause\n- A fatal data storage interrupt occurred due to a hardware or kernel-level issue.\n\n## Evidence\n- H1: lines [1]\n\n## Suggested next steps\n- No runbook guidance available.\n\n## Uncertainty\nThis report was built by code from the verified facts; the SCRIBE model is switched off (it failed the Week 12 reliability gate).",
+      "trace": [
+        "TRIAGE",
+        "ANALYSE",
+        "VERIFY",
+        "REPORT",
+        "DONE"
+      ],
+      "stats": {
+        "scout": {
+          "fallback": false,
+          "attempts": 1
+        },
+        "detective": [
+          {
+            "attempts": 1,
+            "schema_invalid": 0,
+            "citation_invalid": 0,
+            "problems": [],
+            "kinds": [
+              "ok"
+            ]
+          }
+        ],
+        "judge": {
+          "calls": 1,
+          "invalid": 0,
+          "fallbacks": 0
+        },
+        "scribe": {
+          "enabled": false,
+          "source": "deterministic",
+          "attempts": 0,
+          "violations": 0
+        },
+        "detective_rounds": 1
+      }
+    },
+    {
+      "incident_id": "inc-5b8eaee80d9c",
+      "source": "BGL",
+      "label": "application_error",
+      "category": "application_error",
+      "state": "DONE",
+      "error": null,
+      "seconds": 56.2,
+      "runbook_ids": [],
+      "hypotheses": [
+        {
+          "cause": "A fatal data storage interrupt occurred due to a hardware or kernel-level issue.",
+          "evidence_line_ids": [
+            1
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.9,
+          "id": "H1"
+        }
+      ],
+      "verdicts": [
+        {
+          "hypothesis_id": "H1",
+          "verdict": "supported",
+          "reason": "The log line 'RAS KERNEL FATAL data storage interrupt' directly states a fatal storage interrupt.",
+          "fallback": false
+        }
+      ],
+      "verified_cause": true,
+      "report_source": "deterministic",
+      "fact_check_violations": [],
+      "report": "## Summary\nAnomalous log activity in category application_error between 2005-06-14T16:47:55+00:00 and 2005-06-14T16:50:01+00:00 (3837 sessions). This report was generated without a language model.\n\n## Most likely cause\n- A fatal data storage interrupt occurred due to a hardware or kernel-level issue.\n\n## Evidence\n- H1: lines [1]\n\n## Suggested next steps\n- No runbook guidance available.\n\n## Uncertainty\nThis report was built by code from the verified facts; the SCRIBE model is switched off (it failed the Week 12 reliability gate).",
+      "trace": [
+        "TRIAGE",
+        "ANALYSE",
+        "VERIFY",
+        "REPORT",
+        "DONE"
+      ],
+      "stats": {
+        "scout": {
+          "fallback": false,
+          "attempts": 1
+        },
+        "detective": [
+          {
+            "attempts": 1,
+            "schema_invalid": 0,
+            "citation_invalid": 0,
+            "problems": [],
+            "kinds": [
+              "ok"
+            ]
+          }
+        ],
+        "judge": {
+          "calls": 1,
+          "invalid": 0,
+          "fallbacks": 0
+        },
+        "scribe": {
+          "enabled": false,
+          "source": "deterministic",
+          "attempts": 0,
+          "violations": 0
+        },
+        "detective_rounds": 1
+      }
+    },
+    {
+      "incident_id": "inc-e005fd42bbcc",
+      "source": "BGL",
+      "label": "application_error",
+      "category": "application_error",
+      "state": "DONE",
+      "error": null,
+      "seconds": 86.14,
+      "runbook_ids": [],
+      "hypotheses": [
+        {
+          "cause": "A kernel-level panic occurred due to an internal error in the RAS system, leading to a critical failure.",
+          "evidence_line_ids": [
+            1,
+            2
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.8,
+          "id": "H1"
+        },
+        {
+          "cause": "The system experienced a fatal error in the RAS kernel, which caused the execution to stop abruptly.",
+          "evidence_line_ids": [
+            2
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.6,
+          "id": "H2"
+        }
+      ],
+      "verdicts": [
+        {
+          "hypothesis_id": "H1",
+          "verdict": "supported",
+          "reason": "Lines show 'rts internal error' and 'rts panic!' within the RAS kernel fatal, directly supporting the claim.",
+          "fallback": false
+        },
+        {
+          "hypothesis_id": "H2",
+          "verdict": "supported",
+          "reason": "The log line 'RAS KERNEL FATAL rts panic!' directly indicates a fatal error in the RAS kernel, stopping execution.",
+          "fallback": false
+        }
+      ],
+      "verified_cause": true,
+      "report_source": "deterministic",
+      "fact_check_violations": [],
+      "report": "## Summary\nAnomalous log activity in category application_error between 2005-06-14T18:15:18+00:00 and 2005-06-14T18:17:24+00:00 (2048 sessions). This report was generated without a language model.\n\n## Most likely cause\n- A kernel-level panic occurred due to an internal error in the RAS system, leading to a critical failure.\n- The system experienced a fatal error in the RAS kernel, which caused the execution to stop abruptly.\n\n## Evidence\n- H1: lines [1, 2]\n- H2: lines [2]\n\n## Suggested next steps\n- No runbook guidance available.\n\n## Uncertainty\nThis report was built by code from the verified facts; the SCRIBE model is switched off (it failed the Week 12 reliability gate).",
+      "trace": [
+        "TRIAGE",
+        "ANALYSE",
+        "VERIFY",
+        "REPORT",
+        "DONE"
+      ],
+      "stats": {
+        "scout": {
+          "fallback": false,
+          "attempts": 1
+        },
+        "detective": [
+          {
+            "attempts": 1,
+            "schema_invalid": 0,
+            "citation_invalid": 0,
+            "problems": [],
+            "kinds": [
+              "ok"
+            ]
+          }
+        ],
+        "judge": {
+          "calls": 2,
+          "invalid": 0,
+          "fallbacks": 0
+        },
+        "scribe": {
+          "enabled": false,
+          "source": "deterministic",
+          "attempts": 0,
+          "violations": 0
+        },
+        "detective_rounds": 1
+      }
+    },
+    {
+      "incident_id": "inc-982dc40a0f8a",
+      "source": "BGL",
+      "label": "application_error",
+      "category": "unknown",
+      "state": "DONE",
+      "error": null,
+      "seconds": 163.31,
+      "runbook_ids": [],
+      "hypotheses": [
+        {
+          "cause": "A retransmission error in the torus sender caused multiple fatal interrupts, leading to a system panic.",
+          "evidence_line_ids": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.8,
+          "id": "H1"
+        },
+        {
+          "cause": "The system experienced a panic due to a critical error in the retransmission process, possibly related to hardware or communication issues.",
+          "evidence_line_ids": [
+            8
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.6,
+          "id": "H2"
+        },
+        {
+          "cause": "The retransmission errors in multiple torus senders may have triggered a cascading failure, leading to a system-wide panic.",
+          "evidence_line_ids": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.5,
+          "id": "H3"
+        }
+      ],
+      "verdicts": [
+        {
+          "hypothesis_id": "H1",
+          "verdict": "partial",
+          "reason": "The lines show 'torus sender' retransmission errors triggering 'external input interrupt', but don't explicitly state a system panic.",
+          "fallback": false
+        },
+        {
+          "hypothesis_id": "H2",
+          "verdict": "supported",
+          "reason": "The log line 'RAS KERNEL FATAL rts panic!' directly indicates a fatal error and system stop, supporting the panic claim.",
+          "fallback": false
+        },
+        {
+          "hypothesis_id": "H3",
+          "verdict": "partial",
+          "reason": "The lines show 'torus sender' retransmission errors, but don't explicitly state a 'system-wide panic' or cascading failure.",
+          "fallback": false
+        }
+      ],
+      "verified_cause": true,
+      "report_source": "deterministic",
+      "fact_check_violations": [],
+      "report": "## Summary\nAnomalous log activity in category unknown between 2005-06-16T06:02:13+00:00 and 2005-06-16T06:02:31+00:00 (177 sessions). This report was generated without a language model.\n\n## Most likely cause\n- The system experienced a panic due to a critical error in the retransmission process, possibly related to hardware or communication issues.\n- A retransmission error in the torus sender caused multiple fatal interrupts, leading to a system panic. (partially supported)\n- The retransmission errors in multiple torus senders may have triggered a cascading failure, leading to a system-wide panic. (partially supported)\n\n## Evidence\n- H2: lines [8]\n- H1: lines [2, 3, 4, 5, 6]\n- H3: lines [2, 3, 4, 5, 6]\n\n## Suggested next steps\n- No runbook guidance available.\n\n## Uncertainty\nSome or all of the cause is not fully supported by the cited lines. This report was built by code from the verified facts; the SCRIBE model is switched off (it failed the Week 12 reliability gate).",
+      "trace": [
+        "TRIAGE",
+        "ANALYSE",
+        "VERIFY",
+        "REPORT",
+        "DONE"
+      ],
+      "stats": {
+        "scout": {
+          "fallback": false,
+          "attempts": 1
+        },
+        "detective": [
+          {
+            "attempts": 1,
+            "schema_invalid": 0,
+            "citation_invalid": 0,
+            "problems": [],
+            "kinds": [
+              "ok"
+            ]
+          }
+        ],
+        "judge": {
+          "calls": 3,
+          "invalid": 0,
+          "fallbacks": 0
+        },
+        "scribe": {
+          "enabled": false,
+          "source": "deterministic",
+          "attempts": 0,
+          "violations": 0
+        },
+        "detective_rounds": 1
+      }
+    },
+    {
+      "incident_id": "inc-1f80e8b8cee1",
+      "source": "BGL",
+      "label": "network",
+      "category": "network",
+      "state": "DONE",
+      "error": null,
+      "seconds": 59.17,
+      "runbook_ids": [],
+      "hypotheses": [
+        {
+          "cause": "A network connection failure occurred due to the application being unable to read the message prefix from the control stream.",
+          "evidence_line_ids": [
+            1
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.9,
+          "id": "H1"
+        }
+      ],
+      "verdicts": [
+        {
+          "hypothesis_id": "H1",
+          "verdict": "supported",
+          "reason": "The log line 'failed to read message prefix on control stream' directly states the issue.",
+          "fallback": false
+        }
+      ],
+      "verified_cause": true,
+      "report_source": "deterministic",
+      "fact_check_violations": [],
+      "report": "## Summary\nAnomalous log activity in category network between 2005-06-16T21:50:36+00:00 and 2005-06-16T21:52:24+00:00 (510 sessions). This report was generated without a language model.\n\n## Most likely cause\n- A network connection failure occurred due to the application being unable to read the message prefix from the control stream.\n\n## Evidence\n- H1: lines [1]\n\n## Suggested next steps\n- No runbook guidance available.\n\n## Uncertainty\nThis report was built by code from the verified facts; the SCRIBE model is switched off (it failed the Week 12 reliability gate).",
+      "trace": [
+        "TRIAGE",
+        "ANALYSE",
+        "VERIFY",
+        "REPORT",
+        "DONE"
+      ],
+      "stats": {
+        "scout": {
+          "fallback": false,
+          "attempts": 1
+        },
+        "detective": [
+          {
+            "attempts": 1,
+            "schema_invalid": 0,
+            "citation_invalid": 0,
+            "problems": [],
+            "kinds": [
+              "ok"
+            ]
+          }
+        ],
+        "judge": {
+          "calls": 1,
+          "invalid": 0,
+          "fallbacks": 0
+        },
+        "scribe": {
+          "enabled": false,
+          "source": "deterministic",
+          "attempts": 0,
+          "violations": 0
+        },
+        "detective_rounds": 1
+      }
+    },
+    {
+      "incident_id": "inc-3ca4508793d3",
+      "source": "BGL",
+      "label": "unknown",
+      "category": "unknown",
+      "state": "DONE",
+      "error": null,
+      "seconds": 171.09,
+      "runbook_ids": [],
+      "hypotheses": [
+        {
+          "cause": "A hardware failure or memory corruption occurred, leading to a fatal kernel error on the system.",
+          "evidence_line_ids": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.8,
+          "id": "H1"
+        },
+        {
+          "cause": "A kernel-level issue, possibly related to memory management or hardware interaction, caused the fatal error.",
+          "evidence_line_ids": [
+            1,
+            6,
+            7,
+            8
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.6,
+          "id": "H2"
+        },
+        {
+          "cause": "A system-level crash or unexpected interrupt triggered the fatal kernel error, but the exact cause is unclear without further diagnostics.",
+          "evidence_line_ids": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.4,
+          "id": "H3"
+        }
+      ],
+      "verdicts": [
+        {
+          "hypothesis_id": "H1",
+          "verdict": "partial",
+          "reason": "Lines show 'machine check interrupt' and 'KERNEL FATAL', suggesting a hardware issue, but lack specific memory corruption details.",
+          "fallback": false
+        },
+        {
+          "hypothesis_id": "H2",
+          "verdict": "partial",
+          "reason": "Lines show 'KERNEL FATAL' and memory addresses, suggesting a kernel issue, but no specific memory management or hardware interaction details.",
+          "fallback": false
+        },
+        {
+          "hypothesis_id": "H3",
+          "verdict": "partial",
+          "reason": "Lines show a 'RAS KERNEL FATAL' event and memory addresses, suggesting an interrupt but lack specific cause details.",
+          "fallback": false
+        }
+      ],
+      "verified_cause": true,
+      "report_source": "deterministic",
+      "fact_check_violations": [],
+      "report": "## Summary\nAnomalous log activity in category unknown between 2005-06-18T08:40:15+00:00 and 2005-06-18T08:40:25+00:00 (1 sessions). This report was generated without a language model.\n\n## Most likely cause\n- A hardware failure or memory corruption occurred, leading to a fatal kernel error on the system. (partially supported)\n- A kernel-level issue, possibly related to memory management or hardware interaction, caused the fatal error. (partially supported)\n- A system-level crash or unexpected interrupt triggered the fatal kernel error, but the exact cause is unclear without further diagnostics. (partially supported)\n\n## Evidence\n- H1: lines [1, 2, 3, 4, 5]\n- H2: lines [1, 6, 7, 8]\n- H3: lines [1, 2, 3, 4, 5]\n\n## Suggested next steps\n- No runbook guidance available.\n\n## Uncertainty\nSome or all of the cause is not fully supported by the cited lines. This report was built by code from the verified facts; the SCRIBE model is switched off (it failed the Week 12 reliability gate).",
+      "trace": [
+        "TRIAGE",
+        "ANALYSE",
+        "VERIFY",
+        "REPORT",
+        "DONE"
+      ],
+      "stats": {
+        "scout": {
+          "fallback": false,
+          "attempts": 1
+        },
+        "detective": [
+          {
+            "attempts": 1,
+            "schema_invalid": 0,
+            "citation_invalid": 0,
+            "problems": [],
+            "kinds": [
+              "ok"
+            ]
+          }
+        ],
+        "judge": {
+          "calls": 3,
+          "invalid": 0,
+          "fallbacks": 0
+        },
+        "scribe": {
+          "enabled": false,
+          "source": "deterministic",
+          "attempts": 0,
+          "violations": 0
+        },
+        "detective_rounds": 1
+      }
+    },
+    {
+      "incident_id": "inc-abe5c18ed68c",
+      "source": "BGL",
+      "label": "network",
+      "category": "network",
+      "state": "DONE",
+      "error": null,
+      "seconds": 62.91,
+      "runbook_ids": [],
+      "hypotheses": [
+        {
+          "cause": "A network connection failure occurred due to the application being unable to read the message prefix from the control stream.",
+          "evidence_line_ids": [
+            1
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.9,
+          "id": "H1"
+        }
+      ],
+      "verdicts": [
+        {
+          "hypothesis_id": "H1",
+          "verdict": "supported",
+          "reason": "The log line 'failed to read message prefix on control stream' directly states the issue.",
+          "fallback": false
+        }
+      ],
+      "verified_cause": true,
+      "report_source": "deterministic",
+      "fact_check_violations": [],
+      "report": "## Summary\nAnomalous log activity in category network between 2005-06-20T08:40:59+00:00 and 2005-06-20T08:42:45+00:00 (254 sessions). This report was generated without a language model.\n\n## Most likely cause\n- A network connection failure occurred due to the application being unable to read the message prefix from the control stream.\n\n## Evidence\n- H1: lines [1]\n\n## Suggested next steps\n- No runbook guidance available.\n\n## Uncertainty\nThis report was built by code from the verified facts; the SCRIBE model is switched off (it failed the Week 12 reliability gate).",
+      "trace": [
+        "TRIAGE",
+        "ANALYSE",
+        "VERIFY",
+        "REPORT",
+        "DONE"
+      ],
+      "stats": {
+        "scout": {
+          "fallback": false,
+          "attempts": 1
+        },
+        "detective": [
+          {
+            "attempts": 1,
+            "schema_invalid": 0,
+            "citation_invalid": 0,
+            "problems": [],
+            "kinds": [
+              "ok"
+            ]
+          }
+        ],
+        "judge": {
+          "calls": 1,
+          "invalid": 0,
+          "fallbacks": 0
+        },
+        "scribe": {
+          "enabled": false,
+          "source": "deterministic",
+          "attempts": 0,
+          "violations": 0
+        },
+        "detective_rounds": 1
+      }
+    },
+    {
+      "incident_id": "inc-bfc18c2e59f5",
+      "source": "BGL",
+      "label": "configuration",
+      "category": "configuration",
+      "state": "DONE",
+      "error": null,
+      "seconds": 154.23,
+      "runbook_ids": [],
+      "hypotheses": [
+        {
+          "cause": "The node map file is corrupted or incomplete, leading to an unexpected EOF error.",
+          "evidence_line_ids": [
+            1
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.8,
+          "id": "H1"
+        },
+        {
+          "cause": "The application failed to create the node map due to a system-level error related to child processes.",
+          "evidence_line_ids": [
+            2
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.7,
+          "id": "H2"
+        }
+      ],
+      "verdicts": [
+        {
+          "hypothesis_id": "H1",
+          "verdict": "supported",
+          "reason": "The log line explicitly states 'Unexpected EOF error' and the file path '/p/gb2/cabot/miranda/newmaps/8k_128x64x1_8x4x4.map'",
+          "fallback": false
+        },
+        {
+          "hypothesis_id": "H2",
+          "verdict": "supported",
+          "reason": "The log line 'Error creating node map from file ...: No child processes' directly indicates a failure related to child processes.",
+          "fallback": false
+        }
+      ],
+      "verified_cause": true,
+      "report_source": "deterministic",
+      "fact_check_violations": [],
+      "report": "## Summary\nAnomalous log activity in category configuration between 2005-06-21T02:04:02+00:00 and 2005-06-21T02:04:15+00:00 (256 sessions). This report was generated without a language model.\n\n## Most likely cause\n- The node map file is corrupted or incomplete, leading to an unexpected EOF error.\n- The application failed to create the node map due to a system-level error related to child processes.\n\n## Evidence\n- H1: lines [1]\n- H2: lines [2]\n\n## Suggested next steps\n- No runbook guidance available.\n\n## Uncertainty\nThis report was built by code from the verified facts; the SCRIBE model is switched off (it failed the Week 12 reliability gate).",
+      "trace": [
+        "TRIAGE",
+        "ANALYSE",
+        "VERIFY",
+        "REPORT",
+        "DONE"
+      ],
+      "stats": {
+        "scout": {
+          "fallback": false,
+          "attempts": 1
+        },
+        "detective": [
+          {
+            "attempts": 1,
+            "schema_invalid": 0,
+            "citation_invalid": 0,
+            "problems": [],
+            "kinds": [
+              "ok"
+            ]
+          }
+        ],
+        "judge": {
+          "calls": 2,
+          "invalid": 0,
+          "fallbacks": 0
+        },
+        "scribe": {
+          "enabled": false,
+          "source": "deterministic",
+          "attempts": 0,
+          "violations": 0
+        },
+        "detective_rounds": 1
+      }
+    },
+    {
+      "incident_id": "inc-13a95eaedb97",
+      "source": "BGL",
+      "label": "configuration",
+      "category": "application_error",
+      "state": "DONE",
+      "error": null,
+      "seconds": 89.12,
+      "runbook_ids": [],
+      "hypotheses": [
+        {
+          "cause": "The application failed to allocate memory due to an invalid node map file configuration.",
+          "evidence_line_ids": [
+            2
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.8,
+          "id": "H1"
+        },
+        {
+          "cause": "The node map file may have incorrect dimensions leading to memory allocation failure.",
+          "evidence_line_ids": [
+            1,
+            2
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.6,
+          "id": "H2"
+        }
+      ],
+      "verdicts": [
+        {
+          "hypothesis_id": "H1",
+          "verdict": "supported",
+          "reason": "The log line 'Cannot allocate memory' directly relates to the claim of memory allocation failure.",
+          "fallback": false
+        },
+        {
+          "hypothesis_id": "H2",
+          "verdict": "supported",
+          "reason": "The log lines explicitly state 'exceeds physical dimension' and 'Cannot allocate memory' related to the node map file.",
+          "fallback": false
+        }
+      ],
+      "verified_cause": true,
+      "report_source": "deterministic",
+      "fact_check_violations": [],
+      "report": "## Summary\nAnomalous log activity in category application_error between 2005-06-22T16:25:23+00:00 and 2005-06-22T16:25:29+00:00 (128 sessions). This report was generated without a language model.\n\n## Most likely cause\n- The application failed to allocate memory due to an invalid node map file configuration.\n- The node map file may have incorrect dimensions leading to memory allocation failure.\n\n## Evidence\n- H1: lines [2]\n- H2: lines [1, 2]\n\n## Suggested next steps\n- No runbook guidance available.\n\n## Uncertainty\nThis report was built by code from the verified facts; the SCRIBE model is switched off (it failed the Week 12 reliability gate).",
+      "trace": [
+        "TRIAGE",
+        "ANALYSE",
+        "VERIFY",
+        "REPORT",
+        "DONE"
+      ],
+      "stats": {
+        "scout": {
+          "fallback": false,
+          "attempts": 1
+        },
+        "detective": [
+          {
+            "attempts": 1,
+            "schema_invalid": 0,
+            "citation_invalid": 0,
+            "problems": [],
+            "kinds": [
+              "ok"
+            ]
+          }
+        ],
+        "judge": {
+          "calls": 2,
+          "invalid": 0,
+          "fallbacks": 0
+        },
+        "scribe": {
+          "enabled": false,
+          "source": "deterministic",
+          "attempts": 0,
+          "violations": 0
+        },
+        "detective_rounds": 1
+      }
+    },
+    {
+      "incident_id": "inc-039506473de4",
+      "source": "BGL",
+      "label": "unknown",
+      "category": "unknown",
+      "state": "DONE",
+      "error": null,
+      "seconds": 166.95,
+      "runbook_ids": [],
+      "hypotheses": [
+        {
+          "cause": "A hardware failure or memory corruption is causing the machine check interrupt and kernel fatal errors.",
+          "evidence_line_ids": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.8,
+          "id": "H1"
+        },
+        {
+          "cause": "The system is experiencing a kernel-level crash due to invalid memory access or data corruption.",
+          "evidence_line_ids": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.6,
+          "id": "H2"
+        },
+        {
+          "cause": "The machine check interrupt indicates a critical hardware error, possibly related to memory or CPU components.",
+          "evidence_line_ids": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.5,
+          "id": "H3"
+        }
+      ],
+      "verdicts": [
+        {
+          "hypothesis_id": "H1",
+          "verdict": "supported",
+          "reason": "The log lines contain 'machine check interrupt' and 'KERNEL FATAL', directly indicating the claimed error conditions.",
+          "fallback": false
+        },
+        {
+          "hypothesis_id": "H2",
+          "verdict": "partial",
+          "reason": "The logs show 'KERNEL FATAL' and memory addresses, suggesting a kernel issue, but don't explicitly state invalid memory access.",
+          "fallback": false
+        },
+        {
+          "hypothesis_id": "H3",
+          "verdict": "supported",
+          "reason": "The log lines contain 'machine check interrupt' and 'RAS KERNEL FATAL', directly indicating a critical hardware error.",
+          "fallback": false
+        }
+      ],
+      "verified_cause": true,
+      "report_source": "deterministic",
+      "fact_check_violations": [],
+      "report": "## Summary\nAnomalous log activity in category unknown between 2005-06-23T13:30:49+00:00 and 2005-06-23T13:30:53+00:00 (1 sessions). This report was generated without a language model.\n\n## Most likely cause\n- A hardware failure or memory corruption is causing the machine check interrupt and kernel fatal errors.\n- The machine check interrupt indicates a critical hardware error, possibly related to memory or CPU components.\n- The system is experiencing a kernel-level crash due to invalid memory access or data corruption. (partially supported)\n\n## Evidence\n- H1: lines [1, 2, 3, 4, 5]\n- H3: lines [1, 2, 3, 4, 5]\n- H2: lines [1, 2, 3, 4, 5]\n\n## Suggested next steps\n- No runbook guidance available.\n\n## Uncertainty\nSome or all of the cause is not fully supported by the cited lines. This report was built by code from the verified facts; the SCRIBE model is switched off (it failed the Week 12 reliability gate).",
+      "trace": [
+        "TRIAGE",
+        "ANALYSE",
+        "VERIFY",
+        "REPORT",
+        "DONE"
+      ],
+      "stats": {
+        "scout": {
+          "fallback": false,
+          "attempts": 1
+        },
+        "detective": [
+          {
+            "attempts": 1,
+            "schema_invalid": 0,
+            "citation_invalid": 0,
+            "problems": [],
+            "kinds": [
+              "ok"
+            ]
+          }
+        ],
+        "judge": {
+          "calls": 3,
+          "invalid": 0,
+          "fallbacks": 0
+        },
+        "scribe": {
+          "enabled": false,
+          "source": "deterministic",
+          "attempts": 0,
+          "violations": 0
+        },
+        "detective_rounds": 1
+      }
+    },
+    {
+      "incident_id": "inc-848ed5ff27f2",
+      "source": "BGL",
+      "label": "configuration",
+      "category": "application_error",
+      "state": "DONE",
+      "error": null,
+      "seconds": 86.14,
+      "runbook_ids": [],
+      "hypotheses": [
+        {
+          "cause": "The application failed to create a node map due to insufficient memory allocation.",
+          "evidence_line_ids": [
+            1
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.8,
+          "id": "H1"
+        },
+        {
+          "cause": "The node map file contains an invalid coordinate that exceeds the physical dimension, causing an error.",
+          "evidence_line_ids": [
+            2
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.7,
+          "id": "H2"
+        }
+      ],
+      "verdicts": [
+        {
+          "hypothesis_id": "H1",
+          "verdict": "supported",
+          "reason": "The log line 'Cannot allocate memory' directly indicates a memory allocation failure, supporting the claim.",
+          "fallback": false
+        },
+        {
+          "hypothesis_id": "H2",
+          "verdict": "supported",
+          "reason": "The log line explicitly states 'X coordinate 8 exceeds physical dimension 8', referencing the node map file.",
+          "fallback": false
+        }
+      ],
+      "verified_cause": true,
+      "report_source": "deterministic",
+      "fact_check_violations": [],
+      "report": "## Summary\nAnomalous log activity in category application_error between 2005-06-24T00:03:50+00:00 and 2005-06-24T00:03:50+00:00 (16 sessions). This report was generated without a language model.\n\n## Most likely cause\n- The application failed to create a node map due to insufficient memory allocation.\n- The node map file contains an invalid coordinate that exceeds the physical dimension, causing an error.\n\n## Evidence\n- H1: lines [1]\n- H2: lines [2]\n\n## Suggested next steps\n- No runbook guidance available.\n\n## Uncertainty\nThis report was built by code from the verified facts; the SCRIBE model is switched off (it failed the Week 12 reliability gate).",
+      "trace": [
+        "TRIAGE",
+        "ANALYSE",
+        "VERIFY",
+        "REPORT",
+        "DONE"
+      ],
+      "stats": {
+        "scout": {
+          "fallback": false,
+          "attempts": 1
+        },
+        "detective": [
+          {
+            "attempts": 1,
+            "schema_invalid": 0,
+            "citation_invalid": 0,
+            "problems": [],
+            "kinds": [
+              "ok"
+            ]
+          }
+        ],
+        "judge": {
+          "calls": 2,
+          "invalid": 0,
+          "fallbacks": 0
+        },
+        "scribe": {
+          "enabled": false,
+          "source": "deterministic",
+          "attempts": 0,
+          "violations": 0
+        },
+        "detective_rounds": 1
+      }
+    },
+    {
+      "incident_id": "inc-bcce0a0e04a0",
+      "source": "BGL",
+      "label": "network",
+      "category": "application_error",
+      "state": "DONE",
+      "error": null,
+      "seconds": 56.89,
+      "runbook_ids": [],
+      "hypotheses": [
+        {
+          "cause": "A socket closure error occurred in the MailboxMonitor service, leading to a fatal application error.",
+          "evidence_line_ids": [
+            1
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.9,
+          "id": "H1"
+        }
+      ],
+      "verdicts": [
+        {
+          "hypothesis_id": "H1",
+          "verdict": "supported",
+          "reason": "The log line 'socket closed' within MailboxMonitor::serviceMailboxes() indicates a socket closure error.",
+          "fallback": false
+        }
+      ],
+      "verified_cause": true,
+      "report_source": "deterministic",
+      "fact_check_violations": [],
+      "report": "## Summary\nAnomalous log activity in category application_error between 2005-06-28T16:16:28+00:00 and 2005-06-28T16:16:28+00:00 (6 sessions). This report was generated without a language model.\n\n## Most likely cause\n- A socket closure error occurred in the MailboxMonitor service, leading to a fatal application error.\n\n## Evidence\n- H1: lines [1]\n\n## Suggested next steps\n- No runbook guidance available.\n\n## Uncertainty\nThis report was built by code from the verified facts; the SCRIBE model is switched off (it failed the Week 12 reliability gate).",
+      "trace": [
+        "TRIAGE",
+        "ANALYSE",
+        "VERIFY",
+        "REPORT",
+        "DONE"
+      ],
+      "stats": {
+        "scout": {
+          "fallback": false,
+          "attempts": 1
+        },
+        "detective": [
+          {
+            "attempts": 1,
+            "schema_invalid": 0,
+            "citation_invalid": 0,
+            "problems": [],
+            "kinds": [
+              "ok"
+            ]
+          }
+        ],
+        "judge": {
+          "calls": 1,
+          "invalid": 0,
+          "fallbacks": 0
+        },
+        "scribe": {
+          "enabled": false,
+          "source": "deterministic",
+          "attempts": 0,
+          "violations": 0
+        },
+        "detective_rounds": 1
+      }
+    },
+    {
+      "incident_id": "inc-7905a4fd0803",
+      "source": "BGL",
+      "label": "application_error",
+      "category": "unknown",
+      "state": "DONE",
+      "error": null,
+      "seconds": 118.97,
+      "runbook_ids": [],
+      "hypotheses": [
+        {
+          "cause": "A kernel panic occurred due to a fatal error in the RAS system, possibly triggered by a retransmission error correction process.",
+          "evidence_line_ids": [
+            3
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.8,
+          "id": "H1"
+        },
+        {
+          "cause": "The system experienced a critical hardware or communication error, leading to a kernel panic and stopping execution.",
+          "evidence_line_ids": [
+            3
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.7,
+          "id": "H2"
+        },
+        {
+          "cause": "A retransmission error correction process may have caused a kernel panic, but the exact cause is unclear due to insufficient diagnostic information.",
+          "evidence_line_ids": [
+            1,
+            2,
+            3
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.5,
+          "id": "H3"
+        }
+      ],
+      "verdicts": [
+        {
+          "hypothesis_id": "H1",
+          "verdict": "supported",
+          "reason": "The log shows 'RAS KERNEL FATAL rts panic!' indicating a kernel panic, directly supporting the claim.",
+          "fallback": false
+        },
+        {
+          "hypothesis_id": "H2",
+          "verdict": "supported",
+          "reason": "The log shows 'RAS KERNEL FATAL rts panic!' indicating a kernel panic and stopping execution, directly supporting the claim.",
+          "fallback": false
+        },
+        {
+          "hypothesis_id": "H3",
+          "verdict": "supported",
+          "reason": "Lines show 'torus sender x+ retransmission error was corrected' and 'rts panic!' indicating a kernel panic triggered by a torus sender error.",
+          "fallback": false
+        }
+      ],
+      "verified_cause": true,
+      "report_source": "deterministic",
+      "fact_check_violations": [],
+      "report": "## Summary\nAnomalous log activity in category unknown between 2005-06-28T21:26:02+00:00 and 2005-06-28T21:26:05+00:00 (32 sessions). This report was generated without a language model.\n\n## Most likely cause\n- A kernel panic occurred due to a fatal error in the RAS system, possibly triggered by a retransmission error correction process.\n- The system experienced a critical hardware or communication error, leading to a kernel panic and stopping execution.\n- A retransmission error correction process may have caused a kernel panic, but the exact cause is unclear due to insufficient diagnostic information.\n\n## Evidence\n- H1: lines [3]\n- H2: lines [3]\n- H3: lines [1, 2, 3]\n\n## Suggested next steps\n- No runbook guidance available.\n\n## Uncertainty\nThis report was built by code from the verified facts; the SCRIBE model is switched off (it failed the Week 12 reliability gate).",
+      "trace": [
+        "TRIAGE",
+        "ANALYSE",
+        "VERIFY",
+        "REPORT",
+        "DONE"
+      ],
+      "stats": {
+        "scout": {
+          "fallback": false,
+          "attempts": 1
+        },
+        "detective": [
+          {
+            "attempts": 1,
+            "schema_invalid": 0,
+            "citation_invalid": 0,
+            "problems": [],
+            "kinds": [
+              "ok"
+            ]
+          }
+        ],
+        "judge": {
+          "calls": 3,
+          "invalid": 0,
+          "fallbacks": 0
+        },
+        "scribe": {
+          "enabled": false,
+          "source": "deterministic",
+          "attempts": 0,
+          "violations": 0
+        },
+        "detective_rounds": 1
+      }
+    },
+    {
+      "incident_id": "inc-99a98fd04c72",
+      "source": "BGL",
+      "label": "network",
+      "category": "dependency_failure",
+      "state": "DONE",
+      "error": null,
+      "seconds": 56.75,
+      "runbook_ids": [],
+      "hypotheses": [
+        {
+          "cause": "A port disconnection occurred on the MidplaneSwitchController, leading to a fatal error in the system.",
+          "evidence_line_ids": [
+            1
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.9,
+          "id": "H1"
+        }
+      ],
+      "verdicts": [
+        {
+          "hypothesis_id": "H1",
+          "verdict": "supported",
+          "reason": "The log line explicitly states 'port disconnected' from the MidplaneSwitchController, directly supporting the claim.",
+          "fallback": false
+        }
+      ],
+      "verified_cause": true,
+      "report_source": "deterministic",
+      "fact_check_violations": [],
+      "report": "## Summary\nAnomalous log activity in category dependency_failure between 2005-06-28T21:28:25+00:00 and 2005-06-28T21:29:55+00:00 (1 sessions). This report was generated without a language model.\n\n## Most likely cause\n- A port disconnection occurred on the MidplaneSwitchController, leading to a fatal error in the system.\n\n## Evidence\n- H1: lines [1]\n\n## Suggested next steps\n- No runbook guidance available.\n\n## Uncertainty\nThis report was built by code from the verified facts; the SCRIBE model is switched off (it failed the Week 12 reliability gate).",
+      "trace": [
+        "TRIAGE",
+        "ANALYSE",
+        "VERIFY",
+        "REPORT",
+        "DONE"
+      ],
+      "stats": {
+        "scout": {
+          "fallback": false,
+          "attempts": 1
+        },
+        "detective": [
+          {
+            "attempts": 1,
+            "schema_invalid": 0,
+            "citation_invalid": 0,
+            "problems": [],
+            "kinds": [
+              "ok"
+            ]
+          }
+        ],
+        "judge": {
+          "calls": 1,
+          "invalid": 0,
+          "fallbacks": 0
+        },
+        "scribe": {
+          "enabled": false,
+          "source": "deterministic",
+          "attempts": 0,
+          "violations": 0
+        },
+        "detective_rounds": 1
+      }
+    },
+    {
+      "incident_id": "inc-2e9a953647e5",
+      "source": "BGL",
+      "label": "application_error",
+      "category": "unknown",
+      "state": "DONE",
+      "error": null,
+      "seconds": 161.44,
+      "runbook_ids": [],
+      "hypotheses": [
+        {
+          "cause": "A hardware or communication error in the torus sender is causing retransmission errors and leading to system panic.",
+          "evidence_line_ids": [
+            1,
+            2,
+            4,
+            5,
+            6
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.8,
+          "id": "H1"
+        },
+        {
+          "cause": "The system is experiencing intermittent communication failures between components, leading to retransmission errors and eventual panic.",
+          "evidence_line_ids": [
+            1,
+            2,
+            4,
+            5,
+            6
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.6,
+          "id": "H2"
+        },
+        {
+          "cause": "A specific unit or bit in the system is failing, causing retransmission errors and triggering a kernel panic.",
+          "evidence_line_ids": [
+            1,
+            2,
+            4
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.4,
+          "id": "H3"
+        }
+      ],
+      "verdicts": [
+        {
+          "hypothesis_id": "H1",
+          "verdict": "supported",
+          "reason": "Lines show 'torus sender' experiencing 'retransmission error' and triggering a 'rts panic', directly supporting the claim.",
+          "fallback": false
+        },
+        {
+          "hypothesis_id": "H2",
+          "verdict": "supported",
+          "reason": "Lines show 'torus sender' retransmission errors and a subsequent 'rts panic!', directly supporting intermittent communication failures.",
+          "fallback": false
+        },
+        {
+          "hypothesis_id": "H3",
+          "verdict": "partial",
+          "reason": "Lines show 'torus sender retransmission error' and a kernel panic, implying a unit issue but lack specific unit details.",
+          "fallback": false
+        }
+      ],
+      "verified_cause": true,
+      "report_source": "deterministic",
+      "fact_check_violations": [],
+      "report": "## Summary\nAnomalous log activity in category unknown between 2005-07-01T00:29:53+00:00 and 2005-07-01T00:30:25+00:00 (173 sessions). This report was generated without a language model.\n\n## Most likely cause\n- A hardware or communication error in the torus sender is causing retransmission errors and leading to system panic.\n- The system is experiencing intermittent communication failures between components, leading to retransmission errors and eventual panic.\n- A specific unit or bit in the system is failing, causing retransmission errors and triggering a kernel panic. (partially supported)\n\n## Evidence\n- H1: lines [1, 2, 4, 5, 6]\n- H2: lines [1, 2, 4, 5, 6]\n- H3: lines [1, 2, 4]\n\n## Suggested next steps\n- No runbook guidance available.\n\n## Uncertainty\nSome or all of the cause is not fully supported by the cited lines. This report was built by code from the verified facts; the SCRIBE model is switched off (it failed the Week 12 reliability gate).",
+      "trace": [
+        "TRIAGE",
+        "ANALYSE",
+        "VERIFY",
+        "REPORT",
+        "DONE"
+      ],
+      "stats": {
+        "scout": {
+          "fallback": false,
+          "attempts": 1
+        },
+        "detective": [
+          {
+            "attempts": 1,
+            "schema_invalid": 0,
+            "citation_invalid": 0,
+            "problems": [],
+            "kinds": [
+              "ok"
+            ]
+          }
+        ],
+        "judge": {
+          "calls": 3,
+          "invalid": 0,
+          "fallbacks": 0
+        },
+        "scribe": {
+          "enabled": false,
+          "source": "deterministic",
+          "attempts": 0,
+          "violations": 0
+        },
+        "detective_rounds": 1
+      }
+    },
+    {
+      "incident_id": "inc-188975008eaf",
+      "source": "BGL",
+      "label": "network",
+      "category": "network",
+      "state": "DONE",
+      "error": null,
+      "seconds": 57.0,
+      "runbook_ids": [],
+      "hypotheses": [
+        {
+          "cause": "The system failed to establish an Ethernet connection, leading to a kernel fatal error.",
+          "evidence_line_ids": [
+            1
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.9,
+          "id": "H1"
+        }
+      ],
+      "verdicts": [
+        {
+          "hypothesis_id": "H1",
+          "verdict": "supported",
+          "reason": "The log line 'no ethernet link' directly states the absence of an Ethernet connection, supporting the claim's core issue.",
+          "fallback": false
+        }
+      ],
+      "verified_cause": true,
+      "report_source": "deterministic",
+      "fact_check_violations": [],
+      "report": "## Summary\nAnomalous log activity in category network between 2005-07-01T18:23:43+00:00 and 2005-07-01T18:23:43+00:00 (1 sessions). This report was generated without a language model.\n\n## Most likely cause\n- The system failed to establish an Ethernet connection, leading to a kernel fatal error.\n\n## Evidence\n- H1: lines [1]\n\n## Suggested next steps\n- No runbook guidance available.\n\n## Uncertainty\nThis report was built by code from the verified facts; the SCRIBE model is switched off (it failed the Week 12 reliability gate).",
+      "trace": [
+        "TRIAGE",
+        "ANALYSE",
+        "VERIFY",
+        "REPORT",
+        "DONE"
+      ],
+      "stats": {
+        "scout": {
+          "fallback": false,
+          "attempts": 1
+        },
+        "detective": [
+          {
+            "attempts": 1,
+            "schema_invalid": 0,
+            "citation_invalid": 0,
+            "problems": [],
+            "kinds": [
+              "ok"
+            ]
+          }
+        ],
+        "judge": {
+          "calls": 1,
+          "invalid": 0,
+          "fallbacks": 0
+        },
+        "scribe": {
+          "enabled": false,
+          "source": "deterministic",
+          "attempts": 0,
+          "violations": 0
+        },
+        "detective_rounds": 1
+      }
+    },
+    {
+      "incident_id": "inc-7778ef19e28c",
+      "source": "BGL",
+      "label": "application_error",
+      "category": "application_error",
+      "state": "DONE",
+      "error": null,
+      "seconds": 58.88,
+      "runbook_ids": [],
+      "hypotheses": [
+        {
+          "cause": "A fatal kernel error occurred due to a bad message header with an unexpected type value.",
+          "evidence_line_ids": [
+            1
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.9,
+          "id": "H1"
+        }
+      ],
+      "verdicts": [
+        {
+          "hypothesis_id": "H1",
+          "verdict": "supported",
+          "reason": "The log shows 'bad message header: expecting type 1, type=3' which directly relates to the claim's description.",
+          "fallback": false
+        }
+      ],
+      "verified_cause": true,
+      "report_source": "deterministic",
+      "fact_check_violations": [],
+      "report": "## Summary\nAnomalous log activity in category application_error between 2005-07-01T23:22:09+00:00 and 2005-07-01T23:22:20+00:00 (512 sessions). This report was generated without a language model.\n\n## Most likely cause\n- A fatal kernel error occurred due to a bad message header with an unexpected type value.\n\n## Evidence\n- H1: lines [1]\n\n## Suggested next steps\n- No runbook guidance available.\n\n## Uncertainty\nThis report was built by code from the verified facts; the SCRIBE model is switched off (it failed the Week 12 reliability gate).",
+      "trace": [
+        "TRIAGE",
+        "ANALYSE",
+        "VERIFY",
+        "REPORT",
+        "DONE"
+      ],
+      "stats": {
+        "scout": {
+          "fallback": false,
+          "attempts": 1
+        },
+        "detective": [
+          {
+            "attempts": 1,
+            "schema_invalid": 0,
+            "citation_invalid": 0,
+            "problems": [],
+            "kinds": [
+              "ok"
+            ]
+          }
+        ],
+        "judge": {
+          "calls": 1,
+          "invalid": 0,
+          "fallbacks": 0
+        },
+        "scribe": {
+          "enabled": false,
+          "source": "deterministic",
+          "attempts": 0,
+          "violations": 0
+        },
+        "detective_rounds": 1
+      }
+    },
+    {
+      "incident_id": "inc-7018f53bc72b",
+      "source": "BGL",
+      "label": "unknown",
+      "category": "unknown",
+      "state": "DONE",
+      "error": null,
+      "seconds": 169.72,
+      "runbook_ids": [],
+      "hypotheses": [
+        {
+          "cause": "A machine check interrupt occurred, possibly due to a hardware failure or memory issue.",
+          "evidence_line_ids": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.8,
+          "id": "H1"
+        },
+        {
+          "cause": "The system experienced a fatal kernel error, which may be related to corrupted memory or a hardware malfunction.",
+          "evidence_line_ids": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.6,
+          "id": "H2"
+        },
+        {
+          "cause": "The error might be caused by a specific memory address or register value that is not properly handled by the system.",
+          "evidence_line_ids": [
+            2,
+            5,
+            7,
+            8
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.4,
+          "id": "H3"
+        }
+      ],
+      "verdicts": [
+        {
+          "hypothesis_id": "H1",
+          "verdict": "supported",
+          "reason": "Lines contain 'machine check interrupt' and 'RAS KERNEL FATAL', directly indicating a machine check interrupt.",
+          "fallback": false
+        },
+        {
+          "hypothesis_id": "H2",
+          "verdict": "supported",
+          "reason": "Lines contain 'RAS KERNEL FATAL' and specific memory addresses, strongly implying a kernel error and potential memory issues.",
+          "fallback": false
+        },
+        {
+          "hypothesis_id": "H3",
+          "verdict": "partial",
+          "reason": "The lines contain hexadecimal memory addresses (e.g., 4:00085fd8), suggesting a memory-related issue, but don't explain the handling.",
+          "fallback": false
+        }
+      ],
+      "verified_cause": true,
+      "report_source": "deterministic",
+      "fact_check_violations": [],
+      "report": "## Summary\nAnomalous log activity in category unknown between 2005-07-04T01:55:16+00:00 and 2005-07-04T01:55:35+00:00 (1 sessions). This report was generated without a language model.\n\n## Most likely cause\n- A machine check interrupt occurred, possibly due to a hardware failure or memory issue.\n- The system experienced a fatal kernel error, which may be related to corrupted memory or a hardware malfunction.\n- The error might be caused by a specific memory address or register value that is not properly handled by the system. (partially supported)\n\n## Evidence\n- H1: lines [1, 2, 3, 4, 5]\n- H2: lines [1, 2, 3, 4, 5]\n- H3: lines [2, 5, 7, 8]\n\n## Suggested next steps\n- No runbook guidance available.\n\n## Uncertainty\nSome or all of the cause is not fully supported by the cited lines. This report was built by code from the verified facts; the SCRIBE model is switched off (it failed the Week 12 reliability gate).",
+      "trace": [
+        "TRIAGE",
+        "ANALYSE",
+        "VERIFY",
+        "REPORT",
+        "DONE"
+      ],
+      "stats": {
+        "scout": {
+          "fallback": false,
+          "attempts": 1
+        },
+        "detective": [
+          {
+            "attempts": 1,
+            "schema_invalid": 0,
+            "citation_invalid": 0,
+            "problems": [],
+            "kinds": [
+              "ok"
+            ]
+          }
+        ],
+        "judge": {
+          "calls": 3,
+          "invalid": 0,
+          "fallbacks": 0
+        },
+        "scribe": {
+          "enabled": false,
+          "source": "deterministic",
+          "attempts": 0,
+          "violations": 0
+        },
+        "detective_rounds": 1
+      }
+    },
+    {
+      "incident_id": "inc-f37635b23b02",
+      "source": "BGL",
+      "label": "configuration",
+      "category": "configuration",
+      "state": "DONE",
+      "error": null,
+      "seconds": 86.83,
+      "runbook_ids": [],
+      "hypotheses": [
+        {
+          "cause": "The node map file is missing or has invalid fields, leading to an error in creating the node map.",
+          "evidence_line_ids": [
+            1,
+            2
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.8,
+          "id": "H1"
+        },
+        {
+          "cause": "The system is unable to access the node map file due to a temporary resource unavailability issue.",
+          "evidence_line_ids": [
+            2
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.6,
+          "id": "H2"
+        }
+      ],
+      "verdicts": [
+        {
+          "hypothesis_id": "H1",
+          "verdict": "supported",
+          "reason": "Lines explicitly state 'Missing or invalid fields on line 1 of node map file' and 'Error creating node map from file'",
+          "fallback": false
+        },
+        {
+          "hypothesis_id": "H2",
+          "verdict": "supported",
+          "reason": "The log line explicitly states 'Resource temporarily unavailable' while attempting to create the node map file.",
+          "fallback": false
+        }
+      ],
+      "verified_cause": true,
+      "report_source": "deterministic",
+      "fact_check_violations": [],
+      "report": "## Summary\nAnomalous log activity in category configuration between 2005-07-05T19:22:03+00:00 and 2005-07-05T19:22:37+00:00 (512 sessions). This report was generated without a language model.\n\n## Most likely cause\n- The node map file is missing or has invalid fields, leading to an error in creating the node map.\n- The system is unable to access the node map file due to a temporary resource unavailability issue.\n\n## Evidence\n- H1: lines [1, 2]\n- H2: lines [2]\n\n## Suggested next steps\n- No runbook guidance available.\n\n## Uncertainty\nThis report was built by code from the verified facts; the SCRIBE model is switched off (it failed the Week 12 reliability gate).",
+      "trace": [
+        "TRIAGE",
+        "ANALYSE",
+        "VERIFY",
+        "REPORT",
+        "DONE"
+      ],
+      "stats": {
+        "scout": {
+          "fallback": false,
+          "attempts": 1
+        },
+        "detective": [
+          {
+            "attempts": 1,
+            "schema_invalid": 0,
+            "citation_invalid": 0,
+            "problems": [],
+            "kinds": [
+              "ok"
+            ]
+          }
+        ],
+        "judge": {
+          "calls": 2,
+          "invalid": 0,
+          "fallbacks": 0
+        },
+        "scribe": {
+          "enabled": false,
+          "source": "deterministic",
+          "attempts": 0,
+          "violations": 0
+        },
+        "detective_rounds": 1
+      }
+    },
+    {
+      "incident_id": "inc-fb329000228c",
+      "source": "BGL",
+      "label": "unknown",
+      "category": "unknown",
+      "state": "DONE",
+      "error": null,
+      "seconds": 152.41,
+      "runbook_ids": [],
+      "hypotheses": [
+        {
+          "cause": "The system experienced a power deactivation event, likely due to a hardware or environmental issue, as multiple kernel-level fatal messages indicate power deactivation across different nodes.",
+          "evidence_line_ids": [
+            2
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.8,
+          "id": "H1"
+        },
+        {
+          "cause": "A potential power supply failure or environmental condition caused the system to deactivate power, leading to multiple fatal kernel errors across various nodes.",
+          "evidence_line_ids": [
+            2,
+            7,
+            11
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.6,
+          "id": "H2"
+        },
+        {
+          "cause": "The system may have encountered a software bug or misconfiguration that triggered power deactivation, but the evidence is insufficient to determine the exact cause.",
+          "evidence_line_ids": [
+            2
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.4,
+          "id": "H3"
+        }
+      ],
+      "verdicts": [
+        {
+          "hypothesis_id": "H1",
+          "verdict": "supported",
+          "reason": "The log line 'Power deactivated: R05-M0-N1' directly states a power deactivation event.",
+          "fallback": false
+        },
+        {
+          "hypothesis_id": "H2",
+          "verdict": "supported",
+          "reason": "The log lines explicitly state 'Power deactivated' followed by node identifiers, directly supporting the claim's core assertion.",
+          "fallback": false
+        },
+        {
+          "hypothesis_id": "H3",
+          "verdict": "supported",
+          "reason": "The log line 'Power deactivated: R05-M0-N1' directly indicates a power deactivation event, supporting the claim's core issue.",
+          "fallback": false
+        }
+      ],
+      "verified_cause": true,
+      "report_source": "deterministic",
+      "fact_check_violations": [],
+      "report": "## Summary\nAnomalous log activity in category unknown between 2005-07-06T18:11:15+00:00 and 2005-07-06T18:11:15+00:00 (1 sessions). This report was generated without a language model.\n\n## Most likely cause\n- The system experienced a power deactivation event, likely due to a hardware or environmental issue, as multiple kernel-level fatal messages indicate power deactivation across different nodes.\n- A potential power supply failure or environmental condition caused the system to deactivate power, leading to multiple fatal kernel errors across various nodes.\n- The system may have encountered a software bug or misconfiguration that triggered power deactivation, but the evidence is insufficient to determine the exact cause.\n\n## Evidence\n- H1: lines [2]\n- H2: lines [2, 7, 11]\n- H3: lines [2]\n\n## Suggested next steps\n- No runbook guidance available.\n\n## Uncertainty\nThis report was built by code from the verified facts; the SCRIBE model is switched off (it failed the Week 12 reliability gate).",
+      "trace": [
+        "TRIAGE",
+        "ANALYSE",
+        "VERIFY",
+        "REPORT",
+        "DONE"
+      ],
+      "stats": {
+        "scout": {
+          "fallback": false,
+          "attempts": 1
+        },
+        "detective": [
+          {
+            "attempts": 1,
+            "schema_invalid": 0,
+            "citation_invalid": 0,
+            "problems": [],
+            "kinds": [
+              "ok"
+            ]
+          }
+        ],
+        "judge": {
+          "calls": 3,
+          "invalid": 0,
+          "fallbacks": 0
+        },
+        "scribe": {
+          "enabled": false,
+          "source": "deterministic",
+          "attempts": 0,
+          "violations": 0
+        },
+        "detective_rounds": 1
+      }
+    },
+    {
+      "incident_id": "inc-c8f6c7ed8023",
+      "source": "BGL",
+      "label": "unknown",
+      "category": "unknown",
+      "state": "DONE",
+      "error": null,
+      "seconds": 150.09,
+      "runbook_ids": [],
+      "hypotheses": [
+        {
+          "cause": "A hardware error occurred due to a machine check interrupt (bit=0x06) leading to an L3 major internal error.",
+          "evidence_line_ids": [
+            2
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.9,
+          "id": "H1"
+        },
+        {
+          "cause": "The system experienced multiple data read and write errors, possibly indicating a memory or storage issue.",
+          "evidence_line_ids": [
+            1,
+            4
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.7,
+          "id": "H2"
+        },
+        {
+          "cause": "The system is encountering repeated parity errors and cache flush parity errors, suggesting potential memory corruption or hardware failure.",
+          "evidence_line_ids": [
+            5,
+            6
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.6,
+          "id": "H3"
+        }
+      ],
+      "verdicts": [
+        {
+          "hypothesis_id": "H1",
+          "verdict": "supported",
+          "reason": "The lines explicitly state 'machine check interrupt (bit=0x06): L3 major internal error' which directly supports the claim.",
+          "fallback": false
+        },
+        {
+          "hypothesis_id": "H2",
+          "verdict": "supported",
+          "reason": "Lines show 'data read plb error' and 'data write plb error', directly indicating read/write errors.",
+          "fallback": false
+        },
+        {
+          "hypothesis_id": "H3",
+          "verdict": "supported",
+          "reason": "The lines contain 'parity error' and 'd-cache flush parity error', directly indicating the claimed errors.",
+          "fallback": false
+        }
+      ],
+      "verified_cause": true,
+      "report_source": "deterministic",
+      "fact_check_violations": [],
+      "report": "## Summary\nAnomalous log activity in category unknown between 2005-07-07T16:23:24+00:00 and 2005-07-07T16:24:00+00:00 (1 sessions). This report was generated without a language model.\n\n## Most likely cause\n- A hardware error occurred due to a machine check interrupt (bit=0x06) leading to an L3 major internal error.\n- The system experienced multiple data read and write errors, possibly indicating a memory or storage issue.\n- The system is encountering repeated parity errors and cache flush parity errors, suggesting potential memory corruption or hardware failure.\n\n## Evidence\n- H1: lines [2]\n- H2: lines [1, 4]\n- H3: lines [5, 6]\n\n## Suggested next steps\n- No runbook guidance available.\n\n## Uncertainty\nThis report was built by code from the verified facts; the SCRIBE model is switched off (it failed the Week 12 reliability gate).",
+      "trace": [
+        "TRIAGE",
+        "ANALYSE",
+        "VERIFY",
+        "REPORT",
+        "DONE"
+      ],
+      "stats": {
+        "scout": {
+          "fallback": false,
+          "attempts": 1
+        },
+        "detective": [
+          {
+            "attempts": 1,
+            "schema_invalid": 0,
+            "citation_invalid": 0,
+            "problems": [],
+            "kinds": [
+              "ok"
+            ]
+          }
+        ],
+        "judge": {
+          "calls": 3,
+          "invalid": 0,
+          "fallbacks": 0
+        },
+        "scribe": {
+          "enabled": false,
+          "source": "deterministic",
+          "attempts": 0,
+          "violations": 0
+        },
+        "detective_rounds": 1
+      }
+    },
+    {
+      "incident_id": "inc-df8d9d646ce8",
+      "source": "BGL",
+      "label": "unknown",
+      "category": "unknown",
+      "state": "DONE",
+      "error": null,
+      "seconds": 161.81,
+      "runbook_ids": [],
+      "hypotheses": [
+        {
+          "cause": "A hardware error occurred due to a machine check interrupt and data read PLB error.",
+          "evidence_line_ids": [
+            1,
+            2
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.8,
+          "id": "H1"
+        },
+        {
+          "cause": "The system experienced a memory-related issue, possibly due to cache parity errors or TLB errors.",
+          "evidence_line_ids": [
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.6,
+          "id": "H2"
+        },
+        {
+          "cause": "A system-wide machine check error was triggered, possibly due to internal hardware faults.",
+          "evidence_line_ids": [
+            1,
+            4,
+            5,
+            11,
+            12
+          ],
+          "runbook_chunk_ids": [],
+          "confidence": 0.5,
+          "id": "H3"
+        }
+      ],
+      "verdicts": [
+        {
+          "hypothesis_id": "H1",
+          "verdict": "supported",
+          "reason": "Lines show 'machine check interrupt' and 'data read PLB error', directly supporting the claim's cause.",
+          "fallback": false
+        },
+        {
+          "hypothesis_id": "H2",
+          "verdict": "supported",
+          "reason": "Lines show 'd-cache flush parity error', 'd-cache search parity error', 'i-cache parity error', 'tlb error', indicating memory errors.",
+          "fallback": false
+        },
+        {
+          "hypothesis_id": "H3",
+          "verdict": "supported",
+          "reason": "Lines show 'machine check interrupt' and 'major internal error', directly indicating a machine check error.",
+          "fallback": false
+        }
+      ],
+      "verified_cause": true,
+      "report_source": "deterministic",
+      "fact_check_violations": [],
+      "report": "## Summary\nAnomalous log activity in category unknown between 2005-07-08T23:54:49+00:00 and 2005-07-08T23:55:18+00:00 (1 sessions). This report was generated without a language model.\n\n## Most likely cause\n- A hardware error occurred due to a machine check interrupt and data read PLB error.\n- The system experienced a memory-related issue, possibly due to cache parity errors or TLB errors.\n- A system-wide machine check error was triggered, possibly due to internal hardware faults.\n\n## Evidence\n- H1: lines [1, 2]\n- H2: lines [6, 7, 8, 9, 10]\n- H3: lines [1, 4, 5, 11, 12]\n\n## Suggested next steps\n- No runbook guidance available.\n\n## Uncertainty\nThis report was built by code from the verified facts; the SCRIBE model is switched off (it failed the Week 12 reliability gate).",
+      "trace": [
+        "TRIAGE",
+        "ANALYSE",
+        "VERIFY",
+        "REPORT",
+        "DONE"
+      ],
+      "stats": {
+        "scout": {
+          "fallback": false,
+          "attempts": 1
+        },
+        "detective": [
+          {
+            "attempts": 1,
+            "schema_invalid": 0,
+            "citation_invalid": 0,
+            "problems": [],
+            "kinds": [
+              "ok"
+            ]
+          }
+        ],
+        "judge": {
+          "calls": 3,
+          "invalid": 0,
+          "fallbacks": 0
+        },
+        "scribe": {
+          "enabled": false,
+          "source": "deterministic",
+          "attempts": 0,
+          "violations": 0
+        },
+        "detective_rounds": 1
+      }
+    }
+  ]
+}

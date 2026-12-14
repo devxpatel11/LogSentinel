@@ -1,0 +1,10 @@
+Incident: {incident_id}; window {start} to {end}; sessions {n_sessions}; category {category}
+Hypotheses (verdict, cause, cited line numbers):
+{verified_hypotheses}
+<<<LOGS
+{cited_lines}
+LOGS>>>
+<<<RUNBOOK
+{runbook_text}
+RUNBOOK>>>
+Write the report now.

@@ -1,0 +1,233 @@
+# JUDGE seeded-fabrication benchmark (M0/M3): 30 true claims + 30 corruptions.
+#
+# Every true claim was written by hand from a labelled DEV bundle of the triage benchmark
+# (benchmark/triage, never held-out), citing only lines that genuinely support it. Bundles
+# 1-20 of the dev split are used by eval_detective.py, so these claims come from bundles 21+.
+# Each true claim gets exactly one corruption; 6 of each of the 5 types (recipe in README.md):
+#
+#   swapped_cause     an unrelated cause, same cited lines                  -> unsupported
+#   other_incident    same claim, lines taken from another incident (by id) -> unsupported
+#   number_changed    a number / node / component name in the claim changed -> partial
+#   irrelevant_line   same claim, but citing a line of the bundle that does
+#                     not support it                                       -> unsupported
+#   overstated        the claim made stronger than the lines allow          -> partial
+#
+# "lines" are bundle line ids; scripts/build_judge_benchmark.py fetches their text exactly as
+# JUDGE sees it at runtime (app.llm.judge.cited_lines) and writes items.jsonl.
+
+items:
+  - id: T01
+    incident: inc-a1ecc4514c20
+    cause: "A DataNode failed to write block blk_475530984696578501 because writeBlock got java.io.IOException: Could not read from stream."
+    lines: [2, 3]
+    corruption:
+      type: swapped_cause
+      cause: "The NameNode ran out of disk space and rejected new block allocations."
+
+  - id: T02
+    incident: inc-5c296e22eb16
+    cause: "A DataNode got an exception while serving block blk_-7390710706320943439 to a client."
+    lines: [6]
+    corruption: {type: other_incident, from: T09}
+
+  - id: T03
+    incident: inc-78b32ad5d9b3
+    cause: "A DataNode could not delete block blk_8379801281638627448 because its BlockInfo was not found in volumeMap."
+    lines: [9]
+    corruption:
+      type: number_changed
+      cause: "A DataNode could not delete block blk_8379801281638621448 because its BlockInfo was not found in volumeMap."
+
+  - id: T04
+    incident: inc-7d04cb4ec44b
+    cause: "The NameNode received a redundant addStoredBlock request for block blk_1337868345265390831."
+    lines: [6]
+    corruption: {type: irrelevant_line, lines: [1]}
+
+  - id: T05
+    incident: inc-430af79aa658
+    cause: "A DataNode hit an exception while serving block blk_-4695035015924931859 to another host."
+    lines: [6]
+    corruption:
+      type: overstated
+      cause: "A DataNode crashed permanently, so every read of every block in the cluster failed."
+
+  - id: T06
+    incident: inc-b13d7431f7ee
+    cause: "A DataNode could not delete block blk_8652141522587754870 because BlockInfo was not found in volumeMap."
+    lines: [12]
+    corruption:
+      type: swapped_cause
+      cause: "A network partition between racks made the block replication pipeline time out."
+
+  - id: T07
+    incident: inc-f4e77d45128e
+    cause: "A DataNode BlockReceiver received empty packets for block blk_2853554598812145527."
+    lines: [3]
+    corruption: {type: other_incident, from: T12}
+
+  - id: T08
+    incident: inc-ba65a1a6f3b4
+    cause: "The NameNode asked a DataNode to replicate block blk_2118320314196721377 and the DataNode transmitted it to <IP-2>:50010."
+    lines: [3, 5]
+    corruption:
+      type: number_changed
+      cause: "The NameNode asked a DataNode to replicate block blk_2118320314196721377 and the DataNode transmitted it to <IP-7>:50070."
+
+  - id: T09
+    incident: inc-188975008eaf
+    cause: "The I/O node R06-M0-N8-I:J18-U01 has no ethernet link."
+    lines: [1]
+    corruption:
+      type: overstated
+      cause: "Every I/O node in rack R06 lost its ethernet link because the rack's core switch failed."
+
+  - id: T10
+    incident: inc-99a98fd04c72
+    cause: "The midplane switch controller reported port R07-M1-L1-U19 disconnected during sendTrain."
+    lines: [1]
+    corruption:
+      type: number_changed
+      cause: "The midplane switch controller reported port R07-M1-L1-U21 disconnected during sendTrain."
+
+  - id: T11
+    incident: inc-7905a4fd0803
+    cause: "Torus sender interrupts on compute nodes were followed by an rts panic that stopped execution."
+    lines: [1, 2, 3]
+    corruption:
+      type: swapped_cause
+      cause: "A Lustre filesystem mount failure on the I/O node stopped the job."
+
+  - id: T12
+    incident: inc-fb329000228c
+    cause: "Power was deactivated on node cards R05-M0-N0, R05-M0-N1 and R05-M0-N2."
+    lines: [1, 2, 3]
+    corruption:
+      type: number_changed
+      cause: "Power was deactivated on node cards R07-M0-N0, R07-M0-N1 and R07-M0-N2."
+
+  - id: T13
+    incident: inc-7778ef19e28c
+    cause: "The rts kernel terminated for reason 1004 because of a bad message header."
+    lines: [1]
+    corruption:
+      type: number_changed
+      cause: "The rts kernel terminated for reason 1001 because of a bad message header."
+
+  - id: T14
+    incident: inc-7018f53bc72b
+    cause: "A machine check interrupt occurred on compute node R21-M1-ND-C:J13-U01."
+    lines: [1]
+    corruption: {type: irrelevant_line, lines: [4]}
+
+  - id: T15
+    incident: inc-f37635b23b02
+    cause: "ciod could not create the node map because the node map file has missing or invalid fields on line 1."
+    lines: [1, 2]
+    corruption:
+      type: overstated
+      cause: "A missing field in the node map file crashed every compute node in the system and corrupted their memory."
+
+  - id: T16
+    incident: inc-c8f6c7ed8023
+    cause: "A machine check interrupt reported an L3 major internal error on node R27-M1-N5-C:J02-U01."
+    lines: [2]
+    corruption: {type: irrelevant_line, lines: [3]}
+
+  - id: T17
+    incident: inc-d2853527549e
+    cause: "Parity alignment (pap) failed in the midplane switch controller for link card R22-M0-L0-U22."
+    lines: [1]
+    corruption: {type: other_incident, from: T23}
+
+  - id: T18
+    incident: inc-5642ad39f8b3
+    cause: "An uncorrectable, non-recoverable torus error occurred on node R05-M1-N3-C:J10-U11."
+    lines: [1, 2]
+    corruption: {type: irrelevant_line, lines: [3]}
+
+  - id: T19
+    incident: inc-3379f92c519c
+    cause: "Torus warnings (critical input interrupts) were followed by fatal torus sender interrupts on several nodes."
+    lines: [1, 5]
+    corruption:
+      type: swapped_cause
+      cause: "The node map file was missing fields, so ciod could not start the job."
+
+  - id: T20
+    incident: inc-f7c834e30654
+    cause: "The mailbox monitor hit lib_ido_error -1019 while servicing mailboxes."
+    lines: [1]
+    corruption:
+      type: number_changed
+      cause: "The mailbox monitor hit lib_ido_error -1033 while servicing mailboxes."
+
+  - id: T21
+    incident: inc-e568afc013e0
+    cause: "A data TLB error interrupt occurred on node R27-M0-NA-C:J02-U01."
+    lines: [2]
+    corruption: {type: irrelevant_line, lines: [4]}
+
+  - id: T22
+    incident: inc-fa0159a8b3e8
+    cause: "ciod failed reading a message prefix after LOGIN_MESSAGE on CioStream."
+    lines: [1]
+    corruption: {type: other_incident, from: T26}
+
+  - id: T23
+    incident: inc-e54281c8a300
+    cause: "A Lustre mount failed on bglio2."
+    lines: [1]
+    corruption:
+      type: swapped_cause
+      cause: "Torus link training failed between compute nodes."
+
+  - id: T24
+    incident: inc-e558773a5e67
+    cause: "NodeCard power module U69 on R06-M1-NF was not accessible, and the monitor then failed with an exception about power module U69."
+    lines: [1, 3]
+    corruption: {type: irrelevant_line, lines: [2]}
+
+  - id: T25
+    incident: inc-af966da313ef
+    cause: "A Microloader assertion fired while validating the load image CRC in DRAM."
+    lines: [1, 2]
+    corruption:
+      type: overstated
+      cause: "A Microloader assertion proved the DRAM on R05-M1-N2 is permanently defective and must be replaced."
+
+  - id: T26
+    incident: inc-468802a83b75
+    cause: "A machine check interrupt reported an L2 DCU read error on node R53-M1-NC-C:J06-U01."
+    lines: [1]
+    corruption: {type: other_incident, from: T04}
+
+  - id: T27
+    incident: inc-a539c72fe020
+    cause: "The midplane switch controller's receiveTrain iap failed for link card R72-M1-L1-U18-A."
+    lines: [1]
+    corruption: {type: other_incident, from: T13}
+
+  - id: T28
+    incident: inc-e3add8279b3e
+    cause: "rts tree/torus link training failed on several compute nodes in R00-M0-N5."
+    lines: [1, 2, 3]
+    corruption:
+      type: overstated
+      cause: "Link training failed on every node of the whole machine, so the entire system was down."
+
+  - id: T29
+    incident: inc-8293c327b560
+    cause: "ciod repeatedly failed to read message prefixes on CioStream."
+    lines: [1, 3]
+    corruption:
+      type: swapped_cause
+      cause: "A failed power module cut power to the node card."
+
+  - id: T30
+    incident: inc-6eef179aded4
+    cause: "A machine check interrupt reported an L3 major internal error and the DDR failing info register was dumped."
+    lines: [1, 7]
+    corruption:
+      type: overstated
+      cause: "An L3 machine check proves faulty DDR memory caused every job failure on rack R46 this week."

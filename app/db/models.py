@@ -173,6 +173,8 @@ class LlmCall(Base):
     ok: Mapped[bool] = mapped_column(Boolean, nullable=False)
     attempts: Mapped[int] = mapped_column(Integer, nullable=False, default=1, server_default="1")
     error: Mapped[str | None] = mapped_column(String(60), nullable=True)  # exception type (J2)
+    # M2: the incident the call belonged to (NULL for calls outside the orchestrator)
+    incident_id: Mapped[str | None] = mapped_column(String(20), nullable=True, index=True)
     created_at: Mapped[datetime] = _now_column()
 
 
@@ -274,3 +276,55 @@ class IncidentMemory(Base):
     confirmed_cause: Mapped[str | None] = mapped_column(String(400), nullable=True)
     embedding: Mapped[list[float]] = mapped_column(Vector(768), nullable=False)
     created_at: Mapped[datetime] = _now_column()
+
+
+class Incident(Base):
+    """One incident: its evidence bundle and everything the four agents produced (M2).
+
+    ``status``: pending -> analysing -> done | fallback. ``llm_status``: ok | unavailable (set by
+    FALLBACK). The JSON columns hold the validated Pydantic outputs (app/schemas.py) so a run can
+    be inspected and replayed; ``incident_events`` holds every state transition in order.
+    """
+
+    __tablename__ = "incidents"
+    __table_args__ = (Index("ix_incidents_created", "created_at", "id"),)
+
+    id: Mapped[str] = mapped_column(String(20), primary_key=True)  # inc-<12 hex>
+    source: Mapped[str] = mapped_column(String(200), nullable=False)
+    status: Mapped[str] = mapped_column(String(20), nullable=False, server_default="pending")
+    llm_status: Mapped[str | None] = mapped_column(String(20), nullable=True)
+    window_start: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    window_end: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    n_sessions: Mapped[int] = mapped_column(Integer, nullable=False)
+    max_score: Mapped[float] = mapped_column(Float, nullable=False)
+    category: Mapped[str | None] = mapped_column(String(40), nullable=True)
+    severity: Mapped[str | None] = mapped_column(String(20), nullable=True)
+    title: Mapped[str | None] = mapped_column(String(160), nullable=True)
+    bundle: Mapped[dict] = mapped_column(JSONB, nullable=False)
+    scout: Mapped[dict | None] = mapped_column(JSONB, nullable=True)
+    hypotheses: Mapped[list | None] = mapped_column(JSONB, nullable=True)
+    verdicts: Mapped[list | None] = mapped_column(JSONB, nullable=True)
+    runbook_ids: Mapped[list | None] = mapped_column(JSONB, nullable=True)
+    report_md: Mapped[str | None] = mapped_column(Text, nullable=True)
+    report_source: Mapped[str | None] = mapped_column(String(20), nullable=True)
+    fallback_summary: Mapped[str | None] = mapped_column(Text, nullable=True)
+    analysis_ms: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    created_at: Mapped[datetime] = _now_column()
+    updated_at: Mapped[datetime] = _now_column()
+
+
+class IncidentEvent(Base):
+    """One state transition of the orchestrator for an incident (replayable trace)."""
+
+    __tablename__ = "incident_events"
+    __table_args__ = (UniqueConstraint("incident_id", "seq"),)
+
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
+    incident_id: Mapped[str] = mapped_column(
+        ForeignKey("incidents.id", ondelete="CASCADE"), nullable=False
+    )
+    seq: Mapped[int] = mapped_column(Integer, nullable=False)
+    from_state: Mapped[str | None] = mapped_column(String(20), nullable=True)
+    to_state: Mapped[str] = mapped_column(String(20), nullable=False)
+    detail: Mapped[dict] = mapped_column(JSONB, nullable=False, server_default="{}")
+    at: Mapped[datetime] = _now_column()
