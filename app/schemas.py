@@ -225,6 +225,6 @@ class Report(Strict):
     severity: Severity
     markdown: str = Field(min_length=20, max_length=6000)
     verified_cause: bool  # at least one hypothesis judged supported or partial
-    source: Literal["scribe", "deterministic"]  # deterministic = SCRIBE failed its fact check
+    source: Literal["scribe", "deterministic"]  # deterministic = SCRIBE off or failed its checks
     fact_check_violations: list[str] = Field(default_factory=list, max_length=50)
     attempts: int = Field(default=1, ge=0, le=2)

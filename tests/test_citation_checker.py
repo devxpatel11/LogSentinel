@@ -82,3 +82,10 @@ def test_different_cause_same_lines_is_allowed():
 def test_several_problems_reported_together():
     problems = check_citations(reply(h(lines=(7,), chunks=["x-01"])), LINES, CHUNKS)
     assert len(problems) == 2
+
+
+def test_withheld_line_is_not_evidence():
+    """M3 E5: a line replaced by the injection placeholder can never be cited."""
+    problems = check_citations(reply(h(lines=(2, 4))), LINES, CHUNKS, withheld=[4])
+    assert len(problems) == 1 and "withheld line(s) [4]" in problems[0]
+    assert check_citations(reply(h(lines=(2,))), LINES, CHUNKS, withheld=[4]) == []

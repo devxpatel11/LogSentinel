@@ -1,5 +1,5 @@
 # LogSentinel — STATE.md
-Last updated: 2026-12-14 (Week 11 L-CHECK)
+Last updated: 2026-12-14 (Week 12 M-CHECK)
 
 ## Current status
 | Code | Task | Status (DONE/PARTIAL/BLOCKED/NOT STARTED) | Evidence (file, command, test) |
@@ -76,9 +76,15 @@ Last updated: 2026-12-14 (Week 11 L-CHECK)
 | L3 | DETECTIVE root-cause agent | DONE | app/llm/detective.py, prompts/detective*.{md,txt}, app/llm/citations.py; tests/test_detective.py + tests/test_citation_checker.py; dev 20 BGL bundles: schema-valid 20/20, citation-valid 20/20 [0.84, 1.00], median 48.7 s; 5 HDFS: 5/5; 5 hallucination patterns in docs/RAG.md §4 |
 | L4 | (OPT) Similar past incidents | DONE (code; measurement in Week 13) | app/rag/memory.py, migration 0008 (incident_memory, confirmed causes only), tests/test_memory.py; off by default; the keep/drop decision needs incidents with confirmed causes → ablation on Week 13 dev fault incidents |
 | L-CHECK | Week 11 gate | PARTIAL (owner's source reading and ATLAS check pending) | docs/checks/week11.txt |
+| M0 | JUDGE verifier | DONE | app/llm/judge.py, prompts/judge*.{md,txt}: one call per claim, only the cited lines, verdict supported/partial/unsupported + reason; no valid verdict → unsupported; deterministic aggregation; tests/test_judge.py |
+| M1 | SCRIBE and the fact checker | DONE (SCRIBE off at runtime after M4) | app/llm/scribe.py, app/llm/factcheck.py (numbers, timestamps, quoted tokens must be in the input; dotted dates fixed at the gate, test f7); 5 sections, ≤ 250 words, 1 retry, else a code-built report; title and severity by code; tests/test_scribe.py |
+| M2 | Orchestrator state machine | DONE | app/orchestrator/{machine,jobs}.py, migration 0009 (incidents, incident_events, llm_calls.incident_id); analysis RQ queue + claim + sweeper; tests/test_orchestrator.py O01-O19 (fallbacks, deadline, illegal transition, DB trace, Ollama down, SCRIBE switch); docs/ORCHESTRATOR.md |
+| M3 | Fabrication benchmark and injection suite | DONE | benchmark/judge (60 items, sha-pinned): gemma3:4b detection 21/30 = 0.70 [0.52, 0.83], false reject 0/30 [0.00, 0.11]; same family qwen3:4b 0.67 [0.49, 0.81] (within noise); live injection suite 30 passed (10 logs through the whole pipeline); CRITIC review triaged in docs/GATE_W12.md |
+| M4 | Audit 3 and the kill criterion | DONE | 30 end-to-end runs (reports/e2e/run30.*): SCOUT 30/30, DETECTIVE 30/30, JUDGE 55/55, SCRIBE 16/29 = 0.55 [0.38, 0.72] → SCRIBE off at runtime, report built by code (docs/GATE_W12.md); confirmation run of the shipped three-role pipeline (reports/e2e/run30_scribe_off.*): 30/30 DONE, all roles 30/30, 30/30, 58/58, median 86.5 s; Audit 3 (qwen3:8b) triaged there |
+| M-CHECK | Week 12 gate | PARTIAL (owner's ATLAS check pending) | docs/checks/week12.txt |
 
 ## Current week
-Weeks 0-10 done on the code side (merged). Week 11 (L: runbooks, pgvector retrieval, DETECTIVE, similar past incidents) done on the code side on 2026-12-14. Owner items open: A5 self-diagnostic, all Explain-Backs and MENTOR quizzes, ATLAS weekly checks, opening the 42 runbook sources, weekNN-done tags. Next: Week 12 (M) JUDGE, SCRIBE and the orchestrator.
+Weeks 0-11 done on the code side (merged). Week 12 (M: JUDGE, SCRIBE, orchestrator, kill criterion) done on the code side on 2026-12-14: SCRIBE failed the kill criterion and is off at runtime (three LLM roles). Owner items open: A5 self-diagnostic, all Explain-Backs and MENTOR quizzes, ATLAS weekly checks, opening the 42 runbook sources, weekNN-done tags. Next: Week 13 (N) fault-injection benchmark and end-to-end root-cause evaluation.
 
 ## Key measured numbers (update as they appear)
 - HDFS lines: 11,175,629 verified (A3); 575,061 blocks, 2.93% anomalous
@@ -104,6 +110,8 @@ Weeks 0-10 done on the code side (merged). Week 11 (L: runbooks, pgvector retrie
 - Injection (K4): 10/10 base cases resisted with the guard (6/10 without); red-team evasion set 7/10; guard false positives 0 of 15.9 M real lines
 - Runbook retrieval (L2), held-out once, hybrid: recall@5 0.942, MRR 1.000, cut-off accuracy 0.960 (TF-IDF 0.917 / 0.975 / 0.960; embedding 0.892 / 0.925 / 0.920)
 - DETECTIVE (L3) dev: schema- and citation-valid 20/20 BGL [0.84, 1.00] and 5/5 HDFS on the first attempt; median 48.7 s (BGL), 89.4 s (HDFS); 0/20 BGL bundles had a runbook above the cut-off (corpus targets the demo stack)
+- JUDGE (M3) fabrication benchmark, gemma3:4b: detection 21/30 = 0.70 [0.52, 0.83], false reject 0/30 [0.00, 0.11], exact label 48/60, median 15.2 s per claim; weak on changed numbers (2/6) and irrelevant lines (3/6); same family qwen3:4b 20/30 = 0.67 [0.49, 0.81] (within noise)
+- End to end (M4), 30 dev incidents, four roles: valid SCOUT 30/30, DETECTIVE 30/30, JUDGE 55/55, SCRIBE 16/29 = 0.55 [0.38, 0.72]; 29 DONE + 1 FALLBACK (laptop standby); median 162 s, p90 385 s per incident (SCRIBE ≈ 50 s of it)
 - RCA top-1 / top-3 on 24 test incidents (Wilson CI): ?
 - Ingest throughput, p95 ack latency: 4,888 lines/s single client, p95 71 ms (C1 baseline, docs/PERFORMANCE.md)
 - Test coverage: 92% (Week 1), 96% (Week 2, 62 tests), 94% (Week 3, 79 passed + 20 skipped student-parser tests)
@@ -152,6 +160,8 @@ Weeks 0-10 done on the code side (merged). Week 11 (L: runbooks, pgvector retrie
 - 2026-12-14: Runbooks live in the tracked folder runbooks/ (not data/runbooks/, which .gitignore hides). Retrieval = hybrid 0.5·embedding + 0.5·TF-IDF, cut-off 0.4328, k = 3, chosen on dev by a rule fixed before evaluation; the corpus is frozen after the held-out run (CRITIC wording changes declined, docs/RAG.md).
 - 2026-12-14: DETECTIVE's reply schema follows the masterbook prompt (cause, cited lines, runbook ids, confidence); ids H1-H3 are assigned by code and the category comes from SCOUT. JUDGE and SCRIBE schemas were revised in the same contract change (verdicts supported/partial/unsupported; Markdown report + code-built ticket fields).
 - 2026-12-14: The API container reaches Ollama on the host through host.docker.internal (OLLAMA_API_BASE_DOCKER overrides); Ollama is not containerised (model size, CPU).
+- 2026-12-14: Week 12 kill criterion: SCRIBE 16/29 valid [0.38, 0.72] (0.86 at the most lenient reading) → SCRIBE is not called at runtime; the REPORT step builds the report by code from the verified facts (`Deps.use_scribe` / `SCRIBE_ENABLED`, default off). Only the failing role is dropped because the M4 rule is per role and JUDGE passes (55/55). Disclosed in README and docs/GATE_W12.md.
+- 2026-12-14: JUDGE stays gemma3:4b (different family from DETECTIVE): the same-family comparison is within the noise, so the Part 4 assumption is neither confirmed nor refuted.
 - 2026-12-09: Prompt-injection defence = untrusted-data framing in the prompt + input guard v1.1 (a line that reads like an order to an AI is replaced by a placeholder before the model sees it, listed in `withheld_line_ids`, and the incident is sent on for analysis; the stored log line is unchanged) + schema validation and an output rule (`security_suspected` needs authentication evidence) (docs/SECURITY.md).
 
 ## Milestone audit 1 (E4, 2026-12-06) — triage
@@ -197,9 +207,23 @@ Lesson: give agents the file names of the tests, not only the pytest total, and 
 answer to the gate table, or small models fill gaps with invented rows.
 Decision: GO for Weeks 9-16 with the scope guards in docs/GATE_W8.md.
 
+## Milestone audit 3 (M4, 2026-12-14) — triage
+Raw outputs (verbatim, qwen3:8b): docs/agents/audits/audit3_critic.md, audit3_tester.md,
+audit3_atlas.md. Full triage in docs/GATE_W12.md. Summary:
+- CRITIC (APPROVE WITH CHANGES): "improve SCRIBE / loosen its checks" → rejected (would bend the
+  criterion; even the most lenient reading is 0.86); the fact-checker bug it hints at was fixed.
+  Fixed order, bounded rounds and the deadline are deliberate → rejected with reasons.
+- TESTER: SCRIBE end-to-end tests → already measured by run_e2e; new tests O18, O19, E6 cover the
+  code-built report. Its "gate fails below 90%" misreads the criterion (below 90% → shrink).
+- ATLAS: criterion table and decision agree (SCRIBE off at runtime); its Weeks 13-16 plan
+  degenerated into repetition and is not used.
+Decision: three runtime LLM roles (SCOUT, DETECTIVE, JUDGE) + code-built report.
+
 ## Open risks (trigger, mitigation)
 - qwen3:8b (DETECTIVE) is 6.7 GB in RAM; with other models loaded free RAM fell to 0.6 GB and one DETECTIVE call took 213 s → keep_alive 0 for DETECTIVE/JUDGE/SCRIBE, stop Docker for LLM runs; fallback qwen3:4b, then fewer retries.
-- Ollama does not cancel a request when the client times out; a stalled call kept the model busy (run 2: one SCRIBE call 1 h 2 min) → Week 11-12 orchestrator must `ollama stop <model>` after a timeout before retrying.
+- Ollama does not cancel a request when the client times out; a stalled call kept the model busy (run 2: one SCRIBE call 1 h 2 min) → done in Week 12: the client unloads the model (keep_alive 0) after a timeout before retrying (tests L14-L15).
+- The laptop sleeps on idle (Modern Standby) and froze one 30-run incident for 1 h 38 min → hold a keep-awake request during long runs (Week 13 capture is ~8 h).
+- JUDGE misses small corruptions (changed number 2/6, irrelevant line 3/6) → the interface labels "supported" as evidence, not proof; Week 13 measures the real effect (no-JUDGE ablation).
 - LLM latency varies between identical runs on this laptop (SCOUT ~40%, SCRIBE 1.9× between runs 3 and 4; Docker Desktop can start itself mid-run, so the benchmark now records it) → compare configurations only within one run; report medians of ≥ 2 runs.
 - SCOUT held-out macro-F1 0.650 is below the 0.70 goal; weakest class `unknown` (F1 0.40; 10 of 24 application errors predicted unknown), then `network` and `application_error` (0.62) → Week 11 adds retrieval context (similar past incidents) and re-evaluates on a NEW held-out set, not the used one.
 - Injection gaps: non-English instructions (E04, French) and forged log lines that imitate the system's own format (E09/E10) pass the guard → schema validation and the JUDGE stay mandatory; do not act automatically on SCOUT output.
@@ -216,6 +240,6 @@ Decision: GO for Weeks 9-16 with the scope guards in docs/GATE_W8.md.
 - none
 
 ## Next 3 actions (with deadlines)
-1. Owner: open the 42 runbook source URLs (docs/RAG.md §1), Explain-Backs and MENTOR quizzes for Weeks 9-11, ATLAS checks — Sun 27 Dec 2026
-2. Week 12 (M): JUDGE (one call per claim, cited lines only), SCRIBE with fact check, deterministic orchestrator, 30-incident end-to-end run and the kill criterion — per masterbook dates
+1. Owner: open the 42 runbook source URLs (docs/RAG.md §1), Explain-Backs and MENTOR quizzes for Weeks 9-12, ATLAS checks (incl. the Week 12 gate review of docs/GATE_W12.md) — Sun 27 Dec 2026
+2. Week 13 (N): demo stack + 8 faults, ~8 h capture with a keep-awake, detection, dev/test scoring once, ablations, error analysis — per masterbook dates
 3. Owner: A5 self-diagnostic, open Explain-Backs for Weeks 0-8, then the weekNN-done tags — Sun 27 Dec 2026

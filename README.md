@@ -1,6 +1,6 @@
 # LogSentinel
 
-Self-hosted log anomaly detection and incident analysis. LogSentinel ingests application logs through an authenticated API, parses them into templates, scores sessions with classical machine learning and a neural network trained in this repository, groups anomalies into incidents, and runs four local language-model roles that triage, explain, verify and report each incident with citations to the raw log lines.
+Self-hosted log anomaly detection and incident analysis. LogSentinel ingests application logs through an authenticated API, parses them into templates, scores sessions with classical machine learning and a neural network trained in this repository, groups anomalies into incidents, and runs local language-model roles that triage, explain and verify each incident with citations to the raw log lines; the report is then built by code from the verified facts.
 
 > Status: in development (student project, 17-week plan). Results below are filled in as they are measured. Every number has a sample size and an interval, or it is not reported.
 
@@ -16,7 +16,7 @@ Small teams produce more logs than they can read and often learn about incidents
 - Session building and features (HDFS by block ID, other logs by time window)
 - Anomaly scoring: PCA, Isolation Forest, logistic regression, random forest, MLP and a DeepLog-style LSTM
 - Deterministic score fusion and incident grouping
-- Four runtime LLM roles through Ollama and LiteLLM: SCOUT (triage), DETECTIVE (root cause with RAG), JUDGE (verifier), SCRIBE (report)
+- Three runtime LLM roles through Ollama and LiteLLM: SCOUT (triage), DETECTIVE (root cause with RAG), JUDGE (verifier). A fourth, SCRIBE (report writer), failed the Week 12 reliability gate (16/29 valid, kill line 90%) and is off by default; the report is built by code (docs/GATE_W12.md)
 - Fallback to a deterministic summary when no model is available
 - Minimal web interface with evidence, verdicts and feedback
 
@@ -27,7 +27,8 @@ log sources -> FastAPI /v1/ingest (auth, validate, redact) -> Redis queue
   -> worker: parser -> sessions -> features -> models -> fusion -> incident
   -> orchestrator: SCOUT -> DETECTIVE (+ pgvector runbook RAG)
                   -> JUDGE (raw cited lines only; rejects -> DETECTIVE retry, max 2)
-                  -> SCRIBE (verified hypotheses only) -> PostgreSQL
+                  -> report built by code from verified hypotheses -> PostgreSQL
+                     (SCRIBE LLM writer: off since the Week 12 gate)
   -> read API -> dashboard -> feedback -> PostgreSQL
 ```
 
@@ -53,7 +54,7 @@ Deterministic code, not LLMs, handles: parsing, sessionisation, scoring, thresho
 | SCOUT | llama3.2:3b | llama3.2:3b |
 | DETECTIVE | qwen3:4b | qwen3:8b |
 | JUDGE | gemma3:4b | gemma3:4b or phi4-mini |
-| SCRIBE | llama3.2:3b | phi4-mini or llama3.2:3b |
+| SCRIBE (off by default since Week 12) | llama3.2:3b | phi4-mini or llama3.2:3b |
 | Embeddings | nomic-embed-text | nomic-embed-text |
 
 JUDGE uses a different model family from DETECTIVE to reduce correlated errors. Exact settings live in `configs/models.yaml`; licences are recorded in `docs/MODELS.md`.
@@ -90,7 +91,11 @@ Public benchmarks come from LogHub (HDFS_v1, BGL). LogHub describes its datasets
 | Schema-valid JSON per LLM role (SCOUT, DETECTIVE, JUDGE, SCRIBE; ≤ 2 retries) | 100% for every role (also 100% on the first try); median 7-33 s per call on CPU | 30 prompts × 2 temperatures per role | [89%, 100%] Wilson per row (docs/LLM_BENCH.md) |
 | SCOUT triage macro-F1, held-out (llama3.2:3b, prompt v2, evaluated once) | 0.650 (goal 0.70, not met); accuracy 0.578; schema-valid 100% | 109 labelled bundles (BGL + HDFS) | [0.461, 0.743] bootstrap (docs/SCOUT.md) |
 | Prompt-injection cases resisted by SCOUT with the input guard | 10/10 base set, 10/10 red-team (CRITIC) set, 7/10 red-team evasion set; 0 guard false positives on 15.9 M real lines | 10 + 10 + 10 cases | small n; open gaps listed in docs/SECURITY.md |
-| JUDGE fabrication detection | TBD | 30 | |
+| Runbook retrieval, held-out queries (hybrid embedding + TF-IDF, evaluated once) | recall@5 0.942, MRR 1.000, cut-off accuracy 0.960 | 25 queries (5 with no answer) | small n; three methods within 1-3 queries (docs/RAG.md) |
+| DETECTIVE schema- and citation-valid on the first try (qwen3:8b) | 20/20 (re-run identical) | 20 dev bundles | [0.84, 1.00] Wilson (docs/RAG.md) |
+| JUDGE fabrication detection / false reject (gemma3:4b; corrupted vs true claims) | 21/30 = 0.70 / 0/30 = 0.00 | 30 + 30 hand-made claims | [0.52, 0.83] / [0.00, 0.11] Wilson; same-family qwen3:4b 0.67, within noise (docs/GATE_W12.md) |
+| End-to-end pipeline, 30 dev incidents (four roles, Week 12 gate) | valid after ≤ 2 retries: SCOUT 30/30, DETECTIVE 30/30, JUDGE 55/55 claims, SCRIBE 16/29 (below the 90% kill line → SCRIBE off); 29/30 DONE (1 fallback: laptop asleep); median 162 s per incident | 30 incidents | SCRIBE [0.38, 0.72]; others ≥ [0.89, 1.00] Wilson (docs/GATE_W12.md) |
+| End-to-end pipeline as shipped, same 30 incidents (three roles, report built by code) | SCOUT 30/30, DETECTIVE 30/30, JUDGE 58/58; 30/30 DONE with a verified cause; median 86.5 s per incident | 30 incidents | ≥ [0.89, 1.00] Wilson (docs/GATE_W12.md) |
 | RCA top-1 / top-3, held-out incidents | TBD | 24 | |
 | Ingest throughput / p95 ack (single client, laptop) | 4,888 lines/s / 71 ms | docs/PERFORMANCE.md | — |
 
@@ -132,4 +137,4 @@ If you use LogHub data, cite: Jieming Zhu, Shilin He, Pinjia He, Jinyang Liu, Mi
 
 ## Licence
 
-Code: MIT (see `LICENSE`). Runbook texts in `data/runbooks/` are original writing by the author. Third-party datasets and models keep their own licences.
+Code: MIT (see `LICENSE`). Runbook texts in `runbooks/` are original writing, summarised in our own words from the official documentation each one links to. Third-party datasets and models keep their own licences.

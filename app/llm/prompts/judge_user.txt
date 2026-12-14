@@ -1,0 +1,5 @@
+Claim: {cause}
+<<<LINES
+{cited_lines}
+LINES>>>
+Return the JSON object only.

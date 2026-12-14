@@ -1,0 +1,73 @@
+# Cumulative health check — Week 12 tree (staging worktree for branch week12-judge, parent 1ec8b70), 2026-12-14T19:21Z
+== git ==
+1ec8b70 Merge week11-rag: runbooks, pgvector retrieval, DETECTIVE, similar past incidents
+M  README.md
+M  app/core/config.py
+M  app/db/models.py
+M  app/llm/citations.py
+M  app/llm/client.py
+M  app/llm/detective.py
+A  app/llm/factcheck.py
+A  app/llm/judge.py
+A  app/llm/prompts/judge.md
+A  app/llm/prompts/judge_user.txt
+== stack ==
+NAME                   IMAGE                                 COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+logsentinel-api-1      logsentinel-api                       "uvicorn app.main:ap…"   api       25 seconds ago   Up 14 seconds (healthy)   127.0.0.1:8000->8000/tcp
+logsentinel-db-1       pgvector/pgvector:0.8.7-pg19-trixie   "docker-entrypoint.s…"   db        8 days ago       Up 20 seconds (healthy)   127.0.0.1:5432->5432/tcp
+logsentinel-redis-1    redis:8-alpine                        "docker-entrypoint.s…"   redis     8 days ago       Up 20 seconds (healthy)   127.0.0.1:6379->6379/tcp
+logsentinel-worker-1   logsentinel-worker                    "python -m app.worke…"   worker    25 seconds ago   Up 14 seconds (healthy)   8000/tcp
+== api ==
+{"status":"ok","version":"0.1.0"}
+== lint ==
+All checks passed!
+== tests ==
+  .\.venv\Lib\site-packages\pydantic\_internal\_generate_schema.py:1574: UserWarning: Item 'summary' on TypedDict class 'ChatCompletionReasoningItem' is using the `ReadOnly` qualifier. Pydantic will not protect items from any mutation on dictionary instances.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+461 passed, 22 skipped, 8 xfailed, 14 warnings in 82.14s (0:01:22)
+== migrations ==
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+0009 (head)
+== data ==
+data/samples/HDFS_2k.log_templates.csv: OK
+data/samples/BGL_2k.log: OK
+data/samples/HDFS_2k.log: OK
+== ollama ==
+NAME                       ID              SIZE      MODIFIED   
+qwen3:8b                   500a1f067a9f    5.2 GB    8 days ago    
+qwen3:4b                   359d7dd4bcda    2.5 GB    8 days ago    
+phi4-mini:latest           78fad5d182a7    2.5 GB    8 days ago    
+gemma3:4b                  68ceab7e468a    3.4 GB    8 days ago    
+nomic-embed-text:latest    0a109f422b47    274 MB    8 days ago    
+llama3.2:3b                a80c4f17acd5    2.0 GB    9 days ago    
+== parser ==
+dataset=HDFS parser=drain3 lines=500 grouping_accuracy=1.0 templates_predicted=10 templates_true=10 lines_per_s=84199 quick=True
+dataset=HDFS parser=own lines=500 grouping_accuracy=1.0 templates_predicted=10 templates_true=10 lines_per_s=92202 quick=True
+== counts ==
+  "accepted_events": 500000,
+  "stored_events": 500000,
+  "unprocessed_batches": 0,
+  "batches_with_count_mismatch": 0,
+  "duplicate_keys": 0,
+  "processed_events_without_template": 0,
+  "ok": true
+}
+== ledger ==
+test ledger OK: 12 final models, each evaluated once; 8 reproduction runs
+== llm smoke ==
+scout     llama3.2:3b  OK    16.7 s  {"level":"info","component":"dfs.DataNode$DataXceiver"}
+detective qwen3:8b     OK    78.4 s  {"level":"info","component":"DataNode"}
+judge     gemma3:4b    OK    15.5 s  {"level":"warning","component":"dfs"}
+scribe    phi4-mini    OK    13.0 s  {"level":"error","component":"dfs.DataNode$DataXceiver"}
+== e2e ==
+| role | valid after <= 2 retries | 95% Wilson | kill line 0.90 |
+|---|---|---|---|
+| scout | 3/3 = 1.00 | [0.44, 1.00] | ok |
+| detective | 3/3 = 1.00 | [0.44, 1.00] | ok |
+| judge | 5/5 = 1.00 | [0.57, 1.00] | ok |
+| scribe | not called | - | - |
+Final states: {'DONE': 3}. Per-incident time: median 134.2 s, p90 134.2 s, max 282.8 s.
+Reports with a verified cause: 3/3; DETECTIVE rounds per incident: {1: 3}; incidents with a runbook above the cut-off: 0.

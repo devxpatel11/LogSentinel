@@ -1,0 +1,80 @@
+# Week 12 gate — run 2026-12-14T18:09Z on the Week 12 tree (staging worktree for branch week12-judge-stage, parent 1ec8b70)
+
+$ PYTHONPATH=. ./.venv/Scripts/python.exe -m pytest -q -p no:cacheprovider tests/test_judge.py tests/test_scribe.py tests/test_orchestrator.py tests/test_injection_e2e.py
+......................................................................ss [ 90%]
+ssssssss                                                                 [100%]
+70 passed, 10 skipped in 27.28s
+(exit 0, 31 s)
+
+$ PYTHONPATH=. ./.venv/Scripts/python.exe scripts/eval_judge.py --final
+reports/judge/final.json exists: the benchmark is run once. Refusing.
+(exit 2, 1 s)
+
+$ PYTHONPATH=. ./.venv/Scripts/python.exe scripts/eval_judge.py --final --same-family
+reports/judge/final_same_family.json exists: the benchmark is run once. Refusing.
+(exit 2, 0 s)
+
+$ PYTHONPATH=. ./.venv/Scripts/python.exe scripts/run_e2e.py --n 30 --scribe   # the gate run (2026-12-14 18:24-21:38, four roles) exists; a second run is refused
+refused: e2e/run30.json exists; results are never overwritten
+(exit 2, 1 s)
+
+$ sed -n '1,13p' reports/e2e/run30.md   # the gate run's summary
+# End-to-end pipeline, 30 dev incidents
+Run 2026-12-14 21:38; models: {'scout': 'llama3.2:3b', 'detective': 'qwen3:8b', 'judge': 'gemma3:4b', 'scribe': 'phi4-mini'}.
+| role | valid after <= 2 retries | 95% Wilson | kill line 0.90 |
+|---|---|---|---|
+| scout | 30/30 = 1.00 | [0.89, 1.00] | ok |
+| detective | 30/30 = 1.00 | [0.89, 1.00] | ok |
+| judge | 55/55 = 1.00 | [0.93, 1.00] | ok |
+| scribe | 16/29 = 0.55 | [0.38, 0.72] | below |
+Final states: {'DONE': 29, 'FALLBACK': 1}. Per-incident time: median 162.3 s, p90 385.0 s, max 5940.8 s.
+Reports with a verified cause: 29/30; DETECTIVE rounds per incident: {1: 30}; incidents with a runbook above the cut-off: 0.
+(exit 0, 1 s)
+
+$ PYTHONPATH=. ./.venv/Scripts/python.exe scripts/run_e2e.py --n 30 --tag scribe_off   # confirmation of the decided pipeline: SCOUT, DETECTIVE, JUDGE + code-built report (Docker stopped)
+[1/30] inc-8bb7b917eb8f DONE cat=network verified=True report=deterministic 103 s
+[2/30] inc-2874e86555e2 DONE cat=application_error verified=True report=deterministic 57 s
+[3/30] inc-079e78d02fa2 DONE cat=unknown verified=True report=deterministic 196 s
+[4/30] inc-2dfac72940fe DONE cat=application_error verified=True report=deterministic 191 s
+[5/30] inc-d2866ddb56a2 DONE cat=network verified=True report=deterministic 62 s
+[6/30] inc-8c4008930d1a DONE cat=application_error verified=True report=deterministic 86 s
+[7/30] inc-bc73bd2d797b DONE cat=network verified=True report=deterministic 63 s
+[8/30] inc-ccb031fc660c DONE cat=unknown verified=True report=deterministic 57 s
+[9/30] inc-9790a2ddaca4 DONE cat=application_error verified=True report=deterministic 58 s
+[10/30] inc-5b8eaee80d9c DONE cat=application_error verified=True report=deterministic 56 s
+[11/30] inc-e005fd42bbcc DONE cat=application_error verified=True report=deterministic 86 s
+prompt may exceed num_ctx
+[12/30] inc-982dc40a0f8a DONE cat=unknown verified=True report=deterministic 163 s
+[13/30] inc-1f80e8b8cee1 DONE cat=network verified=True report=deterministic 59 s
+[14/30] inc-3ca4508793d3 DONE cat=unknown verified=True report=deterministic 171 s
+[15/30] inc-abe5c18ed68c DONE cat=network verified=True report=deterministic 63 s
+[16/30] inc-bfc18c2e59f5 DONE cat=configuration verified=True report=deterministic 154 s
+[17/30] inc-13a95eaedb97 DONE cat=application_error verified=True report=deterministic 89 s
+[18/30] inc-039506473de4 DONE cat=unknown verified=True report=deterministic 167 s
+[19/30] inc-848ed5ff27f2 DONE cat=application_error verified=True report=deterministic 86 s
+[20/30] inc-bcce0a0e04a0 DONE cat=application_error verified=True report=deterministic 57 s
+[21/30] inc-7905a4fd0803 DONE cat=unknown verified=True report=deterministic 119 s
+[22/30] inc-99a98fd04c72 DONE cat=dependency_failure verified=True report=deterministic 57 s
+prompt may exceed num_ctx
+[23/30] inc-2e9a953647e5 DONE cat=unknown verified=True report=deterministic 161 s
+[24/30] inc-188975008eaf DONE cat=network verified=True report=deterministic 57 s
+[25/30] inc-7778ef19e28c DONE cat=application_error verified=True report=deterministic 59 s
+[26/30] inc-7018f53bc72b DONE cat=unknown verified=True report=deterministic 170 s
+[27/30] inc-f37635b23b02 DONE cat=configuration verified=True report=deterministic 87 s
+prompt may exceed num_ctx
+[28/30] inc-fb329000228c DONE cat=unknown verified=True report=deterministic 152 s
+prompt may exceed num_ctx
+[29/30] inc-c8f6c7ed8023 DONE cat=unknown verified=True report=deterministic 150 s
+prompt may exceed num_ctx
+[30/30] inc-df8d9d646ce8 DONE cat=unknown verified=True report=deterministic 162 s
+# End-to-end pipeline, 30 dev incidents
+Run 2026-12-15 00:36; models: {'scout': 'llama3.2:3b', 'detective': 'qwen3:8b', 'judge': 'gemma3:4b', 'scribe': 'phi4-mini'}; SCRIBE off (report built by code).
+| role | valid after <= 2 retries | 95% Wilson | kill line 0.90 |
+|---|---|---|---|
+| scout | 30/30 = 1.00 | [0.89, 1.00] | ok |
+| detective | 30/30 = 1.00 | [0.89, 1.00] | ok |
+| judge | 58/58 = 1.00 | [0.94, 1.00] | ok |
+| scribe | not called | - | - |
+Final states: {'DONE': 30}. Per-incident time: median 86.5 s, p90 169.7 s, max 195.5 s.
+Reports with a verified cause: 30/30; DETECTIVE rounds per incident: {1: 30}; incidents with a runbook above the cut-off: 0.
+(exit 0, 3205 s)

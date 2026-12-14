@@ -19,5 +19,5 @@ echo "== parser =="; $PY ml/training/eval_parser.py --dataset HDFS --parser drai
 echo "== counts ==";   $PY scripts/verify_counts.py 2>&1 | tail -8
 echo "== ledger ==";   $PY ml/evaluate.py --check-only
 echo "== llm smoke ==";  $PY scripts/llm_smoke.py 2>&1 | grep -E "OK|FAIL|down-check" | tail -6   # from Week 9
-# from Week 12: python scripts/run_e2e.py --n 3
+echo "== e2e ==";        $PY scripts/run_e2e.py --n 3 --no-save 2>&1 | grep -E "^\||Final states|verified cause" | tail -9   # from Week 12
 # from Week 13: python benchmark/score.py --split dev --quick

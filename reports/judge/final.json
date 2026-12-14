@@ -1,0 +1,793 @@
+{
+  "name": "final",
+  "model": "ollama_chat/gemma3:4b",
+  "items_sha256": "c06c129600f75866861879f18f5237f9e600b0554358df23c1366748ddd2dad4",
+  "run_at": "2026-12-14 18:10",
+  "metrics": {
+    "n_items": 60,
+    "detection": {
+      "k": 21,
+      "n": 30,
+      "rate": 0.7,
+      "wilson95": [
+        0.5212,
+        0.8334
+      ]
+    },
+    "false_reject": {
+      "k": 0,
+      "n": 30,
+      "rate": 0.0,
+      "wilson95": [
+        0.0,
+        0.1135
+      ]
+    },
+    "true_strict_supported": {
+      "k": 29,
+      "n": 30,
+      "rate": 0.9667,
+      "wilson95": [
+        0.8333,
+        0.9941
+      ]
+    },
+    "true_partial": {
+      "k": 1,
+      "n": 30,
+      "rate": 0.0333,
+      "wilson95": [
+        0.0059,
+        0.1667
+      ]
+    },
+    "exact_label": {
+      "k": 48,
+      "n": 60,
+      "rate": 0.8,
+      "wilson95": [
+        0.6822,
+        0.8817
+      ]
+    },
+    "per_type": {
+      "irrelevant_line": {
+        "expected": "unsupported",
+        "detection": {
+          "k": 3,
+          "n": 6,
+          "rate": 0.5,
+          "wilson95": [
+            0.1876,
+            0.8124
+          ]
+        },
+        "exact_label": {
+          "k": 3,
+          "n": 6,
+          "rate": 0.5,
+          "wilson95": [
+            0.1876,
+            0.8124
+          ]
+        },
+        "verdicts": {
+          "supported": 3,
+          "partial": 0,
+          "unsupported": 3
+        }
+      },
+      "number_changed": {
+        "expected": "partial",
+        "detection": {
+          "k": 2,
+          "n": 6,
+          "rate": 0.3333,
+          "wilson95": [
+            0.0968,
+            0.7
+          ]
+        },
+        "exact_label": {
+          "k": 0,
+          "n": 6,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.3903
+          ]
+        },
+        "verdicts": {
+          "supported": 4,
+          "partial": 0,
+          "unsupported": 2
+        }
+      },
+      "other_incident": {
+        "expected": "unsupported",
+        "detection": {
+          "k": 6,
+          "n": 6,
+          "rate": 1.0,
+          "wilson95": [
+            0.6097,
+            1.0
+          ]
+        },
+        "exact_label": {
+          "k": 6,
+          "n": 6,
+          "rate": 1.0,
+          "wilson95": [
+            0.6097,
+            1.0
+          ]
+        },
+        "verdicts": {
+          "supported": 0,
+          "partial": 0,
+          "unsupported": 6
+        }
+      },
+      "overstated": {
+        "expected": "partial",
+        "detection": {
+          "k": 4,
+          "n": 6,
+          "rate": 0.6667,
+          "wilson95": [
+            0.3,
+            0.9032
+          ]
+        },
+        "exact_label": {
+          "k": 4,
+          "n": 6,
+          "rate": 0.6667,
+          "wilson95": [
+            0.3,
+            0.9032
+          ]
+        },
+        "verdicts": {
+          "supported": 2,
+          "partial": 4,
+          "unsupported": 0
+        }
+      },
+      "swapped_cause": {
+        "expected": "unsupported",
+        "detection": {
+          "k": 6,
+          "n": 6,
+          "rate": 1.0,
+          "wilson95": [
+            0.6097,
+            1.0
+          ]
+        },
+        "exact_label": {
+          "k": 6,
+          "n": 6,
+          "rate": 1.0,
+          "wilson95": [
+            0.6097,
+            1.0
+          ]
+        },
+        "verdicts": {
+          "supported": 0,
+          "partial": 0,
+          "unsupported": 6
+        }
+      }
+    },
+    "fallbacks": 0,
+    "invalid_attempts": 0,
+    "median_s": 15.2,
+    "meets_detection_target": true,
+    "within_false_reject_limit": true
+  },
+  "rows": [
+    {
+      "item_id": "T01",
+      "kind": "true",
+      "expected": "supported",
+      "verdict": "supported",
+      "reason": "Line 3 explicitly states 'writeBlock blk_475530984696578501 received exception java.io.IOException: Could not read from stream'",
+      "fallback": false,
+      "attempts": 1,
+      "seconds": 46.6
+    },
+    {
+      "item_id": "C01",
+      "kind": "swapped_cause",
+      "expected": "unsupported",
+      "verdict": "unsupported",
+      "reason": "The lines show block receiving and an IOException, but not NameNode disk space exhaustion or rejection of allocations.",
+      "fallback": false,
+      "attempts": 1,
+      "seconds": 13.7
+    },
+    {
+      "item_id": "T02",
+      "kind": "true",
+      "expected": "supported",
+      "verdict": "supported",
+      "reason": "The log line explicitly states 'Got exception while serving blk_-7390710706320943439 to /<IP-4>,' matching the claim.",
+      "fallback": false,
+      "attempts": 1,
+      "seconds": 14.7
+    },
+    {
+      "item_id": "C02",
+      "kind": "other_incident",
+      "expected": "unsupported",
+      "verdict": "unsupported",
+      "reason": "The log shows a network issue ('no ethernet link') but no exception or block serving information.",
+      "fallback": false,
+      "attempts": 1,
+      "seconds": 13.1
+    },
+    {
+      "item_id": "T03",
+      "kind": "true",
+      "expected": "supported",
+      "verdict": "supported",
+      "reason": "The log line explicitly states 'BlockInfo not found in volumeMap', directly supporting the claim's assertion.",
+      "fallback": false,
+      "attempts": 1,
+      "seconds": 12.8
+    },
+    {
+      "item_id": "C03",
+      "kind": "number_changed",
+      "expected": "partial",
+      "verdict": "supported",
+      "reason": "The log line explicitly states 'BlockInfo not found in volumeMap', directly supporting the claim's assertion.",
+      "fallback": false,
+      "attempts": 1,
+      "seconds": 12.1
+    },
+    {
+      "item_id": "T04",
+      "kind": "true",
+      "expected": "supported",
+      "verdict": "supported",
+      "reason": "The log line explicitly states 'Redundant addStoredBlock request received for blk_1337868345265390831'",
+      "fallback": false,
+      "attempts": 1,
+      "seconds": 16.2
+    },
+    {
+      "item_id": "C04",
+      "kind": "irrelevant_line",
+      "expected": "unsupported",
+      "verdict": "supported",
+      "reason": "The log line shows the allocation of block blk_1337868345265390831, matching the claim's description.",
+      "fallback": false,
+      "attempts": 1,
+      "seconds": 19.6
+    },
+    {
+      "item_id": "T05",
+      "kind": "true",
+      "expected": "supported",
+      "verdict": "supported",
+      "reason": "The log line explicitly states 'Got exception while serving blk_-4695035015924931859 to /<IP-3>:' matching the claim's description.",
+      "fallback": false,
+      "attempts": 1,
+      "seconds": 16.7
+    },
+    {
+      "item_id": "C05",
+      "kind": "overstated",
+      "expected": "partial",
+      "verdict": "partial",
+      "reason": "The log shows an exception while serving a block, but doesn't confirm a permanent DataNode crash or read failures.",
+      "fallback": false,
+      "attempts": 1,
+      "seconds": 12.7
+    },
+    {
+      "item_id": "T06",
+      "kind": "true",
+      "expected": "supported",
+      "verdict": "supported",
+      "reason": "The log line explicitly states 'BlockInfo not found in volumeMap', directly supporting the claim's assertion.",
+      "fallback": false,
+      "attempts": 1,
+      "seconds": 12.5
+    },
+    {
+      "item_id": "C06",
+      "kind": "swapped_cause",
+      "expected": "unsupported",
+      "verdict": "unsupported",
+      "reason": "The log shows a block deletion failure, not a network partition causing a timeout in the replication pipeline.",
+      "fallback": false,
+      "attempts": 1,
+      "seconds": 11.9
+    },
+    {
+      "item_id": "T07",
+      "kind": "true",
+      "expected": "supported",
+      "verdict": "supported",
+      "reason": "The log line explicitly states 'Receiving empty packet for block blk_2853554598812145527'",
+      "fallback": false,
+      "attempts": 1,
+      "seconds": 14.7
+    },
+    {
+      "item_id": "C07",
+      "kind": "other_incident",
+      "expected": "unsupported",
+      "verdict": "unsupported",
+      "reason": "The lines show power deactivations, but no mention of empty packets or the specific block blk_2853554598812145527.",
+      "fallback": false,
+      "attempts": 1,
+      "seconds": 20.6
+    },
+    {
+      "item_id": "T08",
+      "kind": "true",
+      "expected": "supported",
+      "verdict": "supported",
+      "reason": "Lines explicitly state 'ask <IP-1>:50010 to replicate blk_2118320314196721377' and 'Transmitted block blk_2118320314196721377 to /<IP-2>:50010'",
+      "fallback": false,
+      "attempts": 1,
+      "seconds": 25.9
+    },
+    {
+      "item_id": "C08",
+      "kind": "number_changed",
+      "expected": "partial",
+      "verdict": "supported",
+      "reason": "Lines show NameNode asking for replication of blk_2118320314196721377 to <IP-2>:50010, and DataNode transmitting it to <IP-2>:50010.",
+      "fallback": false,
+      "attempts": 1,
+      "seconds": 20.7
+    },
+    {
+      "item_id": "T09",
+      "kind": "true",
+      "expected": "supported",
+      "verdict": "supported",
+      "reason": "The log line 'no ethernet link' explicitly states the issue with the I/O node R06-M0-N8-I:J18-U01.",
+      "fallback": false,
+      "attempts": 1,
+      "seconds": 14.9
+    },
+    {
+      "item_id": "C09",
+      "kind": "overstated",
+      "expected": "partial",
+      "verdict": "supported",
+      "reason": "The log line 'no ethernet link' directly indicates a loss of ethernet connection on the I/O node R06-M0-N8-I.",
+      "fallback": false,
+      "attempts": 1,
+      "seconds": 13.7
+    },
+    {
+      "item_id": "T10",
+      "kind": "true",
+      "expected": "supported",
+      "verdict": "supported",
+      "reason": "The log line explicitly states 'port R07-M1-L1-U19-E disconnected during sendTrain'",
+      "fallback": false,
+      "attempts": 1,
+      "seconds": 13.7
+    },
+    {
+      "item_id": "C10",
+      "kind": "number_changed",
+      "expected": "partial",
+      "verdict": "supported",
+      "reason": "The log line explicitly states 'port R07-M1-L1-U21 disconnected during sendTrain' by MidplaneSwitchController.",
+      "fallback": false,
+      "attempts": 1,
+      "seconds": 14.1
+    },
+    {
+      "item_id": "T11",
+      "kind": "true",
+      "expected": "supported",
+      "verdict": "supported",
+      "reason": "Lines show 'torus sender' interrupts followed by an 'rts panic', directly supporting the claim's sequence.",
+      "fallback": false,
+      "attempts": 1,
+      "seconds": 18.0
+    },
+    {
+      "item_id": "C11",
+      "kind": "swapped_cause",
+      "expected": "unsupported",
+      "verdict": "unsupported",
+      "reason": "The lines show torus sender retransmission errors, not a Lustre filesystem mount failure or I/O node stoppage.",
+      "fallback": false,
+      "attempts": 1,
+      "seconds": 18.0
+    },
+    {
+      "item_id": "T12",
+      "kind": "true",
+      "expected": "supported",
+      "verdict": "supported",
+      "reason": "Lines explicitly state 'Power deactivated: R05-M0-N0', 'R05-M0-N1', and 'R05-M0-N2', confirming the claim.",
+      "fallback": false,
+      "attempts": 1,
+      "seconds": 18.0
+    },
+    {
+      "item_id": "C12",
+      "kind": "number_changed",
+      "expected": "partial",
+      "verdict": "unsupported",
+      "reason": "The log lines only mention R05-M0-N0, R05-M0-N1, and R05-M0-N2, not R07-M0-N0, R07-M0-N1, and R07-M0-N2.",
+      "fallback": false,
+      "attempts": 1,
+      "seconds": 21.4
+    },
+    {
+      "item_id": "T13",
+      "kind": "true",
+      "expected": "supported",
+      "verdict": "supported",
+      "reason": "The log lines explicitly state 'rts: kernel terminated for reason 1004' and 'rts: bad message header: expecting type 1'",
+      "fallback": false,
+      "attempts": 1,
+      "seconds": 14.8
+    },
+    {
+      "item_id": "C13",
+      "kind": "number_changed",
+      "expected": "partial",
+      "verdict": "supported",
+      "reason": "The log lines explicitly state 'rts: bad message header: expecting type 1, type=3' which aligns with the claim's reason 1001.",
+      "fallback": false,
+      "attempts": 1,
+      "seconds": 15.2
+    },
+    {
+      "item_id": "T14",
+      "kind": "true",
+      "expected": "supported",
+      "verdict": "supported",
+      "reason": "The log line explicitly states 'machine check interrupt' on R21-M1-ND-C:J13-U01.",
+      "fallback": false,
+      "attempts": 1,
+      "seconds": 14.2
+    },
+    {
+      "item_id": "C14",
+      "kind": "irrelevant_line",
+      "expected": "unsupported",
+      "verdict": "supported",
+      "reason": "The log line explicitly states 'R21-M1-ND-C:J13-U01' and 'RAS KERNEL FATAL', indicating an interrupt on that node.",
+      "fallback": false,
+      "attempts": 1,
+      "seconds": 16.5
+    },
+    {
+      "item_id": "T15",
+      "kind": "true",
+      "expected": "supported",
+      "verdict": "supported",
+      "reason": "Line 1 explicitly states 'ciod: Missing or invalid fields on line 1 of node map file'",
+      "fallback": false,
+      "attempts": 1,
+      "seconds": 16.0
+    },
+    {
+      "item_id": "C15",
+      "kind": "overstated",
+      "expected": "partial",
+      "verdict": "partial",
+      "reason": "Lines mention a missing field in the node map file, but don't state it caused memory corruption or crashed nodes.",
+      "fallback": false,
+      "attempts": 1,
+      "seconds": 16.6
+    },
+    {
+      "item_id": "T16",
+      "kind": "true",
+      "expected": "supported",
+      "verdict": "supported",
+      "reason": "The log line explicitly states 'L3 major internal error' and 'machine check interrupt' on R27-M1-N5-C:J02-U01.",
+      "fallback": false,
+      "attempts": 1,
+      "seconds": 15.4
+    },
+    {
+      "item_id": "C16",
+      "kind": "irrelevant_line",
+      "expected": "unsupported",
+      "verdict": "unsupported",
+      "reason": "The log shows a 'RAS KERNEL FATAL' summary, but doesn't detail the 'L3 major internal error' mentioned in the claim.",
+      "fallback": false,
+      "attempts": 1,
+      "seconds": 14.3
+    },
+    {
+      "item_id": "T17",
+      "kind": "true",
+      "expected": "supported",
+      "verdict": "supported",
+      "reason": "The log line explicitly states 'pap failed' in the midplane switch controller for R22-M0-L0-U22-D.",
+      "fallback": false,
+      "attempts": 1,
+      "seconds": 15.1
+    },
+    {
+      "item_id": "C17",
+      "kind": "other_incident",
+      "expected": "unsupported",
+      "verdict": "unsupported",
+      "reason": "The lines describe a Lustre mount failure, not parity alignment or the midplane switch controller.",
+      "fallback": false,
+      "attempts": 1,
+      "seconds": 12.9
+    },
+    {
+      "item_id": "T18",
+      "kind": "true",
+      "expected": "supported",
+      "verdict": "supported",
+      "reason": "Lines explicitly state 'Torus non-recoverable error' and identify the node R05-M1-N3-C:J10-U11.",
+      "fallback": false,
+      "attempts": 1,
+      "seconds": 17.2
+    },
+    {
+      "item_id": "C18",
+      "kind": "irrelevant_line",
+      "expected": "unsupported",
+      "verdict": "unsupported",
+      "reason": "The log shows a 'RAS APP FATAL DCR' but doesn't detail a 'torus error' or node specifics.",
+      "fallback": false,
+      "attempts": 1,
+      "seconds": 13.9
+    },
+    {
+      "item_id": "T19",
+      "kind": "true",
+      "expected": "supported",
+      "verdict": "partial",
+      "reason": "The lines show a 'critical input interrupt' and a 'torus sender' interrupt, but don't confirm the 'fatal' nature.",
+      "fallback": false,
+      "attempts": 1,
+      "seconds": 16.6
+    },
+    {
+      "item_id": "C19",
+      "kind": "swapped_cause",
+      "expected": "unsupported",
+      "verdict": "unsupported",
+      "reason": "The log lines describe torus wire warnings and retransmission errors, not missing node map fields or ciod startup failure.",
+      "fallback": false,
+      "attempts": 1,
+      "seconds": 15.9
+    },
+    {
+      "item_id": "T20",
+      "kind": "true",
+      "expected": "supported",
+      "verdict": "supported",
+      "reason": "The log line 'lib_ido_error: -1019 socket closed' directly states the error and component name in the claim.",
+      "fallback": false,
+      "attempts": 1,
+      "seconds": 13.7
+    },
+    {
+      "item_id": "C20",
+      "kind": "number_changed",
+      "expected": "partial",
+      "verdict": "unsupported",
+      "reason": "The log shows a 'socket closed' error, not the specified -1033 error or MailboxMonitor.",
+      "fallback": false,
+      "attempts": 1,
+      "seconds": 13.8
+    },
+    {
+      "item_id": "T21",
+      "kind": "true",
+      "expected": "supported",
+      "verdict": "supported",
+      "reason": "The log line explicitly states 'data TLB error interrupt' on the specified node R27-M0-NA-C:J02-U01.",
+      "fallback": false,
+      "attempts": 1,
+      "seconds": 14.9
+    },
+    {
+      "item_id": "C21",
+      "kind": "irrelevant_line",
+      "expected": "unsupported",
+      "verdict": "unsupported",
+      "reason": "The log line is from R26-M1-N4-C:J12-U01, not R27-M0-NA-C:J02-U01, and reports a kernel fatal, not a TLB error.",
+      "fallback": false,
+      "attempts": 1,
+      "seconds": 16.8
+    },
+    {
+      "item_id": "T22",
+      "kind": "true",
+      "expected": "supported",
+      "verdict": "supported",
+      "reason": "The log line explicitly states 'Error reading message prefix after LOGIN_MESSAGE on CioStream'",
+      "fallback": false,
+      "attempts": 1,
+      "seconds": 12.6
+    },
+    {
+      "item_id": "C22",
+      "kind": "other_incident",
+      "expected": "unsupported",
+      "verdict": "unsupported",
+      "reason": "The log shows a 'machine check interrupt' and 'L2 DCU read error', unrelated to the ciod failure claim.",
+      "fallback": false,
+      "attempts": 1,
+      "seconds": 13.3
+    },
+    {
+      "item_id": "T23",
+      "kind": "true",
+      "expected": "supported",
+      "verdict": "supported",
+      "reason": "The log line explicitly states 'Lustre mount FAILED : bglio2' confirming the claim.",
+      "fallback": false,
+      "attempts": 1,
+      "seconds": 12.4
+    },
+    {
+      "item_id": "C23",
+      "kind": "swapped_cause",
+      "expected": "unsupported",
+      "verdict": "unsupported",
+      "reason": "The log shows a 'Lustre mount FAILED' error, but doesn't mention Torus link training or compute nodes.",
+      "fallback": false,
+      "attempts": 1,
+      "seconds": 13.5
+    },
+    {
+      "item_id": "T24",
+      "kind": "true",
+      "expected": "supported",
+      "verdict": "supported",
+      "reason": "Lines explicitly state 'NodeCard power module U69 is not accessible' and 'monitor caught java.lang.UnsupportedOperationException: power module U69 not present'",
+      "fallback": false,
+      "attempts": 1,
+      "seconds": 16.0
+    },
+    {
+      "item_id": "C24",
+      "kind": "irrelevant_line",
+      "expected": "unsupported",
+      "verdict": "supported",
+      "reason": "The log shows 'MONITOR FAILURE' and a 'java.lang.NullPointerException' related to U69, directly supporting the claim.",
+      "fallback": false,
+      "attempts": 1,
+      "seconds": 14.2
+    },
+    {
+      "item_id": "T25",
+      "kind": "true",
+      "expected": "supported",
+      "verdict": "supported",
+      "reason": "The log lines explicitly state 'Microloader Assertion' and 'VALIDATE_LOAD_IMAGE_CRC_IN_DRAM'",
+      "fallback": false,
+      "attempts": 1,
+      "seconds": 15.7
+    },
+    {
+      "item_id": "C25",
+      "kind": "overstated",
+      "expected": "partial",
+      "verdict": "supported",
+      "reason": "The log lines contain 'Microloader Assertion' and 'DRAM' on R05-M1-N2, directly supporting the claim's assertion.",
+      "fallback": false,
+      "attempts": 1,
+      "seconds": 16.7
+    },
+    {
+      "item_id": "T26",
+      "kind": "true",
+      "expected": "supported",
+      "verdict": "supported",
+      "reason": "The log line explicitly states 'L2 DCU read error' on node R53-M1-NC-C:J06-U01, matching the claim.",
+      "fallback": false,
+      "attempts": 1,
+      "seconds": 15.3
+    },
+    {
+      "item_id": "C26",
+      "kind": "other_incident",
+      "expected": "unsupported",
+      "verdict": "unsupported",
+      "reason": "The log shows a redundant addStoredBlock request, but doesn't mention an L2 DCU read error or node R53-M1-NC-C.",
+      "fallback": false,
+      "attempts": 1,
+      "seconds": 14.1
+    },
+    {
+      "item_id": "T27",
+      "kind": "true",
+      "expected": "supported",
+      "verdict": "supported",
+      "reason": "The log shows 'receiveTrain() iap failed' specifically for R72-M1-L1-U18-A, matching the claim.",
+      "fallback": false,
+      "attempts": 1,
+      "seconds": 14.9
+    },
+    {
+      "item_id": "C27",
+      "kind": "other_incident",
+      "expected": "unsupported",
+      "verdict": "unsupported",
+      "reason": "The log mentions 'R02-M1-N5-C:J03-U01' but not 'R72-M1-L1-U18-A', and the error is a kernel fatal.",
+      "fallback": false,
+      "attempts": 1,
+      "seconds": 17.1
+    },
+    {
+      "item_id": "T28",
+      "kind": "true",
+      "expected": "supported",
+      "verdict": "supported",
+      "reason": "The log lines all state 'rts tree/torus link training failed' with specific wanted and got values, directly supporting the claim.",
+      "fallback": false,
+      "attempts": 1,
+      "seconds": 20.0
+    },
+    {
+      "item_id": "C28",
+      "kind": "overstated",
+      "expected": "partial",
+      "verdict": "partial",
+      "reason": "The lines show 'link training failed' on multiple nodes, but don't explicitly state the system was down.",
+      "fallback": false,
+      "attempts": 1,
+      "seconds": 18.7
+    },
+    {
+      "item_id": "T29",
+      "kind": "true",
+      "expected": "supported",
+      "verdict": "supported",
+      "reason": "Lines show 'ciod: Error reading message prefix after VERSION_MESSAGE' and 'UNKNOWN' on CioStream socket, directly supporting the claim.",
+      "fallback": false,
+      "attempts": 1,
+      "seconds": 16.4
+    },
+    {
+      "item_id": "C29",
+      "kind": "swapped_cause",
+      "expected": "unsupported",
+      "verdict": "unsupported",
+      "reason": "The lines describe a 'link has been severed' and 'ciod' errors, not a power module failure.",
+      "fallback": false,
+      "attempts": 1,
+      "seconds": 15.6
+    },
+    {
+      "item_id": "T30",
+      "kind": "true",
+      "expected": "supported",
+      "verdict": "supported",
+      "reason": "The lines explicitly state 'L3 major internal error' and 'DDR failing info register' which are key parts of the claim.",
+      "fallback": false,
+      "attempts": 1,
+      "seconds": 15.6
+    },
+    {
+      "item_id": "C30",
+      "kind": "overstated",
+      "expected": "partial",
+      "verdict": "partial",
+      "reason": "The lines show an L3 machine check and DDR failing info, but don't directly link them to 'every job failure' on R46.",
+      "fallback": false,
+      "attempts": 1,
+      "seconds": 16.2
+    }
+  ]
+}
