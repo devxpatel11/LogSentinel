@@ -8,6 +8,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+import pytest
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -17,6 +18,7 @@ import build_judge_benchmark as bjb  # noqa: E402
 import eval_judge  # noqa: E402
 
 DIR = ROOT / "benchmark" / "judge"
+BUNDLES = ROOT / "data" / "processed" / "triage" / "bundles.jsonl"  # LogHub text, not committed
 
 
 def items() -> list[dict]:
@@ -40,6 +42,7 @@ def test_pinned_by_sha256():
     assert len(eval_judge.load_items()) == 60
 
 
+@pytest.mark.skipif(not BUNDLES.exists(), reason="triage bundles not built locally (not in git)")
 def test_build_is_reproducible():
     spec = yaml.safe_load((DIR / "spec.yaml").read_text(encoding="utf-8"))
     assert bjb.build(spec) == items()
