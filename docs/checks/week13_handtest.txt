@@ -1,0 +1,84 @@
+# N1 hand test of the eight fault injectors (Week 13), 2026-12-14T21:13Z
+# python handtest.py: reset, 60 s normal, fault held 60 s, cleanup, 120 s recovery; WARN/ERROR templates per phase.
+# Second pass (fixes from the first pass in place, docs/BENCHMARK.md 'N1 hand test'); oom and bad_config re-run after the event-recorder fix.
+
+== cpu_stress: healthy 1.0 s after cleanup
+  before: 1338 lines {'INFO': 1338}
+  during: 1235 lines {'INFO': 1168, 'WARNING': 67}
+        29  WARNING shop.http: slow request GET /items status=<NUM> took <DUR> ms
+        12  WARNING shop.http: slow request GET /cache/<NUM> status=<NUM> took <DUR> ms
+        10  WARNING shop.http: slow request GET /price/<NUM> status=<NUM> took <DUR> ms
+         8  WARNING shop.stats: container CPU throttled in <NUM>% of periods over the last <DUR> s
+         8  WARNING shop.http: slow request POST /items status=<NUM> took <DUR> ms
+  after: 2699 lines {'INFO': 2698, 'WARNING': 1}
+         1  WARNING shop.stats: container CPU throttled in <NUM>% of periods over the last <DUR> s
+== db_down: healthy 3.4 s after cleanup
+  before: 1286 lines {'INFO': 1286}
+  during: 2214 lines {'INFO': 161, 'ERROR': 990, 'WARNING': 1063}
+       544  WARNING shop.http: slow request GET /items status=<NUM> took <DUR> ms
+       350  ERROR shop.db: query items failed: TimeoutError: QueuePool limit of size <NUM> overflow <NUM> reached, connection timed out, timeout <NUM> (Background
+       285  WARNING shop.http: slow request GET /cache/<NUM> status=<NUM> took <DUR> ms
+       194  ERROR shop.db: query items failed: OperationalError: connection timeout expired
+       169  ERROR shop.db: cache fill query failed: TimeoutError: QueuePool limit of size <NUM> overflow <NUM> reached, connection timed out, timeout <NUM> (Backg
+       162  WARNING shop.http: slow request POST /items status=<NUM> took <DUR> ms
+  after: 2732 lines {'ERROR': 8, 'WARNING': 54, 'INFO': 2670}
+        29  WARNING shop.http: slow request GET /items status=<NUM> took <DUR> ms
+        16  WARNING shop.http: slow request GET /cache/<NUM> status=<NUM> took <DUR> ms
+         9  WARNING shop.http: slow request POST /items status=<NUM> took <DUR> ms
+         3  ERROR shop.db: query items failed: TimeoutError: QueuePool limit of size <NUM> overflow <NUM> reached, connection timed out, timeout <NUM> (Background
+         2  ERROR shop.db: cache fill query failed: TimeoutError: QueuePool limit of size <NUM> overflow <NUM> reached, connection timed out, timeout <NUM> (Backg
+         2  ERROR shop.db: insert item failed: TimeoutError: QueuePool limit of size <NUM> overflow <NUM> reached, connection timed out, timeout <NUM> (Background
+== dep_5xx: healthy 1.0 s after cleanup
+  before: 1280 lines {'INFO': 1279, 'ERROR': 1}
+         1  ERROR shop.pricing: pricing service returned <NUM> for item <NUM>
+  during: 1426 lines {'INFO': 1228, 'ERROR': 198}
+       198  ERROR shop.pricing: pricing service returned <NUM> for item <NUM>
+  after: 2661 lines {'INFO': 2661}
+== disk_full: healthy 1.0 s after cleanup
+  before: 1285 lines {'INFO': 1285}
+  during: 1378 lines {'INFO': 1228, 'ERROR': 150}
+       150  ERROR shop.db: insert item failed: OperationalError: could not extend file "base/<NUM>/<NUM>": No space left on device
+  after: 2677 lines {'INFO': 2677}
+== net_delay: healthy 1.1 s after cleanup
+  before: 1280 lines {'INFO': 1280}
+  during: 1370 lines {'INFO': 328, 'WARNING': 902, 'ERROR': 140}
+       536  WARNING shop.http: slow request GET /items status=<NUM> took <DUR> ms
+       207  WARNING shop.http: slow request GET /cache/<NUM> status=<NUM> took <DUR> ms
+       159  WARNING shop.http: slow request POST /items status=<NUM> took <DUR> ms
+        85  ERROR shop.db: query items failed: TimeoutError: QueuePool limit of size <NUM> overflow <NUM> reached, connection timed out, timeout <NUM> (Background
+        35  ERROR shop.db: cache fill query failed: TimeoutError: QueuePool limit of size <NUM> overflow <NUM> reached, connection timed out, timeout <NUM> (Backg
+        20  ERROR shop.db: insert item failed: TimeoutError: QueuePool limit of size <NUM> overflow <NUM> reached, connection timed out, timeout <NUM> (Background
+  after: 2656 lines {'INFO': 2656}
+  before: 1286 lines {'INFO': 1284, 'ERROR': 2}
+         2  ERROR docker.events: container lsdemo-app-<NUM> event=oom
+  during: 273 lines {'INFO': 272, 'ERROR': 1}
+         1  ERROR docker.events: container lsdemo-app-<NUM> event=oom
+  after: 2657 lines {'INFO': 2657}
+== pool_exhaust: healthy 1.0 s after cleanup
+  before: 1278 lines {'INFO': 1278}
+  during: 2101 lines {'INFO': 164, 'ERROR': 872, 'WARNING': 1065}
+       534  WARNING shop.http: slow request GET /items status=<NUM> took <DUR> ms
+       359  ERROR shop.db: query items failed: TimeoutError: QueuePool limit of size <NUM> overflow <NUM> reached, connection timed out, timeout <NUM> (Background
+       281  WARNING shop.http: slow request GET /cache/<NUM> status=<NUM> took <DUR> ms
+       182  ERROR shop.db: cache fill query failed: TimeoutError: QueuePool limit of size <NUM> overflow <NUM> reached, connection timed out, timeout <NUM> (Backg
+       159  WARNING shop.http: slow request POST /items status=<NUM> took <DUR> ms
+       130  ERROR shop.db: query items failed: OperationalError: canceling statement due to statement timeout
+  after: 2660 lines {'INFO': 2660}
+== oom: healthy 8.2 s after cleanup
+  before: 1268 lines {'INFO': 1268}
+  during: 60 lines {'INFO': 42, 'ERROR': 18}
+        10  ERROR docker.events: container lsdemo-app-<NUM> event=oom
+         8  ERROR docker.events: container lsdemo-app-<NUM> event=die exitCode=<NUM>
+  after: 2705 lines {'INFO': 2705}
+== bad_config: healthy 6.4 s after cleanup
+  before: 1268 lines {'INFO': 1268}
+  during: 2118 lines {'INFO': 260, 'ERROR': 929, 'WARNING': 929}
+       516  WARNING shop.http: slow request GET /items status=<NUM> took <DUR> ms
+       275  ERROR shop.db: query items failed: TimeoutError: QueuePool limit of size <NUM> overflow <NUM> reached, connection timed out, timeout <NUM> (Background
+       269  WARNING shop.http: slow request GET /cache/<NUM> status=<NUM> took <DUR> ms
+       241  ERROR shop.db: query items failed: OperationalError: [Errno <NUM>] Name or service not known
+       144  WARNING shop.http: slow request POST /items status=<NUM> took <DUR> ms
+       140  ERROR shop.db: cache fill query failed: TimeoutError: QueuePool limit of size <NUM> overflow <NUM> reached, connection timed out, timeout <NUM> (Backg
+  after: 2752 lines {'ERROR': 1, 'INFO': 2751}
+         1  ERROR docker.events: container lsdemo-app-<NUM> event=die exitCode=<NUM>
+HANDTEST_DONE

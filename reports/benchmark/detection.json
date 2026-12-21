@@ -1,0 +1,3702 @@
+{
+ "model": {
+  "window_s": 30,
+  "fit_windows": 59,
+  "templates": 11,
+  "max_bad": 0,
+  "median_volume": 604.0
+ },
+ "fp_healthy_second_half": {
+  "windows": 60,
+  "flagged": 0,
+  "rate_per_window": 0.0,
+  "per_hour": 0.0,
+  "reasons": []
+ },
+ "fp_run_prefixes": {
+  "windows": 404,
+  "flagged": 0,
+  "rate_per_window": 0.0,
+  "per_hour": 0.0,
+  "reasons": []
+ },
+ "runs": 40,
+ "detected": 40,
+ "rows": [
+  {
+   "unit": "bad_config-r1",
+   "fault_id": "bad_config",
+   "run": 1,
+   "split": "dev",
+   "incidents_in_run": 1,
+   "detected": true,
+   "time_to_detection_s": 16.728,
+   "flagged_windows": [
+    {
+     "start": "2026-12-14T23:50:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 605
+    },
+    {
+     "start": "2026-12-14T23:51:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 953
+    },
+    {
+     "start": "2026-12-14T23:51:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 953
+    },
+    {
+     "start": "2026-12-14T23:52:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 987
+    },
+    {
+     "start": "2026-12-14T23:52:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 970
+    },
+    {
+     "start": "2026-12-14T23:53:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 927
+    },
+    {
+     "start": "2026-12-14T23:53:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 760
+    },
+    {
+     "start": "2026-12-14T23:55:00+00:00",
+     "reasons": [
+      "novel",
+      "volume"
+     ],
+     "score": 1.0,
+     "lines": 136
+    }
+   ],
+   "first_window": "2026-12-14T23:45:00+00:00",
+   "incident_id": "inc-b1ecb040a551",
+   "bundle_lines": 4,
+   "max_score": 1.0
+  },
+  {
+   "unit": "bad_config-r2",
+   "fault_id": "bad_config",
+   "run": 2,
+   "split": "dev",
+   "incidents_in_run": 1,
+   "detected": true,
+   "time_to_detection_s": 22.42,
+   "flagged_windows": [
+    {
+     "start": "2026-12-15T00:21:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 688
+    },
+    {
+     "start": "2026-12-15T00:21:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 998
+    },
+    {
+     "start": "2026-12-15T00:22:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 981
+    },
+    {
+     "start": "2026-12-15T00:22:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 989
+    },
+    {
+     "start": "2026-12-15T00:23:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 935
+    },
+    {
+     "start": "2026-12-15T00:23:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 969
+    },
+    {
+     "start": "2026-12-15T00:24:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 698
+    },
+    {
+     "start": "2026-12-15T00:25:30+00:00",
+     "reasons": [
+      "novel",
+      "volume"
+     ],
+     "score": 1.0,
+     "lines": 16
+    }
+   ],
+   "first_window": "2026-12-15T00:15:30+00:00",
+   "incident_id": "inc-2b0620454d1f",
+   "bundle_lines": 4,
+   "max_score": 1.0
+  },
+  {
+   "unit": "bad_config-r3",
+   "fault_id": "bad_config",
+   "run": 3,
+   "split": "test",
+   "incidents_in_run": 1,
+   "detected": true,
+   "time_to_detection_s": 8.568,
+   "flagged_windows": [
+    {
+     "start": "2026-12-21T13:50:30+00:00",
+     "reasons": [
+      "novel"
+     ],
+     "score": 0.97,
+     "lines": 477
+    },
+    {
+     "start": "2026-12-21T13:51:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 913
+    },
+    {
+     "start": "2026-12-21T13:51:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 1049
+    },
+    {
+     "start": "2026-12-21T13:52:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 1133
+    },
+    {
+     "start": "2026-12-21T13:52:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 1060
+    },
+    {
+     "start": "2026-12-21T13:53:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 1072
+    },
+    {
+     "start": "2026-12-21T13:53:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 1027
+    },
+    {
+     "start": "2026-12-21T13:54:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 0.745,
+     "lines": 436
+    },
+    {
+     "start": "2026-12-21T13:55:00+00:00",
+     "reasons": [
+      "novel"
+     ],
+     "score": 0.94,
+     "lines": 473
+    }
+   ],
+   "first_window": "2026-12-21T13:45:00+00:00",
+   "incident_id": "inc-5c0a5daf574e",
+   "bundle_lines": 7,
+   "max_score": 1.0
+  },
+  {
+   "unit": "bad_config-r4",
+   "fault_id": "bad_config",
+   "run": 4,
+   "split": "test",
+   "incidents_in_run": 1,
+   "detected": true,
+   "time_to_detection_s": 21.116,
+   "flagged_windows": [
+    {
+     "start": "2026-12-21T14:31:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 747
+    },
+    {
+     "start": "2026-12-21T14:32:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 1007
+    },
+    {
+     "start": "2026-12-21T14:32:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 1006
+    },
+    {
+     "start": "2026-12-21T14:33:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 1003
+    },
+    {
+     "start": "2026-12-21T14:33:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 1042
+    },
+    {
+     "start": "2026-12-21T14:34:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 1024
+    },
+    {
+     "start": "2026-12-21T14:34:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 663
+    },
+    {
+     "start": "2026-12-21T14:36:00+00:00",
+     "reasons": [
+      "novel",
+      "volume"
+     ],
+     "score": 1.0,
+     "lines": 68
+    }
+   ],
+   "first_window": "2026-12-21T14:26:00+00:00",
+   "incident_id": "inc-f577777e0ceb",
+   "bundle_lines": 7,
+   "max_score": 1.0
+  },
+  {
+   "unit": "bad_config-r5",
+   "fault_id": "bad_config",
+   "run": 5,
+   "split": "test",
+   "incidents_in_run": 1,
+   "detected": true,
+   "time_to_detection_s": 1.24,
+   "flagged_windows": [
+    {
+     "start": "2026-12-21T16:02:00+00:00",
+     "reasons": [
+      "novel"
+     ],
+     "score": 0.955,
+     "lines": 609
+    },
+    {
+     "start": "2026-12-21T16:02:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 804
+    },
+    {
+     "start": "2026-12-21T16:03:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 945
+    },
+    {
+     "start": "2026-12-21T16:03:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 996
+    },
+    {
+     "start": "2026-12-21T16:04:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 1014
+    },
+    {
+     "start": "2026-12-21T16:04:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 998
+    },
+    {
+     "start": "2026-12-21T16:05:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 959
+    },
+    {
+     "start": "2026-12-21T16:05:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 549
+    },
+    {
+     "start": "2026-12-21T16:06:30+00:00",
+     "reasons": [
+      "novel"
+     ],
+     "score": 0.94,
+     "lines": 473
+    }
+   ],
+   "first_window": "2026-12-21T15:57:00+00:00",
+   "incident_id": "inc-fae19fec90c0",
+   "bundle_lines": 5,
+   "max_score": 1.0
+  },
+  {
+   "unit": "cpu_stress-r1",
+   "fault_id": "cpu_stress",
+   "run": 1,
+   "split": "dev",
+   "incidents_in_run": 3,
+   "detected": true,
+   "time_to_detection_s": 15.797,
+   "flagged_windows": [
+    {
+     "start": "2026-12-14T22:33:30+00:00",
+     "reasons": [
+      "volume"
+     ],
+     "score": 0.9573,
+     "lines": 86
+    },
+    {
+     "start": "2026-12-14T22:39:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 0.76,
+     "lines": 603
+    },
+    {
+     "start": "2026-12-14T22:40:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 0.82,
+     "lines": 609
+    },
+    {
+     "start": "2026-12-14T22:40:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 0.82,
+     "lines": 609
+    },
+    {
+     "start": "2026-12-14T22:41:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 0.82,
+     "lines": 606
+    },
+    {
+     "start": "2026-12-14T22:41:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 0.82,
+     "lines": 610
+    },
+    {
+     "start": "2026-12-14T22:42:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 605
+    },
+    {
+     "start": "2026-12-14T22:42:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 0.82,
+     "lines": 611
+    },
+    {
+     "start": "2026-12-14T22:44:00+00:00",
+     "reasons": [
+      "novel",
+      "volume"
+     ],
+     "score": 1.0,
+     "lines": 16
+    }
+   ],
+   "first_window": "2026-12-14T22:33:30+00:00",
+   "incident_id": "inc-a8ae00981d98",
+   "bundle_lines": 8,
+   "max_score": 1.0
+  },
+  {
+   "unit": "cpu_stress-r2",
+   "fault_id": "cpu_stress",
+   "run": 2,
+   "split": "dev",
+   "incidents_in_run": 3,
+   "detected": true,
+   "time_to_detection_s": 33.303,
+   "flagged_windows": [
+    {
+     "start": "2026-12-14T23:55:00+00:00",
+     "reasons": [
+      "volume"
+     ],
+     "score": 0.9687,
+     "lines": 63
+    },
+    {
+     "start": "2026-12-15T00:01:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 0.82,
+     "lines": 608
+    },
+    {
+     "start": "2026-12-15T00:01:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 0.82,
+     "lines": 608
+    },
+    {
+     "start": "2026-12-15T00:02:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 0.82,
+     "lines": 608
+    },
+    {
+     "start": "2026-12-15T00:02:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 0.82,
+     "lines": 608
+    },
+    {
+     "start": "2026-12-15T00:03:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 0.82,
+     "lines": 609
+    },
+    {
+     "start": "2026-12-15T00:03:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 0.82,
+     "lines": 609
+    },
+    {
+     "start": "2026-12-15T00:05:00+00:00",
+     "reasons": [
+      "novel",
+      "volume"
+     ],
+     "score": 1.0,
+     "lines": 247
+    }
+   ],
+   "first_window": "2026-12-14T23:55:00+00:00",
+   "incident_id": "inc-1952ff13efd3",
+   "bundle_lines": 6,
+   "max_score": 0.82
+  },
+  {
+   "unit": "cpu_stress-r3",
+   "fault_id": "cpu_stress",
+   "run": 3,
+   "split": "test",
+   "incidents_in_run": 1,
+   "detected": true,
+   "time_to_detection_s": 37.028,
+   "flagged_windows": [
+    {
+     "start": "2026-12-15T01:53:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 0.82,
+     "lines": 607
+    },
+    {
+     "start": "2026-12-15T01:54:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 0.82,
+     "lines": 607
+    },
+    {
+     "start": "2026-12-15T01:54:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 0.82,
+     "lines": 609
+    },
+    {
+     "start": "2026-12-15T01:55:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 0.82,
+     "lines": 609
+    },
+    {
+     "start": "2026-12-15T01:55:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 0.82,
+     "lines": 607
+    },
+    {
+     "start": "2026-12-15T01:56:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 0.82,
+     "lines": 609
+    },
+    {
+     "start": "2026-12-15T01:57:30+00:00",
+     "reasons": [
+      "novel",
+      "volume"
+     ],
+     "score": 1.0,
+     "lines": 185
+    }
+   ],
+   "first_window": "2026-12-15T01:47:30+00:00",
+   "incident_id": "inc-8246490dc697",
+   "bundle_lines": 11,
+   "max_score": 1.0
+  },
+  {
+   "unit": "cpu_stress-r4",
+   "fault_id": "cpu_stress",
+   "run": 4,
+   "split": "test",
+   "incidents_in_run": 2,
+   "detected": true,
+   "time_to_detection_s": 37.402,
+   "flagged_windows": [
+    {
+     "start": "2026-12-21T14:56:00+00:00",
+     "reasons": [
+      "volume"
+     ],
+     "score": 0.8813,
+     "lines": 239
+    },
+    {
+     "start": "2026-12-21T15:02:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 0.82,
+     "lines": 607
+    },
+    {
+     "start": "2026-12-21T15:02:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 0.82,
+     "lines": 609
+    },
+    {
+     "start": "2026-12-21T15:03:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 0.82,
+     "lines": 608
+    },
+    {
+     "start": "2026-12-21T15:03:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 0.82,
+     "lines": 608
+    },
+    {
+     "start": "2026-12-21T15:04:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 0.82,
+     "lines": 608
+    },
+    {
+     "start": "2026-12-21T15:04:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 0.82,
+     "lines": 610
+    },
+    {
+     "start": "2026-12-21T15:06:00+00:00",
+     "reasons": [
+      "novel",
+      "volume"
+     ],
+     "score": 1.0,
+     "lines": 180
+    }
+   ],
+   "first_window": "2026-12-21T14:56:00+00:00",
+   "incident_id": "inc-a909d1979855",
+   "bundle_lines": 11,
+   "max_score": 1.0
+  },
+  {
+   "unit": "cpu_stress-r5",
+   "fault_id": "cpu_stress",
+   "run": 5,
+   "split": "test",
+   "incidents_in_run": 1,
+   "detected": true,
+   "time_to_detection_s": 22.258,
+   "flagged_windows": [
+    {
+     "start": "2026-12-21T15:32:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 0.76,
+     "lines": 605
+    },
+    {
+     "start": "2026-12-21T15:32:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 0.82,
+     "lines": 608
+    },
+    {
+     "start": "2026-12-21T15:33:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 0.82,
+     "lines": 608
+    },
+    {
+     "start": "2026-12-21T15:33:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 0.82,
+     "lines": 608
+    },
+    {
+     "start": "2026-12-21T15:34:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 0.82,
+     "lines": 607
+    },
+    {
+     "start": "2026-12-21T15:34:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 0.82,
+     "lines": 609
+    },
+    {
+     "start": "2026-12-21T15:35:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 0.76,
+     "lines": 608
+    },
+    {
+     "start": "2026-12-21T15:36:00+00:00",
+     "reasons": [
+      "novel"
+     ],
+     "score": 0.94,
+     "lines": 476
+    }
+   ],
+   "first_window": "2026-12-21T15:26:30+00:00",
+   "incident_id": "inc-ee2c72a62bff",
+   "bundle_lines": 11,
+   "max_score": 0.94
+  },
+  {
+   "unit": "db_down-r1",
+   "fault_id": "db_down",
+   "run": 1,
+   "split": "dev",
+   "incidents_in_run": 2,
+   "detected": true,
+   "time_to_detection_s": 26.886,
+   "flagged_windows": [
+    {
+     "start": "2026-12-14T23:35:00+00:00",
+     "reasons": [
+      "volume"
+     ],
+     "score": 0.9424,
+     "lines": 116
+    },
+    {
+     "start": "2026-12-14T23:40:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 868
+    },
+    {
+     "start": "2026-12-14T23:41:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 998
+    },
+    {
+     "start": "2026-12-14T23:41:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 966
+    },
+    {
+     "start": "2026-12-14T23:42:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 1008
+    },
+    {
+     "start": "2026-12-14T23:42:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 957
+    },
+    {
+     "start": "2026-12-14T23:43:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 1010
+    },
+    {
+     "start": "2026-12-14T23:43:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 1164
+    },
+    {
+     "start": "2026-12-14T23:44:30+00:00",
+     "reasons": [
+      "novel"
+     ],
+     "score": 0.94,
+     "lines": 422
+    }
+   ],
+   "first_window": "2026-12-14T23:35:00+00:00",
+   "incident_id": "inc-5c5169793d9d",
+   "bundle_lines": 6,
+   "max_score": 1.0
+  },
+  {
+   "unit": "db_down-r2",
+   "fault_id": "db_down",
+   "run": 2,
+   "split": "dev",
+   "incidents_in_run": 1,
+   "detected": true,
+   "time_to_detection_s": 24.59,
+   "flagged_windows": [
+    {
+     "start": "2026-12-15T00:11:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 801
+    },
+    {
+     "start": "2026-12-15T00:11:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 990
+    },
+    {
+     "start": "2026-12-15T00:12:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 997
+    },
+    {
+     "start": "2026-12-15T00:12:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 966
+    },
+    {
+     "start": "2026-12-15T00:13:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 983
+    },
+    {
+     "start": "2026-12-15T00:13:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 973
+    },
+    {
+     "start": "2026-12-15T00:14:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 1216
+    },
+    {
+     "start": "2026-12-15T00:15:00+00:00",
+     "reasons": [
+      "novel"
+     ],
+     "score": 0.94,
+     "lines": 475
+    }
+   ],
+   "first_window": "2026-12-15T00:05:30+00:00",
+   "incident_id": "inc-61cd01526d86",
+   "bundle_lines": 5,
+   "max_score": 1.0
+  },
+  {
+   "unit": "db_down-r3",
+   "fault_id": "db_down",
+   "run": 3,
+   "split": "test",
+   "incidents_in_run": 1,
+   "detected": true,
+   "time_to_detection_s": 4.241,
+   "flagged_windows": [
+    {
+     "start": "2026-12-15T01:32:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 580
+    },
+    {
+     "start": "2026-12-15T01:32:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 924
+    },
+    {
+     "start": "2026-12-15T01:33:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 977
+    },
+    {
+     "start": "2026-12-15T01:33:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 990
+    },
+    {
+     "start": "2026-12-15T01:34:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 973
+    },
+    {
+     "start": "2026-12-15T01:34:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 971
+    },
+    {
+     "start": "2026-12-15T01:35:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 1001
+    },
+    {
+     "start": "2026-12-15T01:35:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 1089
+    },
+    {
+     "start": "2026-12-15T01:36:30+00:00",
+     "reasons": [
+      "novel",
+      "volume"
+     ],
+     "score": 1.0,
+     "lines": 289
+    }
+   ],
+   "first_window": "2026-12-15T01:27:00+00:00",
+   "incident_id": "inc-b178d4f4bc5a",
+   "bundle_lines": 6,
+   "max_score": 1.0
+  },
+  {
+   "unit": "db_down-r4",
+   "fault_id": "db_down",
+   "run": 4,
+   "split": "test",
+   "incidents_in_run": 2,
+   "detected": true,
+   "time_to_detection_s": 3.683,
+   "flagged_windows": [
+    {
+     "start": "2026-12-21T14:15:30+00:00",
+     "reasons": [
+      "volume"
+     ],
+     "score": 0.9737,
+     "lines": 53
+    },
+    {
+     "start": "2026-12-21T14:21:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 557
+    },
+    {
+     "start": "2026-12-21T14:21:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 897
+    },
+    {
+     "start": "2026-12-21T14:22:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 865
+    },
+    {
+     "start": "2026-12-21T14:22:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 838
+    },
+    {
+     "start": "2026-12-21T14:23:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 876
+    },
+    {
+     "start": "2026-12-21T14:23:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 864
+    },
+    {
+     "start": "2026-12-21T14:24:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 920
+    },
+    {
+     "start": "2026-12-21T14:24:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 1437
+    },
+    {
+     "start": "2026-12-21T14:25:30+00:00",
+     "reasons": [
+      "novel",
+      "volume"
+     ],
+     "score": 1.0,
+     "lines": 301
+    }
+   ],
+   "first_window": "2026-12-21T14:15:30+00:00",
+   "incident_id": "inc-cf7a64015e25",
+   "bundle_lines": 5,
+   "max_score": 1.0
+  },
+  {
+   "unit": "db_down-r5",
+   "fault_id": "db_down",
+   "run": 5,
+   "split": "test",
+   "incidents_in_run": 2,
+   "detected": true,
+   "time_to_detection_s": 24.27,
+   "flagged_windows": [
+    {
+     "start": "2026-12-21T16:37:00+00:00",
+     "reasons": [
+      "volume"
+     ],
+     "score": 0.8515,
+     "lines": 299
+    },
+    {
+     "start": "2026-12-21T16:42:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 745
+    },
+    {
+     "start": "2026-12-21T16:43:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 986
+    },
+    {
+     "start": "2026-12-21T16:43:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 925
+    },
+    {
+     "start": "2026-12-21T16:44:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 950
+    },
+    {
+     "start": "2026-12-21T16:44:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 940
+    },
+    {
+     "start": "2026-12-21T16:45:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 945
+    },
+    {
+     "start": "2026-12-21T16:45:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 1344
+    },
+    {
+     "start": "2026-12-21T16:46:30+00:00",
+     "reasons": [
+      "novel"
+     ],
+     "score": 0.94,
+     "lines": 490
+    }
+   ],
+   "first_window": "2026-12-21T16:37:00+00:00",
+   "incident_id": "inc-e09996656e10",
+   "bundle_lines": 4,
+   "max_score": 1.0
+  },
+  {
+   "unit": "dep_5xx-r1",
+   "fault_id": "dep_5xx",
+   "run": 1,
+   "split": "dev",
+   "incidents_in_run": 2,
+   "detected": true,
+   "time_to_detection_s": 16.315,
+   "flagged_windows": [
+    {
+     "start": "2026-12-14T22:54:30+00:00",
+     "reasons": [
+      "volume"
+     ],
+     "score": 0.9474,
+     "lines": 106
+    },
+    {
+     "start": "2026-12-14T23:00:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 642
+    },
+    {
+     "start": "2026-12-14T23:00:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 699
+    },
+    {
+     "start": "2026-12-14T23:01:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 693
+    },
+    {
+     "start": "2026-12-14T23:01:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 693
+    },
+    {
+     "start": "2026-12-14T23:02:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 688
+    },
+    {
+     "start": "2026-12-14T23:02:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 697
+    },
+    {
+     "start": "2026-12-14T23:03:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 667
+    },
+    {
+     "start": "2026-12-14T23:04:00+00:00",
+     "reasons": [
+      "novel"
+     ],
+     "score": 0.94,
+     "lines": 562
+    }
+   ],
+   "first_window": "2026-12-14T22:54:30+00:00",
+   "incident_id": "inc-636dde7f91ee",
+   "bundle_lines": 11,
+   "max_score": 1.0
+  },
+  {
+   "unit": "dep_5xx-r2",
+   "fault_id": "dep_5xx",
+   "run": 2,
+   "split": "dev",
+   "incidents_in_run": 1,
+   "detected": true,
+   "time_to_detection_s": 15.143,
+   "flagged_windows": [
+    {
+     "start": "2026-12-15T00:51:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 640
+    },
+    {
+     "start": "2026-12-15T00:52:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 686
+    },
+    {
+     "start": "2026-12-15T00:52:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 697
+    },
+    {
+     "start": "2026-12-15T00:53:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 699
+    },
+    {
+     "start": "2026-12-15T00:53:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 688
+    },
+    {
+     "start": "2026-12-15T00:54:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 693
+    },
+    {
+     "start": "2026-12-15T00:54:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 651
+    },
+    {
+     "start": "2026-12-15T00:55:30+00:00",
+     "reasons": [
+      "novel"
+     ],
+     "score": 0.94,
+     "lines": 584
+    }
+   ],
+   "first_window": "2026-12-15T00:46:30+00:00",
+   "incident_id": "inc-d38a1f79711f",
+   "bundle_lines": 11,
+   "max_score": 1.0
+  },
+  {
+   "unit": "dep_5xx-r3",
+   "fault_id": "dep_5xx",
+   "run": 3,
+   "split": "test",
+   "incidents_in_run": 3,
+   "detected": true,
+   "time_to_detection_s": 7.72,
+   "flagged_windows": [
+    {
+     "start": "2026-12-15T01:57:30+00:00",
+     "reasons": [
+      "volume"
+     ],
+     "score": 0.9881,
+     "lines": 24
+    },
+    {
+     "start": "2026-12-15T02:03:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 624
+    },
+    {
+     "start": "2026-12-15T02:04:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 699
+    },
+    {
+     "start": "2026-12-15T02:04:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 697
+    },
+    {
+     "start": "2026-12-15T02:05:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 690
+    },
+    {
+     "start": "2026-12-15T02:05:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 692
+    },
+    {
+     "start": "2026-12-15T02:06:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 715
+    },
+    {
+     "start": "2026-12-15T02:06:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 697
+    },
+    {
+     "start": "2026-12-15T02:08:00+00:00",
+     "reasons": [
+      "novel",
+      "volume"
+     ],
+     "score": 1.0,
+     "lines": 128
+    }
+   ],
+   "first_window": "2026-12-15T01:57:30+00:00",
+   "incident_id": "inc-7c824084d054",
+   "bundle_lines": 6,
+   "max_score": 1.0
+  },
+  {
+   "unit": "dep_5xx-r4",
+   "fault_id": "dep_5xx",
+   "run": 4,
+   "split": "test",
+   "incidents_in_run": 1,
+   "detected": true,
+   "time_to_detection_s": 15.745,
+   "flagged_windows": [
+    {
+     "start": "2026-12-21T14:51:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 647
+    },
+    {
+     "start": "2026-12-21T14:52:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 689
+    },
+    {
+     "start": "2026-12-21T14:52:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 695
+    },
+    {
+     "start": "2026-12-21T14:53:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 699
+    },
+    {
+     "start": "2026-12-21T14:53:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 688
+    },
+    {
+     "start": "2026-12-21T14:54:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 691
+    },
+    {
+     "start": "2026-12-21T14:54:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 656
+    },
+    {
+     "start": "2026-12-21T14:55:30+00:00",
+     "reasons": [
+      "novel"
+     ],
+     "score": 0.94,
+     "lines": 569
+    }
+   ],
+   "first_window": "2026-12-21T14:46:30+00:00",
+   "incident_id": "inc-4eeb0c5c312b",
+   "bundle_lines": 11,
+   "max_score": 1.0
+  },
+  {
+   "unit": "dep_5xx-r5",
+   "fault_id": "dep_5xx",
+   "run": 5,
+   "split": "test",
+   "incidents_in_run": 2,
+   "detected": true,
+   "time_to_detection_s": 13.967,
+   "flagged_windows": [
+    {
+     "start": "2026-12-21T16:22:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 632
+    },
+    {
+     "start": "2026-12-21T16:23:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 684
+    },
+    {
+     "start": "2026-12-21T16:23:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 692
+    },
+    {
+     "start": "2026-12-21T16:24:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 703
+    },
+    {
+     "start": "2026-12-21T16:24:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 690
+    },
+    {
+     "start": "2026-12-21T16:25:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 695
+    },
+    {
+     "start": "2026-12-21T16:25:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 654
+    },
+    {
+     "start": "2026-12-21T16:26:30+00:00",
+     "reasons": [
+      "novel"
+     ],
+     "score": 0.715,
+     "lines": 593
+    },
+    {
+     "start": "2026-12-21T16:27:00+00:00",
+     "reasons": [
+      "novel",
+      "volume"
+     ],
+     "score": 1.0,
+     "lines": 15
+    }
+   ],
+   "first_window": "2026-12-21T16:17:30+00:00",
+   "incident_id": "inc-0e7c9b6811e5",
+   "bundle_lines": 7,
+   "max_score": 1.0
+  },
+  {
+   "unit": "disk_full-r1",
+   "fault_id": "disk_full",
+   "run": 1,
+   "split": "dev",
+   "incidents_in_run": 2,
+   "detected": true,
+   "time_to_detection_s": 7.945,
+   "flagged_windows": [
+    {
+     "start": "2026-12-14T23:15:00+00:00",
+     "reasons": [
+      "volume"
+     ],
+     "score": 0.999,
+     "lines": 2
+    },
+    {
+     "start": "2026-12-14T23:20:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 627
+    },
+    {
+     "start": "2026-12-14T23:21:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 705
+    },
+    {
+     "start": "2026-12-14T23:21:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 684
+    },
+    {
+     "start": "2026-12-14T23:22:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 701
+    },
+    {
+     "start": "2026-12-14T23:22:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 701
+    },
+    {
+     "start": "2026-12-14T23:23:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 701
+    },
+    {
+     "start": "2026-12-14T23:23:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 676
+    },
+    {
+     "start": "2026-12-14T23:25:00+00:00",
+     "reasons": [
+      "novel",
+      "volume"
+     ],
+     "score": 1.0,
+     "lines": 138
+    }
+   ],
+   "first_window": "2026-12-14T23:15:00+00:00",
+   "incident_id": "inc-ed820ec0adbb",
+   "bundle_lines": 10,
+   "max_score": 1.0
+  },
+  {
+   "unit": "disk_full-r2",
+   "fault_id": "disk_full",
+   "run": 2,
+   "split": "dev",
+   "incidents_in_run": 2,
+   "detected": true,
+   "time_to_detection_s": 19.349,
+   "flagged_windows": [
+    {
+     "start": "2026-12-15T00:25:30+00:00",
+     "reasons": [
+      "volume"
+     ],
+     "score": 0.9026,
+     "lines": 196
+    },
+    {
+     "start": "2026-12-15T00:31:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 639
+    },
+    {
+     "start": "2026-12-15T00:32:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 705
+    },
+    {
+     "start": "2026-12-15T00:32:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 687
+    },
+    {
+     "start": "2026-12-15T00:33:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 691
+    },
+    {
+     "start": "2026-12-15T00:33:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 699
+    },
+    {
+     "start": "2026-12-15T00:34:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 699
+    },
+    {
+     "start": "2026-12-15T00:34:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 633
+    },
+    {
+     "start": "2026-12-15T00:35:30+00:00",
+     "reasons": [
+      "novel"
+     ],
+     "score": 0.94,
+     "lines": 511
+    }
+   ],
+   "first_window": "2026-12-15T00:25:30+00:00",
+   "incident_id": "inc-a11cd03dd4bc",
+   "bundle_lines": 10,
+   "max_score": 1.0
+  },
+  {
+   "unit": "disk_full-r3",
+   "fault_id": "disk_full",
+   "run": 3,
+   "split": "test",
+   "incidents_in_run": 2,
+   "detected": true,
+   "time_to_detection_s": 23.055,
+   "flagged_windows": [
+    {
+     "start": "2026-12-21T13:55:30+00:00",
+     "reasons": [
+      "volume"
+     ],
+     "score": 0.8724,
+     "lines": 257
+    },
+    {
+     "start": "2026-12-21T14:01:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 678
+    },
+    {
+     "start": "2026-12-21T14:01:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 690
+    },
+    {
+     "start": "2026-12-21T14:02:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 701
+    },
+    {
+     "start": "2026-12-21T14:02:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 691
+    },
+    {
+     "start": "2026-12-21T14:03:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 698
+    },
+    {
+     "start": "2026-12-21T14:03:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 704
+    },
+    {
+     "start": "2026-12-21T14:04:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 632
+    },
+    {
+     "start": "2026-12-21T14:05:00+00:00",
+     "reasons": [
+      "novel"
+     ],
+     "score": 0.94,
+     "lines": 468
+    }
+   ],
+   "first_window": "2026-12-21T13:55:30+00:00",
+   "incident_id": "inc-f1ccc64ee247",
+   "bundle_lines": 10,
+   "max_score": 1.0
+  },
+  {
+   "unit": "disk_full-r4",
+   "fault_id": "disk_full",
+   "run": 4,
+   "split": "test",
+   "incidents_in_run": 3,
+   "detected": true,
+   "time_to_detection_s": 30.547,
+   "flagged_windows": [
+    {
+     "start": "2026-12-21T15:16:00+00:00",
+     "reasons": [
+      "volume"
+     ],
+     "score": 0.9866,
+     "lines": 27
+    },
+    {
+     "start": "2026-12-21T15:22:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 681
+    },
+    {
+     "start": "2026-12-21T15:22:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 684
+    },
+    {
+     "start": "2026-12-21T15:23:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 699
+    },
+    {
+     "start": "2026-12-21T15:23:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 700
+    },
+    {
+     "start": "2026-12-21T15:24:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 699
+    },
+    {
+     "start": "2026-12-21T15:24:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 702
+    },
+    {
+     "start": "2026-12-21T15:26:00+00:00",
+     "reasons": [
+      "novel",
+      "volume"
+     ],
+     "score": 1.0,
+     "lines": 283
+    }
+   ],
+   "first_window": "2026-12-21T15:16:00+00:00",
+   "incident_id": "inc-5f54d105ef75",
+   "bundle_lines": 6,
+   "max_score": 1.0
+  },
+  {
+   "unit": "disk_full-r5",
+   "fault_id": "disk_full",
+   "run": 5,
+   "split": "test",
+   "incidents_in_run": 1,
+   "detected": true,
+   "time_to_detection_s": 29.41,
+   "flagged_windows": [
+    {
+     "start": "2026-12-21T15:52:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 689
+    },
+    {
+     "start": "2026-12-21T15:53:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 683
+    },
+    {
+     "start": "2026-12-21T15:53:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 707
+    },
+    {
+     "start": "2026-12-21T15:54:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 698
+    },
+    {
+     "start": "2026-12-21T15:54:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 700
+    },
+    {
+     "start": "2026-12-21T15:55:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 703
+    },
+    {
+     "start": "2026-12-21T15:55:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 0.76,
+     "lines": 607
+    },
+    {
+     "start": "2026-12-21T15:56:30+00:00",
+     "reasons": [
+      "novel"
+     ],
+     "score": 0.94,
+     "lines": 307
+    }
+   ],
+   "first_window": "2026-12-21T15:47:00+00:00",
+   "incident_id": "inc-01656ea20fdb",
+   "bundle_lines": 10,
+   "max_score": 1.0
+  },
+  {
+   "unit": "net_delay-r1",
+   "fault_id": "net_delay",
+   "run": 1,
+   "split": "dev",
+   "incidents_in_run": 3,
+   "detected": true,
+   "time_to_detection_s": 9.986,
+   "flagged_windows": [
+    {
+     "start": "2026-12-14T23:25:00+00:00",
+     "reasons": [
+      "volume"
+     ],
+     "score": 0.9672,
+     "lines": 66
+    },
+    {
+     "start": "2026-12-14T23:30:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 562
+    },
+    {
+     "start": "2026-12-14T23:31:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 582
+    },
+    {
+     "start": "2026-12-14T23:31:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 572
+    },
+    {
+     "start": "2026-12-14T23:32:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 560
+    },
+    {
+     "start": "2026-12-14T23:32:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 564
+    },
+    {
+     "start": "2026-12-14T23:33:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 593
+    },
+    {
+     "start": "2026-12-14T23:33:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 1627
+    },
+    {
+     "start": "2026-12-14T23:35:00+00:00",
+     "reasons": [
+      "novel",
+      "volume"
+     ],
+     "score": 1.0,
+     "lines": 89
+    }
+   ],
+   "first_window": "2026-12-14T23:25:00+00:00",
+   "incident_id": "inc-fe3c8e2517d2",
+   "bundle_lines": 4,
+   "max_score": 1.0
+  },
+  {
+   "unit": "net_delay-r2",
+   "fault_id": "net_delay",
+   "run": 2,
+   "split": "dev",
+   "incidents_in_run": 2,
+   "detected": true,
+   "time_to_detection_s": 23.219,
+   "flagged_windows": [
+    {
+     "start": "2026-12-15T01:06:00+00:00",
+     "reasons": [
+      "volume"
+     ],
+     "score": 0.9707,
+     "lines": 59
+    },
+    {
+     "start": "2026-12-15T01:12:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 546
+    },
+    {
+     "start": "2026-12-15T01:12:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 564
+    },
+    {
+     "start": "2026-12-15T01:13:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 595
+    },
+    {
+     "start": "2026-12-15T01:13:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 598
+    },
+    {
+     "start": "2026-12-15T01:14:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 493
+    },
+    {
+     "start": "2026-12-15T01:14:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 509
+    },
+    {
+     "start": "2026-12-15T01:15:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 1717
+    },
+    {
+     "start": "2026-12-15T01:16:00+00:00",
+     "reasons": [
+      "novel"
+     ],
+     "score": 0.94,
+     "lines": 419
+    }
+   ],
+   "first_window": "2026-12-15T01:06:00+00:00",
+   "incident_id": "inc-78b9639c72c9",
+   "bundle_lines": 6,
+   "max_score": 1.0
+  },
+  {
+   "unit": "net_delay-r3",
+   "fault_id": "net_delay",
+   "run": 3,
+   "split": "test",
+   "incidents_in_run": 1,
+   "detected": true,
+   "time_to_detection_s": 21.479,
+   "flagged_windows": [
+    {
+     "start": "2026-12-15T01:22:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 555
+    },
+    {
+     "start": "2026-12-15T01:23:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 601
+    },
+    {
+     "start": "2026-12-15T01:23:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 524
+    },
+    {
+     "start": "2026-12-15T01:24:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 512
+    },
+    {
+     "start": "2026-12-15T01:24:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 529
+    },
+    {
+     "start": "2026-12-15T01:25:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 506
+    },
+    {
+     "start": "2026-12-15T01:25:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 1796
+    },
+    {
+     "start": "2026-12-15T01:26:30+00:00",
+     "reasons": [
+      "novel"
+     ],
+     "score": 0.94,
+     "lines": 457
+    }
+   ],
+   "first_window": "2026-12-15T01:16:30+00:00",
+   "incident_id": "inc-baabefb5d7a6",
+   "bundle_lines": 4,
+   "max_score": 1.0
+  },
+  {
+   "unit": "net_delay-r4",
+   "fault_id": "net_delay",
+   "run": 4,
+   "split": "test",
+   "incidents_in_run": 3,
+   "detected": true,
+   "time_to_detection_s": 5.395,
+   "flagged_windows": [
+    {
+     "start": "2026-12-21T15:06:00+00:00",
+     "reasons": [
+      "volume"
+     ],
+     "score": 0.9871,
+     "lines": 26
+    },
+    {
+     "start": "2026-12-21T15:11:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 539
+    },
+    {
+     "start": "2026-12-21T15:12:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 552
+    },
+    {
+     "start": "2026-12-21T15:12:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 516
+    },
+    {
+     "start": "2026-12-21T15:13:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 535
+    },
+    {
+     "start": "2026-12-21T15:13:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 540
+    },
+    {
+     "start": "2026-12-21T15:14:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 507
+    },
+    {
+     "start": "2026-12-21T15:14:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 1814
+    },
+    {
+     "start": "2026-12-21T15:16:00+00:00",
+     "reasons": [
+      "novel",
+      "volume"
+     ],
+     "score": 1.0,
+     "lines": 175
+    }
+   ],
+   "first_window": "2026-12-21T15:06:00+00:00",
+   "incident_id": "inc-9987f7e19ee8",
+   "bundle_lines": 5,
+   "max_score": 1.0
+  },
+  {
+   "unit": "net_delay-r5",
+   "fault_id": "net_delay",
+   "run": 5,
+   "split": "test",
+   "incidents_in_run": 1,
+   "detected": true,
+   "time_to_detection_s": 21.256,
+   "flagged_windows": [
+    {
+     "start": "2026-12-21T16:13:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 541
+    },
+    {
+     "start": "2026-12-21T16:13:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 533
+    },
+    {
+     "start": "2026-12-21T16:14:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 517
+    },
+    {
+     "start": "2026-12-21T16:14:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 502
+    },
+    {
+     "start": "2026-12-21T16:15:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 506
+    },
+    {
+     "start": "2026-12-21T16:15:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 562
+    },
+    {
+     "start": "2026-12-21T16:16:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 1835
+    },
+    {
+     "start": "2026-12-21T16:17:00+00:00",
+     "reasons": [
+      "novel"
+     ],
+     "score": 0.94,
+     "lines": 461
+    }
+   ],
+   "first_window": "2026-12-21T16:07:00+00:00",
+   "incident_id": "inc-c3e8063f41dd",
+   "bundle_lines": 6,
+   "max_score": 1.0
+  },
+  {
+   "unit": "oom-r1",
+   "fault_id": "oom",
+   "run": 1,
+   "split": "dev",
+   "incidents_in_run": 2,
+   "detected": true,
+   "time_to_detection_s": 12.502,
+   "flagged_windows": [
+    {
+     "start": "2026-12-14T23:04:30+00:00",
+     "reasons": [
+      "volume"
+     ],
+     "score": 0.8793,
+     "lines": 243
+    },
+    {
+     "start": "2026-12-14T23:10:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 441
+    },
+    {
+     "start": "2026-12-14T23:11:00+00:00",
+     "reasons": [
+      "novel",
+      "errors",
+      "volume"
+     ],
+     "score": 1.0,
+     "lines": 17
+    },
+    {
+     "start": "2026-12-14T23:11:30+00:00",
+     "reasons": [
+      "novel",
+      "errors",
+      "volume"
+     ],
+     "score": 1.0,
+     "lines": 8
+    },
+    {
+     "start": "2026-12-14T23:12:00+00:00",
+     "reasons": [
+      "novel",
+      "errors",
+      "volume"
+     ],
+     "score": 1.0,
+     "lines": 2
+    },
+    {
+     "start": "2026-12-14T23:12:30+00:00",
+     "reasons": [
+      "novel",
+      "errors",
+      "volume"
+     ],
+     "score": 1.0,
+     "lines": 5
+    },
+    {
+     "start": "2026-12-14T23:13:00+00:00",
+     "reasons": [
+      "volume"
+     ],
+     "score": 1.0,
+     "lines": 0
+    },
+    {
+     "start": "2026-12-14T23:13:30+00:00",
+     "reasons": [
+      "novel",
+      "volume"
+     ],
+     "score": 0.9683,
+     "lines": 94
+    },
+    {
+     "start": "2026-12-14T23:15:00+00:00",
+     "reasons": [
+      "novel",
+      "volume"
+     ],
+     "score": 1.0,
+     "lines": 198
+    }
+   ],
+   "first_window": "2026-12-14T23:04:30+00:00",
+   "incident_id": "inc-1b2173b8835a",
+   "bundle_lines": 11,
+   "max_score": 1.0
+  },
+  {
+   "unit": "oom-r2",
+   "fault_id": "oom",
+   "run": 2,
+   "split": "dev",
+   "incidents_in_run": 2,
+   "detected": true,
+   "time_to_detection_s": 1.008,
+   "flagged_windows": [
+    {
+     "start": "2026-12-15T00:36:00+00:00",
+     "reasons": [
+      "volume"
+     ],
+     "score": 0.8664,
+     "lines": 269
+    },
+    {
+     "start": "2026-12-15T00:41:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 0.82,
+     "lines": 596
+    },
+    {
+     "start": "2026-12-15T00:42:00+00:00",
+     "reasons": [
+      "novel",
+      "errors",
+      "volume"
+     ],
+     "score": 1.0,
+     "lines": 37
+    },
+    {
+     "start": "2026-12-15T00:42:30+00:00",
+     "reasons": [
+      "novel",
+      "errors",
+      "volume"
+     ],
+     "score": 1.0,
+     "lines": 5
+    },
+    {
+     "start": "2026-12-15T00:43:00+00:00",
+     "reasons": [
+      "novel",
+      "errors",
+      "volume"
+     ],
+     "score": 1.0,
+     "lines": 5
+    },
+    {
+     "start": "2026-12-15T00:43:30+00:00",
+     "reasons": [
+      "novel",
+      "volume"
+     ],
+     "score": 1.0,
+     "lines": 1
+    },
+    {
+     "start": "2026-12-15T00:44:00+00:00",
+     "reasons": [
+      "novel",
+      "errors",
+      "volume"
+     ],
+     "score": 1.0,
+     "lines": 4
+    },
+    {
+     "start": "2026-12-15T00:44:30+00:00",
+     "reasons": [
+      "volume"
+     ],
+     "score": 1.0,
+     "lines": 0
+    },
+    {
+     "start": "2026-12-15T00:45:00+00:00",
+     "reasons": [
+      "novel"
+     ],
+     "score": 0.715,
+     "lines": 541
+    },
+    {
+     "start": "2026-12-15T00:46:00+00:00",
+     "reasons": [
+      "novel"
+     ],
+     "score": 0.94,
+     "lines": 351
+    }
+   ],
+   "first_window": "2026-12-15T00:36:00+00:00",
+   "incident_id": "inc-cb0dab39fd42",
+   "bundle_lines": 11,
+   "max_score": 1.0
+  },
+  {
+   "unit": "oom-r3",
+   "fault_id": "oom",
+   "run": 3,
+   "split": "test",
+   "incidents_in_run": 2,
+   "detected": true,
+   "time_to_detection_s": 11.908,
+   "flagged_windows": [
+    {
+     "start": "2026-12-15T02:08:00+00:00",
+     "reasons": [
+      "volume"
+     ],
+     "score": 0.9608,
+     "lines": 79
+    },
+    {
+     "start": "2026-12-15T02:14:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 598
+    },
+    {
+     "start": "2026-12-15T02:14:30+00:00",
+     "reasons": [
+      "novel",
+      "errors",
+      "volume"
+     ],
+     "score": 1.0,
+     "lines": 27
+    },
+    {
+     "start": "2026-12-15T02:15:00+00:00",
+     "reasons": [
+      "novel",
+      "errors",
+      "volume"
+     ],
+     "score": 1.0,
+     "lines": 5
+    },
+    {
+     "start": "2026-12-15T02:15:30+00:00",
+     "reasons": [
+      "novel",
+      "errors",
+      "volume"
+     ],
+     "score": 1.0,
+     "lines": 5
+    },
+    {
+     "start": "2026-12-15T02:16:00+00:00",
+     "reasons": [
+      "novel",
+      "errors",
+      "volume"
+     ],
+     "score": 1.0,
+     "lines": 5
+    },
+    {
+     "start": "2026-12-15T02:16:30+00:00",
+     "reasons": [
+      "volume"
+     ],
+     "score": 1.0,
+     "lines": 0
+    },
+    {
+     "start": "2026-12-15T02:17:00+00:00",
+     "reasons": [
+      "novel",
+      "volume"
+     ],
+     "score": 0.9976,
+     "lines": 35
+    },
+    {
+     "start": "2026-12-15T02:18:30+00:00",
+     "reasons": [
+      "novel",
+      "volume"
+     ],
+     "score": 1.0,
+     "lines": 259
+    }
+   ],
+   "first_window": "2026-12-15T02:08:00+00:00",
+   "incident_id": "inc-0ab3e5891b9c",
+   "bundle_lines": 11,
+   "max_score": 1.0
+  },
+  {
+   "unit": "oom-r4",
+   "fault_id": "oom",
+   "run": 4,
+   "split": "test",
+   "incidents_in_run": 2,
+   "detected": true,
+   "time_to_detection_s": 24.429,
+   "flagged_windows": [
+    {
+     "start": "2026-12-21T14:05:30+00:00",
+     "reasons": [
+      "volume"
+     ],
+     "score": 0.8902,
+     "lines": 221
+    },
+    {
+     "start": "2026-12-21T14:11:00+00:00",
+     "reasons": [
+      "novel",
+      "errors",
+      "volume"
+     ],
+     "score": 1.0,
+     "lines": 157
+    },
+    {
+     "start": "2026-12-21T14:11:30+00:00",
+     "reasons": [
+      "novel",
+      "errors",
+      "volume"
+     ],
+     "score": 1.0,
+     "lines": 15
+    },
+    {
+     "start": "2026-12-21T14:12:00+00:00",
+     "reasons": [
+      "novel",
+      "errors",
+      "volume"
+     ],
+     "score": 1.0,
+     "lines": 5
+    },
+    {
+     "start": "2026-12-21T14:12:30+00:00",
+     "reasons": [
+      "volume"
+     ],
+     "score": 1.0,
+     "lines": 0
+    },
+    {
+     "start": "2026-12-21T14:13:00+00:00",
+     "reasons": [
+      "novel",
+      "errors",
+      "volume"
+     ],
+     "score": 1.0,
+     "lines": 5
+    },
+    {
+     "start": "2026-12-21T14:13:30+00:00",
+     "reasons": [
+      "volume"
+     ],
+     "score": 1.0,
+     "lines": 0
+    },
+    {
+     "start": "2026-12-21T14:14:00+00:00",
+     "reasons": [
+      "novel",
+      "volume"
+     ],
+     "score": 0.9276,
+     "lines": 176
+    },
+    {
+     "start": "2026-12-21T14:15:30+00:00",
+     "reasons": [
+      "novel",
+      "volume"
+     ],
+     "score": 1.0,
+     "lines": 112
+    }
+   ],
+   "first_window": "2026-12-21T14:05:30+00:00",
+   "incident_id": "inc-1685d1265fb3",
+   "bundle_lines": 11,
+   "max_score": 1.0
+  },
+  {
+   "unit": "oom-r5",
+   "fault_id": "oom",
+   "run": 5,
+   "split": "test",
+   "incidents_in_run": 1,
+   "detected": true,
+   "time_to_detection_s": 4.09,
+   "flagged_windows": [
+    {
+     "start": "2026-12-21T15:42:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 0.97,
+     "lines": 541
+    },
+    {
+     "start": "2026-12-21T15:42:30+00:00",
+     "reasons": [
+      "novel",
+      "errors",
+      "volume"
+     ],
+     "score": 1.0,
+     "lines": 29
+    },
+    {
+     "start": "2026-12-21T15:43:00+00:00",
+     "reasons": [
+      "novel",
+      "errors",
+      "volume"
+     ],
+     "score": 1.0,
+     "lines": 5
+    },
+    {
+     "start": "2026-12-21T15:43:30+00:00",
+     "reasons": [
+      "novel",
+      "errors",
+      "volume"
+     ],
+     "score": 1.0,
+     "lines": 5
+    },
+    {
+     "start": "2026-12-21T15:44:00+00:00",
+     "reasons": [
+      "novel",
+      "errors",
+      "volume"
+     ],
+     "score": 1.0,
+     "lines": 5
+    },
+    {
+     "start": "2026-12-21T15:44:30+00:00",
+     "reasons": [
+      "volume"
+     ],
+     "score": 1.0,
+     "lines": 0
+    },
+    {
+     "start": "2026-12-21T15:45:00+00:00",
+     "reasons": [
+      "novel",
+      "volume"
+     ],
+     "score": 1.0,
+     "lines": 6
+    },
+    {
+     "start": "2026-12-21T15:46:30+00:00",
+     "reasons": [
+      "novel",
+      "volume"
+     ],
+     "score": 1.0,
+     "lines": 278
+    }
+   ],
+   "first_window": "2026-12-21T15:36:30+00:00",
+   "incident_id": "inc-5d344d4081ad",
+   "bundle_lines": 11,
+   "max_score": 1.0
+  },
+  {
+   "unit": "pool_exhaust-r1",
+   "fault_id": "pool_exhaust",
+   "run": 1,
+   "split": "dev",
+   "incidents_in_run": 3,
+   "detected": true,
+   "time_to_detection_s": 10.11,
+   "flagged_windows": [
+    {
+     "start": "2026-12-14T22:44:00+00:00",
+     "reasons": [
+      "volume"
+     ],
+     "score": 0.9091,
+     "lines": 183
+    },
+    {
+     "start": "2026-12-14T22:50:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 573
+    },
+    {
+     "start": "2026-12-14T22:50:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 818
+    },
+    {
+     "start": "2026-12-14T22:51:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 756
+    },
+    {
+     "start": "2026-12-14T22:51:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 747
+    },
+    {
+     "start": "2026-12-14T22:52:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 793
+    },
+    {
+     "start": "2026-12-14T22:52:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 771
+    },
+    {
+     "start": "2026-12-14T22:53:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 1899
+    },
+    {
+     "start": "2026-12-14T22:54:30+00:00",
+     "reasons": [
+      "novel",
+      "volume"
+     ],
+     "score": 1.0,
+     "lines": 87
+    }
+   ],
+   "first_window": "2026-12-14T22:44:00+00:00",
+   "incident_id": "inc-8cb53c4b3ccd",
+   "bundle_lines": 5,
+   "max_score": 1.0
+  },
+  {
+   "unit": "pool_exhaust-r2",
+   "fault_id": "pool_exhaust",
+   "run": 2,
+   "split": "dev",
+   "incidents_in_run": 2,
+   "detected": true,
+   "time_to_detection_s": 7.5,
+   "flagged_windows": [
+    {
+     "start": "2026-12-15T00:56:00+00:00",
+     "reasons": [
+      "volume"
+     ],
+     "score": 0.8843,
+     "lines": 233
+    },
+    {
+     "start": "2026-12-15T01:01:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 558
+    },
+    {
+     "start": "2026-12-15T01:02:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 791
+    },
+    {
+     "start": "2026-12-15T01:02:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 729
+    },
+    {
+     "start": "2026-12-15T01:03:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 732
+    },
+    {
+     "start": "2026-12-15T01:03:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 750
+    },
+    {
+     "start": "2026-12-15T01:04:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 711
+    },
+    {
+     "start": "2026-12-15T01:04:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 1995
+    },
+    {
+     "start": "2026-12-15T01:06:00+00:00",
+     "reasons": [
+      "novel",
+      "volume"
+     ],
+     "score": 1.0,
+     "lines": 136
+    }
+   ],
+   "first_window": "2026-12-15T00:56:00+00:00",
+   "incident_id": "inc-b76478b305bb",
+   "bundle_lines": 5,
+   "max_score": 1.0
+  },
+  {
+   "unit": "pool_exhaust-r3",
+   "fault_id": "pool_exhaust",
+   "run": 3,
+   "split": "test",
+   "incidents_in_run": 1,
+   "detected": true,
+   "time_to_detection_s": 30.567,
+   "flagged_windows": [
+    {
+     "start": "2026-12-15T01:43:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 685
+    },
+    {
+     "start": "2026-12-15T01:43:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 719
+    },
+    {
+     "start": "2026-12-15T01:44:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 747
+    },
+    {
+     "start": "2026-12-15T01:44:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 750
+    },
+    {
+     "start": "2026-12-15T01:45:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 796
+    },
+    {
+     "start": "2026-12-15T01:45:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 746
+    },
+    {
+     "start": "2026-12-15T01:46:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 1851
+    },
+    {
+     "start": "2026-12-15T01:47:00+00:00",
+     "reasons": [
+      "novel",
+      "volume"
+     ],
+     "score": 1.0,
+     "lines": 276
+    }
+   ],
+   "first_window": "2026-12-15T01:37:00+00:00",
+   "incident_id": "inc-f3ee0efe2da6",
+   "bundle_lines": 6,
+   "max_score": 1.0
+  },
+  {
+   "unit": "pool_exhaust-r4",
+   "fault_id": "pool_exhaust",
+   "run": 4,
+   "split": "test",
+   "incidents_in_run": 2,
+   "detected": true,
+   "time_to_detection_s": 31.323,
+   "flagged_windows": [
+    {
+     "start": "2026-12-21T14:36:00+00:00",
+     "reasons": [
+      "volume"
+     ],
+     "score": 0.9434,
+     "lines": 114
+    },
+    {
+     "start": "2026-12-21T14:42:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 733
+    },
+    {
+     "start": "2026-12-21T14:42:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 735
+    },
+    {
+     "start": "2026-12-21T14:43:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 697
+    },
+    {
+     "start": "2026-12-21T14:43:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 713
+    },
+    {
+     "start": "2026-12-21T14:44:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 773
+    },
+    {
+     "start": "2026-12-21T14:44:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 802
+    },
+    {
+     "start": "2026-12-21T14:45:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 1840
+    },
+    {
+     "start": "2026-12-21T14:46:00+00:00",
+     "reasons": [
+      "novel",
+      "volume"
+     ],
+     "score": 1.0,
+     "lines": 258
+    }
+   ],
+   "first_window": "2026-12-21T14:36:00+00:00",
+   "incident_id": "inc-6302964b2401",
+   "bundle_lines": 4,
+   "max_score": 1.0
+  },
+  {
+   "unit": "pool_exhaust-r5",
+   "fault_id": "pool_exhaust",
+   "run": 5,
+   "split": "test",
+   "incidents_in_run": 2,
+   "detected": true,
+   "time_to_detection_s": 18.642,
+   "flagged_windows": [
+    {
+     "start": "2026-12-21T16:27:00+00:00",
+     "reasons": [
+      "volume"
+     ],
+     "score": 0.9022,
+     "lines": 197
+    },
+    {
+     "start": "2026-12-21T16:32:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 615
+    },
+    {
+     "start": "2026-12-21T16:33:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 729
+    },
+    {
+     "start": "2026-12-21T16:33:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 739
+    },
+    {
+     "start": "2026-12-21T16:34:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 735
+    },
+    {
+     "start": "2026-12-21T16:34:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 715
+    },
+    {
+     "start": "2026-12-21T16:35:00+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 751
+    },
+    {
+     "start": "2026-12-21T16:35:30+00:00",
+     "reasons": [
+      "novel",
+      "errors"
+     ],
+     "score": 1.0,
+     "lines": 1966
+    },
+    {
+     "start": "2026-12-21T16:36:30+00:00",
+     "reasons": [
+      "novel"
+     ],
+     "score": 0.94,
+     "lines": 516
+    }
+   ],
+   "first_window": "2026-12-21T16:27:00+00:00",
+   "incident_id": "inc-abd3a41828df",
+   "bundle_lines": 4,
+   "max_score": 1.0
+  }
+ ]
+}

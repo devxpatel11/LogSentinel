@@ -1,0 +1,196 @@
+Week 13 N-CHECK — 2026-12-21T20:40:54Z — commit a30cdd1 + Week 13 working tree
+
+$ docker compose -p lsdemo -f demo/docker-compose.yml up -d --wait
+ Network lsdemo_default Creating 
+ Network lsdemo_default Created 
+ Container lsdemo-dbproxy-1 Creating 
+ Container lsdemo-pg-1 Creating 
+ Container lsdemo-redis-1 Creating 
+ Container lsdemo-pricing-1 Creating 
+ Container lsdemo-pricing-1 Created 
+ Container lsdemo-dbproxy-1 Created 
+ Container lsdemo-pg-1 Created 
+ Container lsdemo-redis-1 Created 
+ Container lsdemo-app-1 Creating 
+ Container lsdemo-app-1 Created 
+ Container lsdemo-loadgen-1 Creating 
+ Container lsdemo-loadgen-1 Created 
+ Container lsdemo-dbproxy-1 Starting 
+ Container lsdemo-redis-1 Starting 
+ Container lsdemo-pg-1 Starting 
+ Container lsdemo-pricing-1 Starting 
+ Container lsdemo-dbproxy-1 Started 
+ Container lsdemo-redis-1 Started 
+ Container lsdemo-pg-1 Started 
+ Container lsdemo-pg-1 Waiting 
+ Container lsdemo-pricing-1 Started 
+ Container lsdemo-pg-1 Healthy 
+ Container lsdemo-app-1 Starting 
+ Container lsdemo-app-1 Started 
+ Container lsdemo-loadgen-1 Starting 
+ Container lsdemo-loadgen-1 Started 
+ Container lsdemo-pricing-1 Waiting 
+ Container lsdemo-app-1 Waiting 
+ Container lsdemo-loadgen-1 Waiting 
+ Container lsdemo-pg-1 Waiting 
+ Container lsdemo-dbproxy-1 Waiting 
+ Container lsdemo-redis-1 Waiting 
+ Container lsdemo-pricing-1 Healthy 
+ Container lsdemo-redis-1 Healthy 
+ Container lsdemo-loadgen-1 Healthy 
+ Container lsdemo-pg-1 Healthy 
+ Container lsdemo-app-1 Healthy 
+ Container lsdemo-dbproxy-1 Healthy 
+[exit 0]
+
+$ docker compose -p lsdemo -f demo/docker-compose.yml ps --format {{.Name}} {{.Status}}
+lsdemo-app-1 Up 1 second
+lsdemo-dbproxy-1 Up 6 seconds
+lsdemo-loadgen-1 Up 1 second
+lsdemo-pg-1 Up 5 seconds (healthy)
+lsdemo-pricing-1 Up 5 seconds
+lsdemo-redis-1 Up 5 seconds
+[exit 0]
+
+# run_all: every unit already has gt.json, so a re-run must skip all 40 (the run is resumable, never repeated)
+
+$ ./.venv/Scripts/python.exe benchmark/run_all.py --faults all --runs 5
+skip cpu_stress-r1 (done)
+skip pool_exhaust-r1 (done)
+skip dep_5xx-r1 (done)
+skip oom-r1 (done)
+skip disk_full-r1 (done)
+skip net_delay-r1 (done)
+skip db_down-r1 (done)
+skip bad_config-r1 (done)
+skip cpu_stress-r2 (done)
+skip db_down-r2 (done)
+skip bad_config-r2 (done)
+skip disk_full-r2 (done)
+skip oom-r2 (done)
+skip dep_5xx-r2 (done)
+skip pool_exhaust-r2 (done)
+skip net_delay-r2 (done)
+skip net_delay-r3 (done)
+skip db_down-r3 (done)
+skip pool_exhaust-r3 (done)
+skip cpu_stress-r3 (done)
+skip dep_5xx-r3 (done)
+skip oom-r3 (done)
+skip bad_config-r3 (done)
+skip disk_full-r3 (done)
+skip oom-r4 (done)
+skip db_down-r4 (done)
+skip bad_config-r4 (done)
+skip pool_exhaust-r4 (done)
+skip dep_5xx-r4 (done)
+skip cpu_stress-r4 (done)
+skip net_delay-r4 (done)
+skip disk_full-r4 (done)
+skip cpu_stress-r5 (done)
+skip oom-r5 (done)
+skip disk_full-r5 (done)
+skip bad_config-r5 (done)
+skip net_delay-r5 (done)
+skip dep_5xx-r5 (done)
+skip pool_exhaust-r5 (done)
+skip db_down-r5 (done)
+SHA256SUMS: 82 files
+[exit 0]
+
+$ docker compose -p lsdemo -f demo/docker-compose.yml down
+[exit 0]
+
+# the test split is evaluated once: a second --final must refuse (exit 2)
+
+$ env PYTHONPATH=. ./.venv/Scripts/python.exe benchmark/score.py --split test --final
+test/full already evaluated (test_full.jsonl); refusing
+[exit 2]
+
+$ env PYTHONPATH=. ./.venv/Scripts/python.exe benchmark/score.py --split test --final --config no_rag
+test/no_rag already evaluated (test_no_rag.jsonl); refusing
+[exit 2]
+
+$ env PYTHONPATH=. ./.venv/Scripts/python.exe benchmark/ablate.py
+| ablation (test, n = 24) | top-1 | top-3 | category |
+|---|---|---|---|
+| full | 9/24 [0.21, 0.57] | 16/24 [0.47, 0.82] | 5/24 [0.09, 0.41] |
+| no_rag | 13/24 [0.35, 0.72] | 15/24 [0.43, 0.79] | 5/24 [0.09, 0.41] |
+| no_judge | 9/24 [0.21, 0.57] | 16/24 [0.47, 0.82] | 5/24 [0.09, 0.41] |
+| scout_only | — | — | 5/24 [0.09, 0.41] |
+[exit 0]
+
+# results and ablation tables regenerated from the stored outputs
+
+$ env PYTHONPATH=. ./.venv/Scripts/python.exe benchmark/score.py --report
+# Fault-injection benchmark: end-to-end results
+
+Generated 2026-12-22 02:11 by `python benchmark/score.py --report` from the stored outputs in reports/benchmark/outputs/. Brackets: 95% Wilson intervals. Every incident of the split is in the denominator (an undetected fault or a FALLBACK is a miss).
+
+| split / configuration | n | detected | top-1 | top-3 | category | median s | p90 s |
+|---|---|---|---|---|---|---|---|
+| dev/full | 16 | 16 | 8/16 = 0.50 [0.28, 0.72] | 12/16 = 0.75 [0.51, 0.90] | 2/16 = 0.12 [0.04, 0.36] | 122.3 | 135.8 |
+| dev/memory | 16 | 16 | 10/16 = 0.62 [0.39, 0.81] | 12/16 = 0.75 [0.51, 0.90] | 2/16 = 0.12 [0.04, 0.36] | 172.7 | 207.8 |
+| dev/no_judge | 16 | 16 | 8/16 = 0.50 [0.28, 0.72] | 12/16 = 0.75 [0.51, 0.90] | 2/16 = 0.12 [0.04, 0.36] | 122.3 | 135.8 |
+| dev/scout_only | 16 | 16 | — | — | 2/16 = 0.12 [0.04, 0.36] | — | — |
+| test/full | 24 | 24 | 9/24 = 0.38 [0.21, 0.57] | 16/24 = 0.67 [0.47, 0.82] | 5/24 = 0.21 [0.09, 0.41] | 146.3 | 177.7 |
+| test/no_rag | 24 | 24 | 13/24 = 0.54 [0.35, 0.72] | 15/24 = 0.62 [0.43, 0.79] | 5/24 = 0.21 [0.09, 0.41] | 142.5 | 172.5 |
+| test/no_judge | 24 | 24 | 9/24 = 0.38 [0.21, 0.57] | 16/24 = 0.67 [0.47, 0.82] | 5/24 = 0.21 [0.09, 0.41] | 146.3 | 177.7 |
+| test/scout_only | 24 | 24 | — | — | 5/24 = 0.21 [0.09, 0.41] | — | — |
+
+Detection: 40/40 faults detected; time to detection median 17.7 s, max 37.4 s; false positives on unseen healthy data: {'windows': 60, 'flagged': 0, 'rate_per_window': 0.0, 'per_hour': 0.0, 'reasons': []}; on the normal prefix of every run: {'windows': 404, 'flagged': 0, 'rate_per_window': 0.0, 'per_hour': 0.0, 'reasons': []}.
+
+[exit 0]
+
+# checksums of every benchmark file (sha256sum data/benchmark/* in the masterbook; the list is in SHA256SUMS)
+
+$ bash -c cd data/benchmark && sha256sum -c SHA256SUMS | awk '{print $NF}' | sort | uniq -c
+     82 OK
+[exit 0]
+
+$ bash -c grep -c '' data/benchmark/SHA256SUMS; ls data/benchmark/runs | wc -l; ls data/benchmark/runs/*/gt.json | wc -l
+82
+40
+40
+[exit 0]
+
+# frozen split and manual check
+
+$ bash -c head -12 benchmark/SPLIT.md
+# Fault-injection benchmark split (N2, fixed before any data was captured)
+
+Written on 2026-12-14, before the first fault run. The rule, not the data, decides the split:
+
+| runs | split | incidents | use |
+|---|---|---|---|
+| 1-2 of every fault | **dev** | 16 | reading logs, tuning the window detector's rules, prompt checks, L4 ablation |
+| 3-5 of every fault | **test** | 24 | scored ONCE with the final configuration (`benchmark/score.py --split test --final`) |
+
+Rules:
+* Nothing is tuned after looking at a test incident (its logs, bundle or pipeline output). If a
+  change is ever made after that, every result after it is labelled **post-hoc**.
+[exit 0]
+
+$ ./.venv/Scripts/python.exe -c import csv,collections; r=list(csv.DictReader(open('benchmark/manual_check.csv',encoding='utf-8'))); print(len(r),'rows; unfilled',sum(not x['manual'] for x in r),'; overrides',dict(collections.Counter((x['split'],x['config']) for x in r if x['manual']!=x['rubric'])),'; overrides without a note',sum(1 for x in r if x['manual']!=x['rubric'] and not x['note']))
+342 rows; unfilled 0 ; overrides {('dev', 'full'): 6, ('dev', 'memory'): 5, ('dev', 'no_judge'): 7, ('test', 'full'): 8, ('test', 'no_judge'): 8, ('test', 'no_rag'): 7} ; overrides without a note 0
+[exit 0]
+
+# error analysis: >= 10 cases, stage table, two fixes
+
+$ bash -c grep -c '^| [0-9]* | ' docs/ERROR_ANALYSIS.md; grep -n '^## 3. Counts by stage\|^\*\*Fix 1\|^\*\*Fix 2' docs/ERROR_ANALYSIS.md
+15
+61:## 3. Counts by stage
+126:**Fix 1 — benchmark harness: end each fault's incident at its cleanup time.**
+133:**Fix 2 — retrieval: stop the generic symptom from crowding out specific runbooks.**
+[exit 0]
+
+$ env PYTHONPATH=. ./.venv/Scripts/python.exe -m pytest -q tests/test_benchmark_score.py tests/test_faults_rubric.py tests/test_benchmark_runner.py tests/test_window_detector.py
+.....................                                                    [100%]
+21 passed in 1.36s
+[exit 0]
+
+$ ./.venv/Scripts/ruff check benchmark demo app/ml/window_detector.py scripts/add_demo_triage.py
+All checks passed!
+[exit 0]
+
+# git tag week13-done — owner action, not done by the assistant

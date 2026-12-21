@@ -1,0 +1,78 @@
+# Demo target system for the Week 13 fault-injection benchmark (N0). Its own Compose project
+# ("lsdemo"), separate from the LogSentinel stack. Start:
+#   cp demo/.env.example demo/.env      # then set DEMO_LOG_DIR (outside OneDrive) and a password
+#   docker compose -f demo/docker-compose.yml up -d --build
+# The shop reaches Postgres THROUGH toxiproxy (dbproxy) so network delay can be added without
+# extra privileges (fault 4; tc-netem would need NET_ADMIN). Postgres keeps its data on a small
+# tmpfs: every reset starts from the same seeded database, and fault 5 can fill it.
+name: lsdemo
+
+services:
+  pg:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: shop
+      POSTGRES_PASSWORD: ${DEMO_DB_PASSWORD}
+      POSTGRES_DB: shop
+    command: ["postgres", "-c", "max_wal_size=64MB", "-c", "min_wal_size=32MB",
+              "-c", "log_min_messages=warning"]
+    tmpfs:
+      - /var/lib/postgresql/data:size=160m
+    volumes:
+      - ./pg/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U shop -d shop"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  dbproxy:
+    image: ghcr.io/shopify/toxiproxy:2.12.0
+    command: ["-host", "0.0.0.0", "-config", "/config/toxiproxy.json"]
+    volumes:
+      - ./toxiproxy.json:/config/toxiproxy.json:ro
+    ports:
+      - "127.0.0.1:8474:8474"   # toxiproxy API, used only by the fault injectors
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+
+  pricing:
+    build: ./pricing
+
+  app:
+    build: ./app
+    environment:
+      DB_HOST: ${SHOP_DB_HOST:-dbproxy}   # fault 6 overrides this with a wrong host
+      DB_PASSWORD: ${DEMO_DB_PASSWORD}
+      POOL_SIZE: "5"
+      MAX_OVERFLOW: "5"
+      POOL_TIMEOUT: "3"
+      STATEMENT_TIMEOUT_MS: "5000"
+      WORKERS: "2"
+    volumes:
+      - ${DEMO_LOG_DIR}:/logs
+    mem_limit: 512m
+    cpus: 1.0
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8081:8080"
+    depends_on:
+      pg:
+        condition: service_healthy
+      dbproxy:
+        condition: service_started
+      redis:
+        condition: service_started
+      pricing:
+        condition: service_started
+
+  loadgen:
+    build: ./loadgen
+    environment:
+      TARGET: http://app:8080
+      RATE: ${LOAD_RATE:-20}
+      SEED: ${LOAD_SEED:-0}
+    depends_on:
+      - app
