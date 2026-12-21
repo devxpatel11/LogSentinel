@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Log in · LogSentinel{% endblock %}
+{% block content %}
+<h1>Log in</h1>
+<p>Paste your LogSentinel API key. It is checked once; the browser then keeps only a signed
+session cookie, never the key.</p>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+<form method="post" action="/ui/login" class="login">
+  <label for="api_key">API key</label>
+  <input id="api_key" name="api_key" type="password" autocomplete="off" required maxlength="200">
+  <button type="submit">Log in</button>
+</form>
+{% endblock %}

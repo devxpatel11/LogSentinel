@@ -122,3 +122,51 @@ In Docker Compose the API reaches Ollama on the host at `host.docker.internal:11
 
 Errors: 401, 422, 429; **503** `embeddings_unavailable` when Ollama cannot be reached.
 
+### `GET /v1/incidents` — list incidents (auth, rate-limited; Week 14, O0)
+
+Filters (all optional): `status` (`pending`, `analysing`, `done`, `fallback`), `category` (one of
+the 10 taxonomy categories, `docs/TAXONOMY.md`), `since` / `until` (ISO 8601; window overlaps),
+`limit` (1–100, default 20), `cursor` (from the previous page). Newest first. Each item is a
+summary: id, source, status, category, severity, title, window, number of sessions, max anomaly
+score and `verified_cause` (at least one hypothesis kept by JUDGE).
+
+```json
+{"items": [{"id": "inc-0123456789ab", "status": "done", "category": "database", "...": "..."}],
+ "next_cursor": "eyJjIjoiMjAyNi0xMi0xNFQxMDowMDowMCIsImkiOiJpbmMtMDEyMyJ9"}
+```
+
+`next_cursor` is `null` on the last page. Errors: **400** `invalid_cursor`, 401, 422, 429.
+
+### `GET /v1/incidents/{incident_id}` — one incident in full (auth, rate-limited; Week 14, O0)
+
+Everything a reviewer needs and nothing internal: the evidence lines (withheld lines flagged),
+the hypotheses with their cited line ids, runbook ids, JUDGE verdict and reason (`kept: false`
+when JUDGE found a hypothesis unsupported, `judge_fallback: true` when JUDGE gave no valid answer),
+the report Markdown (`report_source` is `deterministic` when the report was built by code: the
+default since the Week 12 gate, or when SCRIBE was switched on and failed its checks),
+the fallback summary when the LLM pipeline did not finish, and the state-machine trace. Prompts,
+raw model replies, API keys and key hashes are never returned. Errors: 401, 404, 422, 429.
+
+### `POST /v1/incidents/{incident_id}/feedback` — rate an incident or a hypothesis (auth; Week 14, O2)
+
+```json
+{"hypothesis_id": "H1", "label": "correct", "note": "matches what we found in the DB logs"}
+```
+
+`hypothesis_id` is `H1`–`H3` or omitted (feedback on the whole incident); `label` is `correct`,
+`incorrect` or `unsure`; `note` at most 500 characters. One answer per
+(incident, hypothesis, API key): the first answer returns **201**, answering again replaces it and
+returns **200** with `replaced_earlier: true` (and clears any earlier review, see
+`docs/FEEDBACK.md`). Errors: 401, 404, **422** (`unknown_hypothesis` when the incident has no such
+hypothesis), 429.
+
+### `GET /v1/models` — what is serving (auth, rate-limited; Week 14, O0)
+
+The active anomaly-detector versions (`model_versions`), the local LLM for each role (SCOUT,
+DETECTIVE, JUDGE, SCRIBE) and the embedding model. Errors: 401, 429.
+
+### Web interface `/ui` (Week 14, O1)
+
+Server-rendered pages (no JavaScript): `/ui/login` (paste an API key once; a signed, HttpOnly,
+SameSite=Strict session cookie is set), `/ui/incidents` (list with filters), `/ui/incidents/{id}`
+(detail with feedback buttons), `/ui/logout`. Not part of the JSON API, so not in `openapi.json`.

@@ -59,6 +59,12 @@ class Settings(BaseSettings):
     # never block log parsing on the ingest queue
     analysis_timeout_seconds: int = 900  # one deadline per incident (orchestrator -> FALLBACK)
 
+    # --- web interface (O1) ---
+    ui_secret: str | None = None  # signs the session cookie; unset = random per process (dev):
+    # sessions then end when the API restarts. Set it in production (>= 32 random characters).
+    ui_session_minutes: int = 480
+    ui_cookie_secure: bool = False  # True behind HTTPS (the cookie is then never sent over HTTP)
+
 
 class SettingsError(RuntimeError):
     """Raised when required settings are missing or invalid."""

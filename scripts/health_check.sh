@@ -21,3 +21,4 @@ echo "== ledger ==";   $PY ml/evaluate.py --check-only
 echo "== llm smoke ==";  $PY scripts/llm_smoke.py 2>&1 | grep -E "OK|FAIL|down-check" | tail -6   # from Week 9
 echo "== e2e ==";        $PY scripts/run_e2e.py --n 3 --no-save 2>&1 | grep -E "^\||Final states|verified cause" | tail -9   # from Week 12
 echo "== benchmark =="; $PY benchmark/score.py --report 2>&1 | grep -E "^\| test/|^Detection" | cut -c1-160; (cd data/benchmark && sha256sum -c SHA256SUMS 2>&1 | grep -c ": OK$")   # from Week 13: tables rebuilt from stored outputs, no model calls
+git diff --quiet -I "Generated|generated_at" -- reports/benchmark/ && git checkout -q -- reports/benchmark/results.md reports/benchmark/results.json || echo "WARNING: rebuilt benchmark tables differ from the committed ones"   # leave the tree clean when only the timestamp changed

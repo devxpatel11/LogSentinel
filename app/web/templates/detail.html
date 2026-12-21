@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}{{ inc.title or inc.id }} · LogSentinel{% endblock %}
+{% macro feedback(hid) %}
+<form method="post" action="/ui/incidents/{{ inc.id }}/feedback" class="feedback">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <input type="hidden" name="hypothesis_id" value="{{ hid }}">
+  <input type="text" name="note" maxlength="500" placeholder="optional note (type it first)" aria-label="note">
+  <span>{% if hid %}Is {{ hid }} right?{% else %}Is this analysis right overall?{% endif %}</span>
+  {% for l in labels %}<button type="submit" name="label" value="{{ l }}">{{ l }}</button>{% endfor %}
+  {% if saved == (hid or "incident") %}<span class="ok" role="status">Saved, thank you.</span>{% endif %}
+</form>
+{% endmacro %}
+{% macro cited(h) %}
+<ul class="lines">
+  {% for i in h.evidence_line_ids %}{% set ln = lines.get(i) %}
+  <li><span class="lid">[{{ i }}]</span> {% if ln %}<code>{{ ln.text }}</code>{% if ln.withheld %} <span class="badge warn">withheld from the models</span>{% endif %}{% else %}<em>line not in bundle</em>{% endif %}</li>
+  {% endfor %}
+</ul>
+{% endmacro %}
+{% block content %}
+<p><a href="/ui/incidents">← all incidents</a></p>
+<h1>{{ inc.title or inc.id }}</h1>
+{% if inc.llm_status == "unavailable" %}
+<div class="banner warn" role="alert">
+  <strong>LLM analysis unavailable.</strong> The language models could not finish this analysis, so
+  no cause was verified. Below is an automatic summary built without a model.
+  <pre class="report">{{ inc.fallback_summary }}</pre>
+</div>
+{% endif %}
+<dl class="facts">
+  <dt>Window (UTC)</dt><dd>{{ inc.window_start.strftime("%Y-%m-%d %H:%M:%S") }} – {{ inc.window_end.strftime("%H:%M:%S") }}</dd>
+  <dt>Category</dt><dd>{{ inc.category or "—" }}</dd>
+  <dt>Severity</dt><dd>{{ inc.severity or "—" }} <small>(set by a fixed rule from the anomaly score and session count)</small></dd>
+  <dt>Status</dt><dd>{{ inc.status }}{% if inc.analysis_ms %} · analysed in {{ (inc.analysis_ms / 1000) | round(0) | int }} s{% endif %}</dd>
+  <dt>Source</dt><dd>{{ inc.source }} · {{ inc.n_sessions }} anomalous session(s) · highest score {{ "%.2f" | format(inc.max_score) }}</dd>
+</dl>
+
+<h2>Likely causes</h2>
+<p class="muted">Each cause was proposed by DETECTIVE and then checked by JUDGE against only the log lines it cites.
+Confidence is DETECTIVE's own estimate, not a measured probability.
+<strong>Supported</strong> = the cited lines show the claim; <strong>partial</strong> = they show only part of it
+(treat it as a lead, not a finding).</p>
+{% if not kept %}
+<p class="banner">No verified cause. Manual investigation needed.</p>
+{% endif %}
+{% for h in kept %}
+<section class="hyp {{ h.verdict or 'unjudged' }}">
+  <h3>{{ h.id }}
+    {% if h.verdict == "supported" %}<span class="badge ok">supported by the cited lines</span>
+    {% elif h.verdict == "partial" %}<span class="badge partial">PARTIAL — only partly supported</span>
+    {% else %}<span class="badge warn">not verified</span>{% endif %}
+  </h3>
+  <p class="cause">{{ h.cause }}</p>
+  <p class="meta">DETECTIVE confidence {{ "%.2f" | format(h.confidence) }}{% if h.verdict_reason %} · JUDGE: “{{ h.verdict_reason }}”{% endif %}{% if h.runbook_chunk_ids %} · runbooks: {{ h.runbook_chunk_ids | join(", ") }}{% endif %}</p>
+  {{ cited(h) }}
+  {{ feedback(h.id) }}
+</section>
+{% endfor %}
+{% if rejected %}
+<details class="rejected">
+  <summary>{{ rejected | length }} hypothesis/hypotheses rejected by JUDGE (not causes)</summary>
+  {% for h in rejected %}
+  <section class="hyp unsupported">
+    <h3>{{ h.id }} <span class="badge bad">rejected{% if h.judge_fallback %} (no valid verdict){% endif %}</span></h3>
+    <p class="cause"><s>{{ h.cause }}</s></p>
+    <p class="meta">JUDGE: “{{ h.verdict_reason }}”</p>
+    {{ cited(h) }}
+    {{ feedback(h.id) }}
+  </section>
+  {% endfor %}
+</details>
+{% endif %}
+
+{% if inc.report_markdown %}
+<h2>Report{% if inc.report_source == "deterministic" %} <small>(built by code from the verified causes above; no language model wrote it)</small>{% else %} <small>(written by the SCRIBE model and fact-checked by code)</small>{% endif %}</h2>
+<pre class="report">{{ inc.report_markdown }}</pre>
+{% endif %}
+
+<h2>Evidence lines</h2>
+<ol class="evidence">
+  {% for ln in inc.lines %}
+  <li value="{{ ln.id }}"{% if ln.id in inc.key_line_ids %} class="key"{% endif %}><code>{{ ln.text }}</code>{% if ln.repeats > 1 %} <small>(×{{ ln.repeats }})</small>{% endif %}{% if ln.withheld %} <span class="badge warn">withheld from the models</span>{% endif %}</li>
+  {% endfor %}
+</ol>
+
+<h2>Whole incident</h2>
+{{ feedback("") }}
+
+{% if inc.trace %}
+<details><summary>Analysis trace</summary>
+<ol class="trace">{% for t in inc.trace %}<li>{{ t.at.strftime("%H:%M:%S") }} {{ t.from_state or "start" }} → {{ t.to_state }}</li>{% endfor %}</ol>
+</details>
+{% endif %}
+{% endblock %}
