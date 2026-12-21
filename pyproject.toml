@@ -20,6 +20,8 @@ dependencies = [
     "pgvector>=0.4",   # L1: SQLAlchemy Vector type for runbook embeddings (MIT)
     "httpx>=0.27",     # L1: embedding calls to Ollama from the API
     "PyYAML>=6.0",     # L1: configs/models.yaml (embedding model) is read by the API too
+    "Jinja2>=3.1",     # O1: server-rendered interface (autoescape on)
+    "python-multipart>=0.0.9",  # O1: HTML form posts (feedback buttons)
 ]
 
 [project.optional-dependencies]

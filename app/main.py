@@ -13,12 +13,13 @@ import redis
 from fastapi import FastAPI
 
 from app import __version__
-from app.api import auth, health, ingest, runbooks
+from app.api import auth, health, incidents, ingest, runbooks
 from app.core.config import Settings, get_settings
 from app.core.errors import install_error_handlers
 from app.core.limits import BodySizeLimitMiddleware
 from app.core.logging import RequestContextMiddleware, configure_logging
 from app.core.ratelimit import RateLimiter
+from app.web import routes as web
 from app.workers.queue import BatchQueue, make_queue_connection
 
 
@@ -53,6 +54,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(auth.router)
     app.include_router(ingest.router)
     app.include_router(runbooks.router)
+    app.include_router(incidents.router)
+    web.install(app)  # O1: /ui pages (server-rendered, no JavaScript)
 
     # add_middleware puts each new middleware OUTSIDE the previous ones.
     app.add_middleware(BodySizeLimitMiddleware, max_bytes=settings.max_body_bytes)

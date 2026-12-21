@@ -1,6 +1,21 @@
 {
   "components": {
     "schemas": {
+      "Category": {
+        "description": "Closed incident taxonomy (docs/TAXONOMY.md).",
+        "enum": [
+          "resource_exhaustion",
+          "network",
+          "storage",
+          "application_error",
+          "configuration",
+          "dependency_failure",
+          "security_suspected",
+          "unknown"
+        ],
+        "title": "Category",
+        "type": "string"
+      },
       "EventIn": {
         "additionalProperties": false,
         "properties": {
@@ -22,6 +37,562 @@
           "line"
         ],
         "title": "EventIn",
+        "type": "object"
+      },
+      "EvidenceLineOut": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "repeats": {
+            "title": "Repeats",
+            "type": "integer"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "withheld": {
+            "description": "Shown to the models only as a placeholder (K4 guard).",
+            "title": "Withheld",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "text",
+          "repeats",
+          "withheld"
+        ],
+        "title": "EvidenceLineOut",
+        "type": "object"
+      },
+      "FeedbackIn": {
+        "additionalProperties": false,
+        "properties": {
+          "hypothesis_id": {
+            "anyOf": [
+              {
+                "enum": [
+                  "H1",
+                  "H2",
+                  "H3"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null = feedback on the incident as a whole.",
+            "title": "Hypothesis Id"
+          },
+          "label": {
+            "$ref": "#/components/schemas/FeedbackLabel"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          }
+        },
+        "required": [
+          "label"
+        ],
+        "title": "FeedbackIn",
+        "type": "object"
+      },
+      "FeedbackLabel": {
+        "enum": [
+          "correct",
+          "incorrect",
+          "unsure"
+        ],
+        "title": "FeedbackLabel",
+        "type": "string"
+      },
+      "FeedbackOut": {
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "hypothesis_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hypothesis Id"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "incident_id": {
+            "title": "Incident Id",
+            "type": "string"
+          },
+          "label": {
+            "$ref": "#/components/schemas/FeedbackLabel"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "replaced_earlier": {
+            "description": "True when this key had answered before.",
+            "title": "Replaced Earlier",
+            "type": "boolean"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "incident_id",
+          "hypothesis_id",
+          "label",
+          "note",
+          "created_at",
+          "updated_at",
+          "replaced_earlier"
+        ],
+        "title": "FeedbackOut",
+        "type": "object"
+      },
+      "HypothesisOut": {
+        "properties": {
+          "cause": {
+            "title": "Cause",
+            "type": "string"
+          },
+          "confidence": {
+            "title": "Confidence",
+            "type": "number"
+          },
+          "evidence_line_ids": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Evidence Line Ids",
+            "type": "array"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "judge_fallback": {
+            "description": "JUDGE gave no valid verdict; treated as unsupported.",
+            "title": "Judge Fallback",
+            "type": "boolean"
+          },
+          "kept": {
+            "description": "False when JUDGE found it unsupported (dropped).",
+            "title": "Kept",
+            "type": "boolean"
+          },
+          "runbook_chunk_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Runbook Chunk Ids",
+            "type": "array"
+          },
+          "verdict": {
+            "anyOf": [
+              {
+                "enum": [
+                  "supported",
+                  "partial",
+                  "unsupported"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "JUDGE's verdict; null when JUDGE did not run (analysis incomplete).",
+            "title": "Verdict"
+          },
+          "verdict_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Verdict Reason"
+          }
+        },
+        "required": [
+          "id",
+          "cause",
+          "confidence",
+          "evidence_line_ids",
+          "runbook_chunk_ids",
+          "verdict",
+          "verdict_reason",
+          "kept",
+          "judge_fallback"
+        ],
+        "title": "HypothesisOut",
+        "type": "object"
+      },
+      "IncidentDetail": {
+        "properties": {
+          "analysis_ms": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Analysis Ms"
+          },
+          "category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "fallback_summary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fallback Summary"
+          },
+          "hypotheses": {
+            "items": {
+              "$ref": "#/components/schemas/HypothesisOut"
+            },
+            "title": "Hypotheses",
+            "type": "array"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "key_line_ids": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Key Line Ids",
+            "type": "array"
+          },
+          "lines": {
+            "items": {
+              "$ref": "#/components/schemas/EvidenceLineOut"
+            },
+            "title": "Lines",
+            "type": "array"
+          },
+          "llm_status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Llm Status"
+          },
+          "max_score": {
+            "title": "Max Score",
+            "type": "number"
+          },
+          "n_sessions": {
+            "title": "N Sessions",
+            "type": "integer"
+          },
+          "report_markdown": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Report Markdown"
+          },
+          "report_source": {
+            "anyOf": [
+              {
+                "enum": [
+                  "scribe",
+                  "deterministic"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Report Source"
+          },
+          "runbook_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Runbook Ids",
+            "type": "array"
+          },
+          "severity": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Severity"
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          },
+          "trace": {
+            "items": {
+              "$ref": "#/components/schemas/TraceStep"
+            },
+            "title": "Trace",
+            "type": "array"
+          },
+          "verified_cause": {
+            "description": "At least one hypothesis kept by JUDGE.",
+            "title": "Verified Cause",
+            "type": "boolean"
+          },
+          "window_end": {
+            "format": "date-time",
+            "title": "Window End",
+            "type": "string"
+          },
+          "window_start": {
+            "format": "date-time",
+            "title": "Window Start",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "source",
+          "status",
+          "llm_status",
+          "category",
+          "severity",
+          "title",
+          "window_start",
+          "window_end",
+          "n_sessions",
+          "max_score",
+          "verified_cause",
+          "created_at",
+          "lines",
+          "key_line_ids",
+          "hypotheses",
+          "runbook_ids",
+          "report_markdown",
+          "report_source",
+          "fallback_summary",
+          "analysis_ms",
+          "trace"
+        ],
+        "title": "IncidentDetail",
+        "type": "object"
+      },
+      "IncidentPage": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/IncidentSummary"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Pass as ?cursor= for the next page; null at the end.",
+            "title": "Next Cursor"
+          }
+        },
+        "required": [
+          "items",
+          "next_cursor"
+        ],
+        "title": "IncidentPage",
+        "type": "object"
+      },
+      "IncidentSummary": {
+        "properties": {
+          "category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "llm_status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Llm Status"
+          },
+          "max_score": {
+            "title": "Max Score",
+            "type": "number"
+          },
+          "n_sessions": {
+            "title": "N Sessions",
+            "type": "integer"
+          },
+          "severity": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Severity"
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          },
+          "verified_cause": {
+            "description": "At least one hypothesis kept by JUDGE.",
+            "title": "Verified Cause",
+            "type": "boolean"
+          },
+          "window_end": {
+            "format": "date-time",
+            "title": "Window End",
+            "type": "string"
+          },
+          "window_start": {
+            "format": "date-time",
+            "title": "Window Start",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "source",
+          "status",
+          "llm_status",
+          "category",
+          "severity",
+          "title",
+          "window_start",
+          "window_end",
+          "n_sessions",
+          "max_score",
+          "verified_cause",
+          "created_at"
+        ],
+        "title": "IncidentSummary",
         "type": "object"
       },
       "IngestAck": {
@@ -74,6 +645,53 @@
           "events"
         ],
         "title": "IngestRequest",
+        "type": "object"
+      },
+      "LlmRole": {
+        "properties": {
+          "model": {
+            "title": "Model",
+            "type": "string"
+          },
+          "role": {
+            "title": "Role",
+            "type": "string"
+          }
+        },
+        "required": [
+          "role",
+          "model"
+        ],
+        "title": "LlmRole",
+        "type": "object"
+      },
+      "ModelsInfo": {
+        "properties": {
+          "detectors": {
+            "items": {
+              "$ref": "#/components/schemas/ServedModel"
+            },
+            "title": "Detectors",
+            "type": "array"
+          },
+          "embedding_model": {
+            "title": "Embedding Model",
+            "type": "string"
+          },
+          "llm_roles": {
+            "items": {
+              "$ref": "#/components/schemas/LlmRole"
+            },
+            "title": "Llm Roles",
+            "type": "array"
+          }
+        },
+        "required": [
+          "detectors",
+          "llm_roles",
+          "embedding_model"
+        ],
+        "title": "ModelsInfo",
         "type": "object"
       },
       "RunbookHit": {
@@ -133,6 +751,76 @@
           "hits"
         ],
         "title": "RunbookSearchResult",
+        "type": "object"
+      },
+      "ServedModel": {
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "name",
+          "version",
+          "created_at"
+        ],
+        "title": "ServedModel",
+        "type": "object"
+      },
+      "Status": {
+        "enum": [
+          "pending",
+          "analysing",
+          "done",
+          "fallback"
+        ],
+        "title": "Status",
+        "type": "string"
+      },
+      "TraceStep": {
+        "properties": {
+          "at": {
+            "format": "date-time",
+            "title": "At",
+            "type": "string"
+          },
+          "from_state": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "From State"
+          },
+          "seq": {
+            "title": "Seq",
+            "type": "integer"
+          },
+          "to_state": {
+            "title": "To State",
+            "type": "string"
+          }
+        },
+        "required": [
+          "seq",
+          "from_state",
+          "to_state",
+          "at"
+        ],
+        "title": "TraceStep",
         "type": "object"
       },
       "WhoAmI": {
@@ -215,6 +903,258 @@
         ]
       }
     },
+    "/v1/incidents": {
+      "get": {
+        "operationId": "get_incidents_v1_incidents_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/Status"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          },
+          {
+            "in": "query",
+            "name": "category",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/Category"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Category"
+            }
+          },
+          {
+            "description": "Window ends at/after this.",
+            "in": "query",
+            "name": "since",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Window ends at/after this.",
+              "title": "Since"
+            }
+          },
+          {
+            "description": "Window starts at/before this.",
+            "in": "query",
+            "name": "until",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Window starts at/before this.",
+              "title": "Until"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 300,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cursor"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IncidentPage"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "description": "Invalid cursor"
+          },
+          "401": {
+            "description": "Missing, unknown or revoked API key"
+          },
+          "422": {
+            "description": "Invalid filter value or limit outside 1..100"
+          },
+          "429": {
+            "description": "Rate limit exceeded; see Retry-After"
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "summary": "List incidents, newest first (cursor pagination)",
+        "tags": [
+          "incidents"
+        ]
+      }
+    },
+    "/v1/incidents/{incident_id}": {
+      "get": {
+        "operationId": "get_incident_detail_v1_incidents__incident_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "incident_id",
+            "required": true,
+            "schema": {
+              "pattern": "^inc-[0-9a-f]{12}$",
+              "title": "Incident Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IncidentDetail"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Missing, unknown or revoked API key"
+          },
+          "404": {
+            "description": "No such incident"
+          },
+          "422": {
+            "description": "Malformed incident id"
+          },
+          "429": {
+            "description": "Rate limit exceeded; see Retry-After"
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "summary": "One incident: bundle, hypotheses with verdicts, report, timeline",
+        "tags": [
+          "incidents"
+        ]
+      }
+    },
+    "/v1/incidents/{incident_id}/feedback": {
+      "post": {
+        "operationId": "post_feedback_v1_incidents__incident_id__feedback_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "incident_id",
+            "required": true,
+            "schema": {
+              "pattern": "^inc-[0-9a-f]{12}$",
+              "title": "Incident Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FeedbackIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Earlier feedback from the same key was replaced"
+          },
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedbackOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Missing, unknown or revoked API key"
+          },
+          "404": {
+            "description": "No such incident"
+          },
+          "422": {
+            "description": "Invalid body, or a hypothesis id the incident does not have"
+          },
+          "429": {
+            "description": "Rate limit exceeded; see Retry-After"
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "summary": "Record (or replace) this key's feedback on an incident or one hypothesis",
+        "tags": [
+          "incidents"
+        ]
+      }
+    },
     "/v1/ingest": {
       "post": {
         "operationId": "ingest_v1_ingest_post",
@@ -263,6 +1203,38 @@
         "summary": "Ingest a batch of log lines",
         "tags": [
           "ingest"
+        ]
+      }
+    },
+    "/v1/models": {
+      "get": {
+        "operationId": "get_models_v1_models_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModelsInfo"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Missing, unknown or revoked API key"
+          },
+          "429": {
+            "description": "Rate limit exceeded; see Retry-After"
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "summary": "Active detector versions, the LLM per role and the embedding model",
+        "tags": [
+          "incidents"
         ]
       }
     },

@@ -1,0 +1,38 @@
+/* LogSentinel interface: plain CSS, no build step. Colour is never the only signal: every
+   verdict also has a text label. */
+body { font: 15px/1.5 system-ui, sans-serif; margin: 0; color: #1d1d1f; background: #fafafa; }
+main { max-width: 980px; margin: 0 auto; padding: 1rem 1.25rem 3rem; }
+.top { display: flex; justify-content: space-between; align-items: center; padding: .6rem 1.25rem;
+       background: #202a36; color: #fff; }
+.brand { color: #fff; font-weight: 700; text-decoration: none; }
+.logout button { background: transparent; color: #fff; border: 1px solid #fff6; }
+h1 { font-size: 1.5rem; } h2 { font-size: 1.15rem; margin-top: 2rem; } h3 { font-size: 1rem; }
+table.incidents { width: 100%; border-collapse: collapse; background: #fff; }
+table.incidents th, table.incidents td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid #e3e3e3; vertical-align: top; }
+.filters { display: flex; gap: 1rem; align-items: end; margin-bottom: 1rem; }
+.muted, small { color: #5b6470; }
+.badge { display: inline-block; font-size: .78rem; font-weight: 600; padding: .05rem .45rem;
+         border-radius: .3rem; border: 1px solid; margin-left: .3rem; }
+.badge.ok { color: #0f5132; border-color: #0f5132; background: #e8f5ee; }
+.badge.partial { color: #7a4b00; border-color: #7a4b00; background: #fff4de; }
+.badge.warn { color: #842029; border-color: #842029; background: #fbeaec; }
+.badge.bad { color: #555; border-color: #777; background: #eee; }
+.banner { padding: .75rem 1rem; border-radius: .4rem; background: #eef1f5; border: 1px solid #c9d1db; }
+.banner.warn { background: #fbeaec; border-color: #e3a0a8; }
+.hyp { background: #fff; border: 1px solid #ddd; border-left: 5px solid #999; border-radius: .4rem;
+       padding: .5rem 1rem; margin: .8rem 0; }
+.hyp.supported { border-left-color: #2e7d4f; } .hyp.partial { border-left-color: #c98a00; }
+.hyp.unsupported { border-left-color: #999; opacity: .9; }
+.cause { font-size: 1.05rem; margin: .2rem 0; }
+.meta { color: #5b6470; font-size: .9rem; margin: .2rem 0; }
+code, pre { font: 13px/1.4 ui-monospace, Consolas, monospace; white-space: pre-wrap; word-break: break-word; }
+pre.report { background: #fff; border: 1px solid #ddd; padding: .75rem; border-radius: .4rem; }
+ul.lines { list-style: none; padding-left: 0; } .lid { color: #5b6470; }
+ol.evidence li.key { background: #fff8d6; }
+.feedback { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; margin: .5rem 0; font-size: .9rem; }
+.feedback input[type=text] { flex: 1; min-width: 12rem; }
+.ok { color: #0f5132; font-weight: 600; } .error { color: #842029; font-weight: 600; }
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: .2rem 1rem; }
+.facts dt { font-weight: 600; } .facts dd { margin: 0; }
+button { cursor: pointer; padding: .25rem .7rem; }
+.login { display: flex; flex-direction: column; gap: .5rem; max-width: 24rem; }

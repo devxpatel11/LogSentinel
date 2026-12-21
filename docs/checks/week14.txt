@@ -1,0 +1,89 @@
+# Week 14 O-CHECK — 2026-12-21T21:09Z — branch week14-ui, parent 96c9c7b; fresh compose project lsw14
+
+$ docker compose exec -T api alembic current
+0010 (head)
+
+$ ./.venv/Scripts/python.exe -m pytest -q -p no:cacheprovider tests/test_incidents_api.py tests/test_feedback_export.py
+...................                                                      [100%]
+19 passed in 3.32s
+[exit 0]
+
+$ pytest -q (whole suite)
+501 passed, 22 skipped, 8 xfailed, 14 warnings in 87.96s (0:01:27)
+
+# API key created for this check (name w14-check; value not shown, 47 characters)
+
+# demo incidents for the interface: stored held-out test outputs replayed, no model calls
+
+$ ./.venv/Scripts/python.exe scripts/load_demo_incidents.py --outputs reports/benchmark/outputs/test_full.jsonl
+loaded 24 incidents from test_full.jsonl; skipped 0
+[exit 0]
+
+$ curl -s -H "X-API-Key: <key>" "/v1/incidents?limit=5"
+items 5 | next_cursor set: True
+  inc-abd3a41828df done dependency_failure | Dependency failure: The application's connection pool is exhausted due
+  inc-6302964b2401 done application_error | Application error: The application's connection pool is exhausted due 
+  inc-f3ee0efe2da6 done application_error | Application error: The database connection pool is exhausted due to sl
+  inc-5d344d4081ad done application_error | Application error: The application container was killed by the out-of-
+  inc-1685d1265fb3 done application_error | Application error: The container was killed by the out-of-memory (OOM)
+
+$ curl -s -o /dev/null -w "%{http_code}" "/v1/incidents"   (no key)
+401
+$ curl -s -H "X-API-Key: <key>" "/v1/models"
+{"detectors":[],"llm_roles":[{"role":"scout","model":"llama3.2:3b"},{"role":"detective","model":"qwen3:8b"},{"role":"judge","model":"gemma3:4b"},{"role":"scribe","model":"phi4-mini"}],"embedding_model":"nomic-embed-text"}
+
+
+# interface: log in with the key (form post), list page, one detail page
+GET /ui/incidents without a session -> 303 http://127.0.0.1:8000/ui/login
+POST /ui/login with a wrong key -> 401
+POST /ui/login with the key -> 303 http://127.0.0.1:8000/ui/incidents
+  set-cookie: ls_session=<session value hidden>; HttpOnly; Max-Age=28800; Path=/ui; SameSite=strict
+incident links on /ui/incidents: 24
+detail page /ui/incidents/inc-abd3a41828df:
+      1 <h1>Dependency failure: The application&#39;s connection pool is exhausted due to a high number of concurrent requests exceeding the pool</h1>
+      6 supported
+security headers on the detail page:
+content-security-policy: default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'
+x-frame-options: DENY
+cache-control: no-store
+
+# fallback banner: analysis worker pointed at a closed Ollama port (= Ollama stopped), one dev incident enqueued
+
+$ ./.venv/Scripts/python.exe scripts/load_demo_incidents.py --enqueue --split dev --limit 1
+enqueued 1 incidents for analysis
+[exit 0]
+analysis worker (burst) exit 0
+newest fallback incident: inc-b1ecb040a551
+status fallback | llm_status unavailable | hypotheses 0
+      2 LLM analysis unavailable
+
+# feedback: API post, UI form post (CSRF checked), owner review, export (only reviewed rows)
+POST /v1/incidents/<id>/feedback -> 201
+UI feedback without csrf -> 403
+UI feedback with csrf -> 303 http://127.0.0.1:8000/ui/incidents/inc-abd3a41828df?saved=H2
+
+$ ./.venv/Scripts/python.exe scripts/export_feedback.py --out data/feedback.jsonl
+exported 0 reviewed feedback rows to data/feedback.jsonl
+[exit 0]
+
+$ ./.venv/Scripts/python.exe scripts/review_feedback.py --list
+    1 inc-abd3a41828df H1  correct   w14 check
+    2 inc-abd3a41828df H2  incorrect 
+[exit 0]
+
+# owner-review step exercised on one row by the check itself (the real review is an owner action)
+
+$ ./.venv/Scripts/python.exe scripts/review_feedback.py --id 1 --label correct
+row 1: user said correct, reviewed as correct
+[exit 0]
+
+$ ./.venv/Scripts/python.exe scripts/export_feedback.py --out data/feedback.jsonl
+exported 1 reviewed feedback rows to data/feedback.jsonl
+[exit 0]
+
+$ ./.venv/Scripts/python.exe -m ruff check .
+All checks passed!
+[exit 0]
+check key: revoked
+
+# git tag week14-done — owner action, not done by the assistant

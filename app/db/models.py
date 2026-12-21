@@ -27,6 +27,7 @@ from pgvector.sqlalchemy import Vector
 from sqlalchemy import (
     BigInteger,
     Boolean,
+    CheckConstraint,
     DateTime,
     Float,
     ForeignKey,
@@ -328,3 +329,37 @@ class IncidentEvent(Base):
     to_state: Mapped[str] = mapped_column(String(20), nullable=False)
     detail: Mapped[dict] = mapped_column(JSONB, nullable=False, server_default="{}")
     at: Mapped[datetime] = _now_column()
+
+
+class Feedback(Base):
+    """A user's judgement of one hypothesis (or, with hypothesis_id "", of the whole incident).
+
+    Unique per (incident, hypothesis, API key): answering again updates the row. Exported for
+    evaluation only after the owner's review sets ``reviewed_label`` (docs/FEEDBACK.md)."""
+
+    __tablename__ = "feedback"
+    __table_args__ = (
+        UniqueConstraint(
+            "incident_id", "hypothesis_id", "api_key_id", name="uq_feedback_incident_hyp_key"
+        ),
+        CheckConstraint("label IN ('correct', 'incorrect', 'unsure')", name="ck_feedback_label"),
+        CheckConstraint(
+            "reviewed_label IS NULL OR reviewed_label IN ('correct', 'incorrect', 'unsure')",
+            name="ck_feedback_reviewed_label",
+        ),
+        CheckConstraint("hypothesis_id IN ('', 'H1', 'H2', 'H3')", name="ck_feedback_hyp"),
+        Index("ix_feedback_reviewed", "reviewed_at", "id"),
+    )
+
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
+    incident_id: Mapped[str] = mapped_column(
+        ForeignKey("incidents.id", ondelete="CASCADE"), nullable=False
+    )
+    hypothesis_id: Mapped[str] = mapped_column(String(4), nullable=False, server_default="")
+    label: Mapped[str] = mapped_column(String(12), nullable=False)
+    note: Mapped[str | None] = mapped_column(String(500), nullable=True)
+    api_key_id: Mapped[int] = mapped_column(ForeignKey("api_keys.id"), nullable=False)
+    reviewed_label: Mapped[str | None] = mapped_column(String(12), nullable=True)
+    reviewed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    created_at: Mapped[datetime] = _now_column()
+    updated_at: Mapped[datetime] = _now_column()
