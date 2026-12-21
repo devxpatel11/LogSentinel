@@ -1,5 +1,5 @@
 # LogSentinel — STATE.md
-Last updated: 2026-12-14 (Week 12 M-CHECK)
+Last updated: 2026-12-22 (Week 13 N-CHECK)
 
 ## Current status
 | Code | Task | Status (DONE/PARTIAL/BLOCKED/NOT STARTED) | Evidence (file, command, test) |
@@ -82,9 +82,15 @@ Last updated: 2026-12-14 (Week 12 M-CHECK)
 | M3 | Fabrication benchmark and injection suite | DONE | benchmark/judge (60 items, sha-pinned): gemma3:4b detection 21/30 = 0.70 [0.52, 0.83], false reject 0/30 [0.00, 0.11]; same family qwen3:4b 0.67 [0.49, 0.81] (within noise); live injection suite 30 passed (10 logs through the whole pipeline); CRITIC review triaged in docs/GATE_W12.md |
 | M4 | Audit 3 and the kill criterion | DONE | 30 end-to-end runs (reports/e2e/run30.*): SCOUT 30/30, DETECTIVE 30/30, JUDGE 55/55, SCRIBE 16/29 = 0.55 [0.38, 0.72] → SCRIBE off at runtime, report built by code (docs/GATE_W12.md); confirmation run of the shipped three-role pipeline (reports/e2e/run30_scribe_off.*): 30/30 DONE, all roles 30/30, 30/30, 58/58, median 86.5 s; Audit 3 (qwen3:8b) triaged there |
 | M-CHECK | Week 12 gate | PARTIAL (owner's ATLAS check pending) | docs/checks/week12.txt |
+| N0 | Demo system to break | DONE | demo/ (shop app + Postgres + Redis + pricing service + toxiproxy + load generator, compose project lsdemo); demo/shipper.py ships app.log to the ingest API: 72,804 healthy lines in 146 batches, replay after deleting the offset → still 146 batches / 72,804 events, verify_counts OK (docs/BENCHMARK.md §1, §4) |
+| N1 | Eight fault injectors with ground truth | DONE | demo/faults.py (8 faults, each with cleanup, category and expected cause; keyword rubric written before any run); tests/test_faults_rubric.py; every injector run once by hand (docs/checks/week13_handtest.txt); CRITIC validity review triaged in BENCHMARK.md §2 |
+| N2 | Collect 40 incidents, fixed protocol and split | DONE | benchmark/run_all.py (8 faults × 5 runs, shuffled, resumable), benchmark/SPLIT.md (dev runs 1-2 / test runs 3-5, written before the first run), data/benchmark/SHA256SUMS (82 files, all OK); every injector's effect checked in the logs; benchmark/detect.py + app/ml/window_detector.py: 40/40 detected, 0/464 healthy windows flagged [0, 0.82%], time to detection median 17.7 s; TESTER protocol review triaged |
+| N3 | End-to-end evaluation and ablations | DONE (owner's re-check of the manual decisions pending) | benchmark/score.py, ablate.py; test run once: top-1 9/24 = 0.38 [0.21, 0.57], top-3 16/24 = 0.67 [0.47, 0.82], category 5/24; no retrieval 13/24 / 15/24 (McNemar p = 0.125, inside the noise); no JUDGE identical; benchmark/manual_check.csv 342 rows checked (41 overrides with reasons, κ 0.76 vs the rubric); reports/benchmark/results.{md,json}; CRITIC results review triaged in BENCHMARK.md §5 |
+| N4 | Error analysis (L0, done by the assistant, disclosed) | DONE (owner must redo the judgement calls) | docs/ERROR_ANALYSIS.md: all 15 test top-1 misses, first failing stage (retrieval 9, detection/harness 4, hypothesis 2), insight, 2 fixes chosen and not applied (post-hoc simulation in benchmark/diagnose_retrieval.py → reports/benchmark/retrieval_diagnosis.txt) |
+| N-CHECK | Week 13 gate | PARTIAL (owner's ATLAS check and tag pending) | docs/checks/week13.txt: demo stack up, run_all skips all 40 done units, second `--final` refused (exit 2) for both test configurations, ablate + report regenerated, 82/82 checksums OK, manual CSV complete, 21 benchmark tests pass, ruff clean; docs/checks/cumulative_week13.txt |
 
 ## Current week
-Weeks 0-11 done on the code side (merged). Week 12 (M: JUDGE, SCRIBE, orchestrator, kill criterion) done on the code side on 2026-12-14: SCRIBE failed the kill criterion and is off at runtime (three LLM roles). Owner items open: A5 self-diagnostic, all Explain-Backs and MENTOR quizzes, ATLAS weekly checks, opening the 42 runbook sources, weekNN-done tags. Next: Week 13 (N) fault-injection benchmark and end-to-end root-cause evaluation.
+Weeks 0-11 done on the code side (merged). Week 12 (M: JUDGE, SCRIBE, orchestrator, kill criterion) done on the code side on 2026-12-14: SCRIBE failed the kill criterion and is off at runtime (three LLM roles). Owner items open: A5 self-diagnostic, all Explain-Backs and MENTOR quizzes, ATLAS weekly checks, opening the 42 runbook sources, weekNN-done tags. Week 13 (N: demo stack, 8 fault injectors, 40 incidents, end-to-end evaluation, error analysis) done on 2026-12-22: held-out top-1 0.38, top-3 0.67, retrieval and JUDGE show no measurable benefit on this benchmark (docs/BENCHMARK.md §5, docs/ERROR_ANALYSIS.md). Next: Week 14 (O) interface and feedback checks.
 
 ## Key measured numbers (update as they appear)
 - HDFS lines: 11,175,629 verified (A3); 575,061 blocks, 2.93% anomalous
@@ -112,7 +118,9 @@ Weeks 0-11 done on the code side (merged). Week 12 (M: JUDGE, SCRIBE, orchestrat
 - DETECTIVE (L3) dev: schema- and citation-valid 20/20 BGL [0.84, 1.00] and 5/5 HDFS on the first attempt; median 48.7 s (BGL), 89.4 s (HDFS); 0/20 BGL bundles had a runbook above the cut-off (corpus targets the demo stack)
 - JUDGE (M3) fabrication benchmark, gemma3:4b: detection 21/30 = 0.70 [0.52, 0.83], false reject 0/30 [0.00, 0.11], exact label 48/60, median 15.2 s per claim; weak on changed numbers (2/6) and irrelevant lines (3/6); same family qwen3:4b 20/30 = 0.67 [0.49, 0.81] (within noise)
 - End to end (M4), 30 dev incidents, four roles: valid SCOUT 30/30, DETECTIVE 30/30, JUDGE 55/55, SCRIBE 16/29 = 0.55 [0.38, 0.72]; 29 DONE + 1 FALLBACK (laptop standby); median 162 s, p90 385 s per incident (SCRIBE ≈ 50 s of it)
-- RCA top-1 / top-3 on 24 test incidents (Wilson CI): ?
+- RCA top-1 / top-3 on 24 test incidents (N3, manual check, Wilson CI): 9/24 = 0.38 [0.21, 0.57] / 16/24 = 0.67 [0.47, 0.82]; category 5/24 = 0.21; dev 8/16 / 12/16; median 146 s, p90 178 s per incident (CPU)
+- Ablations on test: no runbook retrieval 13/24 / 15/24 (4 discordant pairs all one way, McNemar p = 0.125, inside the noise); no JUDGE identical to full on all 40 incidents; dev memory +2 top-1 (p = 0.5)
+- Demo detection (N2): 40/40 faults, 0/464 healthy windows flagged (Wilson [0, 0.82%] per window, 3.9 h), time to detection median 17.7 s (1.0–37.4 s)
 - Ingest throughput, p95 ack latency: 4,888 lines/s single client, p95 71 ms (C1 baseline, docs/PERFORMANCE.md)
 - Test coverage: 92% (Week 1), 96% (Week 2, 62 tests), 94% (Week 3, 79 passed + 20 skipped student-parser tests)
 
@@ -162,6 +170,9 @@ Weeks 0-11 done on the code side (merged). Week 12 (M: JUDGE, SCRIBE, orchestrat
 - 2026-12-14: The API container reaches Ollama on the host through host.docker.internal (OLLAMA_API_BASE_DOCKER overrides); Ollama is not containerised (model size, CPU).
 - 2026-12-14: Week 12 kill criterion: SCRIBE 16/29 valid [0.38, 0.72] (0.86 at the most lenient reading) → SCRIBE is not called at runtime; the REPORT step builds the report by code from the verified facts (`Deps.use_scribe` / `SCRIBE_ENABLED`, default off). Only the failing role is dropped because the M4 rule is per role and JUDGE passes (55/55). Disclosed in README and docs/GATE_W12.md.
 - 2026-12-14: JUDGE stays gemma3:4b (different family from DETECTIVE): the same-family comparison is within the noise, so the Part 4 assumption is neither confirmed nor refuted.
+- 2026-12-15: The HDFS models score block-id sessions, which the demo shop's log does not have → the demo benchmark uses a window detector fitted on 30 healthy minutes (app/ml/window_detector.py); the public-dataset models stay for HDFS-style logs.
+- 2026-12-21: The manual check of every presented hypothesis was done by the assistant (owner delegated the benchmark), with the rule fixed in BENCHMARK.md §3 before the test run; bias disclosed, κ vs the pre-registered rubric reported, owner re-check listed as an owner item.
+- 2026-12-22: Error-analysis fixes (harness: end incidents at cleanup; retrieval: wider k / lower cut-off + cause-over-symptom instruction) are chosen but NOT applied: an honest evaluation needs new incidents (≈ 7 h collection + 1 h CPU per configuration). Headline numbers stay those of the frozen configuration.
 - 2026-12-09: Prompt-injection defence = untrusted-data framing in the prompt + input guard v1.1 (a line that reads like an order to an AI is replaced by a placeholder before the model sees it, listed in `withheld_line_ids`, and the incident is sent on for analysis; the stored log line is unchanged) + schema validation and an output rule (`security_suspected` needs authentication evidence) (docs/SECURITY.md).
 
 ## Milestone audit 1 (E4, 2026-12-06) — triage
@@ -222,8 +233,8 @@ Decision: three runtime LLM roles (SCOUT, DETECTIVE, JUDGE) + code-built report.
 ## Open risks (trigger, mitigation)
 - qwen3:8b (DETECTIVE) is 6.7 GB in RAM; with other models loaded free RAM fell to 0.6 GB and one DETECTIVE call took 213 s → keep_alive 0 for DETECTIVE/JUDGE/SCRIBE, stop Docker for LLM runs; fallback qwen3:4b, then fewer retries.
 - Ollama does not cancel a request when the client times out; a stalled call kept the model busy (run 2: one SCRIBE call 1 h 2 min) → done in Week 12: the client unloads the model (keep_alive 0) after a timeout before retrying (tests L14-L15).
-- The laptop sleeps on idle (Modern Standby) and froze one 30-run incident for 1 h 38 min → hold a keep-awake request during long runs (Week 13 capture is ~8 h).
-- JUDGE misses small corruptions (changed number 2/6, irrelevant line 3/6) → the interface labels "supported" as evidence, not proof; Week 13 measures the real effect (no-JUDGE ablation).
+- The laptop sleeps on idle (Modern Standby) and froze one 30-run incident for 1 h 38 min → hold a keep-awake request during long runs (used for the whole Week 13 capture and every LLM run).
+- JUDGE misses small corruptions (changed number 2/6, irrelevant line 3/6) → the interface labels "supported" as evidence, not proof; Week 13 measured it: no-JUDGE gave identical top-1/top-3 on all 40 incidents; JUDGE marked every wrong first hypothesis "supported" (it checks support, not cause vs symptom).
 - LLM latency varies between identical runs on this laptop (SCOUT ~40%, SCRIBE 1.9× between runs 3 and 4; Docker Desktop can start itself mid-run, so the benchmark now records it) → compare configurations only within one run; report medians of ≥ 2 runs.
 - SCOUT held-out macro-F1 0.650 is below the 0.70 goal; weakest class `unknown` (F1 0.40; 10 of 24 application errors predicted unknown), then `network` and `application_error` (0.62) → Week 11 adds retrieval context (similar past incidents) and re-evaluates on a NEW held-out set, not the used one.
 - Injection gaps: non-English instructions (E04, French) and forged log lines that imitate the system's own format (E09/E10) pass the guard → schema validation and the JUDGE stay mandatory; do not act automatically on SCOUT output.
@@ -231,15 +242,16 @@ Decision: three runtime LLM roles (SCOUT, DETECTIVE, JUDGE) + code-built report.
 - Redaction is regex-based best effort (7 documented gaps as strict xfails) → do not ingest real personal data without review.
 - LSTM truncated-session blind spot (28% of HDFS test anomalies) and g = 9 one step before a recall cliff → do not use the LSTM alone; fuse with a count-vector model (Week 8); retrain/re-tune if the false-positive rate drifts.
 - BGL template drift (77% UNK on test) → any BGL model result is an upper bound on how a stale model behaves; retraining cadence needed.
-- DETECTIVE never received a runbook on the public BGL/HDFS dev bundles (their faults are not in the demo-stack corpus) → the value of RAG is measured only by the Week 13 no-RAG ablation on demo-stack incidents.
+- DETECTIVE never received a runbook on the public BGL/HDFS dev bundles (their faults are not in the demo-stack corpus) → measured in Week 13 on demo-stack incidents: no benefit (no-retrieval top-1 13/24 vs 9/24, inside the noise); the generic pool runbook crowds out the specific ones (docs/ERROR_ANALYSIS.md).
 - DETECTIVE hallucination patterns (restating the symptom as the cause, speculation from routine lines, padding citations) → JUDGE (Week 12) checks every claim against only its cited lines.
 - Low free RAM at idle (0.9 GB of 15.7 GB measured) → close other apps / limit Docker (WSL) memory before running LLMs; re-measure in A2.
+- The benchmark harness's shutdown of the shop can join a fault's incident (4 of 15 test misses) → disclosed as a harness artefact; fix 1 in docs/ERROR_ANALYSIS.md before any new collection.
 - Repository lives inside OneDrive → raw data stored at %USERPROFILE%\LogSentinelData and linked as `data` junction (not synced).
 
 ## Blockers
 - none
 
 ## Next 3 actions (with deadlines)
-1. Owner: open the 42 runbook source URLs (docs/RAG.md §1), Explain-Backs and MENTOR quizzes for Weeks 9-12, ATLAS checks (incl. the Week 12 gate review of docs/GATE_W12.md) — Sun 27 Dec 2026
-2. Week 13 (N): demo stack + 8 faults, ~8 h capture with a keep-awake, detection, dev/test scoring once, ablations, error analysis — per masterbook dates
+1. Owner: open the 42 runbook source URLs (docs/RAG.md §1), Explain-Backs and MENTOR quizzes for Weeks 9-13, ATLAS checks (Weeks 12-13 gates), re-check benchmark/manual_check.csv and docs/ERROR_ANALYSIS.md (AI-done L0) — Sun 27 Dec 2026
+2. Weeks 14-16 (O, P, Q): interface and feedback checks, load/chaos/security/reproducibility hardening, final report and deployment — per masterbook dates
 3. Owner: A5 self-diagnostic, open Explain-Backs for Weeks 0-8, then the weekNN-done tags — Sun 27 Dec 2026

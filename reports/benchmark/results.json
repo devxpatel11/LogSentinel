@@ -1,0 +1,681 @@
+{
+ "generated_at": "2026-12-22 02:27",
+ "results": {
+  "dev/full": {
+   "n": 16,
+   "top1": {
+    "k": 8,
+    "rate": 0.5,
+    "wilson95": [
+     0.28,
+     0.72
+    ]
+   },
+   "top3": {
+    "k": 12,
+    "rate": 0.75,
+    "wilson95": [
+     0.505,
+     0.898
+    ]
+   },
+   "category": {
+    "k": 2,
+    "rate": 0.125,
+    "wilson95": [
+     0.035,
+     0.36
+    ]
+   },
+   "detected": 16,
+   "fallback": 0,
+   "median_s": 122.3,
+   "p90_s": 135.8,
+   "manual_overrides_disagreeing_with_rubric": 6,
+   "per_fault": {
+    "bad_config": {
+     "n": 2,
+     "top1": 0,
+     "top3": 0,
+     "category": 0
+    },
+    "cpu_stress": {
+     "n": 2,
+     "top1": 2,
+     "top3": 2,
+     "category": 0
+    },
+    "db_down": {
+     "n": 2,
+     "top1": 0,
+     "top3": 2,
+     "category": 0
+    },
+    "dep_5xx": {
+     "n": 2,
+     "top1": 0,
+     "top3": 2,
+     "category": 0
+    },
+    "disk_full": {
+     "n": 2,
+     "top1": 2,
+     "top3": 2,
+     "category": 2
+    },
+    "net_delay": {
+     "n": 2,
+     "top1": 0,
+     "top3": 0,
+     "category": 0
+    },
+    "oom": {
+     "n": 2,
+     "top1": 2,
+     "top3": 2,
+     "category": 0
+    },
+    "pool_exhaust": {
+     "n": 2,
+     "top1": 2,
+     "top3": 2,
+     "category": 0
+    }
+   }
+  },
+  "dev/memory": {
+   "n": 16,
+   "top1": {
+    "k": 10,
+    "rate": 0.625,
+    "wilson95": [
+     0.386,
+     0.815
+    ]
+   },
+   "top3": {
+    "k": 12,
+    "rate": 0.75,
+    "wilson95": [
+     0.505,
+     0.898
+    ]
+   },
+   "category": {
+    "k": 2,
+    "rate": 0.125,
+    "wilson95": [
+     0.035,
+     0.36
+    ]
+   },
+   "detected": 16,
+   "fallback": 0,
+   "median_s": 172.7,
+   "p90_s": 207.8,
+   "manual_overrides_disagreeing_with_rubric": 5,
+   "per_fault": {
+    "bad_config": {
+     "n": 2,
+     "top1": 0,
+     "top3": 1,
+     "category": 0
+    },
+    "cpu_stress": {
+     "n": 2,
+     "top1": 2,
+     "top3": 2,
+     "category": 0
+    },
+    "db_down": {
+     "n": 2,
+     "top1": 0,
+     "top3": 1,
+     "category": 0
+    },
+    "dep_5xx": {
+     "n": 2,
+     "top1": 2,
+     "top3": 2,
+     "category": 0
+    },
+    "disk_full": {
+     "n": 2,
+     "top1": 2,
+     "top3": 2,
+     "category": 2
+    },
+    "net_delay": {
+     "n": 2,
+     "top1": 0,
+     "top3": 0,
+     "category": 0
+    },
+    "oom": {
+     "n": 2,
+     "top1": 2,
+     "top3": 2,
+     "category": 0
+    },
+    "pool_exhaust": {
+     "n": 2,
+     "top1": 2,
+     "top3": 2,
+     "category": 0
+    }
+   }
+  },
+  "dev/no_judge": {
+   "n": 16,
+   "top1": {
+    "k": 8,
+    "rate": 0.5,
+    "wilson95": [
+     0.28,
+     0.72
+    ]
+   },
+   "top3": {
+    "k": 12,
+    "rate": 0.75,
+    "wilson95": [
+     0.505,
+     0.898
+    ]
+   },
+   "category": {
+    "k": 2,
+    "rate": 0.125,
+    "wilson95": [
+     0.035,
+     0.36
+    ]
+   },
+   "detected": 16,
+   "fallback": 0,
+   "median_s": 122.3,
+   "p90_s": 135.8,
+   "manual_overrides_disagreeing_with_rubric": 7,
+   "per_fault": {
+    "bad_config": {
+     "n": 2,
+     "top1": 0,
+     "top3": 0,
+     "category": 0
+    },
+    "cpu_stress": {
+     "n": 2,
+     "top1": 2,
+     "top3": 2,
+     "category": 0
+    },
+    "db_down": {
+     "n": 2,
+     "top1": 0,
+     "top3": 2,
+     "category": 0
+    },
+    "dep_5xx": {
+     "n": 2,
+     "top1": 0,
+     "top3": 2,
+     "category": 0
+    },
+    "disk_full": {
+     "n": 2,
+     "top1": 2,
+     "top3": 2,
+     "category": 2
+    },
+    "net_delay": {
+     "n": 2,
+     "top1": 0,
+     "top3": 0,
+     "category": 0
+    },
+    "oom": {
+     "n": 2,
+     "top1": 2,
+     "top3": 2,
+     "category": 0
+    },
+    "pool_exhaust": {
+     "n": 2,
+     "top1": 2,
+     "top3": 2,
+     "category": 0
+    }
+   }
+  },
+  "dev/scout_only": {
+   "n": 16,
+   "top1": {
+    "k": 8,
+    "rate": 0.5,
+    "wilson95": [
+     0.28,
+     0.72
+    ]
+   },
+   "top3": {
+    "k": 12,
+    "rate": 0.75,
+    "wilson95": [
+     0.505,
+     0.898
+    ]
+   },
+   "category": {
+    "k": 2,
+    "rate": 0.125,
+    "wilson95": [
+     0.035,
+     0.36
+    ]
+   },
+   "detected": 16,
+   "fallback": 0,
+   "median_s": 122.3,
+   "p90_s": 135.8,
+   "manual_overrides_disagreeing_with_rubric": 0,
+   "per_fault": {
+    "bad_config": {
+     "n": 2,
+     "top1": 0,
+     "top3": 0,
+     "category": 0
+    },
+    "cpu_stress": {
+     "n": 2,
+     "top1": 2,
+     "top3": 2,
+     "category": 0
+    },
+    "db_down": {
+     "n": 2,
+     "top1": 0,
+     "top3": 2,
+     "category": 0
+    },
+    "dep_5xx": {
+     "n": 2,
+     "top1": 0,
+     "top3": 2,
+     "category": 0
+    },
+    "disk_full": {
+     "n": 2,
+     "top1": 2,
+     "top3": 2,
+     "category": 2
+    },
+    "net_delay": {
+     "n": 2,
+     "top1": 0,
+     "top3": 0,
+     "category": 0
+    },
+    "oom": {
+     "n": 2,
+     "top1": 2,
+     "top3": 2,
+     "category": 0
+    },
+    "pool_exhaust": {
+     "n": 2,
+     "top1": 2,
+     "top3": 2,
+     "category": 0
+    }
+   }
+  },
+  "test/full": {
+   "n": 24,
+   "top1": {
+    "k": 9,
+    "rate": 0.375,
+    "wilson95": [
+     0.212,
+     0.573
+    ]
+   },
+   "top3": {
+    "k": 16,
+    "rate": 0.667,
+    "wilson95": [
+     0.467,
+     0.82
+    ]
+   },
+   "category": {
+    "k": 5,
+    "rate": 0.208,
+    "wilson95": [
+     0.092,
+     0.405
+    ]
+   },
+   "detected": 24,
+   "fallback": 0,
+   "median_s": 146.3,
+   "p90_s": 177.7,
+   "manual_overrides_disagreeing_with_rubric": 8,
+   "per_fault": {
+    "bad_config": {
+     "n": 3,
+     "top1": 0,
+     "top3": 1,
+     "category": 0
+    },
+    "cpu_stress": {
+     "n": 3,
+     "top1": 0,
+     "top3": 0,
+     "category": 0
+    },
+    "db_down": {
+     "n": 3,
+     "top1": 0,
+     "top3": 3,
+     "category": 2
+    },
+    "dep_5xx": {
+     "n": 3,
+     "top1": 2,
+     "top3": 3,
+     "category": 0
+    },
+    "disk_full": {
+     "n": 3,
+     "top1": 3,
+     "top3": 3,
+     "category": 3
+    },
+    "net_delay": {
+     "n": 3,
+     "top1": 0,
+     "top3": 0,
+     "category": 0
+    },
+    "oom": {
+     "n": 3,
+     "top1": 3,
+     "top3": 3,
+     "category": 0
+    },
+    "pool_exhaust": {
+     "n": 3,
+     "top1": 1,
+     "top3": 3,
+     "category": 0
+    }
+   }
+  },
+  "test/no_rag": {
+   "n": 24,
+   "top1": {
+    "k": 13,
+    "rate": 0.542,
+    "wilson95": [
+     0.351,
+     0.721
+    ]
+   },
+   "top3": {
+    "k": 15,
+    "rate": 0.625,
+    "wilson95": [
+     0.427,
+     0.788
+    ]
+   },
+   "category": {
+    "k": 5,
+    "rate": 0.208,
+    "wilson95": [
+     0.092,
+     0.405
+    ]
+   },
+   "detected": 24,
+   "fallback": 0,
+   "median_s": 142.5,
+   "p90_s": 172.5,
+   "manual_overrides_disagreeing_with_rubric": 7,
+   "per_fault": {
+    "bad_config": {
+     "n": 3,
+     "top1": 2,
+     "top3": 2,
+     "category": 0
+    },
+    "cpu_stress": {
+     "n": 3,
+     "top1": 0,
+     "top3": 0,
+     "category": 0
+    },
+    "db_down": {
+     "n": 3,
+     "top1": 0,
+     "top3": 1,
+     "category": 2
+    },
+    "dep_5xx": {
+     "n": 3,
+     "top1": 2,
+     "top3": 3,
+     "category": 0
+    },
+    "disk_full": {
+     "n": 3,
+     "top1": 3,
+     "top3": 3,
+     "category": 3
+    },
+    "net_delay": {
+     "n": 3,
+     "top1": 0,
+     "top3": 0,
+     "category": 0
+    },
+    "oom": {
+     "n": 3,
+     "top1": 3,
+     "top3": 3,
+     "category": 0
+    },
+    "pool_exhaust": {
+     "n": 3,
+     "top1": 3,
+     "top3": 3,
+     "category": 0
+    }
+   }
+  },
+  "test/no_judge": {
+   "n": 24,
+   "top1": {
+    "k": 9,
+    "rate": 0.375,
+    "wilson95": [
+     0.212,
+     0.573
+    ]
+   },
+   "top3": {
+    "k": 16,
+    "rate": 0.667,
+    "wilson95": [
+     0.467,
+     0.82
+    ]
+   },
+   "category": {
+    "k": 5,
+    "rate": 0.208,
+    "wilson95": [
+     0.092,
+     0.405
+    ]
+   },
+   "detected": 24,
+   "fallback": 0,
+   "median_s": 146.3,
+   "p90_s": 177.7,
+   "manual_overrides_disagreeing_with_rubric": 8,
+   "per_fault": {
+    "bad_config": {
+     "n": 3,
+     "top1": 0,
+     "top3": 1,
+     "category": 0
+    },
+    "cpu_stress": {
+     "n": 3,
+     "top1": 0,
+     "top3": 0,
+     "category": 0
+    },
+    "db_down": {
+     "n": 3,
+     "top1": 0,
+     "top3": 3,
+     "category": 2
+    },
+    "dep_5xx": {
+     "n": 3,
+     "top1": 2,
+     "top3": 3,
+     "category": 0
+    },
+    "disk_full": {
+     "n": 3,
+     "top1": 3,
+     "top3": 3,
+     "category": 3
+    },
+    "net_delay": {
+     "n": 3,
+     "top1": 0,
+     "top3": 0,
+     "category": 0
+    },
+    "oom": {
+     "n": 3,
+     "top1": 3,
+     "top3": 3,
+     "category": 0
+    },
+    "pool_exhaust": {
+     "n": 3,
+     "top1": 1,
+     "top3": 3,
+     "category": 0
+    }
+   }
+  },
+  "test/scout_only": {
+   "n": 24,
+   "top1": {
+    "k": 11,
+    "rate": 0.458,
+    "wilson95": [
+     0.279,
+     0.649
+    ]
+   },
+   "top3": {
+    "k": 18,
+    "rate": 0.75,
+    "wilson95": [
+     0.551,
+     0.88
+    ]
+   },
+   "category": {
+    "k": 5,
+    "rate": 0.208,
+    "wilson95": [
+     0.092,
+     0.405
+    ]
+   },
+   "detected": 24,
+   "fallback": 0,
+   "median_s": 146.3,
+   "p90_s": 177.7,
+   "manual_overrides_disagreeing_with_rubric": 0,
+   "per_fault": {
+    "bad_config": {
+     "n": 3,
+     "top1": 0,
+     "top3": 1,
+     "category": 0
+    },
+    "cpu_stress": {
+     "n": 3,
+     "top1": 0,
+     "top3": 2,
+     "category": 0
+    },
+    "db_down": {
+     "n": 3,
+     "top1": 0,
+     "top3": 3,
+     "category": 2
+    },
+    "dep_5xx": {
+     "n": 3,
+     "top1": 2,
+     "top3": 3,
+     "category": 0
+    },
+    "disk_full": {
+     "n": 3,
+     "top1": 3,
+     "top3": 3,
+     "category": 3
+    },
+    "net_delay": {
+     "n": 3,
+     "top1": 0,
+     "top3": 0,
+     "category": 0
+    },
+    "oom": {
+     "n": 3,
+     "top1": 3,
+     "top3": 3,
+     "category": 0
+    },
+    "pool_exhaust": {
+     "n": 3,
+     "top1": 3,
+     "top3": 3,
+     "category": 0
+    }
+   }
+  }
+ },
+ "detection": {
+  "fp_healthy_second_half": {
+   "windows": 60,
+   "flagged": 0,
+   "rate_per_window": 0.0,
+   "per_hour": 0.0,
+   "reasons": []
+  },
+  "fp_run_prefixes": {
+   "windows": 404,
+   "flagged": 0,
+   "rate_per_window": 0.0,
+   "per_hour": 0.0,
+   "reasons": []
+  },
+  "detected": 40,
+  "runs": 40,
+  "ttd_median_s": 17.685000000000002,
+  "ttd_max_s": 37.402
+ }
+}

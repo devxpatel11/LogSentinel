@@ -96,7 +96,9 @@ Public benchmarks come from LogHub (HDFS_v1, BGL). LogHub describes its datasets
 | JUDGE fabrication detection / false reject (gemma3:4b; corrupted vs true claims) | 21/30 = 0.70 / 0/30 = 0.00 | 30 + 30 hand-made claims | [0.52, 0.83] / [0.00, 0.11] Wilson; same-family qwen3:4b 0.67, within noise (docs/GATE_W12.md) |
 | End-to-end pipeline, 30 dev incidents (four roles, Week 12 gate) | valid after ≤ 2 retries: SCOUT 30/30, DETECTIVE 30/30, JUDGE 55/55 claims, SCRIBE 16/29 (below the 90% kill line → SCRIBE off); 29/30 DONE (1 fallback: laptop asleep); median 162 s per incident | 30 incidents | SCRIBE [0.38, 0.72]; others ≥ [0.89, 1.00] Wilson (docs/GATE_W12.md) |
 | End-to-end pipeline as shipped, same 30 incidents (three roles, report built by code) | SCOUT 30/30, DETECTIVE 30/30, JUDGE 58/58; 30/30 DONE with a verified cause; median 86.5 s per incident | 30 incidents | ≥ [0.89, 1.00] Wilson (docs/GATE_W12.md) |
-| RCA top-1 / top-3, held-out incidents | TBD | 24 | |
+| Fault detection on the demo shop (window detector; 8 injected fault types × 5 runs) | 40/40 detected; 0 of 464 healthy 30 s windows flagged; time to detection median 17.7 s | 40 incidents, 3.9 h healthy traffic | false positives [0, 0.82%] per window Wilson (docs/BENCHMARK.md) |
+| Root cause named first / within the top 3, held-out injected incidents (evaluated once, every answer checked by hand) | 9/24 = 0.38 / 16/24 = 0.67; category 5/24; median 146 s per incident | 24 test incidents | [0.21, 0.57] / [0.47, 0.82] Wilson (docs/BENCHMARK.md §5) |
+| Same incidents without runbook retrieval / without JUDGE | 13/24 / 15/24 (no measurable benefit from retrieval, p = 0.125); without JUDGE identical | 24 test incidents | differences inside the noise; why: docs/ERROR_ANALYSIS.md |
 | Ingest throughput / p95 ack (single client, laptop) | 4,888 lines/s / 71 ms | docs/PERFORMANCE.md | — |
 
 ## Limitations
@@ -104,6 +106,7 @@ Public benchmarks come from LogHub (HDFS_v1, BGL). LogHub describes its datasets
 - HDFS and BGL are old research datasets; results on them do not prove production performance.
 - The anomaly-detection methods are established, not novel.
 - The LLM benchmark is small; read results with their intervals.
+- The root-cause benchmark is one demo application with eight fault types; on it the system names the right cause first in about 4 of 10 held-out incidents, and neither runbook retrieval nor JUDGE improved that measurably (docs/BENCHMARK.md §5).
 - Regex redaction is best-effort.
 - Local LLM analysis takes minutes per incident on CPU.
 

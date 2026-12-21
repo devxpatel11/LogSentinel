@@ -222,3 +222,43 @@ inc-74b4e03d567d,HDFS,,2008-11-11T08:28:59+00:00,3,466,network,"{""network"": 1}
 inc-d47f26b446fc,HDFS,,2008-11-11T09:09:36+00:00,2,367,unknown,{},e1182b4983f01f4a91ef0d5d6db8ee295a7c396f6a51f876ed426a4bf07fc4c7,heldout
 inc-e10ec7e3a7df,HDFS,,2008-11-11T09:57:13+00:00,2,367,unknown,{},b1fc34ae1ae13e6374ce2424954855c4ac8ef9caec789e7aef0cf206548a76e2,heldout
 inc-fe8e4a4ac098,HDFS,,2008-11-11T10:30:58+00:00,3,462,network,"{""network"": 1}",4bb99ca10097f43d6f08896df8bd2384ae3a343ef9204406583c7e976d1de64b,heldout
+inc-b1ecb040a551,DEMO,bad_config,2026-12-14T23:50:30.049000+00:00,4,1199,configuration,"{""gold"": ""injected bad_config-r1""}",330324f2bde14041cc60767f3050ffd5af1c2729e1adea6bcd4dd34c4b10c168,demo_dev
+inc-2b0620454d1f,DEMO,bad_config,2026-12-15T00:21:00.027000+00:00,4,1378,configuration,"{""gold"": ""injected bad_config-r2""}",9b3a7a2462cdc0f866b24784fff9963377b59460204a19b3d868dd96c57ede56,demo_dev
+inc-5c0a5daf574e,DEMO,bad_config,2026-12-21T13:50:30.046000+00:00,7,1461,configuration,"{""gold"": ""injected bad_config-r3""}",331f9c479fe33e6ba3b72d552b112577eab22d606a765a9235790018326873a6,demo_test
+inc-f577777e0ceb,DEMO,bad_config,2026-12-21T14:31:30.050000+00:00,7,1432,configuration,"{""gold"": ""injected bad_config-r4""}",3e0e5dce6d92f76dcbdae17c9243ad60c291cc4497d816abbe900aa2361a2e2f,demo_test
+inc-fae19fec90c0,DEMO,bad_config,2026-12-21T16:02:00.007000+00:00,5,1193,configuration,"{""gold"": ""injected bad_config-r5""}",ca9b2a2e5f8b9e873502d2d7d8fb7c6f8905704e5ff2aeb573deeb047398041f,demo_test
+inc-a8ae00981d98,DEMO,cpu_stress,2026-12-14T22:39:30.014000+00:00,8,1415,resource_exhaustion,"{""gold"": ""injected cpu_stress-r1""}",9c73207fdbb92ac51bf22314ddc2edafb13d2113dbe954514d4327c3722cc941,demo_dev
+inc-1952ff13efd3,DEMO,cpu_stress,2026-12-15T00:01:00.059000+00:00,6,1028,resource_exhaustion,"{""gold"": ""injected cpu_stress-r2""}",f30f51d1b3ec8d312c83a785da4b361bc35ed5d6020955f9a4ffa534cb9ca9b8,demo_dev
+inc-8246490dc697,DEMO,cpu_stress,2026-12-15T01:53:30.083000+00:00,11,1472,resource_exhaustion,"{""gold"": ""injected cpu_stress-r3""}",115e44f85c2556369a4ea8c52b545d129f9ac04a7630ad94cbb77ac0c64d4527,demo_test
+inc-a909d1979855,DEMO,cpu_stress,2026-12-21T15:02:00.102000+00:00,11,1472,resource_exhaustion,"{""gold"": ""injected cpu_stress-r4""}",a798e09a434cb6118b82e1bcd155d8ddf3dec2a8b5310f6a421ffd882d6303b7,demo_test
+inc-ee2c72a62bff,DEMO,cpu_stress,2026-12-21T15:32:00.019000+00:00,11,1473,resource_exhaustion,"{""gold"": ""injected cpu_stress-r5""}",8310fc047e08ee3bb8c4d889df69f4a4c8e526420968a977375230dacb7f8a60,demo_test
+inc-5c5169793d9d,DEMO,db_down,2026-12-14T23:40:30.006000+00:00,6,1448,dependency_failure,"{""gold"": ""injected db_down-r1""}",539a019156978db66d0afae5053b93f42ad45ae97ca66074337426ca690debe8,demo_dev
+inc-61cd01526d86,DEMO,db_down,2026-12-15T00:11:00.002000+00:00,5,1475,dependency_failure,"{""gold"": ""injected db_down-r2""}",fa98261a789df8ad5d86c42c12807cddf870be781f744a55e874f82b2a249a93,demo_dev
+inc-b178d4f4bc5a,DEMO,db_down,2026-12-15T01:32:00.030000+00:00,6,1460,dependency_failure,"{""gold"": ""injected db_down-r3""}",86e59e47b3fd476919c9c99df801e81bae5158d72dfe15e624e2e67a3661de90,demo_test
+inc-cf7a64015e25,DEMO,db_down,2026-12-21T14:21:00.013000+00:00,5,1484,dependency_failure,"{""gold"": ""injected db_down-r4""}",235a70a844d62a5e86ed80eeed70a3f717ae2327cc17b3bd0ab7373df2038942,demo_test
+inc-e09996656e10,DEMO,db_down,2026-12-21T16:42:30.024000+00:00,4,1372,dependency_failure,"{""gold"": ""injected db_down-r5""}",759e72565e6dcd0f38d6a9520e2002e8ee0329e4ee3ca18e6e68452aba24e244,demo_test
+inc-636dde7f91ee,DEMO,dep_5xx,2026-12-14T23:00:00.046000+00:00,11,1440,dependency_failure,"{""gold"": ""injected dep_5xx-r1""}",abf9268ad22292c81207dba6b2407b048f687ca662bf07aa4a5a952ba7119e75,demo_dev
+inc-d38a1f79711f,DEMO,dep_5xx,2026-12-15T00:51:30.042000+00:00,11,1441,dependency_failure,"{""gold"": ""injected dep_5xx-r2""}",46592e6927a850d2b1b7df1fa9a19a75b8be17e3c0e558456353b3bafab40778,demo_dev
+inc-7c824084d054,DEMO,dep_5xx,2026-12-15T02:03:30.047000+00:00,6,992,dependency_failure,"{""gold"": ""injected dep_5xx-r3""}",d3116b74316cab2eb45f0ae2d07e0730a3f55078d0f65f779949a462012e195e,demo_test
+inc-4eeb0c5c312b,DEMO,dep_5xx,2026-12-21T14:51:30.041000+00:00,11,1440,dependency_failure,"{""gold"": ""injected dep_5xx-r4""}",63cc2a550fecf3f91e7448873cafb87503e1898981d627bea24d5da357cddd3a,demo_test
+inc-0e7c9b6811e5,DEMO,dep_5xx,2026-12-21T16:22:30.006000+00:00,7,1104,dependency_failure,"{""gold"": ""injected dep_5xx-r5""}",f7603d7f65b7cd698f17724d2b268da0fd5152255b8e0ed81de057a3ac2211c9,demo_test
+inc-ed820ec0adbb,DEMO,disk_full,2026-12-14T23:20:30.004000+00:00,10,1419,storage,"{""gold"": ""injected disk_full-r1""}",4e460808947a5cc83e6da1c534477c71d02caabe674c8eb1bb61d1a984f187de,demo_dev
+inc-a11cd03dd4bc,DEMO,disk_full,2026-12-15T00:31:30.023000+00:00,10,1419,storage,"{""gold"": ""injected disk_full-r2""}",78942dc2c6a6b2a018d62f72f21f909366488b42b28025050d5c9d1a945b121a,demo_dev
+inc-f1ccc64ee247,DEMO,disk_full,2026-12-21T14:01:00.001000+00:00,10,1419,storage,"{""gold"": ""injected disk_full-r3""}",4a654f4c3d9243e82cfd24467abd87a68ab31c56b0c240b4344b2663955e2123,demo_test
+inc-5f54d105ef75,DEMO,disk_full,2026-12-21T15:22:00.021000+00:00,6,1081,storage,"{""gold"": ""injected disk_full-r4""}",6aea1a3ee58080aff0ac729b67ebf894e30e41ccacfd9fd5d375eaf7bbd797c2,demo_test
+inc-01656ea20fdb,DEMO,disk_full,2026-12-21T15:52:30.019000+00:00,10,1419,storage,"{""gold"": ""injected disk_full-r5""}",7bdd1c1df29cce8f8d52e3ea0bc4044c2abd294b6effe3320fdc51a4a26a920d,demo_test
+inc-fe3c8e2517d2,DEMO,net_delay,2026-12-14T23:30:30.047000+00:00,4,1419,network,"{""gold"": ""injected net_delay-r1""}",796f848dbb341e991950ba4fec6a5b2518fb2ebf9ead65003aa332b0832e2539,demo_dev
+inc-78b9639c72c9,DEMO,net_delay,2026-12-15T01:12:00.004000+00:00,6,1470,network,"{""gold"": ""injected net_delay-r2""}",28189869796b41c4956263fb9a49ad50547f2fa6e93d6845434bd3c6ac42ccc7,demo_dev
+inc-baabefb5d7a6,DEMO,net_delay,2026-12-15T01:22:30.026000+00:00,4,1419,network,"{""gold"": ""injected net_delay-r3""}",96080f095ea10f5208026c8a16df3f1f3b385987b26bcbd5c48e7d27f7e49575,demo_test
+inc-9987f7e19ee8,DEMO,net_delay,2026-12-21T15:11:30.030000+00:00,5,1366,network,"{""gold"": ""injected net_delay-r4""}",c0a77337b4174aadd0f4734305fcca830f56497436089ae225d2baf18c58dfa0,demo_test
+inc-c3e8063f41dd,DEMO,net_delay,2026-12-21T16:13:00.027000+00:00,6,1478,network,"{""gold"": ""injected net_delay-r5""}",d6c66e7ec085257aa7e205532e2cdbfd37b3cd212fcd95948b8682c4c124c2f6,demo_test
+inc-1b2173b8835a,DEMO,oom,2026-12-14T23:10:30.006000+00:00,11,1451,resource_exhaustion,"{""gold"": ""injected oom-r1""}",cb5163d680988559b8b298f17f3faef0e9268116953392406c42d2abfcc0b50c,demo_dev
+inc-cb0dab39fd42,DEMO,oom,2026-12-15T00:41:30.011000+00:00,11,1451,resource_exhaustion,"{""gold"": ""injected oom-r2""}",3a2064128920b4d69a888ab84359da2e922dade7f704ed52c71500bf72e69a94,demo_dev
+inc-0ab3e5891b9c,DEMO,oom,2026-12-15T02:14:00.019000+00:00,11,1455,resource_exhaustion,"{""gold"": ""injected oom-r3""}",573dfca2fb4179f06f72c49c6e6c2c6881c68a4f652ff8968902b7382dbc237f,demo_test
+inc-1685d1265fb3,DEMO,oom,2026-12-21T14:11:00.032000+00:00,11,1451,resource_exhaustion,"{""gold"": ""injected oom-r4""}",ebdb7172a4a6b2079372f103a206b2538b81e488e4991d795f1e61ae2b23868f,demo_test
+inc-5d344d4081ad,DEMO,oom,2026-12-21T15:42:00.017000+00:00,11,1451,resource_exhaustion,"{""gold"": ""injected oom-r5""}",22cca6167bafc4394ab8f09a1f7fbed1dbc6538ab8b451b5a68be9739f2a7cb5,demo_test
+inc-8cb53c4b3ccd,DEMO,pool_exhaust,2026-12-14T22:50:00.012000+00:00,5,1464,resource_exhaustion,"{""gold"": ""injected pool_exhaust-r1""}",7ccea1374c94fcbb3ec4615759941988a867a19d77c1a8af2dffb48f900a7d3d,demo_dev
+inc-b76478b305bb,DEMO,pool_exhaust,2026-12-15T01:01:30.032000+00:00,5,1376,resource_exhaustion,"{""gold"": ""injected pool_exhaust-r2""}",a36c55ebaacefea40215d221a07e77ac892c16a39d28c402b5d3be584deea3dd,demo_dev
+inc-f3ee0efe2da6,DEMO,pool_exhaust,2026-12-15T01:43:00.110000+00:00,6,1399,resource_exhaustion,"{""gold"": ""injected pool_exhaust-r3""}",cda8ecad6eac5006af1939eca346a93244618e63757dfa5e0399c0bf51fd26c3,demo_test
+inc-6302964b2401,DEMO,pool_exhaust,2026-12-21T14:42:00.279000+00:00,4,1205,resource_exhaustion,"{""gold"": ""injected pool_exhaust-r4""}",5223add873112b87ddf47375d47b892533b8f51361ce6ec3938a6536701f57c6,demo_test
+inc-abd3a41828df,DEMO,pool_exhaust,2026-12-21T16:32:30.023000+00:00,4,1373,resource_exhaustion,"{""gold"": ""injected pool_exhaust-r5""}",e0189699cb6044f509d184e47e543bee01b44224e65ae8f6a175b9d48605b148,demo_test

@@ -1,0 +1,29 @@
+POST-HOC retrieval diagnosis on the test split (see docs/ERROR_ANALYSIS.md).
+
+bad_config-r3    delivered=['pool-exhausted-01'] | top-3: pool-exhausted-01 0.483, docker-dns-compose-01 0.412, pool-sizing-01 0.412 | matching runbook docker-dns-compose-01 at rank 2 (0.412)
+bad_config-r4    delivered=['pool-exhausted-01'] | top-3: pool-exhausted-01 0.446, docker-dns-compose-01 0.420, pg-host-resolve-01 0.406 | matching runbook docker-dns-compose-01 at rank 2 (0.420)
+bad_config-r5    delivered=['pool-exhausted-01', 'docker-dns-compose-01'] | top-3: pool-exhausted-01 0.474, docker-dns-compose-01 0.441, pg-host-resolve-01 0.413 | matching runbook docker-dns-compose-01 at rank 2 (0.441)
+cpu_stress-r3    delivered=[] | top-3: app-worker-died-01 0.420, pg-server-closed-01 0.377, linux-oom-killer-01 0.376 | matching runbook app-slow-all-endpoints-01 at rank 14 (0.311)
+cpu_stress-r4    delivered=[] | top-3: app-worker-died-01 0.423, pg-server-closed-01 0.378, linux-oom-killer-01 0.378 | matching runbook app-slow-all-endpoints-01 at rank 14 (0.311)
+cpu_stress-r5    delivered=[] | top-3: app-worker-died-01 0.420, linux-oom-killer-01 0.375, pg-server-closed-01 0.375 | matching runbook app-slow-all-endpoints-01 at rank 14 (0.310)
+db_down-r3       delivered=['pool-exhausted-01', 'pool-stale-connections-01', 'pg-conn-refused-01'] | top-3: pool-exhausted-01 0.479, pool-stale-connections-01 0.451, pg-conn-refused-01 0.443 | matching runbook pg-conn-refused-01 at rank 3 (0.443)
+db_down-r4       delivered=['pool-exhausted-01', 'pool-stale-connections-01', 'pool-sizing-01'] | top-3: pool-exhausted-01 0.506, pool-stale-connections-01 0.442, pool-sizing-01 0.441 | matching runbook pg-conn-refused-01 at rank 4 (0.440)
+db_down-r5       delivered=['pool-exhausted-01', 'pool-sizing-01', 'pool-stale-connections-01'] | top-3: pool-exhausted-01 0.519, pool-sizing-01 0.459, pool-stale-connections-01 0.450 | matching runbook pg-conn-refused-01 at rank 4 (0.448)
+dep_5xx-r3       delivered=[] | top-3: dep-http-5xx-01 0.382, redis-conn-refused-01 0.329, nginx-413-01 0.290 | matching runbook dep-http-5xx-01 at rank 1 (0.382)
+dep_5xx-r4       delivered=[] | top-3: app-worker-died-01 0.407, linux-oom-killer-01 0.382, app-restart-mid-traffic-01 0.380 | matching runbook dep-http-5xx-01 at rank 12 (0.291)
+dep_5xx-r5       delivered=[] | top-3: dep-http-5xx-01 0.390, redis-conn-refused-01 0.342, app-worker-died-01 0.307 | matching runbook dep-http-5xx-01 at rank 1 (0.390)
+net_delay-r3     delivered=['pool-exhausted-01', 'pool-sizing-01'] | top-3: pool-exhausted-01 0.539, pool-sizing-01 0.458, dep-timeout-01 0.403 | matching runbook net-latency-db-01 at rank 16 (0.354)
+net_delay-r4     delivered=['pool-exhausted-01', 'pool-sizing-01'] | top-3: pool-exhausted-01 0.531, pool-sizing-01 0.454, app-slow-all-endpoints-01 0.421 | matching runbook net-latency-db-01 at rank 14 (0.365)
+net_delay-r5     delivered=['pool-exhausted-01', 'pool-sizing-01'] | top-3: pool-exhausted-01 0.531, pool-sizing-01 0.450, app-slow-all-endpoints-01 0.417 | matching runbook net-latency-db-01 at rank 15 (0.365)
+pool_exhaust-r3  delivered=['pg-statement-timeout-01', 'pool-exhausted-01'] | top-3: pg-statement-timeout-01 0.552, pool-exhausted-01 0.439, pool-sizing-01 0.391 | matching runbook pg-lock-wait-01 at rank 7 (0.362)
+pool_exhaust-r4  delivered=['pool-exhausted-01', 'pg-statement-timeout-01'] | top-3: pool-exhausted-01 0.501, pg-statement-timeout-01 0.494, pool-sizing-01 0.427 | matching runbook pg-lock-wait-01 at rank 7 (0.380)
+pool_exhaust-r5  delivered=['pool-exhausted-01', 'pool-sizing-01'] | top-3: pool-exhausted-01 0.523, pool-sizing-01 0.444, dep-timeout-01 0.397 | matching runbook pg-lock-wait-01 at rank 7 (0.378)
+
+frozen config: k=3 cut-off=0.4328
+
+k=3 cut-off=0.4328 query=frozen  : matching runbook delivered 2/18, chunks delivered 25
+k=3 cut-off=0.4328 query=severity: matching runbook delivered 2/18, chunks delivered 31
+k=5 cut-off=0.4328 query=frozen  : matching runbook delivered 4/18, chunks delivered 28
+k=5 cut-off=0.4328 query=severity: matching runbook delivered 4/18, chunks delivered 34
+k=5 cut-off=0.4000 query=frozen  : matching runbook delivered 6/18, chunks delivered 50
+k=5 cut-off=0.4000 query=severity: matching runbook delivered 9/18, chunks delivered 61
