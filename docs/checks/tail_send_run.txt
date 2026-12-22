@@ -1,0 +1,43 @@
+Run record: scripts/tail_send.py (continuous sender) against the production profile
+=================================================================================
+
+Date: 2026-12-22, 17:07-17:08 UTC. Stack: docker-compose.prod.yml, the separate Compose project
+of the post-release manual run (docs/checks/demo_run.txt), its database kept from that run.
+Ollama 0.40.24 on the host, models from configs/models.yaml. The sender and the writer ran on
+the host with Python 3.12; the API key was read from a file into LOGSENTINEL_API_KEY and is not
+shown here.
+
+What was run
+------------
+1. tail_send.py --file demo.log --source tail-live --poll 1 started on an empty folder (the file
+   did not exist yet: the sender waits for it).
+2. write_demo_log.py --out demo.log --rate 300 --lines 6000 --start-line 9400000 started 2 s
+   later: 6,000 real HDFS lines from the test period, one write and flush per line.
+3. 11 s after the start the sender was killed with TerminateProcess (taskkill /F: no clean-up
+   code runs). The file then held 1,354 lines; the saved place was line 956
+   (state: offset 135,910, pending null).
+4. The sender was started again 5 s later and left running until the writer had finished and
+   the sender had been idle for 6 s; then it was killed the same way.
+
+Observed
+--------
+- Run 1 output: "sent 500 lines", "sent 456 lines" (total 956), then killed.
+- Run 2 output: 9 sends of 1,500 / 500 / 500 / 493 / 500 / 351 / 500 / 500 / 200 lines
+  (total 5,044). The first send was 1,500 lines because the backlog written during the kill
+  was sent in batches of 500 within one poll. 956 + 5,044 = 6,000.
+- Final state: line 6,000, offset 849,088 (= the file size), pending null.
+- The writer wrote its 6,000 lines in about 33 s (Windows sleep granularity makes the
+  real rate about 180 lines/s, not 300).
+- PROD exec worker python scripts/verify_counts.py --source tail-live:
+    batches 13, accepted_events 6000, stored_events 6000, unprocessed_batches 0,
+    batches_with_count_mismatch 0, duplicate_keys 0, processed_events_without_template 0, ok true
+- In the database: 6,000 rows for the source, 6,000 distinct raw lines.
+- Live detection opened 10 incidents from these lines (17:10:07 and 17:11:08, the passes after
+  the lines had been quiet for 2 minutes). Their analysis results are listed below.
+
+Not covered by this run
+-----------------------
+- The kill landed between two batches (pending was null), so the "sent but not yet saved" path
+  (resend of the pending batch, answered by the API as a replay) was not exercised live. It is
+  covered by tests/test_tail_send.py::test_crash_after_sending_resends_the_same_batch_as_a_replay.
+- Rotation, truncation, 429, 5xx and network errors were exercised only by the tests.
