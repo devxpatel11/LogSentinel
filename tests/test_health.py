@@ -52,6 +52,16 @@ def test_missing_required_setting_raises_clear_error(monkeypatch: pytest.MonkeyP
         load_settings(_env_file=None)
 
 
+@pytest.mark.parametrize("secret", [None, "short", "change-me-fake-ui-secret-padded-to-40-chars"])
+def test_production_refuses_a_weak_or_example_ui_secret(secret) -> None:
+    base = {"database_url": "postgresql+psycopg://u:p@h/d", "redis_url": "redis://h:6379/0"}
+    with pytest.raises(SettingsError, match="UI_SECRET"):
+        load_settings(_env_file=None, api_env="prod", ui_secret=secret, **base)
+    assert load_settings(_env_file=None, api_env="dev", ui_secret=secret, **base)  # dev: allowed
+    ok = load_settings(_env_file=None, api_env="prod", ui_secret="x" * 64, **base)
+    assert ok.api_env == "prod"
+
+
 def test_app_refuses_to_start_without_settings(tmp_path) -> None:
     """Start a real interpreter with an empty environment: import must fail with our message."""
     env = {k: v for k, v in os.environ.items() if k not in {"DATABASE_URL", "REDIS_URL"}}

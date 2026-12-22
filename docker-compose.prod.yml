@@ -1,0 +1,171 @@
+# LogSentinel production profile (Week 16, Q1). Full guide: docs/DEPLOY.md.
+#   cp .env.example .env          # then set real values (POSTGRES_PASSWORD, UI_SECRET, API_ENV=prod)
+#   docker compose -f docker-compose.prod.yml --profile prod up -d --build
+#
+# A separate file (and project name) instead of extra services in docker-compose.yml: the dev
+# file publishes Postgres and Redis on 127.0.0.1 for the test suite, and a Compose service cannot
+# change its ports per profile. Differences from dev: no published database or Redis port,
+# restart policies, CPU and memory limits, read-only root filesystems where possible, no new
+# privileges and no Linux capabilities, rotated stdout logs, migrations run once before the API
+# starts, and the analysis worker (LLM roles) runs in the stack. Ollama stays on the HOST: models
+# are several GB and Ollama uses the host CPU directly (see docs/DEPLOY.md for the trade-off).
+# Every container runs as the unprivileged user built into the image (uid 10001).
+
+name: logsentinel-prod
+
+x-hardening: &hardening
+  restart: unless-stopped
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: ["ALL"]
+  logging:
+    driver: json-file
+    options: {max-size: "10m", max-file: "5"}
+
+x-app-env: &app-env
+  API_ENV: prod
+  DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:?set POSTGRES_USER in .env}:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@db:5432/${POSTGRES_DB:?set POSTGRES_DB in .env}
+  REDIS_URL: redis://redis:6379/0
+  OLLAMA_API_BASE: ${OLLAMA_API_BASE_DOCKER:-http://host.docker.internal:11434}
+  MODEL_DIR: /app/models/registry
+  LOG_LEVEL: ${LOG_LEVEL:-INFO}
+  # Every process loads the same settings, and API_ENV=prod refuses a missing UI_SECRET
+  # (app/core/config.py), so migrate and the workers need it too (Week 16 fresh-clone check).
+  UI_SECRET: ${UI_SECRET:?set UI_SECRET in .env (python -c "import secrets; print(secrets.token_hex(32))")}
+
+services:
+  db:
+    <<: *hardening
+    profiles: ["prod"]
+    image: pgvector/pgvector:0.8.7-pg19-trixie
+    # Postgres' entrypoint needs a few capabilities to switch to its own user and own its files.
+    cap_add: ["CHOWN", "DAC_OVERRIDE", "FOWNER", "SETGID", "SETUID"]
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - pgdata:/var/lib/postgresql
+    # no "ports": reachable only inside the Compose network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    deploy:
+      resources:
+        limits: {cpus: "2.0", memory: 1g}
+
+  redis:
+    <<: *hardening
+    profiles: ["prod"]
+    image: redis:8-alpine
+    cap_add: ["CHOWN", "SETGID", "SETUID"]
+    command: ["redis-server", "--appendonly", "yes", "--appendfsync", "everysec"]
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    deploy:
+      resources:
+        limits: {cpus: "0.5", memory: 256m}
+
+  migrate:
+    # One-shot: bring the schema to the latest migration, then exit; the API waits for it.
+    <<: *hardening
+    profiles: ["prod"]
+    restart: "no"
+    build: {context: ., dockerfile: docker/Dockerfile}
+    image: logsentinel:prod
+    command: ["alembic", "upgrade", "head"]
+    environment: *app-env
+    read_only: true
+    depends_on:
+      db: {condition: service_healthy}
+
+  api:
+    <<: *hardening
+    profiles: ["prod"]
+    build: {context: ., dockerfile: docker/Dockerfile}  # same image as migrate (cached)
+    image: logsentinel:prod
+    environment:
+      <<: *app-env
+      UI_COOKIE_SECURE: ${UI_COOKIE_SECURE:-false}  # true once a TLS reverse proxy is in front
+      # Week 15 P0: one uvicorn process missed the p95 target under 20 concurrent clients (660 ms);
+      # 4 processes met it (docs/PERFORMANCE.md). Idle they use ~330 MiB together.
+      WEB_CONCURRENCY: ${API_WORKERS:-4}
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    ports:
+      - "127.0.0.1:${PROD_API_PORT:-8000}:8000"  # put a TLS reverse proxy in front for any LAN use
+    read_only: true
+    tmpfs: ["/tmp"]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      redis: {condition: service_healthy}
+    deploy:
+      resources:
+        limits: {cpus: "2.0", memory: 1g}  # 4 processes
+
+  worker:
+    # Parses accepted batches and scores sessions with the registered models (ingest queue).
+    <<: *hardening
+    profiles: ["prod"]
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      args: {INSTALL_ML: "1"}
+    image: logsentinel-worker:prod
+    command: ["python", "-m", "app.workers.main"]
+    environment: *app-env
+    volumes:
+      - ./models:/app/models:ro  # artefacts from ml/training/export_models.py (docs/DEPLOY.md)
+    read_only: true
+    tmpfs: ["/tmp"]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      redis: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import redis,os,sys; sys.exit(0 if redis.Redis.from_url(os.environ['REDIS_URL'], socket_timeout=2).ping() else 1)"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    deploy:
+      resources:
+        limits: {cpus: "2.0", memory: 2g}
+
+  analysis:
+    # Live incident detection + the SCOUT -> DETECTIVE -> JUDGE analysis (analysis queue).
+    # The models run in Ollama on the host; this container only sends prompts and checks answers.
+    <<: *hardening
+    profiles: ["prod"]
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      args: {INSTALL_ML: "1", INSTALL_LLM: "1"}
+    image: logsentinel-analysis:prod
+    command: ["python", "-m", "app.workers.main", "--analysis"]
+    environment:
+      <<: *app-env
+      HF_HOME: /tmp/hf  # tokenizer download cache (falls back to an estimate when offline)
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    read_only: true
+    tmpfs: ["/tmp"]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      redis: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import redis,os,sys; sys.exit(0 if redis.Redis.from_url(os.environ['REDIS_URL'], socket_timeout=2).ping() else 1)"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    deploy:
+      resources:
+        limits: {cpus: "1.0", memory: 1g}
+
+volumes:
+  pgdata:
+  redisdata:

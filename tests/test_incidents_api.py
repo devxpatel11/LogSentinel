@@ -177,6 +177,15 @@ def test_ui_requires_login_and_rejects_bad_key(seeded):
     assert api.client.post("/ui/login", data={"api_key": "nope"}).status_code == 401
 
 
+def test_ui_root_from_the_readme_leads_to_the_login(seeded):
+    # Week 16 fresh-clone check: the README's http://127.0.0.1:8000/ui was a 404
+    api, _ = seeded
+    r = api.client.get("/ui", follow_redirects=False)
+    assert r.status_code == 303 and r.headers["location"] == "/ui/incidents"
+    assert r.headers["X-Frame-Options"] == "DENY"
+    assert api.client.get("/ui").url.path == "/ui/login"
+
+
 def test_ui_escapes_log_lines_and_model_output(seeded):
     """The masterbook script-tag test: dynamic text renders as text, never as markup."""
     api, h = seeded

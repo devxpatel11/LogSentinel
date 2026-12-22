@@ -56,3 +56,31 @@ Note: `BGL_2k.log` has no trailing newline, so `wc -l` reports 1,999 for its 2,0
 python scripts/verify_data.py          # streams both files, compares counts with the LogHub table
 sha256sum -c docs/data.sha256
 ```
+
+## What the project did with the data (final, Week 16)
+
+| Step | What | Where |
+|---|---|---|
+| Parse | every HDFS and BGL line into templates with drain3 (and the own SimpleDrain on the 2k samples) | docs/LOGS.md |
+| Sessionise | HDFS by block id (575,061 sessions), BGL in windows of 100 events | docs/SESSIONS.md |
+| Split | HDFS chronologically 60/20/20 by session start; the test split used once per final model | docs/BASELINES.md, `reports/baselines/test_ledger.jsonl` |
+| Train and evaluate | four classical models, an MLP and an LSTM on HDFS count and sequence features | docs/BASELINES.md, docs/LSTM.md, docs/MODEL_CARDS.md |
+| Triage labels | 223 incident bundles from BGL alert tags and HDFS block labels | docs/LABELLING_GUIDE.md |
+| Replay | slices of the HDFS test period sent through the ingest API for load tests and the deployment sample (`scripts/send_sample.py`) | docs/PERFORMANCE.md, docs/DEPLOY.md |
+
+**Derived artefacts are not redistributed either.** Model files trained on LogHub data
+(`models/`) and the rebuilt sessions and features (`data/processed/`, `data/reproduce/`) are
+git-ignored, like the raw logs; the repository holds only code, configurations, checksums,
+counts, metrics and a few short quoted lines. `make reproduce` (docs/REPRODUCE.md) rebuilds them
+from the downloaded files.
+
+**The fault-injection benchmark data is our own.** The 40 incidents of Week 13 come from the demo
+shop in `demo/` run on this laptop (no third-party logs). The raw captures stay local in
+`data/benchmark/` (git-ignored like all of `data/`, checksums in `data/benchmark/SHA256SUMS`); the
+model outputs and scores derived from them are committed in `reports/benchmark/` and summarised
+in docs/BENCHMARK.md.
+
+**Licences in short.** Code: MIT (`LICENSE`). Runbook texts (`runbooks/`): original writing for
+this project, summarising the official documentation each one links to; released under the same
+MIT licence as the code. LogHub datasets: research and academic use, cite the LogHub paper.
+Language models: each model's own licence (docs/MODELS.md).

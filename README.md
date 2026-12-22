@@ -2,7 +2,7 @@
 
 Self-hosted log anomaly detection and incident analysis. LogSentinel ingests application logs through an authenticated API, parses them into templates, scores sessions with classical machine learning and a neural network trained in this repository, groups anomalies into incidents, and runs local language-model roles that triage, explain and verify each incident with citations to the raw log lines; the report is then built by code from the verified facts.
 
-> Status: in development (student project, 17-week plan). Results below are filled in as they are measured. Every number has a sample size and an interval, or it is not reported.
+> Status: complete on the code side (student project, Weeks 0-16, CPU-only laptop). The full story, with every limit, is in [docs/FINAL_REPORT.md](docs/FINAL_REPORT.md). Every number below has a sample size and an interval, or says why it has none.
 
 ## Why this exists
 
@@ -38,14 +38,14 @@ Deterministic code, not LLMs, handles: parsing, sessionisation, scoring, thresho
 
 | Layer | Choice |
 |------|------|
-| API | Python 3.11+, FastAPI, Pydantic v2 |
+| API | Python 3.12 (3.11 is the minimum tested in CI), FastAPI, Pydantic v2 |
 | Storage | PostgreSQL with pgvector, SQLAlchemy 2.0, Alembic |
 | Queue | Redis with RQ |
 | ML | NumPy, pandas, scikit-learn, PyTorch, MLflow |
 | LLM | Ollama (local models), LiteLLM (routing), JSON-schema structured output |
-| UI | Jinja2 with HTMX (React optional) |
-| Quality | pytest, ruff, GitHub Actions, Locust |
-| Deploy | Docker Compose |
+| UI | Server-rendered Jinja2 pages, no JavaScript (CSP `script-src 'none'`) |
+| Quality | pytest (96% coverage), ruff, GitHub Actions, Locust, pip-audit |
+| Deploy | Docker Compose: `docker-compose.yml` (development), `docker-compose.prod.yml` (production profile) |
 
 ## Runtime models (verify tags and licences before pulling)
 
@@ -61,29 +61,43 @@ JUDGE uses a different model family from DETECTIVE to reduce correlated errors. 
 
 ## Quickstart
 
+Needs Docker with Compose v2 and Ollama installed and running on the host (16 GB RAM for the default models). This brings
+up the production profile; [docs/DEPLOY.md](docs/DEPLOY.md) is the complete guide (model artefacts,
+runbooks, sample data, upgrades, backups).
+
 ```
 git clone <repo-url> logsentinel && cd logsentinel
-cp .env.example .env                # edit values
-docker compose up -d --build
-docker compose exec api alembic upgrade head
-docker compose exec api python scripts/create_api_key.py --name demo
-ollama pull llama3.2:3b             # and the other models in configs/models.yaml
-python scripts/ingest_runbooks.py
-python scripts/ship_logs.py --file samples/hdfs_small.log --key <KEY>
-open http://localhost:8000/ui
+cp .env.example .env           # set POSTGRES_PASSWORD (twice) and a real UI_SECRET (DEPLOY.md step 1)
+ollama pull llama3.2:3b && ollama pull qwen3:8b && ollama pull gemma3:4b && ollama pull nomic-embed-text
+docker compose -f docker-compose.prod.yml --profile prod up -d --build
+curl http://127.0.0.1:8000/health/ready
+docker compose -f docker-compose.prod.yml --profile prod exec api python scripts/create_api_key.py --name demo
+```
+
+Then open http://127.0.0.1:8000/ui and log in with the printed key. Incidents appear once the
+anomaly models are registered and logs arrive (DEPLOY.md steps 3, 5, 6 and 8).
+
+**Development and tests** (Python 3.12):
+
+```
+python -m venv .venv && . .venv/Scripts/activate        # Linux/macOS: . .venv/bin/activate
+pip install --no-deps -r requirements-lock.txt --extra-index-url https://download.pytorch.org/whl/cpu
+pip install --no-deps -e .
+docker compose up -d db redis && alembic upgrade head
+pytest -q
 ```
 
 ## Data
 
 Public benchmarks come from LogHub (HDFS_v1, BGL). LogHub describes its datasets as freely available for research or academic work and asks users to cite the LogHub paper. Raw logs are not redistributed in this repository; see `docs/DATA.md` for download steps and checksums. The fault-injection benchmark (8 fault types, 5 runs each) is generated from the demo stack in `demo/`.
 
-## Results (filled in as measured)
+## Results
 
 | Metric | Value | n | 95% interval |
 |------|------|------|------|
 | Parser grouping accuracy, HDFS 2k (drain3 = own SimpleDrain) | 0.9975 | 2,000 lines | — (exact count) |
 | Best classical model test F1, HDFS (logistic regression; PR-AUC 0.996) | 0.995 | 115,007 test sessions (1,679 anomalous) | [0.993, 0.997] bootstrap |
-| Same model on test sessions whose pattern never occurs in training | 0.882 | 115 sessions (38 anomalous) | small n; see docs/BASELINES.md |
+| Same model on test sessions whose pattern never occurs in training | 0.882 | 115 sessions (38 anomalous) | [0.788, 0.958] bootstrap; small n, see docs/BASELINES.md |
 | LSTM test F1 (3 seeds; no anomaly labels in training) | 0.714 (0.702–0.732) | 115,007 test sessions (1,679 anomalous) | seed 0 [0.717, 0.750] bootstrap; misses are 2-event truncated sessions (docs/LSTM.md) |
 | Served model online (worker), 500,000 HDFS lines end to end | 251 TP / 0 FP / 1 FN on 14,765 complete blocks; offline = online scores for all 14,765 | 57,216 sessions | — (exact counts; docs/PERFORMANCE.md) |
 | Fusion LR + LSTM vs LR alone, test F1 | 0.973 vs 0.995 → LR served alone | 115,007 test sessions | paired difference −0.023 [−0.028, −0.017] (docs/FUSION.md) |
@@ -99,16 +113,24 @@ Public benchmarks come from LogHub (HDFS_v1, BGL). LogHub describes its datasets
 | Fault detection on the demo shop (window detector; 8 injected fault types × 5 runs) | 40/40 detected; 0 of 464 healthy 30 s windows flagged; time to detection median 17.7 s | 40 incidents, 3.9 h healthy traffic | false positives [0, 0.82%] per window Wilson (docs/BENCHMARK.md) |
 | Root cause named first / within the top 3, held-out injected incidents (evaluated once, every answer checked by hand) | 9/24 = 0.38 / 16/24 = 0.67; category 5/24; median 146 s per incident | 24 test incidents | [0.21, 0.57] / [0.47, 0.82] Wilson (docs/BENCHMARK.md §5) |
 | Same incidents without runbook retrieval / without JUDGE | 13/24 / 15/24 (no measurable benefit from retrieval, p = 0.125); without JUDGE identical | 24 test incidents | differences inside the noise; why: docs/ERROR_ANALYSIS.md |
-| Ingest throughput / p95 ack (single client, laptop) | 4,888 lines/s / 71 ms | docs/PERFORMANCE.md | — |
+| Ingest under load: 20 concurrent clients, 500-line batches, 5 min (4 API processes) | 2,508 lines/s accepted; p95 acknowledgement 148-190 ms (target < 200); 0 errors; 0 lost lines | 8 runs (7 in P0, 1 at the gate) | min-max over runs; throughput = the offered rate, saturation not measured (docs/PERFORMANCE.md) |
+| Accepted lines lost under failures (worker kill, Redis restart / down / slow / full, Postgres restart, Postgres disk full) | 0 in every scenario; 0 duplicates | 7 scenarios, 50,000-400,000 lines each | — (exact counts; docs/RELIABILITY.md) |
+| `make reproduce`: retrained final models vs reported test F1 | identical (largest difference 0.0) | 10 models, 3 runs (the third in a fresh clone, Week 16) | tolerance ±0.01 (docs/REPRODUCE.md, docs/checks/week16.txt) |
+| Ingest throughput / p95 ack (single client, laptop, Week 2 baseline) | 4,888 lines/s / 71 ms | 1 client | — (docs/PERFORMANCE.md) |
 
 ## Limitations
 
-- HDFS and BGL are old research datasets; results on them do not prove production performance.
+The full list is in [docs/FINAL_REPORT.md §11](docs/FINAL_REPORT.md); in short:
+
+- HDFS and BGL are old research datasets; on HDFS the near-perfect F1 mostly measures recognising known patterns (F1 0.88 [0.79, 0.96] on the 115 test sessions with a new pattern). Nothing was tested on production logs.
 - The anomaly-detection methods are established, not novel.
-- The LLM benchmark is small; read results with their intervals.
-- The root-cause benchmark is one demo application with eight fault types; on it the system names the right cause first in about 4 of 10 held-out incidents, and neither runbook retrieval nor JUDGE improved that measurably (docs/BENCHMARK.md §5).
-- Regex redaction is best-effort.
-- Local LLM analysis takes minutes per incident on CPU.
+- The language-model benchmarks are small; read results with their intervals.
+- Root cause: one demo application, eight fault types, 24 held-out incidents; the right cause comes first in about 4 of 10, and neither runbook retrieval nor JUDGE improved that measurably. The fixes found by the error analysis were not evaluated.
+- SCOUT misses its triage goal (macro-F1 0.650 vs 0.70); JUDGE misses changed numbers and cannot tell a cause from a symptom; SCRIBE failed its gate and is off.
+- Analysis takes minutes per incident on CPU; one analysis worker; an incident whose worker crashed waits 30 minutes before it is retried.
+- The load targets were met with little margin (worst p95 190 ms) on a 14-core laptop; processing runs at about half the tested ingest rate.
+- Regex redaction is best-effort (7 documented gaps); 3 of 10 hand-written injection evasions change SCOUT's category.
+- Single tenant; TLS needs a reverse proxy; no hosted deployment was tested.
 
 ## Repository layout
 
@@ -121,6 +143,21 @@ configs/    models.yaml
 docs/       STATE.md, design notes, checks, agents, model cards
 tests/      unit, integration, API, LLM (mocked) and load tests
 ```
+
+## Documentation
+
+| Read this | For |
+|------|------|
+| [docs/FINAL_REPORT.md](docs/FINAL_REPORT.md) | the whole project: results with intervals, claims and evidence, limits |
+| [docs/DEPLOY.md](docs/DEPLOY.md) | running the production profile, upgrades, backups |
+| [docs/MODEL_CARDS.md](docs/MODEL_CARDS.md), [docs/MODELS.md](docs/MODELS.md) | each model: use, evaluation, failure modes, licence |
+| [docs/SECURITY.md](docs/SECURITY.md) | threat model, OWASP LLM Top 10 mapping, known gaps |
+| [docs/DATA.md](docs/DATA.md) | datasets, licence terms, what is (not) redistributed |
+| [docs/REPRODUCE.md](docs/REPRODUCE.md), [docs/TESTING.md](docs/TESTING.md) | rebuilding the results; coverage and test quality |
+| [docs/PERFORMANCE.md](docs/PERFORMANCE.md), [docs/RELIABILITY.md](docs/RELIABILITY.md) | load tests; failure tests |
+| [docs/BENCHMARK.md](docs/BENCHMARK.md), [docs/ERROR_ANALYSIS.md](docs/ERROR_ANALYSIS.md) | the root-cause benchmark and its misses |
+| [docs/API.md](docs/API.md) | the HTTP API (OpenAPI in docs/openapi.json) |
+| [docs/STATE.md](docs/STATE.md) | progress, decisions and risks, week by week |
 
 ## Context for AI assistants
 
@@ -140,4 +177,4 @@ If you use LogHub data, cite: Jieming Zhu, Shilin He, Pinjia He, Jinyang Liu, Mi
 
 ## Licence
 
-Code: MIT (see `LICENSE`). Runbook texts in `runbooks/` are original writing, summarised in our own words from the official documentation each one links to. Third-party datasets and models keep their own licences.
+Code: MIT (see `LICENSE`). Runbook texts in `runbooks/` are original writing, summarised in our own words from the official documentation each one links to, and are released under the same MIT licence. Third-party datasets and models keep their own licences (docs/DATA.md, docs/MODELS.md).

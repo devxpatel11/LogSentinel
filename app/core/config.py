@@ -10,7 +10,7 @@ from __future__ import annotations
 from functools import lru_cache
 from typing import Literal
 
-from pydantic import Field, ValidationError
+from pydantic import Field, ValidationError, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -73,6 +73,18 @@ class Settings(BaseSettings):
     # sessions then end when the API restarts. Set it in production (>= 32 random characters).
     ui_session_minutes: int = 480
     ui_cookie_secure: bool = False  # True behind HTTPS (the cookie is then never sent over HTTP)
+
+    @model_validator(mode="after")
+    def _production_secrets(self) -> Settings:
+        """Week 16: production refuses a missing, short or example UI secret (the .env.example
+        placeholder must never sign real sessions)."""
+        if self.api_env == "prod":
+            secret = self.ui_secret or ""
+            if len(secret) < 32 or secret.startswith("change-me"):
+                raise ValueError(
+                    "UI_SECRET must be set to at least 32 random characters when API_ENV=prod"
+                )
+        return self
 
 
 class SettingsError(RuntimeError):
