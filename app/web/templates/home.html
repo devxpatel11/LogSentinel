@@ -35,7 +35,9 @@
         <span class="tick t4">{{ ic.icon("link") }} shows the proof</span>
       </p>
       <div class="cta rise d3">
-        {% if signed_in %}
+        {% if showcase %}
+        <a class="btn" href="#try">Run it yourself {{ ic.icon("arrow") }}</a>
+        {% elif signed_in %}
         <a class="btn" href="/ui/overview">Open the dashboard {{ ic.icon("arrow") }}</a>
         {% else %}
         <a class="btn" href="/ui/login">Open the dashboard {{ ic.icon("arrow") }}</a>

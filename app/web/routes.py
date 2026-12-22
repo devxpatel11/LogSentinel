@@ -186,6 +186,8 @@ REFRESH_SECONDS = 10  # pages showing work in progress reload themselves (no scr
 def page(name: str, http_status: int = 200, **ctx: object) -> HTMLResponse:
     ctx.setdefault("builder", BUILDER)
     ctx.setdefault("nav", "")
+    ctx.setdefault("root", "/ui")  # where the home page lives ("/" in the static showcase copy)
+    ctx.setdefault("showcase", False)  # True only for scripts/export_site.py
     resp = HTMLResponse(env.get_template(name).render(**ctx), status_code=http_status)
     return secure(resp)
 

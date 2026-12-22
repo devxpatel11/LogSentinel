@@ -204,6 +204,20 @@ in the database before every load).
 
 **Stopping.** `PROD down` keeps the data volumes; `PROD down -v` deletes them.
 
+**Showing the home page on Vercel (optional).** Vercel can host the explainer page, not
+LogSentinel itself: the API, the workers, PostgreSQL, Redis and the Ollama models need a machine
+that keeps running. `site/` is a static copy of the home page, generated from the same templates
+(on the copy, "Log in" and "Open the dashboard" point to the source code and to "Try it yourself").
+
+1. After changing a template or the stylesheet, regenerate it: `python scripts/export_site.py`
+   (tests/test_showcase_site.py fails while `site/` is out of date). Commit and push.
+2. On vercel.com: **Add New → Project**, import the GitHub repository, set **Root Directory** to
+   `site`, leave **Framework Preset** on "Other" with no build command, and press **Deploy**.
+   Every push to `main` redeploys it.
+
+`site/vercel.json` sends the app's security headers (no script, nothing from other sites, no
+framing). Without a Vercel account: `cd site && python -m http.server 8020` shows the same page.
+
 ## 4. Security notes for a real deployment
 
 - Ports are bound to 127.0.0.1. For any LAN or internet use, put a TLS reverse proxy (for
