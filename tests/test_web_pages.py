@@ -68,16 +68,19 @@ def test_home_page_is_public_and_credits_the_builder(seeded):  # noqa: F811
     assert "Lines 6 and 10 matter most" in html and "not a real result" in html
 
 
-def test_portfolio_bar_is_on_every_page(seeded):  # noqa: F811
+def test_portfolio_link_is_in_every_footer_and_no_top_bar(seeded):  # noqa: F811
+    # The owner asked for the portfolio bar above the header to go; the footer line stays.
     api, h = seeded
-    pages = [api.client.get("/ui/login")]
+    pages = [api.client.get("/ui"), api.client.get("/ui/login")]
     login(api, h["X-API-Key"])
     pages += [api.client.get(path) for path in ("/ui/overview", "/ui/incidents", "/ui/send")]
     for r in pages:
         assert r.status_code == 200
-        top = r.text.split('<header class="site-header">')[0]
-        assert 'class="topbar"' in top and 'href="https://devxpatel.site"' in top
-        assert "For more such projects, check out my portfolio website" in top
+        top, rest = r.text.split('<header class="site-header">')
+        assert "topbar" not in r.text and "devxpatel.site" not in top
+        footer = rest.split('<footer class="site-footer">')[1]
+        assert "For more such projects, check out my portfolio website" in footer
+        assert 'href="https://devxpatel.site"' in footer
 
 
 def test_fonts_are_served_by_the_app_itself(seeded):  # noqa: F811

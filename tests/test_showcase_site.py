@@ -59,6 +59,7 @@ def test_showcase_credits_the_builder_and_names_the_configured_models():
                  "https://x.com/devxpatel11", "https://devxpatel.site"):  # fmt: skip
         assert f'href="{link}"' in html
     assert "For more such projects, check out my portfolio website" in html
+    assert "topbar" not in html  # the bar above the header was removed at the owner's request
     assert "Built by devxpatel" in html and "Run it yourself" in html
     team = routes.llm_team()
     assert all(team[role] in html for role in ("scout", "detective", "judge"))

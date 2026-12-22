@@ -348,14 +348,6 @@ ol.trace { margin: .6rem 0 0; padding-left: 1.2rem; font: 13px/1.8 var(--mono); 
 .w0 { width: 0%; } .w5 { width: 5%; } .w10 { width: 10%; } .w15 { width: 15%; } .w20 { width: 20%; } .w25 { width: 25%; } .w30 { width: 30%; } .w35 { width: 35%; } .w40 { width: 40%; } .w45 { width: 45%; } .w50 { width: 50%; } .w55 { width: 55%; } .w60 { width: 60%; } .w65 { width: 65%; } .w70 { width: 70%; } .w75 { width: 75%; } .w80 { width: 80%; } .w85 { width: 85%; } .w90 { width: 90%; } .w95 { width: 95%; } .w100 { width: 100%; }
 .mt { margin-top: 1.5rem; } .mt-s { margin: .8rem 0 0; } .m0 { margin: 0; }
 
-/* ---- portfolio bar (every page) ---------------------------------------------------------------- */
-.topbar { color: var(--white); font-size: .84rem; background: linear-gradient(90deg, #06173A, var(--blue-dark), var(--blue), var(--blue-dark), #06173A);
-          background-size: 200% 100%; animation: sweep 10s linear infinite; }
-.topbar .wrap { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .2rem .5rem; padding: .45rem 0; text-align: center; }
-.topbar svg { width: 1em; height: 1em; vertical-align: -.15em; }
-.topbar a { color: var(--white); font-weight: 800; display: inline-flex; align-items: center; gap: .25rem; }
-.topbar a:hover { color: var(--white); text-decoration-thickness: 2px; }
-
 /* ---- hero extras --------------------------------------------------------------------------------- */
 .orb { position: absolute; border-radius: 50%; pointer-events: none; filter: blur(10px); }
 .orb.o1 { width: 420px; height: 420px; top: -140px; right: 6%; background: radial-gradient(circle, rgba(37, 99, 235, .55), transparent 70%);
@@ -608,7 +600,6 @@ ol.trace { margin: .6rem 0 0; padding-left: 1.2rem; font: 13px/1.8 var(--mono); 
 /* Keyframes that give only a "from" state end on the element's own style, so hover effects still work
    after an element has finished animating. */
 @keyframes reveal { from { opacity: 0; transform: translateY(28px) scale(.98); } }
-@keyframes sweep { to { background-position: -200% 0; } }
 @keyframes orb { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-40px, 30px) scale(1.12); } }
 @keyframes shine { to { background-position: -200% center; } }
 @keyframes tick { 0%, 22% { color: var(--white); background: rgba(37, 99, 235, .45); border-color: var(--sky); } 26%, 100% { color: var(--line); background: rgba(255, 255, 255, .04); border-color: rgba(143, 179, 255, .22); } }
@@ -688,7 +679,6 @@ ol.trace { margin: .6rem 0 0; padding-left: 1.2rem; font: 13px/1.8 var(--mono); 
   .section { padding: 3.5rem 0; }
   .site-footer .cols { grid-template-columns: 1fr; }
   .bars li { grid-template-columns: 7rem 1fr 2.5rem; }
-  .topbar { font-size: .78rem; }
   .hero { padding: 2.5rem 0 3.5rem; }
   .pill { font-size: .8rem; gap: .45rem; }
   .stage { --pad: 1rem; }
