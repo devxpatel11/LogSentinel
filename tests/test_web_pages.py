@@ -88,6 +88,7 @@ def test_fonts_are_served_by_the_app_itself(seeded):  # noqa: F811
     for f in fonts:
         r = api.client.get(f.strip('"'))
         assert r.status_code == 200 and r.content[:4] == b"wOF2"
+        assert r.headers["content-type"] == "font/woff2"
     folder = STATIC.parent / "fonts"
     for licence in ("OFL-PlusJakartaSans.txt", "OFL-JetBrainsMono.txt"):
         assert (folder / licence).exists()

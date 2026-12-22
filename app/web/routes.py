@@ -27,6 +27,7 @@ import base64
 import hashlib
 import hmac
 import json
+import mimetypes
 import secrets
 import time
 import uuid
@@ -63,6 +64,10 @@ from app.schemas import Category
 
 HERE = Path(__file__).resolve().parent
 COOKIE = "ls_session"
+# The slim Python image has no system MIME table entry for .woff2, so StaticFiles would send the
+# fonts as application/octet-stream; say what they are.
+mimetypes.add_type("font/woff2", ".woff2")
+
 CSP = ("default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; "
        "form-action 'self'; frame-ancestors 'none'; base-uri 'none'")  # fmt: skip
 
