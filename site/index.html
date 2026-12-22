@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="LogSentinel finds problems in log files and explains them in plain words, with local AI models.">
+<title>LogSentinel · finds the problem in your logs and explains it</title>
+<link rel="icon" href="/ui/static/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/ui/static/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/ui/static/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="topbar">
+  <div class="wrap">
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 3c.6 4.2 2.8 6.4 7 7-4.2.6-6.4 2.8-7 7-.6-4.2-2.8-6.4-7-7 4.2-.6 6.4-2.8 7-7Z"/><path d="M19 15c.3 1.7 1 2.4 2 2.7-1 .3-1.7 1-2 2.3-.3-1.3-1-2-2-2.3 1-.3 1.7-1 2-2.7Z"/>
+</svg>
+ For more such projects, check out my portfolio website –</span>
+    <a href="https://devxpatel.site" target="_blank" rel="noopener noreferrer">devxpatel.site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M7 17 17 7M9 7h8v8"/>
+</svg>
+</a>
+  </div>
+</div>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 6 8.5v10c0 8.8 6 15.6 14 18.5 8-2.9 14-9.7 14-18.5v-10L20 3Z" fill="#2563EB"/><path d="M20 3v34c8-2.9 14-9.7 14-18.5v-10L20 3Z" fill="#1D4ED8"/><path d="M11 21h4.5l2.5-5.5 4 10 2.5-4.5H29" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<span>LogSentinel<small>Log incident analyst</small></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#problem">The problem</a>
+      <a href="/#how">How it works</a>
+      <a href="/#team">AI team</a>
+      <a href="/#trust">Safety</a>
+      <a href="/#try">Try it</a>
+      <a href="/#builder">Builder</a>
+<a class="btn small" href="https://github.com/devxpatel11/LogSentinel" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path fill="currentColor" stroke="none" d="M12 .6A11.4 11.4 0 0 0 8.4 22.8c.6.1.8-.25.8-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.4 11.4 0 0 0 12 .6Z"/>
+</svg>
+ Code</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="hero">
+  <span class="orb o1" aria-hidden="true"></span><span class="orb o2" aria-hidden="true"></span>
+  <div class="wrap">
+    <div>
+      <a class="pill rise" href="https://devxpatel.site" target="_blank" rel="noopener noreferrer">
+        <span class="pill-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 3c.6 4.2 2.8 6.4 7 7-4.2.6-6.4 2.8-7 7-.6-4.2-2.8-6.4-7-7 4.2-.6 6.4-2.8 7-7Z"/><path d="M19 15c.3 1.7 1 2.4 2 2.7-1 .3-1.7 1-2 2.3-.3-1.3-1-2-2-2.3 1-.3 1.7-1 2-2.7Z"/>
+</svg>
+ by devxpatel</span>
+        More projects at devxpatel.site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M5 12h14m-5-5 5 5-5 5"/>
+</svg>
+</a>
+      <h1 class="rise d1">Stop digging through logs.<br><span class="shine">Get the answer, with proof.</span></h1>
+      <p class="lead rise d2">Every program keeps a diary called a <strong>log</strong>. When something breaks, the reason is
+        written in there somewhere, hidden among millions of lines. LogSentinel reads those lines for you, finds
+        the few that look wrong, and explains in plain words what probably happened.</p>
+      <p class="ticker rise d3" aria-hidden="true">
+        <span class="tick t1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/>
+</svg>
+ reads every line</span>
+        <span class="tick t2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15L6 16Z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>
+</svg>
+ spots the strange ones</span>
+        <span class="tick t3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.8.4 5 2.8 5 5.8"/>
+</svg>
+ AI works out why</span>
+        <span class="tick t4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>
+</svg>
+ shows the proof</span>
+      </p>
+      <div class="cta rise d3">
+        <a class="btn" href="#try">Run it yourself <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M5 12h14m-5-5 5 5-5 5"/>
+</svg>
+</a>
+        <a class="btn ghost" href="#problem">Explain it to me simply</a>
+      </div>
+      <div class="chips rise d4"><span>Free AI that runs on your laptop</span><span>Every answer shows its proof</span><span>Never makes up a cause</span></div>
+    </div>
+    <div class="logcard rise d2" aria-hidden="true">
+      <div class="bar"><i></i><i></i><i></i>&nbsp; example log stream <b>watching</b></div>
+      <div class="screen"><div class="feed"><div class="ln"><em>081109 203615</em> INFO DataNode: Receiving block blk_3886 src: /10.250.19.102</div>
+<div class="ln"><em>081109 203615</em> INFO FSNamesystem: allocateBlock: /user/root/part-00012</div>
+<div class="ln"><em>081109 203616</em> INFO DataNode: PacketResponder 1 for block blk_3886 terminating</div>
+<div class="ln"><em>081109 203616</em> INFO DataNode: Received block blk_3886 of size 67108864</div>
+<div class="ln"><em>081109 203617</em> INFO FSNamesystem: addStoredBlock: blk_3886 added to 10.251.42.84</div>
+<div class="ln hot"><em>081109 203618</em> WARN DataNode: Got exception while serving blk_7128 to /10.251.70.211</div>
+<div class="ln"><em>081109 203618</em> INFO DataNode: Receiving block blk_5521 src: /10.251.39.144</div>
+<div class="ln"><em>081109 203619</em> INFO DataNode: Received block blk_5521 of size 67108864</div>
+<div class="ln"><em>081109 203619</em> INFO FSNamesystem: addStoredBlock: blk_5521 added to 10.250.11.53</div>
+<div class="ln hot"><em>081109 203620</em> WARN DataNode: writeBlock blk_7128 received exception: Connection reset</div>
+<div class="ln"><em>081109 203621</em> INFO DataNode: PacketResponder 0 for block blk_5521 terminating</div>
+<div class="ln"><em>081109 203621</em> INFO FSNamesystem: allocateBlock: /user/root/part-00013</div>
+<div class="ln"><em>081109 203615</em> INFO DataNode: Receiving block blk_3886 src: /10.250.19.102</div>
+<div class="ln"><em>081109 203615</em> INFO FSNamesystem: allocateBlock: /user/root/part-00012</div>
+<div class="ln"><em>081109 203616</em> INFO DataNode: PacketResponder 1 for block blk_3886 terminating</div>
+<div class="ln"><em>081109 203616</em> INFO DataNode: Received block blk_3886 of size 67108864</div>
+<div class="ln"><em>081109 203617</em> INFO FSNamesystem: addStoredBlock: blk_3886 added to 10.251.42.84</div>
+<div class="ln hot"><em>081109 203618</em> WARN DataNode: Got exception while serving blk_7128 to /10.251.70.211</div>
+<div class="ln"><em>081109 203618</em> INFO DataNode: Receiving block blk_5521 src: /10.251.39.144</div>
+<div class="ln"><em>081109 203619</em> INFO DataNode: Received block blk_5521 of size 67108864</div>
+<div class="ln"><em>081109 203619</em> INFO FSNamesystem: addStoredBlock: blk_5521 added to 10.250.11.53</div>
+<div class="ln hot"><em>081109 203620</em> WARN DataNode: writeBlock blk_7128 received exception: Connection reset</div>
+<div class="ln"><em>081109 203621</em> INFO DataNode: PacketResponder 0 for block blk_5521 terminating</div>
+<div class="ln"><em>081109 203621</em> INFO FSNamesystem: allocateBlock: /user/root/part-00013</div>
+</div><span class="scan"></span></div>
+      <div class="toast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15L6 16Z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>
+</svg>
+ <span><strong>Incident opened</strong> 2 lines about blk_7128 look wrong</span></div>
+      <div class="foot"><span class="badge warn">unusual</span> the red lines are the clue — the rest is normal noise</div>
+    </div>
+  </div>
+  <a class="scroll-cue" href="#problem" aria-label="Scroll to the explanation"><span></span></a>
+</section>
+
+<section class="oneliner">
+  <div class="narrow center reveal">
+    <span class="eyebrow">In one sentence</span>
+    <p class="big-quote">LogSentinel is a <span class="mark">smoke alarm</span> and a <span class="mark">detective</span> for your
+      software: it notices when something looks wrong in the logs, then explains what probably happened,
+      and <span class="mark">points to the exact lines</span> that prove it.</p>
+  </div>
+</section>
+
+<section class="section alt" id="problem">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow">The problem</span>
+      <h2>Imagine it is 3 a.m. and your website stops working.</h2>
+      <p class="lead">This is what usually happens next. It is slow, stressful, and easy to get wrong.</p>
+    </div>
+
+    <ol class="story">
+      <li class="scene reveal">
+        <div class="art art-down" aria-hidden="true">
+          <div class="browser"><div class="b-bar"><i></i><i></i><i></i><span></span></div>
+            <div class="b-body"><span class="err">!</span><b>Page not loading</b><small>Customers cannot check out</small></div></div>
+        </div>
+        <span class="scene-no">1</span>
+        <h3>Something breaks</h3>
+        <p>A page stops loading, an app freezes, or files fail to save. Nobody knows why yet.</p>
+      </li>
+      <li class="scene reveal">
+        <div class="art art-wall" aria-hidden="true"><div class="wall"></div><span class="needle">the one line that matters</span></div>
+        <span class="scene-no">2</span>
+        <h3>The clue is in the logs</h3>
+        <p>The reason is written somewhere in the log. But the public log this project learned from has
+          <strong>11,175,629 lines</strong>, from just one storage system.</p>
+      </li>
+      <li class="scene reveal">
+        <div class="art art-clock" aria-hidden="true"><div class="clock"><i class="hh"></i><i class="mm"></i></div>
+          <div class="glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/>
+</svg>
+</div></div>
+        <span class="scene-no">3</span>
+        <h3>Hours of searching by hand</h3>
+        <p>An engineer scrolls, searches and guesses. Even after finding odd lines, someone still has to work out
+          <em>why</em> and prove it.</p>
+      </li>
+    </ol>
+
+    <div class="diary reveal">
+      <div>
+        <span class="eyebrow">Wait, what is a log?</span>
+        <h3>A diary that a program writes about itself</h3>
+        <p class="muted">Every time a program does something (saves a file, talks to another computer, hits an error)
+          it writes one short line with the time and what happened. Busy systems write thousands of these lines
+          every second. Almost all of them say "everything is fine". A few say "something is wrong". Finding those
+          few is the hard part.</p>
+      </div>
+      <div class="diary-screen" aria-hidden="true">
+        <span class="dl l1"><em>09:00:01</em> user signed in</span>
+        <span class="dl l2"><em>09:00:02</em> saved file report.pdf</span>
+        <span class="dl l3"><em>09:00:04</em> sent email to customer</span>
+        <span class="dl l4 bad"><em>09:00:05</em> ERROR database not answering</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="solve">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow">What LogSentinel solves</span>
+      <h2>From "somewhere in a million lines" to "here is why, and here is the proof"</h2>
+    </div>
+    <div class="versus">
+      <div class="vs-card before reveal">
+        <span class="vs-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M6 6l12 12M18 6 6 18"/>
+</svg>
+ Without LogSentinel</span>
+        <ul class="vs-list">
+          <li>You read the lines yourself</li>
+          <li>You guess which ones matter</li>
+          <li>You guess the cause and hope it is right</li>
+        </ul>
+        <div class="meter slow" aria-hidden="true"><span></span></div>
+        <p class="vs-time">Searching… this can take hours</p>
+      </div>
+      <div class="vs-mid" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M5 12h14m-5-5 5 5-5 5"/>
+</svg>
+</div>
+      <div class="vs-card after reveal">
+        <span class="vs-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="m5 12.5 4.5 4.5L19 7.5"/>
+</svg>
+ With LogSentinel</span>
+        <ul class="vs-list">
+          <li>The strange lines are found for you</li>
+          <li>AI suggests possible causes</li>
+          <li>Each cause is checked against the lines it quotes</li>
+        </ul>
+        <div class="meter fast" aria-hidden="true"><span></span></div>
+        <p class="vs-time">A first explanation in a few minutes, even on a laptop</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section dark" id="how">
+  <span class="glow" aria-hidden="true"></span>
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Watch it work</span>
+      <h2>Follow one problem from start to finish</h2>
+      <p class="lead">The animation below repeats every few seconds. The dot is a batch of log lines. Watch it travel,
+        turn red when something looks wrong, and turn green once it has been explained.</p>
+    </div>
+
+    <div class="stage reveal" aria-hidden="true">
+      <div class="track"><span class="trail"></span><span class="packet"></span></div>
+      <div class="stations">
+        <div class="station st1"><div class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><path d="M8 7h.01M8 17h.01"/>
+</svg>
+</div><b>Collect</b></div>
+        <div class="station st2"><div class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/>
+</svg>
+</div><b>Sort</b></div>
+        <div class="station st3"><div class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15L6 16Z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>
+</svg>
+</div><b>Spot</b></div>
+        <div class="station st4"><div class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.8.4 5 2.8 5 5.8"/>
+</svg>
+</div><b>Investigate</b></div>
+        <div class="station st5"><div class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>
+</svg>
+</div><b>Report</b></div>
+      </div>
+      <div class="captions">
+        <p class="cap c1"><b>Collect.</b> Your servers send their newest log lines every few seconds.</p>
+        <p class="cap c2"><b>Sort.</b> Lines about the same job are put together in one group.</p>
+        <p class="cap c3"><b>Spot.</b> A group that looks unusual sets off the alarm: an incident.</p>
+        <p class="cap c4"><b>Investigate.</b> Three AI models study the incident and suggest causes.</p>
+        <p class="cap c5"><b>Report.</b> Only causes backed by real lines reach you, with the proof.</p>
+      </div>
+    </div>
+
+    <h3 class="sub-head reveal">Step by step, in plain words</h3>
+    <ol class="steps">
+      <li class="step reveal">
+        <div class="mini m-collect" aria-hidden="true">
+          <span class="srv s1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><path d="M8 7h.01M8 17h.01"/>
+</svg>
+</span><span class="srv s2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><path d="M8 7h.01M8 17h.01"/>
+</svg>
+</span>
+          <span class="fly f1"></span><span class="fly f2"></span><span class="fly f3"></span>
+          <span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/>
+</svg>
+</span>
+        </div>
+        <div>
+          <span class="step-label">Step 1 · Collect</span>
+          <h3>Logs arrive and are kept safe</h3>
+          <p>A small helper on each server sends new lines every few seconds. Every batch is saved <em>before</em> it is
+            accepted, so nothing is lost, and a batch sent twice is stored only once.</p>
+          <span class="tech">behind the scenes: tail_send.py → API → database</span>
+        </div>
+      </li>
+      <li class="step reveal">
+        <div class="mini m-sort" aria-hidden="true">
+          <span class="chip k1"></span><span class="chip k2"></span><span class="chip k3"></span>
+          <span class="chip k4"></span><span class="chip k5"></span><span class="chip k6"></span>
+        </div>
+        <div>
+          <span class="step-label">Step 2 · Sort</span>
+          <h3>Similar lines are grouped</h3>
+          <p>Each line is turned into a pattern by blanking out the changing parts, like times and numbers.
+            Lines about the same piece of work are then grouped, like sorting letters into piles.</p>
+          <span class="tech">behind the scenes: drain3 patterns</span>
+        </div>
+      </li>
+      <li class="step reveal">
+        <div class="mini m-spot" aria-hidden="true">
+          <span class="lim"></span>
+          <span class="sb b1"></span><span class="sb b2"></span><span class="sb b3"></span><span class="sb b4"></span>
+          <span class="sb b5 odd"></span><span class="sb b6"></span><span class="sb b7"></span>
+        </div>
+        <div>
+          <span class="step-label">Step 3 · Spot</span>
+          <h3>Strange groups set off the alarm</h3>
+          <p>Two machine-learning models give every group a "how unusual is this?" score. A group that goes over the
+            line becomes an <strong>incident</strong>: a "something may be wrong here" alarm.</p>
+          <span class="tech">behind the scenes: logistic regression + LSTM</span>
+        </div>
+      </li>
+      <li class="step reveal">
+        <div class="mini m-team" aria-hidden="true">
+          <span class="case">incident</span>
+          <span class="who w1">S</span><span class="who w2">D</span><span class="who w3">J</span>
+        </div>
+        <div>
+          <span class="step-label">Step 4 · Investigate</span>
+          <h3>The AI team works it out</h3>
+          <p>Three small AI models take turns: one sorts the incident, one suggests causes, and one checks each cause
+            against the lines it quotes. You can meet them below.</p>
+          <span class="tech">behind the scenes: SCOUT → DETECTIVE → JUDGE</span>
+        </div>
+      </li>
+      <li class="step reveal">
+        <div class="mini m-report" aria-hidden="true">
+          <span class="doc"><i class="r1"></i><i class="r2"></i><i class="r3"></i><i class="r4"></i></span>
+          <span class="stamp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="m5 12.5 4.5 4.5L19 7.5"/>
+</svg>
+ proof attached</span>
+        </div>
+        <div>
+          <span class="step-label">Step 5 · Report</span>
+          <h3>You get a clear answer</h3>
+          <p>Ordinary code (not AI) writes the final report from the checked causes only. You read it here, see the
+            exact lines behind each cause, and say whether it was right.</p>
+          <span class="tech">behind the scenes: report + your feedback</span>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" id="team">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Meet the AI team</span>
+      <h2>Three small AI models, each with one job</h2>
+      <p class="lead">They all run on your own computer through Ollama, so there is no paid AI service and your logs never
+        leave your machine. The times are from one measured run on a laptop processor, without a graphics card.</p>
+    </div>
+    <div class="grid g4 team">
+      <div class="card lift reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/>
+</svg>
+</div><span class="role">Scout</span>
+        <h3>Sorts the incident</h3><p>Reads it first, puts it in a category (network, storage, …) and marks the most important lines.</p>
+        <span class="model">llama3.2:3b</span><span class="time">about 42 s</span></div>
+      <div class="card lift reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/>
+</svg>
+</div><span class="role">Detective</span>
+        <h3>Suggests causes</h3><p>Suggests up to three possible causes. Each one must quote the exact line numbers behind it. It can also look things up in runbooks (how-to guides).</p>
+        <span class="model">qwen3:8b</span><span class="time">about 106 s</span></div>
+      <div class="card lift reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 3v18M7 21h10M5 7h14"/><path d="m5 7-3 6a3 3 0 0 0 6 0L5 7Zm14 0-3 6a3 3 0 0 0 6 0l-3-6Z"/>
+</svg>
+</div><span class="role">Judge</span>
+        <h3>Checks every cause</h3><p>Looks only at the lines a cause quotes and decides: <strong>supported</strong>, <strong>partly supported</strong>, or <strong>not supported</strong>.</p>
+        <span class="model">gemma3:4b</span><span class="time">15–22 s per cause</span></div>
+      <div class="card lift reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="m8 8-4 4 4 4m8-8 4 4-4 4M14 5l-4 14"/>
+</svg>
+</div><span class="role">Report writer</span>
+        <h3>Plain code, not AI</h3><p>The final report is put together by ordinary code from the checked causes, so no AI can sneak in a claim at the last step.</p>
+        <span class="model">deterministic</span><span class="time">instant</span></div>
+    </div>
+
+    <div class="chat reveal">
+      <div class="chat-head"><span class="badge info">illustration</span> How the team talks through the incident from the log window at the top of this page (simplified, not a real result)</div>
+      <div class="msg reveal"><span class="av sc">S</span><div><b>Scout</b><p>This looks like a <strong>network</strong> problem. Lines 6 and 10 matter most.</p></div></div>
+      <div class="msg reveal"><span class="av de">D</span><div><b>Detective</b><p>Possible cause: the connection to another machine was cut while it was sending block blk_7128. Proof: lines 6 and 10.</p></div></div>
+      <div class="msg reveal"><span class="av ju">J</span><div><b>Judge</b><p>Line 10 says "Connection reset" for blk_7128. Verdict: <span class="badge ok">supported</span></p></div></div>
+      <div class="msg reveal"><span class="av rw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="m8 8-4 4 4 4m8-8 4 4-4 4M14 5l-4 14"/>
+</svg>
+</span><div><b>Report writer</b><p>Keeping the supported cause and printing lines 6 and 10 beside it.</p></div></div>
+      <div class="msg typing" aria-hidden="true"><span class="av ju">J</span><div><span class="dots"><i></i><i></i><i></i></span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="trust">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Why you can trust it</span>
+      <h2>Built to be careful, not just clever</h2>
+    </div>
+    <div class="grid g3x">
+      <div class="card lift reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>
+</svg>
+</div><h3>Every cause shows its proof</h3>
+        <p class="muted">A cause is only shown with the log lines it is based on, and the Judge's verdict sits right beside it.</p></div>
+      <div class="card lift reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 4 2.5 20h19L12 4Z"/><path d="M12 10v4m0 3h.01"/>
+</svg>
+</div><h3>No guessing when AI is down</h3>
+        <p class="muted">If the AI models cannot be reached, you get a clear warning and a summary built by code. It never makes up a cause.</p></div>
+      <div class="card lift reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/>
+</svg>
+</div><h3>Nothing lost, nothing doubled</h3>
+        <p class="muted">Lines are saved before they are accepted. Sending the same batch twice stores it once. This was tested by crashing parts of the system on purpose.</p></div>
+      <div class="card lift reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 3 5 6v5c0 4.6 3 8.4 7 10 4-1.6 7-5.4 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/>
+</svg>
+</div><h3>A guard against tricks in logs</h3>
+        <p class="muted">A log line that tries to give the AI orders is hidden from the models and flagged for a person. It is a guard, not a guarantee: 3 of 10 hand-written tricks still changed the Scout's answer in testing.</p></div>
+      <div class="card lift reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>
+</svg>
+</div><h3>Locked down by default</h3>
+        <p class="muted">Every request needs a key, common secrets in logs (passwords, tokens, keys) are blanked out before storage, and these pages run no scripts at all.</p></div>
+      <div class="card lift reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/>
+</svg>
+</div><h3>Private and free</h3>
+        <p class="muted">Everything runs on your computer with free, open models. Besides the models, the only download is a small public tokenizer file.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="numbers">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Measured, not promised</span>
+      <h2>What happened in a full test run</h2>
+      <p class="lead">Numbers from one end-to-end run on a 16 GB laptop with no graphics card, starting from an empty database.</p>
+    </div>
+    <div class="stats">
+      <div class="stat reveal"><div class="label">Lines sent</div><div class="value">20,000</div><div class="hint">real HDFS lines, accepted in 7.7 s</div></div>
+      <div class="stat reveal"><div class="label">Incidents found</div><div class="value">5</div><div class="hint">each analysed by the AI team</div></div>
+      <div class="stat reveal"><div class="label">One analysis</div><div class="value">3.5 min</div><div class="hint">all three models, on the processor</div></div>
+      <div class="stat dark reveal"><div class="label">Lines lost or doubled</div><div class="value">0</div><div class="hint">of 48,004, even with crashes</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="limits">
+  <div class="wrap grid g2">
+    <div class="reveal">
+      <span class="eyebrow">Honest limits</span>
+      <h2>What it cannot do (yet)</h2>
+      <p class="muted">A tool you can trust tells you where it is weak. The full list is in the project's final report.</p>
+      <ul class="check cross">
+        <li>On the test application, the right cause comes first in about 4 of 10 incidents.</li>
+        <li>The anomaly models were trained on old research logs (HDFS, BGL); your own logs would need new training.</li>
+        <li>One analysis takes minutes on a normal processor.</li>
+        <li>It was never tested on real company logs or on a hosted server.</li>
+      </ul>
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">Good to know</span>
+      <h2>Simple answers</h2>
+      <div class="faq">
+        <details><summary>What is an incident?</summary><p>A group of log lines that the models found unusual, close together in time. It is a "something may be wrong here" alarm, waiting to be explained.</p></details>
+        <details><summary>What does "partly supported" mean?</summary><p>The quoted lines show only part of the claim. Treat it as a lead to check, not as a finding.</p></details>
+        <details><summary>Why is it slow?</summary><p>The AI models run on the computer's main processor, not a graphics card. That keeps it free and private, but each analysis takes a few minutes.</p></details>
+        <details><summary>Does it need the internet or a hosting plan?</summary><p>No hosting plan. It runs on one computer with Docker and Ollama. It uses the internet to download the models, and to fetch a small public tokenizer file when it starts (without it, it uses an estimate). Your logs are never sent anywhere.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="try">
+  <div class="narrow">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Try it yourself</span>
+      <h2>The short version, in four steps</h2>
+      <p class="lead">You need Docker and Ollama installed. The full guide, <code>docs/DEPLOY.md</code>, also covers the
+        anomaly-model files and the runbooks (its steps 3, 5 and 6), which incidents need.</p>
+    </div>
+    <ol class="numbered reveal">
+      <li><strong>Get the AI models</strong> (free, about 11 GB in total)
+        <pre class="terminal">ollama pull llama3.2:3b &amp;&amp; ollama pull qwen3:8b
+ollama pull gemma3:4b &amp;&amp; ollama pull nomic-embed-text</pre></li>
+      <li><strong>Start LogSentinel</strong>
+        <pre class="terminal">cp .env.example .env      <span class="c"># set a password and UI_SECRET</span>
+docker compose -f docker-compose.prod.yml --profile prod up -d --build</pre></li>
+      <li><strong>Create your key</strong>
+        <pre class="terminal">docker compose -f docker-compose.prod.yml --profile prod exec api \
+  python scripts/create_api_key.py --name me</pre></li>
+      <li><strong>Send logs and watch</strong>: paste lines on the <em>Send logs</em> page, or follow a growing log file:
+        <pre class="terminal">python scripts/tail_send.py --file /var/log/app.log --source web-1 --key &lt;KEY&gt;</pre></li>
+    </ol>
+  </div>
+</section>
+
+<section class="promo" id="builder">
+  <span class="orbit r1" aria-hidden="true"></span><span class="orbit r2" aria-hidden="true"></span><span class="orbit r3" aria-hidden="true"></span>
+  <div class="wrap">
+    <div class="promo-card reveal">
+      <div class="promo-avatar" aria-hidden="true"><span>D</span></div>
+      <span class="eyebrow">The builder</span>
+      <h2>Built by devxpatel</h2>
+      <p class="promo-text">I designed, built and tested LogSentinel from scratch: the data, the models, the AI agents,
+        the API and this website.</p>
+      <p class="portfolio-line big">For more such projects, check out my portfolio website – <a href="https://devxpatel.site" target="_blank" rel="noopener noreferrer">devxpatel.site</a></p>
+      <a class="btn light big-btn" href="https://devxpatel.site" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/>
+</svg>
+ Visit devxpatel.site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M7 17 17 7M9 7h8v8"/>
+</svg>
+</a>
+      <div class="socials center-row">
+        <a class="social" href="https://github.com/devxpatel11" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile of devxpatel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path fill="currentColor" stroke="none" d="M12 .6A11.4 11.4 0 0 0 8.4 22.8c.6.1.8-.25.8-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.4 11.4 0 0 0 12 .6Z"/>
+</svg>
+</a>
+        <a class="social" href="https://linkedin.com/in/growyourbusinesswithdev" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile of devxpatel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path fill="currentColor" stroke="none" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3V9.5Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.73 0-2 1.35-2 2.75V21h-4V9.5Z"/>
+</svg>
+</a>
+        <a class="social" href="https://x.com/devxpatel11" target="_blank" rel="noopener noreferrer" aria-label="X account @devxpatel11"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path fill="currentColor" stroke="none" d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.78L17.75 3Zm-1.08 16.2h1.7L7.4 4.73H5.58L16.67 19.2Z"/>
+</svg>
+</a>
+        <a class="social" href="https://devxpatel.site" target="_blank" rel="noopener noreferrer" aria-label="Portfolio website"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/>
+</svg>
+</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 6 8.5v10c0 8.8 6 15.6 14 18.5 8-2.9 14-9.7 14-18.5v-10L20 3Z" fill="#2563EB"/><path d="M20 3v34c8-2.9 14-9.7 14-18.5v-10L20 3Z" fill="#1D4ED8"/><path d="M11 21h4.5l2.5-5.5 4 10 2.5-4.5H29" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<span>LogSentinel<small>Log incident analyst</small></span></a>
+        <p>Reads your logs, spots what looks wrong, and explains it in plain words. Runs on your own computer with free, local AI models.</p>
+      </div>
+      <div>
+        <h4>Use it</h4>
+        <ul>
+          <li><a href="https://github.com/devxpatel11/LogSentinel" target="_blank" rel="noopener noreferrer">Source code</a></li>
+          <li><a href="https://github.com/devxpatel11/LogSentinel/blob/main/docs/DEPLOY.md" target="_blank" rel="noopener noreferrer">Install guide</a></li>
+          <li><a href="https://github.com/devxpatel11/LogSentinel/blob/main/docs/API.md" target="_blank" rel="noopener noreferrer">API reference</a></li>
+          <li><a href="#try">Try it yourself</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Learn</h4>
+        <ul>
+          <li><a href="/#problem">The problem we solve</a></li>
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/#team">The AI team</a></li>
+          <li><a href="/#trust">Why you can trust it</a></li>
+          <li><a href="/#limits">Honest limits</a></li>
+          <li><a href="https://github.com/devxpatel11/LogSentinel" target="_blank" rel="noopener noreferrer">Source code</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Builder</h4>
+        <p>Designed and built by <strong>devxpatel</strong>.</p>
+        <div class="socials">
+          <a class="social" href="https://github.com/devxpatel11" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile of devxpatel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path fill="currentColor" stroke="none" d="M12 .6A11.4 11.4 0 0 0 8.4 22.8c.6.1.8-.25.8-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.4 11.4 0 0 0 12 .6Z"/>
+</svg>
+</a>
+          <a class="social" href="https://linkedin.com/in/growyourbusinesswithdev" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile of devxpatel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path fill="currentColor" stroke="none" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3V9.5Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.73 0-2 1.35-2 2.75V21h-4V9.5Z"/>
+</svg>
+</a>
+          <a class="social" href="https://x.com/devxpatel11" target="_blank" rel="noopener noreferrer" aria-label="X account of devxpatel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path fill="currentColor" stroke="none" d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.78L17.75 3Zm-1.08 16.2h1.7L7.4 4.73H5.58L16.67 19.2Z"/>
+</svg>
+</a>
+          <a class="social" href="https://devxpatel.site" target="_blank" rel="noopener noreferrer" aria-label="Portfolio website of devxpatel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/>
+</svg>
+</a>
+        </div>
+        <p class="portfolio-line">For more such projects, check out my portfolio website – <a href="https://devxpatel.site" target="_blank" rel="noopener noreferrer">devxpatel.site</a></p>
+      </div>
+    </div>
+    <div class="bottom">
+      <span>LogSentinel · open source (MIT licence) · built by <a href="https://devxpatel.site" target="_blank" rel="noopener noreferrer">devxpatel</a></span>
+      <span>Runs locally · no paid AI services · your logs stay on your machine</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

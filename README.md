@@ -18,7 +18,7 @@ Small teams produce more logs than they can read and often learn about incidents
 - Deterministic score fusion and incident grouping
 - Three runtime LLM roles through Ollama and LiteLLM: SCOUT (triage), DETECTIVE (root cause with RAG), JUDGE (verifier). A fourth, SCRIBE (report writer), failed the Week 12 reliability gate (16/29 valid, kill line 90%) and is off by default; the report is built by code (docs/GATE_W12.md)
 - Fallback to a deterministic summary when no model is available
-- Web interface: a public home page that explains the project in plain words, then an overview, incidents with evidence, verdicts, live analysis progress and feedback, runbook search, and a form to paste log lines
+- Web interface: a public home page that explains the project in plain words, then an overview, incidents with evidence, verdicts, live analysis progress and feedback, runbook search, and a form to paste log lines. The home page can also be published on its own as a static site (`site/`, for example on Vercel; see [DEPLOY.md](docs/DEPLOY.md))
 - A continuous sender (`scripts/tail_send.py`) that follows a growing log file and ships new lines without losing or doubling any
 
 ## Architecture
