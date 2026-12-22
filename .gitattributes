@@ -4,3 +4,10 @@ Dockerfile text eol=lf
 *.py text eol=lf
 *.sha256 text eol=lf
 *.jsonl text eol=lf
+# Binary formats: never convert line endings (a PDF was corrupted by text=auto, post-release run)
+*.pdf binary
+*.png binary
+*.jpg binary
+*.joblib binary
+*.pt binary
+*.parquet binary
