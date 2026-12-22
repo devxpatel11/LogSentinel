@@ -2,8 +2,6 @@
 
 Self-hosted log anomaly detection and incident analysis. LogSentinel ingests application logs through an authenticated API, parses them into templates, scores sessions with classical machine learning and a neural network trained in this repository, groups anomalies into incidents, and runs local language-model roles that triage, explain and verify each incident with citations to the raw log lines; the report is then built by code from the verified facts.
 
-> Status: complete on the code side (student project, Weeks 0-16, CPU-only laptop). The full story, with every limit, is in [docs/FINAL_REPORT.md](docs/FINAL_REPORT.md). Every number below has a sample size and an interval, or says why it has none.
-
 ## Why this exists
 
 Small teams produce more logs than they can read and often learn about incidents late. Rule-based alerts miss new failure patterns; LLM summaries alone invent plausible causes. LogSentinel combines learned anomaly detection with grounded, verified LLM analysis, and measures how often it finds the true root cause on injected faults.
