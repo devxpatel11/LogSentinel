@@ -175,4 +175,6 @@ category and severity, lines received, active models), `/ui/incidents` (list wit
 (the runbook search as a page), `/ui/send` (paste up to 1,000 log lines; stored through the same
 code as `POST /v1/ingest`: limits, redaction, rate limit, queue), `/ui/logout`. Pages showing
 pending or analysing incidents reload every 10 s (a meta refresh, no script). Every form carries a
-CSRF token. Not part of the JSON API, so not in `openapi.json` (post-release frontend).
+CSRF token. Not part of the JSON API, so not in `openapi.json` (post-release frontend). Fonts
+(Plus Jakarta Sans, JetBrains Mono; SIL Open Font License) are served from `/ui/static/fonts/`:
+the pages load nothing from other sites.

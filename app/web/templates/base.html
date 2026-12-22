@@ -8,10 +8,17 @@
 {% if refresh %}<meta http-equiv="refresh" content="{{ refresh }}">{% endif %}
 <title>{% block title %}LogSentinel{% endblock %}</title>
 <link rel="icon" href="/ui/static/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/ui/static/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/ui/static/style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div class="topbar">
+  <div class="wrap">
+    <span>{{ ic.icon("sparkle") }} For more such projects, check out my portfolio website –</span>
+    <a href="{{ builder.portfolio }}" target="_blank" rel="noopener noreferrer">{{ builder.portfolio_label }} {{ ic.icon("external") }}</a>
+  </div>
+</div>
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="{{ '/ui/overview' if csrf else '/ui' }}">{{ ic.icon("logo") }}<span>LogSentinel<small>Log incident analyst</small></span></a>
@@ -27,6 +34,7 @@
         <button type="submit" class="linkbtn">Log out</button>
       </form>
       {% else %}
+      <a href="/ui#problem">The problem</a>
       <a href="/ui#how">How it works</a>
       <a href="/ui#team">AI team</a>
       <a href="/ui#trust">Safety</a>
@@ -60,6 +68,7 @@
       <div>
         <h4>Learn</h4>
         <ul>
+          <li><a href="/ui#problem">The problem we solve</a></li>
           <li><a href="/ui#how">How it works</a></li>
           <li><a href="/ui#team">The AI team</a></li>
           <li><a href="/ui#trust">Why you can trust it</a></li>
