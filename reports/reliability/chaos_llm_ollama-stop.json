@@ -1,0 +1,87 @@
+{
+ "mode": "ollama-stop",
+ "started": "2026-12-22T01:32:33+00:00",
+ "incident": "inc-b1ecb040a551",
+ "ollama_cut_after_s": 57.5,
+ "final_after_cut_s": 220.5,
+ "worker_exit": 0,
+ "outcome": {
+  "status": "fallback",
+  "llm_status": "unavailable",
+  "analysis_ms": 67770,
+  "trace": [
+   "TRIAGE",
+   "ANALYSE",
+   "FALLBACK"
+  ],
+  "llm_calls": [
+   {
+    "role": "scout",
+    "ok": true,
+    "error": null
+   },
+   {
+    "role": "detective",
+    "ok": false,
+    "error": "APIConnectionError"
+   }
+  ]
+ },
+ "recovery_incident": "inc-2b0620454d1f",
+ "recovery_outcome": {
+  "status": "done",
+  "llm_status": "ok",
+  "analysis_ms": 863360,
+  "trace": [
+   "TRIAGE",
+   "ANALYSE",
+   "VERIFY",
+   "REPORT",
+   "DONE"
+  ],
+  "llm_calls": [
+   {
+    "role": "scout",
+    "ok": true,
+    "error": null
+   },
+   {
+    "role": "detective",
+    "ok": true,
+    "error": null
+   },
+   {
+    "role": "judge",
+    "ok": true,
+    "error": null
+   },
+   {
+    "role": "judge",
+    "ok": true,
+    "error": null
+   },
+   {
+    "role": "judge",
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "recovery_worker_exit": 0,
+ "worker_log_tails": {
+  "worker_ollama_stop": [
+   "07:07:09 Worker 5390f815a5234280bfbd6a3462f254b2: analysis: Job OK (analyse-inc-91e3edc6a99e)",
+   "07:07:09 Worker 5390f815a5234280bfbd6a3462f254b2: job analyse-inc-91e3edc6a99e result is kept for 86400 seconds",
+   "incident detection failed",
+   "07:07:09 Worker 5390f815a5234280bfbd6a3462f254b2: done, quitting",
+   "07:07:09 Worker 5390f815a5234280bfbd6a3462f254b2: unsubscribing from channel rq:pubsub:5390f815a5234280bfbd6a3462f254b2"
+  ],
+  "worker_recovery": [
+   "07:21:39 Acquired scheduler lock for analysis",
+   "07:21:39 Worker 9531a8a112494f079fdf9571d3afd3df: cleaning registries for queue: analysis",
+   "07:21:39 Worker 9531a8a112494f079fdf9571d3afd3df: cleaning group registries",
+   "07:21:39 Worker 9531a8a112494f079fdf9571d3afd3df: done, quitting",
+   "07:21:39 Worker 9531a8a112494f079fdf9571d3afd3df: unsubscribing from channel rq:pubsub:9531a8a112494f079fdf9571d3afd3df"
+  ]
+ }
+}

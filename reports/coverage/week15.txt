@@ -1,0 +1,53 @@
+# Week 15 P4 coverage: pytest -q -rs --cov=app --cov-report=term-missing:skip-covered (2026-12-22, run 1 of 5)
+# 552 passed, 21 skipped, 8 xfailed. Skipped: 20 need Ollama (RUN_LLM_TESTS=1; run separately in Week 15:
+# 61 passed, 0 skipped, 88 min) and 1 needs fork (POSIX, runs in CI). xfailed: 7 documented redaction gaps
+# (docs/SECURITY.md) and 1 LSTM limit (docs/LSTM.md, H4).
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.12.4-final-0 _______________
+
+Name                          Stmts   Miss  Cover   Missing
+-----------------------------------------------------------
+app\api\health.py                19      1    95%   29
+app\api\incidents.py            183      1    99%   241
+app\api\ingest.py                70      1    99%   84
+app\core\errors.py               49      4    92%   93-96
+app\core\limits.py               34      2    94%   25-26
+app\core\logging.py              79      3    96%   87-88, 116
+app\core\redact.py               50      4    92%   86-87, 101-102
+app\db\session.py                23      9    61%   19, 33-34, 38, 43, 48-52
+app\incidents\live.py           114      4    96%   67, 157-159, 186
+app\llm\client.py               132      8    94%   147-148, 213-218, 239
+app\llm\config.py                49      2    96%   36, 63
+app\llm\scribe.py               107      1    99%   117
+app\llm\tokens.py                21      3    86%   40-43
+app\ml\attention.py              28      1    96%   45
+app\ml\evaluate.py               49      1    98%   33
+app\ml\features.py               88      1    99%   50
+app\ml\fusion.py                 43      1    98%   46
+app\ml\nn\lstm.py                80      1    99%   61
+app\ml\nn\micrograd.py          159      8    95%   40, 67, 125, 128, 131, 134, 159, 178
+app\ml\nn\numpy_mlp.py           76      1    99%   59
+app\ml\nn\torch_mlp.py           46      5    89%   25, 30-34
+app\ml\parser.py                122      2    98%   152, 183
+app\ml\registry.py               27      1    96%   49
+app\ml\serving.py               119      4    97%   87, 116, 165, 189
+app\ml\sessions.py              124      6    95%   65-66, 140, 169-170, 189
+app\ml\simple_drain.py          133     10    92%   92, 94, 126-129, 131, 140, 190, 212
+app\ml\window_detector.py       139      6    96%   134-135, 139, 152, 201, 235
+app\orchestrator\jobs.py         83      3    96%   184-186, 201
+app\orchestrator\machine.py     152      6    96%   278-282, 298
+app\rag\corpus.py                47      3    94%   47, 57, 67
+app\rag\incident.py              69     11    84%   59, 99-101, 109-115, 121-123
+app\rag\retrievers.py            44      8    82%   43-44, 72-73, 83-86
+app\rag\store.py                 27      1    96%   40
+app\schemas.py                  137      1    99%   204
+app\web\routes.py               136      6    96%   84-85, 87, 116-117, 166
+app\workers\jobs.py              78      6    92%   72-74, 99, 165, 176-177
+app\workers\main.py              66     11    83%   29-37, 68-69, 103
+app\workers\queue.py             66      5    92%   69-70, 76, 90, 103
+app\workers\scoring.py           72      5    93%   63-65, 92-94, 112
+app\workers\sweeper.py           31      1    97%   59
+-----------------------------------------------------------
+TOTAL                          4332    158    96%
+
+38 files skipped due to complete coverage.

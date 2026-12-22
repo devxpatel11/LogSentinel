@@ -1,0 +1,12 @@
+# Week 15 P1 scenario 5 (low disk), TEST volume only. Use with its own project name so the real
+# pgdata volume is never touched:
+#   COMPOSE_FILE=docker-compose.yml:docker/chaos-lowdisk.yml COMPOSE_PROJECT_NAME=lsdisk docker compose up -d
+# The Postgres volume becomes a size-limited tmpfs. Its contents are lost when the db container
+# stops, which is acceptable for a throwaway test database and never acceptable for real data.
+volumes:
+  pgdata:
+    driver: local
+    driver_opts:
+      type: tmpfs
+      device: tmpfs
+      o: "size=384m,uid=999,gid=999"

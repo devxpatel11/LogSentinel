@@ -9,6 +9,9 @@
 2. Seeds: retrain the frozen h with every seed; save weights to models/lstm/ and the frozen
    detector config to reports/lstm/<DS>_config.json. The TEST split is not read here; it is
    evaluated once by ml/training/eval_detector.py --split test --final.
+3. --reproduce (P3): retrain the frozen h with every seed in memory (weights and config are not
+   overwritten), score TEST with the frozen (g, k) and compare with the ledger's final F1 (+-0.01);
+   logged with purpose=reproduction, which is not another evaluation for model selection.
 
 Next-template baselines reported next to the LSTM's validation accuracy: the globally most frequent
 next template, and the most frequent successor of the last event (bigram).
@@ -41,7 +44,7 @@ from app.ml.nn.lstm import (  # noqa: E402
     to_lstm_ids,
 )
 from app.ml.nn.torch_mlp import set_seed  # noqa: E402
-from app.ml.tracking import log_run  # noqa: E402
+from app.ml.tracking import ledger_rows, log_run  # noqa: E402
 
 MODELS = ROOT / "models" / "lstm"
 OUT = ROOT / "reports" / "lstm"
@@ -135,7 +138,16 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--dataset", choices=["HDFS", "BGL"], default="HDFS")
     ap.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2])
     ap.add_argument("--hs", type=int, nargs="+", default=[5, 10])
+    ap.add_argument("--reproduce", action="store_true", help="P3: see the module docstring")
+    ap.add_argument(
+        "--save-missing-weights",
+        action="store_true",
+        help="with --reproduce: write a seed's weights to its configured path ONLY if that file is "
+        "missing (a fresh clone has no models/); an existing file is never overwritten",
+    )
     args = ap.parse_args(argv)
+    if args.reproduce:
+        return reproduce(args.dataset, args.seeds, save_missing=args.save_missing_weights)
     torch.set_num_threads(max(1, torch.get_num_threads()))
 
     features = ROOT / "data" / "processed" / args.dataset / "features"
@@ -268,6 +280,69 @@ def main(argv: list[str] | None = None) -> int:
         )
     )
     return 0
+
+
+def reproduce(dataset: str, seeds: list[int], tol: float = 0.01, save_missing: bool = False) -> int:
+    from eval_detector import detector_scores  # ml/training/eval_detector.py (same folder)
+
+    cfg = json.loads((OUT / f"{dataset}_config.json").read_text(encoding="utf-8"))
+    h, g, k, vocab = cfg["h"], cfg["g"], cfg["k"], cfg["vocab"]
+    finals = {
+        r["model"]: r["test_f1"]
+        for r in ledger_rows()
+        if r["purpose"] == "final" and r.get("dataset") == dataset
+    }
+    torch.set_num_threads(max(1, torch.get_num_threads()))
+    features = ROOT / "data" / "processed" / dataset / "features"
+    meta = {k2: v for k2, v in load_meta(features).items() if k2 != "vocabulary_template_ids"}
+    train, val, test = (load_split(features, s) for s in ("train", "val", "test"))
+    normal_train = np.load(features / "train_normal_idx.npy")
+    normal_val = np.flatnonzero(val.y == 0)
+    train_ds = WindowDataset.from_sessions(
+        to_lstm_ids(train.events), train.offsets, h, normal_train
+    )
+    val_ds = WindowDataset.from_sessions(to_lstm_ids(val.events), val.offsets, h, normal_val)
+    ok = True
+    for seed in seeds:
+        model, acc, hist = train_model(h, seed, vocab, train_ds, val_ds, lr=cfg["lr"])
+        model.eval()
+        saved = ROOT / Path(cfg["seeds"][str(seed)]["weights"].replace("\\", "/"))
+        if saved.exists():  # how close are the retrained weights to the Week 7 ones?
+            old = torch.load(saved, weights_only=True)
+            wdiff = max(float((old[n] - t).abs().max()) for n, t in model.state_dict().items())
+            print(f"    seed {seed}: max abs weight difference vs {saved.name}: {wdiff:.3g}")
+        elif save_missing:
+            saved.parent.mkdir(parents=True, exist_ok=True)
+            torch.save(model.state_dict(), saved)
+            print(f"    seed {seed}: weights were missing, saved to {saved.relative_to(ROOT)}")
+        s, thr = detector_scores(
+            score_sessions(model, to_lstm_ids(test.events), test.offsets, h), g, k
+        )
+        m = evaluate(test.y, s, thr)
+        name = f"lstm_seed{seed}"
+        diff = abs(m.f1 - finals[name])
+        ok &= diff <= tol
+        log_run(
+            experiment=f"lstm-{dataset}",
+            run_name=f"lstm-seed{seed}-reproduction",
+            params={
+                "model": name,
+                "dataset": dataset,
+                "h": h,
+                "g": g,
+                "k": k,
+                "seed": seed,
+                "epochs": len(hist),
+            },
+            val_metrics={"next_acc": acc},
+            test_metrics=m.as_dict(),
+            data_meta=meta,
+            final=True,
+            tags={"purpose": "reproduction"},
+        )
+        print(f"{name:17s} test F1 {m.f1:.4f}  ledger {finals[name]:.4f}  diff {diff:.4f}")
+    print("REPRODUCED" if ok else f"NOT REPRODUCED (diff > {tol})")
+    return 0 if ok else 1
 
 
 def plot_curves(dataset: str, h: int, seeds: dict) -> None:

@@ -68,3 +68,19 @@ def test_forced_500_shape_no_stack_trace(api: Api) -> None:
     resp = api.client.get("/test-boom")
     assert_error_shape(resp, 500, "internal_error")
     assert "secret internal detail" not in resp.text
+
+
+def test_database_unavailable_is_503_with_retry_after(api: Api) -> None:
+    """P1: a lost database connection is temporary; tell the client to resend (same key)."""
+    from sqlalchemy.exc import OperationalError
+
+    @api.app.get("/test-db-down")
+    def db_down() -> None:
+        raise OperationalError(
+            "SELECT 1", {}, Exception("terminating connection due to administrator command")
+        )
+
+    resp = api.client.get("/test-db-down")
+    assert_error_shape(resp, 503, "service_unavailable")
+    assert resp.headers["Retry-After"] == "5"
+    assert "administrator command" not in resp.text and "SELECT" not in resp.text

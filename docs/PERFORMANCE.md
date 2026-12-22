@@ -1,7 +1,7 @@
 # Performance measurements
 
 Every number: what, how measured, on what machine, when. Machine: i7-13700H, 16 GB RAM,
-Windows 11, Docker Desktop (WSL2, 8 GB limit); API in Docker (1 uvicorn worker), Postgres
+Windows 11, Docker Desktop (WSL2, 8 GB limit); API in Docker (1 uvicorn worker until Week 15, 4 since P0), Postgres
 pgvector 0.8.7-pg19, Redis 8.
 
 ## Ingest baseline (C1, 2026-12-06)
@@ -20,8 +20,9 @@ Notes:
 - The max comes from the first request (cold connection pool and imports); p95 is the useful number.
 - Week 15 target is ≥ 1,000 lines/s with concurrency (Locust). This baseline is single-client;
   re-measure under concurrency before claiming the target.
-- What dominates cost: JSON parsing and validation of 500 events, one `INSERT ... ON CONFLICT`
-  multi-row statement, and one commit per batch. Larger batches amortise the commit.
+- What dominates cost: JSON parsing and validation of 500 events, the `INSERT ... ON CONFLICT`
+  of the events (correction, Week 15: one statement per row through `executemany`, not a
+  multi-row statement; replaced by one bulk statement in P0), and one commit per batch. Larger batches amortise the commit.
 - Redaction (C2) is not active yet; re-measure after it is implemented, since regexes run per line.
 
 ## Parser throughput (D1/D2)
@@ -142,3 +143,138 @@ template matching dominate its profile (the top own-time function moved from `ps
 to regex `sub` because both are close and the machine was loaded), and the ingest p95 stays
 under the 200 ms target. Lesson, adopted for Week 15 (see the TESTER triage above): one run is
 not a benchmark on a shared laptop; report the median of 5 runs, with free memory recorded.
+
+## Ingest under concurrent load (Week 15, P0, 2026-12-22)
+
+**Protocol** (TESTER, triaged below). `tests/load/locustfile.py`: 20 Locust users, ramp-up
+5 users/s, 5 minutes, each user posts one batch of 500 real HDFS lines every 4 s (0.25
+requests/s per user, 5 requests/s = 2,500 lines/s offered in total), contiguous slices of
+`HDFS.log` so no line is sent twice. The first 20 batches are excluded as warm-up.
+`scripts/loadtest_report.py` reads Locust's per-request ledger and then checks Postgres:
+every acknowledged batch exists under its idempotency key with the right count, its events
+are all stored, and after the worker drains the queue the invariants of
+`scripts/verify_counts.py` hold. Before each run: worker stopped, ingest tables emptied
+(`scripts/reset_dev_data.py`), worker started. Recorded per run: throughput, p50/p95/p99/max,
+error rate, lost lines, drain time, free RAM, `docker stats` every 5 s. **Rejection rule:**
+a run fails if throughput < 1,000 lines/s, p95 >= 200 ms, or a single accepted line is
+missing. Same machine as above, Docker Desktop VM with 20 CPUs and 8 GB; the load generator
+runs on the same laptop.
+
+Two paths were measured with the same locustfile and data: **host** (the masterbook command,
+Locust on Windows -> Docker Desktop port forwarding -> API) and **network** (the same
+locustfile in a `python:3.12-slim` + Locust 2.48.0 container on the compose network, no port
+forwarding). Week 8 promised 5 runs per configuration on this shared laptop: the network path
+has 5 runs, the host path 2 (the masterbook's two-run check), stated as a deviation.
+
+### Before: 1 API process (run w15r1)
+
+| Lines/s | p50 | p95 | p99 | max | Errors | Lost lines |
+|---:|---:|---:|---:|---:|---:|---:|
+| 2,503.7 | 508.2 ms | **660.5 ms** | 718.6 ms | 776.0 ms | 0 | 0 (742,500 accepted = stored) |
+
+Throughput and zero loss passed; **p95 failed** (target < 200 ms). Container CPU medians: API
+31 % (max 92 %), Postgres 27.5 %, worker 274 %; free RAM 4.6 GB.
+
+### Profiling: what was slow
+
+| Measurement | Result | What it says |
+|---|---|---|
+| Worker stopped, same Locust load (60 s) | p50 520 / p95 608 ms | the worker's database writes are not the cause |
+| One client, sequential requests | p50 ~45 ms | one request alone is fast |
+| 20 threads, staggered, 5 req/s | p50 48 / p95 79 ms | load spread over time is fast |
+| Locust 5 users × 1 req/s (5 requests arrive together) | p50 490 ms | simultaneous requests queue |
+| Server-side request durations (access log) | p50 433 / p95 597 ms | the delay is inside the API, not in Locust |
+| 1 / 100 / 500 lines per request, 5 at once | 23 / 54-154 / 410 ms | cost grows with the work per request |
+| `pg_stat_activity` during load | mostly `ClientRead` inside `INSERT INTO log_events` | Postgres was waiting for the API to send rows |
+| Cost per 500-line batch in isolation | JSON 0.2 ms, validation 1.6 ms, hash 0.7 ms, **redaction 17.5-26 ms** | redaction is the largest piece of Python work |
+
+**Cause 1: one process.** The API ran a single uvicorn process. The request handler is
+synchronous (FastAPI runs it in a thread pool), so concurrent batches took turns on one
+Python interpreter lock: five simultaneous 500-line batches finished one after another.
+**Fix:** `WEB_CONCURRENCY` (default 4, `API_WORKERS` in `.env`) runs 4 uvicorn worker
+processes; and redaction got cheaper without changing a single output (a literal pre-check
+skips a regex when its trigger text such as `@`, `eyJ`, `lsk_` or `AKIA` is absent; the
+IPv4 classifier is cached): 17.5 -> 9.7 ms per 500 lines, identical output on 200,007 HDFS
+and 200,007 BGL lines. With 4 processes the UI login secret is shared through Redis, so a
+session made on one process is valid on the others
+(`tests/test_incidents_api.py::test_ui_session_survives_a_switch_of_api_process`).
+
+**After fix 1** the full 5-minute runs still missed the target: p95 359.7 ms (host) and
+397.2 / 362.7 ms (network) (`reports/perf/w15_intermediate/`; a third run is invalid because
+the reset step deadlocked against the busy worker and left the old data in place, which is
+why the reset now stops the worker first). Two more findings:
+
+**Cause 2: one statement per row.** SQLAlchemy sent the single-row `INSERT ... VALUES` with
+500 parameter sets through the driver's `executemany` (confirmed with a cursor-execute hook:
+`executemany=True`, one-row statement), so Postgres received 500 statements per batch and
+waited for each (`ClientRead`); under concurrency every send also waited for the interpreter
+lock. (The C1 note above, "one multi-row statement", was wrong.) **Fix:** one
+`INSERT ... SELECT FROM unnest(:ts, :lines, :keys) WITH ORDINALITY ... ORDER BY n` per batch,
+the bulk-load pattern from the PostgreSQL "Populating a Database" guide; ids still follow the
+line order (`tests/test_ingest.py::test_bulk_insert_keeps_line_order_and_fields`).
+
+**Contributing: uneven connections.** Locust users keep their connection open, and the
+kernel hands each new connection to whichever process accepts first: during a run one
+process held 12 of the 20 connections, two held 4 and one none. Per-batch work had to be
+cheap for this not to matter; it is now (below). Not changed: a load balancer in front of the
+processes is a deployment choice (docs/DEPLOY.md, Week 16).
+
+90-second check with the worker stopped, network path: p50/p95 **330 / 540 ms** before the
+bulk insert, **78 / 110 ms** after.
+
+### After: 4 processes, cheaper redaction, bulk insert (final runs)
+
+| Run | Path | Lines/s | p50 | p95 | p99 | max | Errors | Lost | Drain | Free RAM |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| w15h1 | host | 2,508 | 81.0 | 173.6 | 220.9 | 285.3 | 0 | 0 | 284.5 s | 2.5 GB |
+| w15h2 | host | 2,508 | 82.9 | 182.5 | 230.2 | 315.3 | 0 | 0 | 302.8 s | 2.5 GB |
+| w15n1 | network | 2,508 | 86.9 | 189.5 | 244.9 | 488.6 | 0 | 0 | 301.9 s | 2.5 GB |
+| w15n2 | network | 2,507 | 75.7 | 176.1 | 240.8 | 341.3 | 0 | 0 | 319.7 s | 2.5 GB |
+| w15n3 | network | 2,508 | 77.3 | 171.9 | 217.8 | 330.6 | 0 | 0 | 318.5 s | 2.5 GB |
+| w15n4 | network | 2,508 | 73.2 | 167.6 | 203.2 | 335.5 | 0 | 0 | 301.8 s | 2.5 GB |
+| w15n5 | network | 2,508 | 67.4 | 148.2 | 227.9 | 360.1 | 0 | 0 | 303.6 s | 1.7 GB |
+
+Latencies in ms. Every run: 1,465 (host) or 1,480 (network) steady requests, all `202`, 742,500-750,000 lines
+accepted and the same number stored, all invariants pass after the drain.
+
+| Summary (median of each metric, min-max) | Host (2 runs) | Network (5 runs) |
+|---|---|---|
+| Throughput | 2,508 lines/s | 2,508 lines/s (2,507-2,508) |
+| p95 acknowledgement | **178 ms** (174-183) | **172 ms** (148-190) |
+| p99 | 226 ms | 228 ms (203-245) |
+| Zero loss | yes, both runs | yes, all 5 runs |
+| p95 spread (max-min)/median | 5 % | 24 % |
+
+**Verdict: all three targets met in all 7 runs.** Throughput is the offered rate (2,500
+lines/s, 2.5× the 1,000 target); it says the API keeps up, not where it saturates (not
+measured). Container CPU medians in the final runs: API 10-11 % (max 59 %), Postgres
+20-22 %, worker 274-306 % (it parses, sessionises and scores at the same time). The worker
+needed another 285-320 s after the load stopped to process the backlog: end-to-end
+processing runs at about 1,250 lines/s, half the ingest rate (scoring is the slowest stage,
+see I3). Acknowledgement does not wait for processing, so this does not affect p95, but a
+sustained 2,500 lines/s would grow the queue. Margins are thin: the worst run's
+p95 is 190 ms, so the 200 ms target holds with about 5 % headroom on this laptop.
+Repeatability: the two host runs are within 5 %; the five network runs spread 24 % around
+their median, slightly more than the masterbook's "about 20 %" between two runs (any two
+consecutive network runs are within 10 %, except n4 -> n5 at 12 %). The host path is about 6 ms
+slower at p95 (Docker Desktop's port forwarding is the only difference between the paths).
+
+Reports: `reports/perf/report_<run>.json` (per run), `reports/perf/loadtest_summary_host.json`,
+`reports/perf/loadtest_summary_network.json`, Locust ledgers `reports/perf/locust_<run>.json`.
+
+### TESTER review of the protocol (P0, local qwen3:8b)
+
+Verbatim: `docs/agents/reviews/week15_p0_tester_load.md` (1,299 prompt tokens, 448 s on CPU).
+
+| TESTER point | Decision |
+|---|---|
+| "No ramp-up time specified" | **Rejected:** the command uses `-r 5` (all 20 users within 4 s) |
+| "20 clients may exceed 600 requests/minute" | **Rejected:** 20 × 0.25 req/s = 300 requests/minute, half the limit; 0 responses were `429` |
+| "Warm-up period not excluded" | **Rejected:** the first 20 batches are excluded (`--warmup 20`) |
+| "Fixed data size may not be representative" | **Accepted as a limit:** batches are always 500 lines; real shippers send variable sizes |
+| "System load could affect results" | **Accepted:** the load generator shares the laptop; free RAM and `docker stats` are recorded per run, and the network-path runs remove port forwarding |
+| "CPU and memory within acceptable limits" as a rejection condition | **Recorded, not adopted:** no CPU target was set in the masterbook; the rejection rule stays the three targets, and CPU/memory are reported |
+
+Known limits: one laptop runs the load generator and the system; throughput was measured at
+the offered rate, not at saturation; the database starts empty each run (a full table and
+larger indexes would be slower); fixed 500-line batches.

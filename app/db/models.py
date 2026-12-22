@@ -363,3 +363,16 @@ class Feedback(Base):
     reviewed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     created_at: Mapped[datetime] = _now_column()
     updated_at: Mapped[datetime] = _now_column()
+
+
+class IncidentSession(Base):
+    """A session that live detection put into an incident (migration 0011): at most one each."""
+
+    __tablename__ = "incident_sessions"
+    __table_args__ = (Index("ix_incident_sessions_incident", "incident_id"),)
+
+    session_key: Mapped[str] = mapped_column(String(64), primary_key=True)
+    incident_id: Mapped[str] = mapped_column(
+        ForeignKey("incidents.id", ondelete="CASCADE"), nullable=False
+    )
+    created_at: Mapped[datetime] = _now_column()

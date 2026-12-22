@@ -1,0 +1,26 @@
+{
+  "batches": 50,
+  "accepted_events": 50000,
+  "stored_events": 50000,
+  "unprocessed_batches": 0,
+  "batches_with_count_mismatch": 0,
+  "duplicate_keys": 0,
+  "processed_events_without_template": 0,
+  "ok": true,
+  "mode": "postgres",
+  "source": "chaos-postgres-0e74194c",
+  "lines_sent": 50000,
+  "client_accepted": 50000,
+  "client_resends": 3,
+  "client_statuses": {
+    "202": 50,
+    "500": 3
+  },
+  "ingest_seconds": 10.6,
+  "until_all_processed_seconds": 42.8,
+  "chaos_events": [
+    "   4.0s restart db",
+    "   7.6s restart db"
+  ],
+  "date": "2026-12-22T01:10:56+00:00"
+}

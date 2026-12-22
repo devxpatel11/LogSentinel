@@ -1193,6 +1193,9 @@
           },
           "429": {
             "description": "Rate limit exceeded; see Retry-After"
+          },
+          "503": {
+            "description": "Database temporarily unavailable; resend with the same key"
           }
         },
         "security": [

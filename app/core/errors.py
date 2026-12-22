@@ -5,16 +5,23 @@
 Validation errors add ``details`` (field location and message only; never the submitted value,
 which could contain log lines with personal data). Unexpected errors are answered by
 RequestContextMiddleware with code ``internal_error`` and no stack trace.
+
+Database unavailable (P1, Week 15): SQLAlchemy's ``OperationalError`` (connection refused or
+terminated, server restarting, deadlock) is answered with 503 ``service_unavailable`` and
+``Retry-After``, not 500: the request did not commit, and resending it with the same idempotency
+key is safe (C1). Seen in the P1 "Postgres restart" scenario.
 """
 
 from __future__ import annotations
 
+import logging
 from http import HTTPStatus
 from typing import Any
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from sqlalchemy.exc import OperationalError
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.core.logging import error_body
@@ -109,6 +116,25 @@ async def validation_exception_handler(
     )
 
 
+DB_RETRY_AFTER_S = 5
+log = logging.getLogger("logsentinel.errors")
+
+
+async def database_unavailable_handler(request: Request, exc: OperationalError) -> JSONResponse:
+    log.warning(
+        "database unavailable",
+        extra={"request_id": _request_id(request), "fields": {"error": type(exc.orig).__name__}},
+    )
+    return _json(
+        request,
+        503,
+        "service_unavailable",
+        "Database temporarily unavailable; retry with the same idempotency key.",
+        headers={"Retry-After": str(DB_RETRY_AFTER_S)},
+    )
+
+
 def install_error_handlers(app: FastAPI) -> None:
     app.add_exception_handler(StarletteHTTPException, http_exception_handler)  # type: ignore[arg-type]
     app.add_exception_handler(RequestValidationError, validation_exception_handler)  # type: ignore[arg-type]
+    app.add_exception_handler(OperationalError, database_unavailable_handler)  # type: ignore[arg-type]

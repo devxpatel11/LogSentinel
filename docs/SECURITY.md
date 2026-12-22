@@ -1,4 +1,105 @@
-# Security notes (Week 2: C0, C2, C3, C4)
+# Security: threat model and controls
+
+## Threat model summary (Week 15, P2)
+
+This section is the final summary; the sections after it hold the detail written when each
+control was built (Weeks 2-14). Reviewed against the **OWASP Top 10 for LLM Applications 2026**
+(https://genai.owasp.org/top-10-for-llm-applications-2026/, item list read 2026-12-21) and web
+basics (OWASP Cheat Sheet Series).
+
+**What we protect.** Log contents (may hold personal data or secrets), API keys, incident
+reports (operators act on them), and the availability of ingestion and analysis.
+
+**Attacker model** (the masterbook's CRITIC prompt). The attacker **controls log content** and
+**holds a valid ingest key**. They cannot change code, configuration, model files or the
+database directly. Out of scope: a compromised host or operator, and network attackers once TLS
+is in front (docs/DEPLOY.md).
+
+**Trust boundaries.** (1) HTTP into the API (key authentication, rate and size limits); (2) log
+text into the language models (untrusted data, never instructions); (3) model output into the
+database and the web pages (validated JSON, escaped HTML); (4) model artefacts into the worker
+(checksummed, read-only).
+
+### OWASP Top 10 for LLM Applications 2026: mapping
+
+| ID | Risk | Applies? | Mitigation in LogSentinel | Evidence |
+|---|---|---|---|---|
+| LLM01:2026 | Prompt Injection | **Yes**: log lines are attacker-controlled text read by every role | Log text only inside a marked data block in the user message; neutralisation (NFKC, control/bidi/zero-width characters, marker look-alikes); lines that read like orders to an AI are withheld; output schema validated in code; `security_suspected` needs authentication evidence; JUDGE re-checks every cited line; the report is built by code from verified fields; no model output triggers an action | `tests/test_injection.py`, `tests/test_injection_e2e.py` (code-built report unchanged by all 10 injections; injected line never accepted as evidence); 10/10 base cases, 7/10 hand-written evasions (section "Prompt injection" below); Week 15 re-run with the real models (`RUN_LLM_TESTS=1`, Ollama on CPU): 61 passed, 0 skipped, 88 min |
+| LLM02:2026 | Sensitive Information Disclosure | **Yes**: logs can contain secrets and personal data | Deterministic redaction **before storage** and again when bundles are built (`redact` + IP pseudonyms); `llm_calls` stores metadata only (role, model, token counts, latency, error type), never prompts or outputs; API responses use explicit response models (no prompt, raw output or key fields); access log has no bodies or query strings | `tests/test_redact.py`, `tests/test_ingest.py::test_real_redaction_before_storage`, `tests/test_incidents_api.py::test_detail_has_evidence_verdicts_and_no_internal_fields`, `tests/test_health.py::test_request_log_is_json_without_body` |
+| LLM03:2026 | Excessive Agency | **No agency by design** | No role has tools, function calling, shell, file or network access; each returns one JSON object that code validates; the only side effects (store the incident, show it) are done by code; feedback never retrains anything automatically | `grep` of `app/`: no `tools=`/`tool_choice`, no `subprocess`/`eval`/`exec` (checked 2026-12-21); docs/FEEDBACK.md |
+| LLM04:2026 | Supply Chain | **Yes**: Python packages, Ollama models, Docker images | LiteLLM pinned exactly (1.82.7/1.82.8 were compromised releases); the Postgres image is pinned to a full version (pgvector 0.8.7, Postgres 19), the Python base (`3.12-slim`) and Redis (`8-alpine`) to a release line, not a digest (accepted: rebuilds pick up security patches); model tags and licences recorded; dependency scan with pip-audit (below); models pulled only from Ollama's library, never from user input | docs/MODELS.md, `reports/security/pip_audit_{before,after}.json` |
+| LLM05:2026 | Data and Model Poisoning | **Partly**: the ML models are trained offline on LogHub only; runbooks are written in-repo | No online learning: ingested logs and feedback never change a model; runbook corpus is versioned in git with a source URL per chunk; feedback is exported only after owner review | docs/FEEDBACK.md, docs/RAG.md, `ml/training/` (offline only) |
+| LLM06:2026 | Unbounded Consumption | **Yes**: an attacker with a key can send many lines | Per-key rate limit (600 requests/min), 2 MB body and 1,000 events per request, 8 KB per line; bundles capped at 40 lines / 600 characters per line / 1,500 tokens; per-role `max_tokens` and `num_ctx`; per-attempt timeouts plus at most 2 transport and 2 schema retries; one 900 s deadline per incident; live detection creates at most 20 incidents per pass, pauses while 50 wait for analysis and lets one source hold at most 10 of them; one analysis worker (jobs run one at a time) | `tests/test_ratelimit.py`, `tests/test_ingest.py::test_line_size_boundary`, `tests/test_bundle.py`, `tests/test_live_incidents.py` (bounded pass, pause at the cap, per-source cap, a 33,000-session incident), `configs/models.yaml` |
+| LLM07:2026 | Misinformation | **Yes**: a fluent but wrong root cause is the main product risk | Every hypothesis must cite bundle line ids that exist (checked in code); JUDGE (another model family) labels each supported / partial / unsupported; unsupported ones are hidden by default and partial ones labelled; the UI shows evidence next to each cause; measured accuracy and its interval are published (docs/BENCHMARK.md) | `tests/test_citation_checker.py`, `tests/test_judge.py`, `tests/test_incidents_api.py::test_ui_labels_partial_rejected_and_fallback`; JUDGE detects 21/30 fabrications (docs/GATE_W12.md) |
+| LLM08:2026 | Hidden Context Exposure | **Low**: prompts are public | System prompts are committed in `app/llm/prompts/` and contain no secrets, keys or authorisation logic; authorisation is enforced by code (API keys), never by a prompt | `app/llm/prompts/*.md`; `app/core/security.py` |
+| LLM09:2026 | Vector and Embedding Weaknesses | **Low**: one shared, operator-written corpus | Only `runbooks/*.md` from the repository are embedded (no user uploads); retrieval needs an API key; a similarity cut-off drops weak matches; runbooks are advisory text, cited by id, never executed | docs/RAG.md, `tests/test_rag_store.py` |
+| LLM10:2026 | Improper Output Handling | **Yes**: model text reaches the database and the browser | Output parsed as JSON and validated against Pydantic schemas (unknown fields rejected); stored with parameterised SQL (SQLAlchemy, no string-built SQL in `app/`); Jinja autoescape on for every template, no `|safe`; no JavaScript on any page; control characters stripped from bundle lines | `tests/test_schemas.py`, `tests/test_incidents_api.py::test_ui_escapes_log_lines_and_model_output` (a `<script>` line is shown as text) |
+
+### Web basics checklist
+
+| Control | State | Evidence |
+|---|---|---|
+| Secrets only in the environment | `.env` git-ignored; `.env.example` holds fake values only | `.gitignore`, `.env.example` |
+| API keys hashed | SHA-256 of a 256-bit random key; constant-time compare; same 401 for unknown and revoked keys | `tests/test_auth.py` |
+| Rate limits | 600 requests/min per key, 429 with `Retry-After`; fails open if Redis is down (decision 2026-12-06) | `tests/test_ratelimit.py` |
+| Size limits | 2 MB body, 1,000 events, 8 KB per line | `tests/test_ingest.py` |
+| Escaped output | autoescape, no scripts, signed HttpOnly SameSite=Strict cookie (`Secure` when `UI_COOKIE_SECURE=true`), CSRF token on every form (feedback and logout), CSP `script-src 'none'`, `X-Frame-Options: DENY`, `nosniff`, `no-store` | `tests/test_incidents_api.py` (escape, CSRF, signed cookie; `test_ui_cookie_flags_security_headers_and_logout_csrf`, `test_ui_cookie_is_secure_when_configured`, added Week 15) |
+| Dependency outages | Redis down or slow: the rate limiter fails open and a 5 s breaker skips Redis after a failure (requests stay fast; the sweeper enqueues later); database unreachable or full: `503` + `Retry-After: 5`, nothing accepted, the client resends with the same key | `tests/test_ratelimit.py` (breaker tests), `tests/test_errors.py::test_database_unavailable_is_503_with_retry_after`, docs/RELIABILITY.md (Week 15 chaos) |
+| HTTPS | Not terminated by the app: ports bound to 127.0.0.1; put a TLS reverse proxy in front and set `UI_COOKIE_SECURE=true` for any LAN or internet use | section *Transport and deployment* below |
+| Containers | non-root (uid 10001) | `docker/Dockerfile` |
+| Dependency scan | pip-audit 2.10.1 on the project environment (182 packages): 35 advisories in 2 packages (filelock 4.2.4: 30, setuptools 78.1.0: 5) before; upgraded to filelock 4.7.0 and setuptools 84.2.1, then **0 known vulnerabilities**. `torch 2.15.0+cpu` cannot be audited (the CPU wheel is not on PyPI) | `reports/security/pip_audit_before.json`, `pip_audit_after.json` |
+
+### Resource limits on model calls (LLM06)
+
+| Role | max_tokens (output) | num_ctx | timeout per attempt | keep_alive |
+|---|---:|---:|---:|---|
+| SCOUT | 200 | 4,096 | 120 s | 10 min |
+| DETECTIVE | 1,200 | 8,192 | 600 s | 0 (unload) |
+| JUDGE | 400 | 8,192 | 300 s | 0 |
+| SCRIBE (off) | 1,200 | 8,192 | 600 s | 0 |
+
+Plus: at most 2 transport retries and 2 schema retries per call, at most 2 DETECTIVE retries after
+JUDGE rejections, one incident deadline of 900 s (then FALLBACK), evidence bundles of at most
+1,500 tokens, and the live-detection caps above. Queue size: the analysis queue holds at most the
+incidents live detection created, which is bounded by the 50-pending cap.
+
+
+### CRITIC threat review (Week 15, P2): triage
+
+`docs/agents/reviews/week15_p2_critic_threat.md` (qwen3:8b, verbatim): ten findings, all marked
+Major, verdict APPROVE WITH CHANGES. Every finding names a control that exists and says what would
+go wrong *if* it were implemented badly; none points at a defect. Each was therefore checked
+against code and tests; where a control had no test, one was added.
+
+| ID | Finding (short) | Triage | Evidence / action |
+|---|---|---|---|
+| 001 | prompt injection via log lines | exists, tested; residual risk accepted: 3/10 hand-written evasions still change SCOUT's category (E04 another language; E09/E10 forged evidence lines), while the code-built report stays unchanged by all 10 base injections | `tests/test_injection.py`, `tests/test_injection_e2e.py`; section *Prompt injection* |
+| 002 | unredacted logs | exists, tested (before storage and in bundles) | `tests/test_redact.py`, `tests/test_ingest.py::test_real_redaction_before_storage` |
+| 003 | CSRF token | exists; **logout was untested**: test added (no token / wrong token → 403, session kept) | `test_ui_cookie_flags_security_headers_and_logout_csrf` |
+| 004 | cookie flags | exist; **flags were untested**: tests added (HttpOnly, SameSite=Strict, Path=/ui; Secure when configured); mutation-checked (removing HttpOnly fails) | `test_ui_cookie_flags_security_headers_and_logout_csrf`, `test_ui_cookie_is_secure_when_configured` |
+| 005 | dependencies | exists: exact pin for LiteLLM, pip-audit 0 known vulnerabilities | `reports/security/pip_audit_after.json` |
+| 006 | API key hashing | exists: 256-bit random keys, so a fast hash (SHA-256) is enough (no dictionary to attack); constant-time compare | `tests/test_auth.py` |
+| 007 | rate limiting | exists; under load and Redis failures measured in Week 15 (fails open by decision) | `tests/test_ratelimit.py`, docs/PERFORMANCE.md, docs/RELIABILITY.md |
+| 008 | output handling | exists: strict schemas (`extra="forbid"`), parameterised SQL, autoescape | `tests/test_schemas.py`, `test_ui_escapes_log_lines_and_model_output` |
+| 009 | session management | exists: signed cookie with key id + expiry only, revoked keys rejected, shared secret across API processes | `test_ui_session_cookie_is_signed`, `test_ui_session_survives_a_switch_of_api_process` |
+| 010 | input validation | exists: size limits, control/bidi/zero-width removal, long-run collapse | `tests/test_ingest.py`, `tests/test_injection.py` |
+
+**Missed by the review, found in our own adversarial pass (Major, fixed).** A holder of one
+ingest key could send high-scoring anomalies until its incidents filled the whole pending cap
+(50); at ~15 minutes of CPU per analysis, every other source would then wait about 12 hours.
+Live detection now lets one source hold at most 10 waiting incidents
+(`INCIDENT_MAX_PENDING_PER_SOURCE`); the rest of its flagged sessions wait while other sources go
+ahead (`tests/test_live_incidents.py::test_one_source_cannot_fill_the_analysis_queue`,
+mutation-checked). Two availability defects found by the Week 15 chaos tests are also security
+relevant (LLM06) and fixed: an incident with more than 32k sessions stalled live detection for
+good (bind-parameter limit), and a Redis outage made every ingest request wait up to 11.6 s
+(docs/RELIABILITY.md).
+
+**Accepted risks (owner decision recorded in docs/STATE.md).** One key holder can still slow
+analysis for its own source and use its 10 slots; revoking the key stops it. A single shared
+runbook corpus and one tenant are assumed throughout; multi-tenant isolation is out of scope.
+
+## Detailed notes (Weeks 2-14)
 
 ## Authentication (C0)
 

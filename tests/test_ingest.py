@@ -230,3 +230,24 @@ def test_real_redaction_before_storage(api: Api, key: str) -> None:
 
         stored = db.execute(text("SELECT raw_line FROM log_events")).scalar_one()
     assert stored == "login <EMAIL> from <IP> via 10.251.30.6 blk_-160 Bearer <TOKEN>"
+
+
+def test_bulk_insert_keeps_line_order_and_fields(api: Api, key: str) -> None:
+    """P0: the one-statement insert stores every event with its own timestamp, key and batch id,
+    and ids follow the line order (the worker reads a batch ORDER BY id)."""
+    body = batch(500, key="order")
+    for i, ev in enumerate(body["events"]):
+        ev["ts"] = (datetime(2026, 1, 1, tzinfo=UTC) + timedelta(seconds=i)).isoformat()
+    resp = post(api, key, body)
+    assert resp.status_code == 202, resp.text
+    from sqlalchemy import text
+
+    with api.sessions() as db:
+        rows = db.execute(
+            text("SELECT raw_line, ts, idempotency_key, batch_id FROM log_events ORDER BY id")
+        ).all()
+    assert [r.raw_line for r in rows] == [f"x {i}" for i in range(500)]
+    assert [r.idempotency_key for r in rows] == [f"order:{i}" for i in range(500)]
+    assert rows[0].ts == datetime(2026, 1, 1, tzinfo=UTC)
+    assert rows[-1].ts == datetime(2026, 1, 1, tzinfo=UTC) + timedelta(seconds=499)
+    assert {str(r.batch_id) for r in rows} == {resp.json()["batch_id"]}

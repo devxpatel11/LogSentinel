@@ -32,25 +32,32 @@ STALE_S = 1800  # an 'analysing' row untouched this long belongs to a dead worke
 
 
 class DbRecorder:
+    """One incident_events row per transition. Each step locks the incident row, takes the next
+    sequence number from the table (not a counter kept in memory) and is written only while the
+    incident is still 'analysing'. Week 15 (CRITIC chaos #3): after a database clock jump the
+    sweeper can hand a live analysis to a second worker; the two then never collide on a sequence
+    number, and nothing is appended after the first of them finished the incident."""
+
     def __init__(self, sessions: sessionmaker[Session], incident_id: str) -> None:
         self.sessions, self.incident_id = sessions, incident_id
-        with sessions() as db:
-            self.seq = int(
-                db.scalar(
-                    select(func.coalesce(func.max(IncidentEvent.seq), 0)).where(
-                        IncidentEvent.incident_id == incident_id
-                    )
-                )
-                or 0
-            )
 
     def transition(self, frm: State | None, to: State, detail: dict) -> None:
-        self.seq += 1
         with self.sessions() as db:
+            status = db.scalar(
+                select(Incident.status).where(Incident.id == self.incident_id).with_for_update()
+            )
+            if status != "analysing":  # another worker finished it: this run was superseded
+                db.rollback()
+                return
+            seq = db.scalar(
+                select(func.coalesce(func.max(IncidentEvent.seq), 0)).where(
+                    IncidentEvent.incident_id == self.incident_id
+                )
+            )
             db.add(
                 IncidentEvent(
                     incident_id=self.incident_id,
-                    seq=self.seq,
+                    seq=int(seq or 0) + 1,
                     from_state=frm.value if frm else None,
                     to_state=to.value,
                     detail=detail,
@@ -153,9 +160,16 @@ def outcome_values(out: Outcome) -> dict[str, Any]:
     return values
 
 
-def save_outcome(db: Session, incident_id: str, out: Outcome) -> None:
+def save_outcome(db: Session, incident_id: str, out: Outcome) -> bool:
+    """Write the outcome only while the incident is still 'analysing': the first worker to finish
+    wins and a superseded worker never overwrites it (see DbRecorder). True if written."""
     values = outcome_values(out) | {"updated_at": func.now()}
-    db.query(Incident).filter(Incident.id == incident_id).update(values, synchronize_session=False)
+    n = (
+        db.query(Incident)
+        .filter(Incident.id == incident_id, Incident.status == "analysing")
+        .update(values, synchronize_session=False)
+    )
+    return n == 1
 
 
 def analyse_incident(
@@ -193,11 +207,11 @@ def analyse_incident(
     finally:
         client.current_incident.reset(token)
     with sessions() as db:
-        save_outcome(db, incident_id, out)
+        saved = save_outcome(db, incident_id, out)
         db.commit()
     result = {
         "incident": incident_id,
-        "status": out.state.value,
+        "status": out.state.value if saved else "superseded",
         "llm_status": out.llm_status,
         "seconds": out.seconds,
         "at": datetime.now().isoformat(timespec="seconds"),

@@ -21,6 +21,7 @@ from rq.exceptions import DuplicateJobError
 from rq.job import Job, JobStatus
 from rq.registry import ScheduledJobRegistry
 
+from app.core.breaker import Breaker
 from app.core.config import Settings
 
 log = logging.getLogger(__name__)
@@ -42,9 +43,12 @@ def job_id_for(batch_id: uuid.UUID | str) -> str:
 
 
 class BatchQueue:
-    def __init__(self, connection: redis.Redis, settings: Settings) -> None:
+    def __init__(
+        self, connection: redis.Redis, settings: Settings, breaker: Breaker | None = None
+    ) -> None:
         self.connection = connection
         self.settings = settings
+        self.breaker = breaker  # the API shares one with its rate limiter; the worker has none
         self.queue = Queue(settings.queue_name, connection=connection)
 
     def _retry(self) -> Retry:
@@ -76,6 +80,12 @@ class BatchQueue:
 
     def enqueue(self, batch_id: uuid.UUID | str, now: datetime | None = None) -> bool:
         """Enqueue process_batch(batch_id). Returns False (and logs) instead of raising."""
+        if self.breaker is not None and not self.breaker.allow():
+            log.warning(
+                "enqueue skipped (redis failed moments ago); the sweeper will pick the batch up",
+                extra={"fields": {"batch_id": str(batch_id)}},
+            )
+            return False
         if self.is_live(batch_id, now):
             return True
         try:
@@ -92,6 +102,8 @@ class BatchQueue:
         except DuplicateJobError:
             return True
         except redis.RedisError as exc:
+            if self.breaker is not None:
+                self.breaker.failure()
             log.warning(
                 "enqueue failed; the sweeper will pick the batch up",
                 extra={"fields": {"batch_id": str(batch_id), "error": type(exc).__name__}},
