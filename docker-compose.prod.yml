@@ -28,6 +28,9 @@ x-app-env: &app-env
   OLLAMA_API_BASE: ${OLLAMA_API_BASE_DOCKER:-http://host.docker.internal:11434}
   MODEL_DIR: /app/models/registry
   LOG_LEVEL: ${LOG_LEVEL:-INFO}
+  # Every process loads the same settings, and API_ENV=prod refuses a missing UI_SECRET
+  # (app/core/config.py), so migrate and the workers need it too (Week 16 fresh-clone check).
+  UI_SECRET: ${UI_SECRET:?set UI_SECRET in .env (python -c "import secrets; print(secrets.token_hex(32))")}
 
 services:
   db:
@@ -89,7 +92,6 @@ services:
     image: logsentinel:prod
     environment:
       <<: *app-env
-      UI_SECRET: ${UI_SECRET:?set UI_SECRET in .env (python -c "import secrets; print(secrets.token_hex(32))")}
       UI_COOKIE_SECURE: ${UI_COOKIE_SECURE:-false}  # true once a TLS reverse proxy is in front
       # Week 15 P0: one uvicorn process missed the p95 target under 20 concurrent clients (660 ms);
       # 4 processes met it (docs/PERFORMANCE.md). Idle they use ~330 MiB together.

@@ -57,7 +57,7 @@ only the host tools use), and a real `UI_SECRET`:
 python -c "import secrets; print(secrets.token_hex(32))"
 ```
 
-The API refuses to start in production with no `UI_SECRET`, a short one, or the example value.
+Every service (migrate, API and workers) refuses to start in production with no `UI_SECRET`, a short one, or the example value.
 Keep `UI_COOKIE_SECURE=false` until a TLS reverse proxy is in front (section 4).
 
 **Step 2. Models in Ollama.**
@@ -193,7 +193,7 @@ in the database before every load).
 
 | Symptom | Cause and fix |
 |---|---|
-| `api` restarts with "UI_SECRET" in the log | production refuses a missing, short or example secret: set a real one in `.env` |
+| `migrate` exits 1 (`PROD logs migrate` shows "UI_SECRET") and nothing else starts | every process refuses a missing, short or example secret in production: set a real one in `.env` (step 3) and run `PROD up -d` again |
 | `/health/ready` is 503 | the database is not reachable yet: `PROD ps db`, `PROD logs db` |
 | incidents stay `pending` | the analysis worker is not running or cannot reach Ollama: `PROD logs analysis`; check `ollama ps` on the host |
 | incidents end as `fallback` | Ollama was unreachable or too slow for the 15-minute deadline; the summary is built by code |

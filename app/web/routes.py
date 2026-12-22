@@ -161,6 +161,13 @@ def check_csrf(request: Request, payload: str, token: str) -> None:
 
 
 # ---- routes -------------------------------------------------------------------------------------
+@router.get("")
+def ui_root() -> Response:
+    """The README and DEPLOY guide link to /ui; send it to the list (which asks for a login).
+    Found by the Week 16 fresh-clone check: /ui itself was a 404."""
+    return secure(RedirectResponse("/ui/incidents", status_code=303))
+
+
 @router.get("/login", response_class=HTMLResponse)
 def login_form(request: Request) -> HTMLResponse:
     return page("login.html", error=None)
