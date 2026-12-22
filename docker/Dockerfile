@@ -35,12 +35,22 @@ RUN if [ "$INSTALL_ML" = "1" ]; then \
    && pip install "numpy==2.5.5" "scipy==1.18.1" "scikit-learn==1.9.1" ; \
     fi
 
+# 1c) LLM client dependencies, only for the analysis-worker image (Week 16 production profile):
+#     the [llm] extra of pyproject.toml (LiteLLM pinned exactly there, see the supply-chain note).
+ARG INSTALL_LLM=0
+RUN if [ "$INSTALL_LLM" = "1" ]; then \
+      python -c "import tomllib; d = tomllib.load(open('pyproject.toml', 'rb')); \
+print('\n'.join(d['project']['optional-dependencies']['llm']))" > /tmp/llm.txt \
+   && pip install -r /tmp/llm.txt ; \
+    fi
+
 # 2) Application code (changes often, so it comes after the dependency layer).
 COPY README.md alembic.ini ./
 COPY migrations ./migrations
 COPY app ./app
 COPY scripts ./scripts
 COPY configs ./configs
+COPY runbooks ./runbooks
 RUN pip install --no-deps .
 
 USER app

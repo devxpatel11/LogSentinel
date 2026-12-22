@@ -54,6 +54,11 @@ def export_index(db) -> int:  # type: ignore[no-untyped-def]
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--force", action="store_true", help="re-embed every chunk")
+    ap.add_argument(
+        "--no-export",
+        action="store_true",
+        help="skip reports/rag/runbook_index.json (production containers: an evaluation artefact)",
+    )
     args = ap.parse_args(argv)
     chunks = load_corpus()
     model = get_models_config().embeddings.model
@@ -67,7 +72,7 @@ def main(argv: list[str] | None = None) -> int:
         n = store.upsert_chunks(db, todo, vectors, model)
         removed = store.delete_missing(db, {c.id for c in chunks})
         db.commit()
-        exported = export_index(db)
+        exported = "skipped" if args.no_export else export_index(db)
         print(
             f"corpus {len(chunks)} chunks ({sum(c.kind == 'distractor' for c in chunks)} "
             f"distractors); embedded {n} in {secs:.1f} s; removed {removed}; "

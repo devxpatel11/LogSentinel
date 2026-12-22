@@ -39,14 +39,14 @@ database and the web pages (validated JSON, escaped HTML); (4) model artefacts i
 
 | Control | State | Evidence |
 |---|---|---|
-| Secrets only in the environment | `.env` git-ignored; `.env.example` holds fake values only | `.gitignore`, `.env.example` |
+| Secrets only in the environment | `.env` git-ignored; `.env.example` fake values; production refuses a missing, short or example `UI_SECRET` | `app/core/config.py`, `tests/test_health.py::test_production_refuses_a_weak_or_example_ui_secret` |
 | API keys hashed | SHA-256 of a 256-bit random key; constant-time compare; same 401 for unknown and revoked keys | `tests/test_auth.py` |
 | Rate limits | 600 requests/min per key, 429 with `Retry-After`; fails open if Redis is down (decision 2026-12-06) | `tests/test_ratelimit.py` |
 | Size limits | 2 MB body, 1,000 events, 8 KB per line | `tests/test_ingest.py` |
 | Escaped output | autoescape, no scripts, signed HttpOnly SameSite=Strict cookie (`Secure` when `UI_COOKIE_SECURE=true`), CSRF token on every form (feedback and logout), CSP `script-src 'none'`, `X-Frame-Options: DENY`, `nosniff`, `no-store` | `tests/test_incidents_api.py` (escape, CSRF, signed cookie; `test_ui_cookie_flags_security_headers_and_logout_csrf`, `test_ui_cookie_is_secure_when_configured`, added Week 15) |
 | Dependency outages | Redis down or slow: the rate limiter fails open and a 5 s breaker skips Redis after a failure (requests stay fast; the sweeper enqueues later); database unreachable or full: `503` + `Retry-After: 5`, nothing accepted, the client resends with the same key | `tests/test_ratelimit.py` (breaker tests), `tests/test_errors.py::test_database_unavailable_is_503_with_retry_after`, docs/RELIABILITY.md (Week 15 chaos) |
-| HTTPS | Not terminated by the app: ports bound to 127.0.0.1; put a TLS reverse proxy in front and set `UI_COOKIE_SECURE=true` for any LAN or internet use | section *Transport and deployment* below |
-| Containers | non-root (uid 10001) | `docker/Dockerfile` |
+| HTTPS | Not terminated by the app: ports bound to 127.0.0.1; put a TLS reverse proxy in front and set `UI_COOKIE_SECURE=true` for any LAN or internet use | docs/DEPLOY.md |
+| Containers | non-root (uid 10001); production: read-only root filesystem, `no-new-privileges`, all capabilities dropped, no published database/Redis ports, resource limits | `docker/Dockerfile`, `docker-compose.prod.yml` |
 | Dependency scan | pip-audit 2.10.1 on the project environment (182 packages): 35 advisories in 2 packages (filelock 4.2.4: 30, setuptools 78.1.0: 5) before; upgraded to filelock 4.7.0 and setuptools 84.2.1, then **0 known vulnerabilities**. `torch 2.15.0+cpu` cannot be audited (the CPU wheel is not on PyPI). Re-run at the Week 15 gate (P-CHECK): 1 new advisory, CVE-2026-137940 (GHSA-rr9w-vmjp-9cg9) in pillow 13.0.0, a crash on a crafted TIFF through ImageMath divide/modulo; no fixed release exists yet (13.0.0 is the latest). **Accepted**: pillow comes only with matplotlib for the offline report figures on the development machine, is absent from the API and worker images (checked with `find_spec('PIL')`), and LogSentinel opens no untrusted images; upgrade when a fix is released | `reports/security/pip_audit_before.json`, `pip_audit_after.json`, `pip_audit_pcheck.json` |
 
 ### Resource limits on model calls (LLM06)
