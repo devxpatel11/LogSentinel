@@ -38,6 +38,8 @@ def test_home_page_is_public_and_credits_the_builder(seeded):  # noqa: F811
     assert_safe_page(r)
     html = r.text
     for section in (
+        'id="problem"',
+        'id="solve"',
         'id="how"',
         'id="team"',
         'id="trust"',
@@ -56,6 +58,39 @@ def test_home_page_is_public_and_credits_the_builder(seeded):  # noqa: F811
     team = routes.llm_team()
     assert team["detective"] in html and team["judge"] in html and team["scout"] in html
     assert 'href="/ui/login"' in html and "Log out" not in html
+    # the illustrated conversation quotes the hero's example lines by number: lines 6 and 10 are the
+    # two blk_7128 warnings, so the page never points at the wrong line
+    feed = re.search(r'<div class="feed">(.*?)</div></div>', html, re.S)
+    assert feed
+    lines = re.findall(r'<div class="ln[^"]*">(.*?)</div>', feed.group(1))[:12]
+    assert "blk_7128" in lines[5] and "Connection reset" in lines[9]
+    assert sum("blk_7128" in ln for ln in lines) == 2
+    assert "Lines 6 and 10 matter most" in html and "not a real result" in html
+
+
+def test_portfolio_bar_is_on_every_page(seeded):  # noqa: F811
+    api, h = seeded
+    pages = [api.client.get("/ui/login")]
+    login(api, h["X-API-Key"])
+    pages += [api.client.get(path) for path in ("/ui/overview", "/ui/incidents", "/ui/send")]
+    for r in pages:
+        assert r.status_code == 200
+        top = r.text.split('<header class="site-header">')[0]
+        assert 'class="topbar"' in top and 'href="https://devxpatel.site"' in top
+        assert "For more such projects, check out my portfolio website" in top
+
+
+def test_fonts_are_served_by_the_app_itself(seeded):  # noqa: F811
+    api, _ = seeded
+    css = api.client.get("/ui/static/style.css").text
+    fonts = re.findall(r"url\(([^)]*)\)", css)
+    assert fonts and all(re.fullmatch(r'"/ui/static/fonts/[a-z-]+\.woff2"', f) for f in fonts)
+    for f in fonts:
+        r = api.client.get(f.strip('"'))
+        assert r.status_code == 200 and r.content[:4] == b"wOF2"
+    folder = STATIC.parent / "fonts"
+    for licence in ("OFL-PlusJakartaSans.txt", "OFL-JetBrainsMono.txt"):
+        assert (folder / licence).exists()
 
 
 def test_bare_address_opens_the_home_page(seeded):  # noqa: F811
@@ -234,5 +269,7 @@ def test_bar_width_classes():
     assert routes.pct(3, 0) == 0
     css = STATIC.read_text(encoding="utf-8")
     assert all(f".w{i} " in css for i in range(0, 101, 5))
-    assert "url(" not in css and "@import" not in css  # nothing for the CSP to fetch or block
+    # nothing for the CSP to block: no @import, and url() only for the app's own font files
+    assert "@import" not in css and "data:" not in css
+    assert all(u.startswith('"/ui/static/fonts/') for u in re.findall(r"url\(([^)]*)\)", css))
     assert "prefers-reduced-motion" in css
