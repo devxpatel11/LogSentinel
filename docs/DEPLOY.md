@@ -10,7 +10,7 @@ CPU only, Docker Desktop); the record of that run is in `docs/checks/week16.txt`
 |---|---|---|
 | Docker Engine + Compose v2 (Docker Desktop on Windows/macOS) | runs Postgres, Redis, the API and the two workers | `docker compose version` |
 | Ollama on the host | runs the language models | https://docs.ollama.com |
-| Python 3.12 on the host (optional) | only for `scripts/send_sample.py` and for building model artefacts | the stack itself needs no host Python |
+| Python 3.12 on the host (optional) | only for `scripts/send_sample.py`, `scripts/tail_send.py` and for building model artefacts | the stack itself needs no host Python |
 | RAM: 16 GB | see the table below | 8 GB is untested |
 | Disk: ~15 GB | ~11 GB of models, images, the database | plus 1.6 GB if you download HDFS for the sample |
 
@@ -142,6 +142,36 @@ The same through the API:
 ```
 curl -H "X-API-Key: <KEY>" "http://127.0.0.1:8000/v1/incidents?limit=5"
 ```
+
+**Step 9 (optional). Send logs continuously.** `send_sample.py` sends one slice and stops. A real
+server keeps writing its log; `scripts/tail_send.py` follows such a file (like `tail -F`) and posts
+new lines as they appear, one copy per server:
+
+```
+python scripts/tail_send.py --file /var/log/app.log --source web-1 --key <KEY>
+```
+
+It sends a batch when 500 lines are waiting or the oldest has waited 2 s, sends only complete
+lines, and keeps its place in `<file>.tailsend.json`, so a restart skips nothing and sends
+nothing twice (a batch is recorded before it is sent and resent unchanged after a crash, which
+the API answers as a replay). 429 and 5xx answers and network errors are waited out; a wrong
+key (401) or a refused request stops it with exit code 1. Rotation (a new file at the same path)
+and truncation start again at the top of the new file; lines written to the old file after the
+last read are not sent. `--once` sends what is there and exits; `--from-end` skips what a new
+file already holds. The docstring lists every option.
+
+To watch it live without a real server, let `scripts/write_demo_log.py` play one: it appends
+real HDFS test-period lines to a file (default 200 per second).
+
+```
+python scripts/write_demo_log.py --out logs/demo.log --lines 6000          # terminal 1
+python scripts/tail_send.py --file logs/demo.log --source demo-live --key <KEY>   # terminal 2
+```
+
+An off-the-shelf shipper (Fluent Bit, Vector, OpenTelemetry Collector) would need its
+output reshaped into the ingest body (`source`, `idempotency_key`, `events[{ts, line}]`); none
+was tested with LogSentinel. Run record of the sender against the production profile:
+`docs/checks/tail_send_run.txt`.
 
 ## 3. Operating it
 

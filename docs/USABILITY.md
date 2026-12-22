@@ -75,6 +75,15 @@ The masterbook suggests Jinja2 + HTMX. The interface uses Jinja2 with **no JavaS
 partial page updates, and a page that runs no script cannot be turned into a cross-site-scripting
 attack by a log line or a model answer. The cost is a full page reload after each feedback click.
 
+**Post-release frontend (2026-12-22).** The interface grew a public home page that explains the
+pipeline in plain words, an overview, analysis progress on the detail page, runbook search and a
+form to paste log lines, in the project palette (navy #081F4D, blue #2563EB, white, ink #0F172A,
+line #CBD5E1). The no-JavaScript rule was kept: animations are CSS only (switched off under
+`prefers-reduced-motion`), live progress is a meta refresh every 10 s while work is pending, and
+the bar widths are CSS classes because the Content-Security-Policy also forbids inline styles.
+Tests: `tests/test_web_pages.py` (every page checked for scripts, inline styles and handlers).
+The three usability sessions above were not run on either version; they remain an owner item.
+
 ## 6. CRITIC review of the interface (O1, local model, verbatim in `docs/agents/reviews/week14_o1_critic_ui.md`)
 
 qwen3:8b, temperature 0, on the three templates and the routes. Verdict APPROVE WITH CHANGES, 5 findings.

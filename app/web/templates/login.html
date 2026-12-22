@@ -1,13 +1,20 @@
 {% extends "base.html" %}
 {% block title %}Log in · LogSentinel{% endblock %}
 {% block content %}
-<h1>Log in</h1>
-<p>Paste your LogSentinel API key. It is checked once; the browser then keeps only a signed
-session cookie, never the key.</p>
-{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
-<form method="post" action="/ui/login" class="login">
-  <label for="api_key">API key</label>
-  <input id="api_key" name="api_key" type="password" autocomplete="off" required maxlength="200">
-  <button type="submit">Log in</button>
-</form>
+<div class="login-box">
+  <div class="panel">
+    <span class="eyebrow">Welcome back</span>
+    <h1>Log in</h1>
+    <p class="muted">Paste your LogSentinel API key. It is checked once; the browser then keeps only a signed
+    session cookie, never the key.</p>
+    {% if error %}<p class="notice error" role="alert">{{ error }}</p>{% endif %}
+    <form method="post" action="/ui/login" class="login">
+      <label for="api_key">API key
+        <input id="api_key" name="api_key" type="password" autocomplete="off" required maxlength="200" placeholder="lsk_…">
+      </label>
+      <button type="submit">Log in {{ ic.icon("arrow") }}</button>
+    </form>
+  </div>
+  <p class="muted center"><small>No key yet? Create one with <code>scripts/create_api_key.py</code> (see <a href="/ui#try">Try it yourself</a>).</small></p>
+</div>
 {% endblock %}

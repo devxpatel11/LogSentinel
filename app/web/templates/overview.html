@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}Overview · LogSentinel{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="wrap">
+    <span class="eyebrow">Overview</span>
+    <h1>What LogSentinel has seen so far</h1>
+    <p>Everything on this page comes straight from the database.{% if refresh %} Work is in progress, so this page refreshes itself every {{ refresh }} seconds.{% endif %}</p>
+  </div>
+</section>
+<div class="wrap page">
+  <div class="help">{{ ic.icon("info") }}<div>
+    <p><strong>How to read this.</strong> Lines arrive and are stored (left). The models flag unusual groups of lines as
+    <strong>incidents</strong>. Each incident is first <em>pending</em> (waiting its turn), then <em>analysing</em> (the AI team is working),
+    then <em>done</em> — or <em>fallback</em> if the AI models could not be reached.</p></div></div>
+
+  <div class="stats">
+    <div class="stat rise"><div class="label">Lines received</div><div class="value">{{ "{:,}".format(events) }}</div><div class="hint">in {{ "{:,}".format(batches) }} batches from {{ sources }} source(s)</div></div>
+    <div class="stat rise d1"><div class="label">Incidents</div><div class="value">{{ total }}</div><div class="hint">unusual groups of lines</div></div>
+    <div class="stat rise d2"><div class="label">Cause verified</div><div class="value">{{ n_verified }}<small> / {{ n_done }}</small></div><div class="hint">finished analyses where the Judge kept a cause</div></div>
+    <div class="stat dark rise d3"><div class="label">Average analysis</div><div class="value">{% if avg_s %}{{ avg_s }} s{% else %}—{% endif %}</div><div class="hint">time for the whole AI team</div></div>
+  </div>
+
+  <div class="grid g2 mt">
+    <div class="panel rise">
+      <h2>Incidents by status</h2>
+      {% set st_max = [by_status.values() | max if by_status else 0, 1] | max %}
+      <ul class="bars">
+        {% for s, label in [("pending", "pending · waiting"), ("analysing", "analysing · AI working"), ("done", "done"), ("fallback", "fallback · no AI")] %}
+        {% set n = by_status.get(s, 0) %}
+        <li><span>{% if s == "analysing" and n %}<span class="badge info live">{{ label }}</span>{% else %}{{ label }}{% endif %}</span>
+          <span class="track" aria-hidden="true"><span class="fill w{{ n | pct(st_max) }}"></span></span>
+          <span class="n">{{ n }}</span></li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div class="panel rise d1">
+      <h2>Incidents by category</h2>
+      {% if not categories %}<p class="muted">No incident has been sorted by the Scout yet.</p>{% else %}
+      {% set c_max = categories | map(attribute=1) | max %}
+      <ul class="bars">
+        {% for c, n in categories %}
+        <li><a href="/ui/incidents?category={{ c }}">{{ c | replace("_", " ") }}</a>
+          <span class="track" aria-hidden="true"><span class="fill w{{ n | pct(c_max) }}"></span></span>
+          <span class="n">{{ n }}</span></li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="layout mt">
+    <div class="panel rise">
+      <div class="row"><h2 class="m0">Latest incidents</h2><a class="btn small outline" href="/ui/incidents">See all {{ ic.icon("arrow") }}</a></div>
+      {% if not recent %}
+      <div class="empty">{{ ic.icon("empty") }}<p>No incidents yet. <a href="/ui/send">Send some log lines</a> and check back in a few minutes.</p></div>
+      {% else %}
+      <div class="table-wrap"><table class="incidents">
+        <thead><tr><th>Incident</th><th>Category</th><th>Status</th></tr></thead>
+        <tbody>
+        {% for r in recent %}
+        <tr><td><a href="/ui/incidents/{{ r.id }}">{{ r.title or r.id }}</a><br><small>{{ r.window_start.strftime("%Y-%m-%d %H:%M") }} · {{ r.source }}</small></td>
+          <td>{{ (r.category or "—") | replace("_", " ") }}</td>
+          <td>{% include "_status.html" %}</td></tr>
+        {% endfor %}
+        </tbody>
+      </table></div>
+      {% endif %}
+    </div>
+    <div class="sticky">
+      <div class="panel rise d1">
+        <h3>Severity</h3>
+        <dl class="facts">{% for s, n in severities %}<dt class="sev {{ s }}">{{ s }}</dt><dd>{{ n }}</dd>{% endfor %}</dl>
+        <p class="muted mt-s"><small>Set by a fixed rule from the anomaly score and the number of groups.</small></p>
+      </div>
+      <div class="panel rise d2">
+        <h3>Models on duty</h3>
+        <dl class="facts">
+          {% for d in detectors %}<dt>{{ d.name }}</dt><dd>version {{ d.version }} <small>(anomaly score)</small></dd>{% else %}<dt>detectors</dt><dd class="error">none active</dd>{% endfor %}
+          <dt>Scout</dt><dd><code>{{ team.scout }}</code></dd>
+          <dt>Detective</dt><dd><code>{{ team.detective }}</code></dd>
+          <dt>Judge</dt><dd><code>{{ team.judge }}</code></dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

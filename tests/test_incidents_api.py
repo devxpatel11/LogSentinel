@@ -178,12 +178,13 @@ def test_ui_requires_login_and_rejects_bad_key(seeded):
 
 
 def test_ui_root_from_the_readme_leads_to_the_login(seeded):
-    # Week 16 fresh-clone check: the README's http://127.0.0.1:8000/ui was a 404
+    # Week 16 fresh-clone check: the README's http://127.0.0.1:8000/ui was a 404. Since the
+    # post-release frontend /ui is the public home page, and its "Log in" link leads to the login.
     api, _ = seeded
     r = api.client.get("/ui", follow_redirects=False)
-    assert r.status_code == 303 and r.headers["location"] == "/ui/incidents"
-    assert r.headers["X-Frame-Options"] == "DENY"
-    assert api.client.get("/ui").url.path == "/ui/login"
+    assert r.status_code == 200 and r.headers["X-Frame-Options"] == "DENY"
+    assert 'href="/ui/login"' in r.text
+    assert api.client.get("/ui/incidents").url.path == "/ui/login"
 
 
 def test_ui_escapes_log_lines_and_model_output(seeded):

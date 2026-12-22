@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Send logs · LogSentinel{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="wrap">
+    <span class="eyebrow">Send logs</span>
+    <h1>Give LogSentinel some lines to read</h1>
+    <p>Paste log lines below — one per line. They go through exactly the same checks as lines sent by a server.</p>
+  </div>
+</section>
+<div class="wrap page layout">
+  <div>
+    {% if sent is not none %}<p class="notice ok" role="status">Stored {{ "{:,}".format(sent) }} line(s) as “{{ source }}”. The worker reads them within a minute; an incident appears about two minutes after the last unusual line. <a href="/ui/overview">Watch the overview →</a></p>{% endif %}
+    {% if error %}<p class="notice error" role="alert">{{ error }}</p>{% endif %}
+    <form method="post" action="/ui/send" class="panel">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <label>Source name <small class="muted">(which machine or program the lines come from)</small>
+        <input type="text" name="source" value="{{ source }}" maxlength="200" pattern="[A-Za-z0-9._\-]+" required>
+      </label>
+      <label class="mt">Log lines <small class="muted">(at most {{ "{:,}".format(max_lines) }} lines, 8 KB each)</small>
+        <textarea name="lines" required placeholder="081109 203615 148 INFO dfs.DataNode$PacketResponder: PacketResponder 1 for block blk_38865049064139660 terminating">{{ text }}</textarea>
+      </label>
+      <p class="mt"><button type="submit">{{ ic.icon("send") }} Send lines</button></p>
+    </form>
+  </div>
+  <aside class="sticky">
+    <div class="panel">
+      <h3>What happens next</h3>
+      <ol class="numbered">
+        <li>The lines are checked and stored; common secrets in them (passwords, tokens, keys) are blanked out.</li>
+        <li>The worker turns each line into a pattern and groups related lines.</li>
+        <li>Unusual groups become incidents, which the AI team then explains.</li>
+      </ol>
+    </div>
+    <div class="panel">
+      <h3>Sending from a server</h3>
+      <p class="muted"><small>For a log file that keeps growing, run the sender on that machine instead. It sends new lines every few seconds and never sends a line twice.</small></p>
+      <pre class="terminal">python scripts/tail_send.py \
+  --file /var/log/app.log \
+  --source web-1 --key &lt;KEY&gt;</pre>
+    </div>
+    <div class="panel">
+      <h3>Good to know</h3>
+      <p class="muted"><small>The anomaly models were trained on HDFS logs, so HDFS-style lines (like the example) are the ones they recognise best.</small></p>
+    </div>
+  </aside>
+</div>
+{% endblock %}

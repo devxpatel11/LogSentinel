@@ -1,23 +1,89 @@
+{% import "_icons.html" as ic %}
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="LogSentinel finds problems in log files and explains them in plain words, with local AI models.">
+{% if refresh %}<meta http-equiv="refresh" content="{{ refresh }}">{% endif %}
 <title>{% block title %}LogSentinel{% endblock %}</title>
+<link rel="icon" href="/ui/static/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/ui/static/style.css">
 </head>
 <body>
-<header class="top">
-  <a class="brand" href="/ui/incidents">LogSentinel</a>
-  {% if csrf %}
-  <form class="logout" method="post" action="/ui/logout">
-    <input type="hidden" name="csrf" value="{{ csrf }}">
-    <button type="submit">Log out</button>
-  </form>
-  {% endif %}
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="{{ '/ui/overview' if csrf else '/ui' }}">{{ ic.icon("logo") }}<span>LogSentinel<small>Log incident analyst</small></span></a>
+    <nav class="nav" aria-label="Main">
+      {% if csrf %}
+      <a href="/ui/overview"{% if nav == "overview" %} aria-current="page"{% endif %}>Overview</a>
+      <a href="/ui/incidents"{% if nav == "incidents" %} aria-current="page"{% endif %}>Incidents</a>
+      <a href="/ui/runbooks"{% if nav == "runbooks" %} aria-current="page"{% endif %}>Runbooks</a>
+      <a href="/ui/send"{% if nav == "send" %} aria-current="page"{% endif %}>Send logs</a>
+      <a href="/ui"{% if nav == "home" %} aria-current="page"{% endif %}>How it works</a>
+      <form class="logout" method="post" action="/ui/logout">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <button type="submit" class="linkbtn">Log out</button>
+      </form>
+      {% else %}
+      <a href="/ui#how">How it works</a>
+      <a href="/ui#team">AI team</a>
+      <a href="/ui#trust">Safety</a>
+      <a href="/ui#try">Try it</a>
+      <a href="/ui#builder">Builder</a>
+      {% if nav != "login" %}<a class="btn small" href="/ui/login">Log in</a>{% endif %}
+      {% endif %}
+    </nav>
+  </div>
 </header>
-<main>
+<main id="main">
 {% block content %}{% endblock %}
 </main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/ui">{{ ic.icon("logo") }}<span>LogSentinel<small>Log incident analyst</small></span></a>
+        <p>Reads your logs, spots what looks wrong, and explains it in plain words. Runs on your own computer with free, local AI models.</p>
+      </div>
+      <div>
+        <h4>Use it</h4>
+        <ul>
+          <li><a href="/ui/overview">Overview</a></li>
+          <li><a href="/ui/incidents">Incidents</a></li>
+          <li><a href="/ui/runbooks">Runbook search</a></li>
+          <li><a href="/ui/send">Send logs</a></li>
+          <li><a href="/docs">API reference</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Learn</h4>
+        <ul>
+          <li><a href="/ui#how">How it works</a></li>
+          <li><a href="/ui#team">The AI team</a></li>
+          <li><a href="/ui#trust">Why you can trust it</a></li>
+          <li><a href="/ui#limits">Honest limits</a></li>
+          <li><a href="{{ builder.repo }}" target="_blank" rel="noopener noreferrer">Source code</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Builder</h4>
+        <p>Designed and built by <strong>{{ builder.name }}</strong>.</p>
+        <div class="socials">
+          <a class="social" href="{{ builder.github }}" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile of {{ builder.name }}">{{ ic.icon("github") }}</a>
+          <a class="social" href="{{ builder.linkedin }}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile of {{ builder.name }}">{{ ic.icon("linkedin") }}</a>
+          <a class="social" href="{{ builder.x }}" target="_blank" rel="noopener noreferrer" aria-label="X account of {{ builder.name }}">{{ ic.icon("x") }}</a>
+          <a class="social" href="{{ builder.portfolio }}" target="_blank" rel="noopener noreferrer" aria-label="Portfolio website of {{ builder.name }}">{{ ic.icon("globe") }}</a>
+        </div>
+        <p class="portfolio-line">For more such projects, check out my portfolio website – <a href="{{ builder.portfolio }}" target="_blank" rel="noopener noreferrer">{{ builder.portfolio_label }}</a></p>
+      </div>
+    </div>
+    <div class="bottom">
+      <span>LogSentinel · open source (MIT licence) · built by <a href="{{ builder.portfolio }}" target="_blank" rel="noopener noreferrer">{{ builder.name }}</a></span>
+      <span>Runs locally · no paid AI services · your logs stay on your machine</span>
+    </div>
+  </div>
+</footer>
 </body>
 </html>

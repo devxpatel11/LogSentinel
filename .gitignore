@@ -28,3 +28,7 @@ models/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Demo log written by scripts/write_demo_log.py and the place file of scripts/tail_send.py
+/logs/
+*.tailsend.json
