@@ -28,7 +28,7 @@ Shared facts for the three anomaly detectors:
 | Artefact | `models/registry/logreg/<version>/model.bin` (joblib) + `meta.json`; built by `ml/training/export_models.py`, SHA-256 checked before every load |
 | Intended use | Flag HDFS-style block sessions whose template counts resemble labelled anomalies |
 | Not for | Logs from other systems without retraining; deciding a root cause (it only says "unusual") |
-| Caveats | HDFS has only 519 distinct training count vectors and 99.9% of test sessions repeat one, so the near-perfect score mostly measures recognising known patterns; on the 115 novel test sessions F1 drops to 0.88 (docs/STATE.md). Supervised: it can only learn anomaly types that were labelled |
+| Caveats | HDFS has only 519 distinct training count vectors and 99.9% of test sessions repeat one, so the near-perfect score mostly measures recognising known patterns; on the 115 novel test sessions F1 drops to 0.88 [0.79, 0.96] (docs/BASELINES.md). Supervised: it can only learn anomaly types that were labelled |
 
 ## 2. MLP (PyTorch, 3 seeds)
 

@@ -29,7 +29,7 @@ is in docs/FINAL_REPORT.md.
 1. **Why not just write rules?** Rules need someone to foresee the failure. The learned model
    flagged sessions whose template counts look like past anomalies (HDFS F1 0.995), and the window
    detector caught all 40 injected faults with 0 of 464 healthy windows flagged, without a rule
-   per fault. But on genuinely new HDFS patterns F1 drops to 0.88 (n = 115), so the honest answer
+   per fault. But on genuinely new HDFS patterns F1 drops to 0.88 [0.79, 0.96] (n = 115), so the honest answer
    is "rules and models complement each other; the model saves writing rules for known patterns".
    (docs/BASELINES.md, docs/BENCHMARK.md §4)
 

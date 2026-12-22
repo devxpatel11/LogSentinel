@@ -24,10 +24,10 @@ The questions the project set out to answer, and the short answers:
 
 | Question | Short answer (details in the section) |
 |---|---|
-| Can classical models and a small neural network detect anomalous HDFS sessions? | Yes on known patterns (F1 0.995), much less on novel ones (0.88 on 115 sessions) (§5) |
+| Can classical models and a small neural network detect anomalous HDFS sessions? | Yes on known patterns (F1 0.995), much less on novel ones (0.88 [0.79, 0.96] on 115 sessions) (§5) |
 | Do local 3-8B models produce valid, grounded output reliably enough? | Three of four roles passed a pre-written 90% gate; the report writer failed and was replaced by code (§6) |
-| How often does the whole system name the true root cause? | 9 of 24 held-out injected incidents first (0.38), 16 of 24 in the top three (0.67) (§7) |
-| Can it take a realistic ingest load without losing data? | 2,508 lines/s with p95 148-190 ms and zero loss in 7 runs; no loss in 8 chaos scenarios (§8) |
+| How often does the whole system name the true root cause? | 9 of 24 held-out injected incidents first (0.38 [0.21, 0.57]), 16 of 24 in the top three (0.67 [0.47, 0.82]) (§7) |
+| Can it take the target ingest load (20 clients, 2,500 lines/s offered) without losing data? | 2,508 lines/s with p95 148-190 ms and zero loss in 7 runs; 0 accepted lines lost in each of the 7 failure scenarios that sent lines (§8) |
 
 ## 2. Architecture
 
@@ -97,7 +97,7 @@ docs/NN.md, docs/FUSION.md):
 What these numbers do and do not show:
 
 - **Mostly pattern recognition.** On the 115 test sessions whose count vector never appears in
-  training, logistic regression's F1 is 0.88 (random forest 0.50): the honest estimate for a
+  training, logistic regression's F1 is 0.88 [0.79, 0.96] (random forest 0.50 [0.39, 0.59]): the honest estimate for a
   new failure type, on a small sample. This matches Le and Zhang's warning that HDFS results
   overstate deployed performance [4].
 - **The LSTM's blind spot is structural.** 463 of its 466 test misses are 2-event sessions that
@@ -210,11 +210,21 @@ with 7 documented gaps.
   reported F1 to the last digit, largest difference 0.0 (tolerance +-0.01), about 9 minutes per run. Environment pinned in `requirements-lock.txt` (docs/REPRODUCE.md).
 - Tests: 552 passed in each of five consecutive full runs, 96% line coverage of `app/`;
   15 deliberate bugs inserted, each caught (docs/TESTING.md). CI runs the suite on every push.
+- **Fresh clone (Week 16 Q-CHECK, docs/checks/week16.txt).** The repository was cloned into a
+  new folder and only README.md and docs/DEPLOY.md were followed. This found three defects,
+  each fixed with a regression test that fails on the old code: the production `migrate` and
+  worker containers lacked `UI_SECRET`, so nothing started; the README's `/ui` link was a 404;
+  and one test timed a one-time library import, so it failed on a new install. After the fixes
+  the stack came up healthy and analysed the 5 incidents raised by 20,000 sample lines (all
+  `done`, language models `ok`, 74-234 s each); in the clean environment installed from
+  `requirements-lock.txt`, 565 tests passed (21 skipped: live-model suites and locally built
+  files; 8 expected failures for documented limits); a third `make reproduce` matched every
+  F1 exactly (1,766 s on this run).
 
 ## 11. Limits (what this project does not show)
 
 1. **Research data, near-duplicate patterns.** HDFS results mostly measure recognising known
-   patterns (519 distinct training vectors); on 115 novel sessions F1 is 0.88. Nothing here was
+   patterns (519 distinct training vectors); on 115 novel sessions F1 is 0.88 [0.79, 0.96]. Nothing here was
    tested on production logs.
 2. **Small, single-application RCA benchmark.** One demo shop, 8 fault types, 24 held-out
    incidents: top-1 0.38 [0.21, 0.57]. Neither runbook retrieval nor JUDGE improved it
@@ -238,19 +248,20 @@ with 7 documented gaps.
    network use); no hosted deployment was tested; the 8 GB model set is untested.
 9. **Owner items not done by the time of writing:** the three usability sessions with real
    people (only a heuristic review exists), the demo video, a newcomer following the README
-   alone, and the v1.0 tag.
+   alone (the assistant's fresh-clone check is not a substitute), the ATLAS release decision
+   and the v1.0 tag.
 
 ## 12. Claims and evidence
 
 | Claim | Evidence |
 |---|---|
 | Logistic regression test F1 0.995 [0.993, 0.997] on 115,007 HDFS sessions | docs/BASELINES.md; reports/baselines/test_ledger.jsonl |
-| F1 0.88 on the 115 novel test sessions | `ml/training/leakage_checks.py` output in docs/BASELINES.md |
-| LSTM F1 0.714; 463/466 misses are truncated sessions | docs/LSTM.md; `ml/training/lstm_gap_analysis.py` |
+| F1 0.88 [0.79, 0.96] on the 115 novel test sessions (38 anomalous) | reports/baselines/HDFS_leakage_checks.json (`ml/training/leakage_checks.py`); docs/BASELINES.md |
+| LSTM F1 0.714 (3 seeds 0.702-0.732); 463/466 misses are truncated sessions | docs/LSTM.md; `ml/training/lstm_gap_analysis.py` |
 | Parser grouping accuracy 0.9975 (HDFS 2k) | docs/LOGS.md; `ml/training/eval_parser.py` |
 | SCRIBE 16/29 below the 90% gate; three roles valid 30/30 end to end | docs/GATE_W12.md; reports/e2e/ |
-| JUDGE 21/30 fabrications detected, 0/30 false rejects | docs/GATE_W12.md; benchmark/judge/ |
-| Top-1 9/24, top-3 16/24 on held-out incidents | docs/BENCHMARK.md §5; reports/benchmark/results.json |
+| JUDGE 21/30 [0.52, 0.83] fabrications detected, 0/30 [0.00, 0.11] false rejects | docs/GATE_W12.md; benchmark/judge/ |
+| Top-1 9/24 [0.21, 0.57], top-3 16/24 [0.47, 0.82] on held-out incidents | docs/BENCHMARK.md §5; reports/benchmark/results.json |
 | No measurable benefit from retrieval or JUDGE | reports/benchmark/results.md (ablations) |
 | 7 load runs: 2,508 lines/s, p95 148-190 ms, 0 lost | docs/PERFORMANCE.md; reports/perf/report_w15*.json |
 | 0 accepted lines lost in every chaos scenario | docs/RELIABILITY.md; reports/reliability/ |
@@ -259,6 +270,7 @@ with 7 documented gaps.
 | pip-audit: 0 after upgrades; 1 later pillow advisory accepted (not in the images) | reports/security/; docs/SECURITY.md |
 | Reproduction within +-0.01 F1 on two runs | reports/reproduce/; docs/REPRODUCE.md |
 | 96% coverage; 15 inserted bugs caught | reports/coverage/week15.txt; docs/TESTING.md |
+| Fresh clone healthy from the README after 3 fixes; 565 tests passed; third reproduction exact | docs/checks/week16.txt |
 
 ## 13. Acceptance criteria (masterbook Appendix C)
 
@@ -275,7 +287,7 @@ with 7 documented gaps.
 | 9 | With Ollama stopped: incident, deterministic summary, banner | met | §8; docs/checks/week14.txt |
 | 10 | Injection does not change outputs; escaped UI; hashed keys; OWASP mapping | met with disclosed gaps (3/10 evasions change SCOUT's category) | §9 |
 | 11 | make reproduce within +-0.01 F1 twice; checksums verified | met: 2 runs, largest difference 0.0; checksums verified (tamper test exits 2) | §10 |
-| 12 | CI green; fresh clone healthy from README; report, model cards, video, tag | {C12} | §10, docs/checks/week16.txt |
+| 12 | CI green; fresh clone healthy from README; report, model cards, video, tag | partly met: CI green; fresh clone healthy from README and DEPLOY.md after the 3 fixes it found; report, model cards (docs/MODEL_CARDS.md), security and data notes exist; **demo video and v1.0 tag not done (owner actions)** | §10, docs/checks/week16.txt |
 
 ## 14. Future work
 
@@ -294,8 +306,9 @@ assistant: C2 redaction, D0 hand parsing, D1 SimpleDrain, F0 evaluation fundamen
 overfitting experiment, G0 micrograd, G1 NumPy MLP, G4 initialisation experiments, H0 DeepLog
 design, H2 LSTM training, J1 attention by hand, J4 context experiments, K3 triage labels, L0
 runbook corpus, N4 error analysis (and the benchmark hand check), O3 (protocol and heuristic
-review only; the sessions are not done), Q0 this report, and Q3 the demo script (the video is
-not recorded). A5 (self-diagnostic) was not done. Development reviews by local models (CRITIC,
+review only; the sessions are not done), Q0 this report, Q3 the demo script (the video is
+not recorded) and the Q4 retrospective draft (docs/RETROSPECTIVE.md, written from the project
+record; the owner's own answers are still open). A5 (self-diagnostic) was not done. Development reviews by local models (CRITIC,
 TESTER, ATLAS-style prompts on qwen3:8b and others) are saved verbatim in docs/agents/reviews/
 and were triaged, not followed blindly.
 

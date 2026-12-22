@@ -61,7 +61,7 @@ JUDGE uses a different model family from DETECTIVE to reduce correlated errors. 
 
 ## Quickstart
 
-Needs Docker with Compose v2 and Ollama on the host (16 GB RAM for the default models). This brings
+Needs Docker with Compose v2 and Ollama installed and running on the host (16 GB RAM for the default models). This brings
 up the production profile; [docs/DEPLOY.md](docs/DEPLOY.md) is the complete guide (model artefacts,
 runbooks, sample data, upgrades, backups).
 
@@ -97,7 +97,7 @@ Public benchmarks come from LogHub (HDFS_v1, BGL). LogHub describes its datasets
 |------|------|------|------|
 | Parser grouping accuracy, HDFS 2k (drain3 = own SimpleDrain) | 0.9975 | 2,000 lines | — (exact count) |
 | Best classical model test F1, HDFS (logistic regression; PR-AUC 0.996) | 0.995 | 115,007 test sessions (1,679 anomalous) | [0.993, 0.997] bootstrap |
-| Same model on test sessions whose pattern never occurs in training | 0.882 | 115 sessions (38 anomalous) | small n; see docs/BASELINES.md |
+| Same model on test sessions whose pattern never occurs in training | 0.882 | 115 sessions (38 anomalous) | [0.788, 0.958] bootstrap; small n, see docs/BASELINES.md |
 | LSTM test F1 (3 seeds; no anomaly labels in training) | 0.714 (0.702–0.732) | 115,007 test sessions (1,679 anomalous) | seed 0 [0.717, 0.750] bootstrap; misses are 2-event truncated sessions (docs/LSTM.md) |
 | Served model online (worker), 500,000 HDFS lines end to end | 251 TP / 0 FP / 1 FN on 14,765 complete blocks; offline = online scores for all 14,765 | 57,216 sessions | — (exact counts; docs/PERFORMANCE.md) |
 | Fusion LR + LSTM vs LR alone, test F1 | 0.973 vs 0.995 → LR served alone | 115,007 test sessions | paired difference −0.023 [−0.028, −0.017] (docs/FUSION.md) |
@@ -115,14 +115,14 @@ Public benchmarks come from LogHub (HDFS_v1, BGL). LogHub describes its datasets
 | Same incidents without runbook retrieval / without JUDGE | 13/24 / 15/24 (no measurable benefit from retrieval, p = 0.125); without JUDGE identical | 24 test incidents | differences inside the noise; why: docs/ERROR_ANALYSIS.md |
 | Ingest under load: 20 concurrent clients, 500-line batches, 5 min (4 API processes) | 2,508 lines/s accepted; p95 acknowledgement 148-190 ms (target < 200); 0 errors; 0 lost lines | 8 runs (7 in P0, 1 at the gate) | min-max over runs; throughput = the offered rate, saturation not measured (docs/PERFORMANCE.md) |
 | Accepted lines lost under failures (worker kill, Redis restart / down / slow / full, Postgres restart, Postgres disk full) | 0 in every scenario; 0 duplicates | 7 scenarios, 50,000-400,000 lines each | — (exact counts; docs/RELIABILITY.md) |
-| `make reproduce`: retrained final models vs reported test F1 | identical (largest difference 0.0) | 10 models, 2 runs | tolerance ±0.01 (docs/REPRODUCE.md) |
+| `make reproduce`: retrained final models vs reported test F1 | identical (largest difference 0.0) | 10 models, 3 runs (the third in a fresh clone, Week 16) | tolerance ±0.01 (docs/REPRODUCE.md, docs/checks/week16.txt) |
 | Ingest throughput / p95 ack (single client, laptop, Week 2 baseline) | 4,888 lines/s / 71 ms | 1 client | — (docs/PERFORMANCE.md) |
 
 ## Limitations
 
 The full list is in [docs/FINAL_REPORT.md §11](docs/FINAL_REPORT.md); in short:
 
-- HDFS and BGL are old research datasets; on HDFS the near-perfect F1 mostly measures recognising known patterns (F1 0.88 on the 115 test sessions with a new pattern). Nothing was tested on production logs.
+- HDFS and BGL are old research datasets; on HDFS the near-perfect F1 mostly measures recognising known patterns (F1 0.88 [0.79, 0.96] on the 115 test sessions with a new pattern). Nothing was tested on production logs.
 - The anomaly-detection methods are established, not novel.
 - The language-model benchmarks are small; read results with their intervals.
 - Root cause: one demo application, eight fault types, 24 held-out incidents; the right cause comes first in about 4 of 10, and neither runbook retrieval nor JUDGE improved that measurably. The fixes found by the error analysis were not evaluated.

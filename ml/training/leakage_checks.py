@@ -14,7 +14,8 @@ that rules it out. Four checks; none of them fits or tunes anything on the TEST 
 3. Exact duplicates: the share of validation/test count vectors that also occur in train, and
    the saved FINAL scores (reports/baselines/scores/, from the one test evaluation) re-sliced into
    "seen in train" and "novel" sessions. A model that only memorised would fail on novel ones.
-   This re-reads saved scores; it is not a second test evaluation and selects nothing.
+   This re-reads saved scores; it is not a second test evaluation and selects nothing. The
+   novel-session F1 carries the same 1,000-sample bootstrap interval as the headline F1.
 4. Top random-forest features with the template text, for the analysis in docs/BASELINES.md.
 Writes reports/baselines/<DS>_leakage_checks.json.
 """
@@ -36,7 +37,7 @@ from sklearn.metrics import average_precision_score  # noqa: E402
 from sklearn.pipeline import make_pipeline  # noqa: E402
 from sklearn.preprocessing import StandardScaler  # noqa: E402
 
-from app.ml.evaluate import best_f1_threshold, evaluate  # noqa: E402
+from app.ml.evaluate import best_f1_threshold, bootstrap_ci, evaluate  # noqa: E402
 from app.ml.features import load_meta, load_split  # noqa: E402
 
 OUT = ROOT / "reports" / "baselines"
@@ -150,6 +151,9 @@ def main(argv: list[str] | None = None) -> int:
                 "seen": f1_at(split.y[seen], s[seen], thr),
                 "novel": f1_at(split.y[~seen], s[~seen], thr),
             }
+            if (split.y[~seen] == 1).any():  # Week 16 CRITIC: the novel F1 needs an interval
+                ci = bootstrap_ci(split.y[~seen], s[~seen], thr)  # same 1,000-sample bootstrap
+                dup[name][model]["novel"]["f1_ci95"] = list(ci["f1"])
             if name == "test":  # what threshold WOULD have been best on test (diagnostic only)
                 dup[name][model]["oracle_test_threshold_f1"] = evaluate(
                     split.y, s, best_f1_threshold(split.y, s)

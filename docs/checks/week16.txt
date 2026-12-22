@@ -1,0 +1,149 @@
+# Week 16 Q-CHECK — 2026-12-22 — branch week16-release; fresh clone of <repo-url> in a new folder
+# outside the working repository (git clone, then only README.md and docs/DEPLOY.md were followed).
+# Secrets (.env values, the API key) are not shown. Raw logs and data are not in the repository.
+
+## 1. Fresh clone -> production stack (docs/DEPLOY.md, README quickstart)
+$ git clone <repo-url> fresh-check && cd fresh-check        # branch week16-release, 869873c
+$ cp .env.example .env   # POSTGRES_PASSWORD (2 places) and a 64-character UI_SECRET set (step 1)
+$ ollama list            # llama3.2:3b, qwen3:8b, gemma3:4b, nomic-embed-text present (step 2)
+  step 3: models/registry (logreg/1, lstm/1) and models/lstm copied from the working repo (route A)
+$ docker compose -f docker-compose.prod.yml --profile prod up -d --build     # step 4
+  migrate  Exited (1): SettingsError "UI_SECRET must be set to at least 32 random characters
+           when API_ENV=prod"; api, worker, analysis not started
+  FINDING 1: only `api` received UI_SECRET; migrate and both workers load the same settings
+           with API_ENV=prod and refuse to start. Fixed in b928df1 (UI_SECRET in the shared
+           app environment), regression test tests/test_prod_compose.py (fails on the old file),
+           DEPLOY.md troubleshooting row corrected.
+$ PROD up -d                                                    # after the fix
+  migrate Exited (0); api, worker, analysis, db, redis Up (healthy)
+$ curl http://127.0.0.1:8000/health        -> {"status":"ok","version":"0.1.0"}
+$ curl http://127.0.0.1:8000/health/ready  -> {"status":"ok","database":"ok"}
+$ PROD exec worker python scripts/register_models.py logreg:1 lstm:1 --activate   # step 5
+  registered logreg v1 (active) / registered lstm v1 (active)              [exit 0]
+$ PROD exec analysis python scripts/ingest_runbooks.py --no-export                 # step 6
+  corpus 42 chunks (8 distractors); embedded 42 in 16.5 s; sanity queries 3/3 in top 3  (21 s)
+$ PROD exec api python scripts/create_api_key.py --name demo                       # step 7
+  id=1 name=demo (key printed once; stored outside the repository)         [exit 0]
+  step 8 data: HDFS_v1 already downloaded (docs/DATA.md); linked as data/;
+$ sha256sum -c --ignore-missing docs/data.sha256   -> 9 OK, 0 failed
+$ python scripts/send_sample.py --lines 20000 --key <KEY>
+  acknowledged 20,000 lines from line 9,012,316 as 'hdfs-sample' in 12.5 s
+  incidents (GET /v1/incidents), first one created about 3 min after sending; analysed one at a time, all 5 done 15.5 min later:
+  id                status llm  category            severity sessions hyp runbook                    verified analysis
+  inc-62df5d50150a  done   ok   dependency_failure  critical 405      3   hdfs-block-replication-01  True     218.6 s
+  inc-91e3edc6a99e  done   ok   network             high     2        2   -                          True     203.7 s
+  inc-b567ff78c8e5  done   ok   network             high     5        3   hdfs-block-replication-01  True     171.6 s
+  inc-fe436f5b50de  done   ok   network             high     4        3   hdfs-block-replication-01  True     233.7 s
+  inc-aa72c4045510  done   ok   unknown             medium   72       1   -                          True      73.6 s
+  (report_source deterministic for all: SCRIBE is off since Week 12; the report is built by code)
+  docker stats: api 338-360 MiB of its 1 GiB limit; worker 627 MiB of 2 GiB while scoring
+  FINDING 2: http://127.0.0.1:8000/ui (the link in README and DEPLOY step 8) returned 404.
+           Fixed in b928df1: /ui redirects to /ui/incidents (which asks for a login); test added
+           (fails without the route). After `git pull` and `PROD up -d --build api`:
+  /ui 303 -> /ui/incidents -> /ui/login 200; POST /ui/login with the key 303; the list shows
+  5 incidents; detail page 200
+$ PROD down        # volumes kept until the end of the check
+
+## 2. Tests in the fresh clone (README "Development and tests")
+$ py -3.12 -m venv .venv
+$ pip install --no-deps -r requirements-lock.txt --extra-index-url https://download.pytorch.org/whl/cpu
+$ pip install --no-deps -e .                         # both exit 0 (21 min 42 s, mostly torch)
+  pip freeze of this venv = pip freeze of the working venv (no differences)
+$ docker compose up -d db redis && alembic upgrade head      # migrations 0001 -> 0011 applied, exit 0
+$ pytest -q                                          # run 1, at 869873c + b928df1
+  1 failed, 564 passed, 21 skipped, 8 xfailed in 282 s
+  FAILED test_o17_ollama_stopped_real_client: status FALLBACK and llm_status unavailable were
+  right, but 85.1 s > the test's own 30 s bound
+  FINDING 3: a cProfile run showed ~20 s for call()'s lazy first import of litellm (cold venv)
+  and 18.3 s for 9 refused connections to port 9 (~2.0 s each on Windows: one
+  socket.create_connection measured 2.04 s; Linux refuses at once, so CI passed). The same test
+  failed in the working repository too (36.4 s), so it was not specific to the clone. Fixed in
+  7aaef60: the clock starts after the imports; the fallback itself measures 21.3 s (masterbook
+  M2: "within the timeout", 60 s in this test).
+$ git pull && pytest -q                              # run 2, at 7aaef60
+  565 passed, 21 skipped, 8 xfailed in 185 s                                   [exit 0]
+  skips: suites that need live models (RUN_LLM_TESTS=1) and locally built files not in git;
+  xfails: documented limits (redaction gaps, the LSTM's missing end-of-session token)
+
+## 3. make reproduce in the fresh clone   (make is not installed: the target's command was run)
+$ .venv/Scripts/python.exe ml/reproduce.py --dataset HDFS
+== 1. checksums (docs/data.sha256)                  9 OK
+== 3. rebuild sessions and features into data/reproduce/      10 files identical
+== 4. models from frozen configs and seeds (--reproduce)
+  isolation_forest  final 0.1752  reproduced 0.1752  diff 0.0000
+  logreg            final 0.9952  reproduced 0.9952  diff 0.0000
+  lstm_seed0        final 0.7320  reproduced 0.7320  diff 0.0000
+  lstm_seed1        final 0.7025  reproduced 0.7025  diff 0.0000
+  lstm_seed2        final 0.7076  reproduced 0.7076  diff 0.0000
+  mlp_seed0         final 0.9952  reproduced 0.9952  diff 0.0000
+  mlp_seed1         final 0.9955  reproduced 0.9955  diff 0.0000
+  mlp_seed2         final 0.9952  reproduced 0.9952  diff 0.0000
+  pca               final 0.8724  reproduced 0.8724  diff 0.0000
+  random_forest     final 0.9773  reproduced 0.9773  diff 0.0000
+  LSTM seeds 0-2: max abs weight difference vs the committed models 0
+== 5. test ledger check: OK, 12 final models, each evaluated once
+REPRODUCED in 1766 s; vs previous run: max_abs_diff 0.0, within_tolerance true      [exit 0]
+  (1,766 s against 556-559 s in Week 15: LSTM epochs took ~20 s each; the cause was not
+  investigated. The clone's reports/ changes from this run were not committed.)
+
+## 4. Benchmark final score (masterbook Q-CHECK command)
+$ python benchmark/score.py --split test --final
+test/full already evaluated (test_full.jsonl); refusing                             [exit 2]
+  expected: the held-out test was scored once in Week 13 (N3); the guard keeps it that way.
+
+## 5. CI (GitHub Actions: lint, tests on Python 3.11 and 3.12)
+  869873c (Q1-Q3)               success   run 50996571435
+  b928df1 (findings 1 and 2)    success   run 51001340271
+  7aaef60 (finding 3)           success   run 51004092761
+
+## 6. Q4 reviews by local models (verbatim in docs/agents/reviews/week16_q4_*.md; qwen3:8b,
+##    temperature 0, no containers running, run one after another: 412 s, 323 s, 420 s, 504 s)
+CRITIC, report claims, part A (§1-§8): REJECT, 7 findings, all "provide a statistical test"
+  ACCEPT  A1  the novel-session F1 0.88 had no interval -> 1,000-sample bootstrap added to
+              ml/training/leakage_checks.py from the saved final scores (no new evaluation;
+              the re-run changed no existing value): LR 0.882 [0.788, 0.958], RF 0.497
+              [0.392, 0.589]; FINAL_REPORT, README, BASELINES.md, MODEL_CARDS.md updated
+  ACCEPT  A3  the §1 summary omitted the top-1/top-3 intervals -> added
+  ACCEPT  A4  "a realistic ingest load" is an unsupported word -> "the target ingest load
+              (20 clients, 2,500 lines/s offered)"
+  REJECT  A2  "reliably enough" is the question, answered with the gate result in the same row
+  REJECT  A5  "structural" is backed in the same sentence (463/466 misses, no end-of-session token)
+  REJECT  A6, A7  facts with their file (docs/ERROR_ANALYSIS.md) and their reason; no test applies
+CRITIC, report claims, part B (§9-§15): APPROVE WITH CHANGES, 16 findings on the §12 table
+  ACCEPT  B2 (same as A1), B3, B6, B7  intervals or seed range added to the §12 rows
+  REJECT  B1  the row already shows n and interval
+  REJECT  B4, B9, B14-B16  exact counts and deterministic checks have no sampling interval;
+              the §12 table is an index into sections that give n
+  REJECT  B8, B10, B11, B13  "not supported": each row names its evidence file
+  OWN     §1 said "no loss in 8 chaos scenarios"; §8 and the README count 7 scenarios that sent
+          lines -> §1 now says 7
+CRITIC, README first visit: APPROVE WITH CHANGES, 10 findings
+  ACCEPT  1   "Ollama on the host" -> "installed and running on the host"
+  REJECT  2   factually wrong: `docker compose` (Compose v2) is current, `docker-compose` (v1) is
+              the deprecated one
+  REJECT  5, 7  wrong: the Linux/macOS activate command is already there; the command itself
+              starts db and redis
+  REJECT  3, 4, 6, 8, 9, 10  port documented (PROD_API_PORT in DEPLOY.md), steps already in
+              order, pytest is in the lock file, the link exists, every results row has n and an
+              interval or a reason
+  OWN     README reproduce row: 2 runs -> 3 runs (the third in the fresh clone)
+TESTER, acceptance run sheet: the draft used generic actions instead of commands and a rejection
+  rule that treats every numeric goal as a hard failure (contradicts Appendix C). Rewritten with
+  the documented commands as docs/ACCEPTANCE.md; kept: one check per criterion, edge cases, a
+  separate rejection rule. Status: rejection rules 1-7 pass; ready except the owner items.
+ATLAS release prompt: owner item (not run on the owner's behalf).
+Retrospective: docs/RETROSPECTIVE.md drafted from the project record (L0, disclosed); the owner's
+  own answers are open.
+
+## 7. Q-CHECK pass criteria (masterbook)
+- A fresh clone reaches a healthy system using only the README: YES, after findings 1-2 were
+  fixed (both found by this check; regression tests added).
+- All Appendix C criteria checked, failures fixed or disclosed: YES (docs/ACCEPTANCE.md,
+  FINAL_REPORT §13; disclosed: 4-core run not done, SCRIBE off, SCOUT below its goal,
+  3/10 evasions, video and tag pending).
+- Final report, model cards, security notes, data notes and demo video exist: report
+  (docs/FINAL_REPORT.md), model cards (docs/MODEL_CARDS.md), security (docs/SECURITY.md) and data
+  notes (docs/DATA.md) exist; the demo video does NOT (owner action, script in docs/DEMO.md).
+- `git tag v1.0`: owner action, not done.
+Gate: PARTIAL — complete on the code side; the video, the ATLAS release decision and the tag
+are the owner's.

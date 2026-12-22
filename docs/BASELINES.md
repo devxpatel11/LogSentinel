@@ -104,7 +104,7 @@ tunes on the test split.
 | Random projections, no labels at all (5 draws) | validation PR-AUC 0.10–0.76 | the same range without any label, so the signal is the **geometry** of the counts: anomalous sessions are outliers. No column encodes the label. |
 | Best single template, chosen on train | "Unexpected error trying to delete block … not found in volumeMap": validation precision 1.00, recall 0.46 | the task is easy because some templates occur **only** in failures; 24 templates never occur in a normal training session |
 | Exact duplicates | train has only **519 distinct count vectors**; 99.8% of validation and 99.9% of test sessions have an exact copy in train | the models mostly recognise patterns already seen; this is a property of HDFS, not a leak |
-| Novel test sessions (no copy in train; re-slicing the saved final scores, no new evaluation) | 115 sessions, 38 anomalous: logistic regression F1 0.88, random forest F1 0.50 (precision 0.33) | generalisation to unseen patterns is much weaker than the headline number |
+| Novel test sessions (no copy in train; re-slicing the saved final scores, no new evaluation) | 115 sessions, 38 anomalous: logistic regression F1 0.88 [0.79, 0.96], random forest F1 0.50 [0.39, 0.59] (precision 0.33); 95% bootstrap intervals added in Week 16 from the same saved scores | generalisation to unseen patterns is much weaker than the headline number |
 
 **Conclusion.** No leakage was found: labels cannot reach the features, the split is
 chronological, and the vocabulary is fitted on train only. The near-perfect score is real **for
