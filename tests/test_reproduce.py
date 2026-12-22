@@ -67,6 +67,15 @@ def test_json_digest_ignores_formatting_only(tmp_path):
     assert d(tmp_path / "a.json") == d(tmp_path / "b.json") != d(tmp_path / "c.json")
 
 
+def test_json_digest_ignores_the_build_time_only(tmp_path):
+    """Week 15 P3 run 1: features/meta.json differed only in "built"; every array was identical."""
+    (tmp_path / "a.json").write_text('{"built": "2026-12-06T12:02:36", "n": 44}', encoding="utf-8")
+    (tmp_path / "b.json").write_text('{"built": "2026-12-22T06:02:44", "n": 44}', encoding="utf-8")
+    (tmp_path / "c.json").write_text('{"built": "2026-12-22T06:02:44", "n": 45}', encoding="utf-8")
+    d = reproduce.content_digest
+    assert d(tmp_path / "a.json") == d(tmp_path / "b.json") != d(tmp_path / "c.json")
+
+
 def test_compare_trees_flags_a_changed_file(tmp_path):
     for sub, val in (("canon", 1), ("rebuilt", 1)):
         (tmp_path / sub).mkdir()

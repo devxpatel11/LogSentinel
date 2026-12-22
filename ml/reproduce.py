@@ -93,8 +93,14 @@ def environment() -> dict:
     }
 
 
+# Top-level JSON keys that record WHEN a file was built, not what it contains (build_sessions.py
+# writes "built"; it is carried into features/meta.json). Like the .npz write times, ignored.
+BUILD_TIME_KEYS = ("built",)
+
+
 def content_digest(path: Path) -> str:
-    """Digest of what a file contains: arrays by name for .npz/.npy, parsed JSON for .json."""
+    """Digest of what a file contains: arrays by name for .npz/.npy, parsed JSON for .json
+    (without the build-time keys)."""
     import numpy as np
 
     h = hashlib.sha256()
@@ -108,7 +114,10 @@ def content_digest(path: Path) -> str:
         a = np.load(path, allow_pickle=False)
         h.update(str(a.dtype).encode() + str(a.shape).encode() + np.ascontiguousarray(a).tobytes())
     elif path.suffix == ".json":
-        h.update(json.dumps(json.loads(path.read_text(encoding="utf-8")), sort_keys=True).encode())
+        data = json.loads(path.read_text(encoding="utf-8"))
+        if isinstance(data, dict):
+            data = {k: v for k, v in data.items() if k not in BUILD_TIME_KEYS}
+        h.update(json.dumps(data, sort_keys=True).encode())
     else:
         h.update(path.read_bytes())
     return h.hexdigest()
