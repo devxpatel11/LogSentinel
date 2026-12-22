@@ -46,7 +46,7 @@ Deterministic code, not LLMs, handles: parsing, sessionisation, scoring, thresho
 | Quality | pytest (96% coverage), ruff, GitHub Actions, Locust, pip-audit |
 | Deploy | Docker Compose: `docker-compose.yml` (development), `docker-compose.prod.yml` (production profile) |
 
-## Runtime models (verify tags and licences before pulling)
+## Runtime models (verify tags and licenses before pulling)
 
 | Role | 8 GB RAM | 16 GB RAM |
 |------|------|------|
@@ -56,7 +56,7 @@ Deterministic code, not LLMs, handles: parsing, sessionisation, scoring, thresho
 | SCRIBE (off by default since Week 12) | llama3.2:3b | phi4-mini or llama3.2:3b |
 | Embeddings | nomic-embed-text | nomic-embed-text |
 
-JUDGE uses a different model family from DETECTIVE to reduce correlated errors. Exact settings live in `configs/models.yaml`; licences are recorded in `docs/MODELS.md`.
+JUDGE uses a different model family from DETECTIVE to reduce correlated errors. Exact settings live in `configs/models.yaml`; licenses are recorded in `docs/MODELS.md`.
 
 ## Quickstart
 
