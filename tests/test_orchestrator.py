@@ -327,10 +327,17 @@ def test_o17_ollama_stopped_real_client(incident_db, monkeypatch):
 
     monkeypatch.setenv("OLLAMA_API_BASE", "http://127.0.0.1:9")  # nothing listens on port 9
     _store(incident_db)
-    t0 = time.perf_counter()
     from functools import partial
 
+    import litellm  # noqa: F401
+
     from app.llm.client import call
+
+    # The clock starts after the imports: call() imports litellm lazily, a one-time cost per
+    # process (~20 s cold in a fresh venv on Windows, Week 16 fresh-clone check) that the
+    # long-running worker pays once. What is timed is the fallback: on Windows each refused
+    # connection takes ~2 s (Linux refuses at once), so 3 attempts take ~20 s here.
+    t0 = time.perf_counter()
 
     llm = partial(call, sessions=incident_db)  # the real client, recording into the test DB
     res = analyse_incident(
@@ -340,6 +347,7 @@ def test_o17_ollama_stopped_real_client(incident_db, monkeypatch):
         Limits(incident_timeout_s=60),
     )
     secs = time.perf_counter() - t0
+    print(f"fallback with Ollama stopped: {secs:.1f} s")
     assert res["status"] == "FALLBACK" and res["llm_status"] == "unavailable" and secs < 30
     with incident_db() as db:
         status, llm_status, summary = db.execute(
