@@ -6,7 +6,10 @@ Reads data/raw/HDFS_v1/HDFS.log (download: docs/DATA.md) from --start-line (defa
 line of the TEST period, 9,012,316, so the served models never trained on these sessions) and
 posts it in batches of --batch. Only the API is used, so it works against the production profile,
 whose database is not reachable from the host. Idempotency keys are derived from the source name
-and the line numbers, so running the command twice stores nothing twice. After the worker has
+and the line numbers, so running the command twice stores nothing twice: events carry the time
+they are sent, so a second run's batch differs from the stored one and the API answers 409 for
+its key; the script counts such a batch as already sent by an earlier run and goes on (found in
+the post-release manual run, docs/checks/demo_run.txt). After the worker has
 parsed and scored the lines, live incident detection turns flagged sessions into incidents once
 they have been quiet for INCIDENT_QUIET_SECONDS (default 120 s); see docs/DEPLOY.md.
 The key comes from --key or the LOGSENTINEL_API_KEY environment variable.
@@ -55,7 +58,7 @@ def main(argv: list[str] | None = None) -> int:
             file=sys.stderr,
         )
         return 2
-    accepted = 0
+    accepted = skipped = 0
     t0 = time.perf_counter()
     with httpx.Client(base_url=args.url, headers={"X-API-Key": args.key}, timeout=30) as client:
         for first, chunk in batches(HDFS, args.start_line, args.lines, args.batch):
@@ -73,6 +76,11 @@ def main(argv: list[str] | None = None) -> int:
                 if resp is not None and resp.status_code == 202:
                     accepted += resp.json()["accepted"]  # a replay returns the original ack
                     break
+                if resp is not None and resp.status_code == 409:
+                    # Same key = same source and line range, stored by an earlier run of this
+                    # command (only the send time differs). Nothing new is stored: skip it.
+                    skipped += len(chunk)
+                    break
                 if resp is not None and resp.status_code < 500 and resp.status_code != 429:
                     print(f"error: HTTP {resp.status_code} {resp.text[:200]}", file=sys.stderr)
                     return 1
@@ -83,6 +91,10 @@ def main(argv: list[str] | None = None) -> int:
     secs = time.perf_counter() - t0
     print(f"acknowledged {accepted:,} lines from line {args.start_line:,} as {args.source!r} in "
           f"{secs:.1f} s")  # fmt: skip
+    if skipped:
+        print(
+            f"skipped {skipped:,} lines already sent by an earlier run (HTTP 409, nothing stored)"
+        )
     return 0
 
 
