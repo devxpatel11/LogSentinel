@@ -29,6 +29,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import platform
 import subprocess
 import sys
@@ -152,7 +153,8 @@ def run(cmd: list[str], log: list[str]) -> tuple[int, str, float]:
         [PY, *cmd], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace"
     )
     secs = time.perf_counter() - t0
-    log.append(f"$ python {' '.join(cmd)}  (exit {r.returncode}, {secs:.0f} s)")
+    shown = " ".join(cmd).replace(str(ROOT) + os.sep, "")  # repo-relative: no user paths in reports
+    log.append(f"$ python {shown}  (exit {r.returncode}, {secs:.0f} s)")
     out = r.stdout + r.stderr
     print(out[-3000:], flush=True)
     return r.returncode, out, secs

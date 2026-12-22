@@ -1,5 +1,5 @@
 # LogSentinel — STATE.md
-Last updated: 2026-12-22 (Week 14 O-CHECK)
+Last updated: 2026-12-22 (Week 15 P-CHECK)
 
 ## Current status
 | Code | Task | Status (DONE/PARTIAL/BLOCKED/NOT STARTED) | Evidence (file, command, test) |
@@ -94,8 +94,14 @@ Last updated: 2026-12-22 (Week 14 O-CHECK)
 | O3 | Usability test with three people (L0) | PARTIAL (the three sessions are an owner action) | docs/USABILITY.md: protocol with success criteria fixed before any session; heuristic review by the assistant (disclosed, not a substitute); two cheapest problems fixed and tested (`partial only` badge, note-before-buttons + one-line meaning of supported/partial) |
 | O-CHECK | Week 14 gate | PARTIAL (owner's sessions, ATLAS check and tag pending) | docs/checks/week14.txt (fresh stack at 0010): 501 tests pass; `/v1/incidents?limit=5` pages; 401 without a key; UI login → list (24 replayed test incidents) → detail; CSP/X-Frame-Options headers; fallback banner with Ollama unreachable; feedback via API and UI (403 without CSRF); export 0 rows before review, 1 after; ruff clean; docs/checks/cumulative_week14.txt |
 
+| P0 | Load test (20 users, 5 min) | DONE | docs/PERFORMANCE.md "Ingest under concurrent load": before (1 API process) p95 660 ms; causes found by profiling (one process; per-row executemany insert) and fixed (4 API processes, one `unnest` insert per batch, cheaper redaction with identical output); 7 runs after the fix (2 host, 5 in-network) all meet the targets: 2,508 lines/s offered and accepted, p95 148-190 ms (median 178 host / 172 network), 0 errors, 0 lost lines; reports/perf/; TESTER review triaged (docs/agents/reviews/week15_p0_tester_load.md) |
+| P1 | Chaos tests | DONE | docs/RELIABILITY.md "Platform chaos tests": Redis down 60 s, Postgres restarted twice, Ollama cut inside DETECTIVE, worker killed inside DETECTIVE, Postgres volume full, plus the CRITIC's top three (slow Redis, Redis full, clock jumps): 0 accepted lines lost and 0 duplicates in every run, no manual step except freeing the disk; four defects found and fixed with tests (Redis breaker, DB 503 + Retry-After, live-detection bind-parameter stall, fencing after a clock-jump reclaim); reports/reliability/ |
+| P2 | Security review | DONE | docs/SECURITY.md threat model + OWASP LLM Top 10 2026 mapping + web checklist; pip-audit 0 known vulnerabilities after upgrades (reports/security/); CRITIC threat review triaged (10 conditional findings checked; cookie-flag, header and logout-CSRF tests added and mutation-checked); own finding fixed: per-source cap on waiting incidents; injection suites: deterministic 122 passed, with the real models (RUN_LLM_TESTS=1) 61 passed, 0 skipped (88 min) |
+| P3 | One-command reproducibility | DONE | `ml/reproduce.py` (make reproduce): checksums (tamper copy → exit 2, reports/reproduce/tamper_check.txt), environment + commit recorded, rebuild identical (10 files, content), 10 final models retrained from frozen configs/seeds; two consecutive runs REPRODUCED, every F1 equal to the ledger, largest difference 0.0 (556 s / 559 s CPU); requirements-lock.txt; reports/mlflow_runs.json (45 runs); docs/REPRODUCE.md; fixed on the way: build timestamp in meta.json, absolute paths in the log |
+| P4 | Coverage, flaky tests, cleanup | DONE | coverage 94% → 96% (4,332 statements, 158 missed; reports/coverage/week15.txt); new tests for the incident sweeper, worker entry point, detection thread, embeddings, enqueue failure, session expiry/revocation; 15 deliberate bugs inserted, each caught; full suite 5× in a row twice with 0 failures (552 passed, 21 skipped, 8 xfailed); ruff clean, no TODOs, every module has a docstring; CRITIC test-quality review triaged and its 3 bugs caught (docs/TESTING.md) |
+| P-CHECK | Week 15 gate | PARTIAL (owner's ATLAS check and week15-done tag pending) | docs/checks/week15.txt: make reproduce twice → REPRODUCED, largest F1 difference 0.0; the masterbook Locust command → 2,507.8 lines/s, p95 187.9 ms, 0 errors, 0 lost (742,500 accepted = stored = processed); pip-audit → 1 new pillow advisory with no fix released, accepted (dev-only, absent from the images; docs/SECURITY.md); pytest --cov → 554 passed, 96%; LLM injection suites 61 passed; docs/checks/cumulative_week15.txt (LLM smoke 4/4 OK, e2e 3/3 DONE, benchmark tables unchanged, reproduce OK) |
 ## Current week
-Weeks 0-11 done on the code side (merged). Week 12 (M: JUDGE, SCRIBE, orchestrator, kill criterion) done on the code side on 2026-12-14: SCRIBE failed the kill criterion and is off at runtime (three LLM roles). Owner items open: A5 self-diagnostic, all Explain-Backs and MENTOR quizzes, ATLAS weekly checks, opening the 42 runbook sources, weekNN-done tags. Week 13 (N: demo stack, 8 fault injectors, 40 incidents, end-to-end evaluation, error analysis) done on 2026-12-22: held-out top-1 0.38, top-3 0.67, retrieval and JUDGE show no measurable benefit on this benchmark (docs/BENCHMARK.md §5, docs/ERROR_ANALYSIS.md). Week 14 (O: read API, web interface, feedback loop) done on the code side on 2026-12-22; the three usability sessions are an owner action. Next: Week 15 (P) hardening.
+Weeks 0-11 done on the code side (merged). Week 12 (M: JUDGE, SCRIBE, orchestrator, kill criterion) done on the code side on 2026-12-14: SCRIBE failed the kill criterion and is off at runtime (three LLM roles). Owner items open: A5 self-diagnostic, all Explain-Backs and MENTOR quizzes, ATLAS weekly checks, opening the 42 runbook sources, weekNN-done tags. Week 13 (N: demo stack, 8 fault injectors, 40 incidents, end-to-end evaluation, error analysis) done on 2026-12-22: held-out top-1 0.38, top-3 0.67, retrieval and JUDGE show no measurable benefit on this benchmark (docs/BENCHMARK.md §5, docs/ERROR_ANALYSIS.md). Week 14 (O: read API, web interface, feedback loop) done on the code side on 2026-12-22; the three usability sessions are an owner action. Week 15 (P: load, chaos, security, reproducibility, coverage) done on 2026-12-22: all load targets met after two fixes, 0 accepted lines lost in every chaos scenario, four defects fixed with tests, make reproduce exact on two runs, coverage 96%. Next: Week 16 (Q) release.
 
 ## Key measured numbers (update as they appear)
 - HDFS lines: 11,175,629 verified (A3); 575,061 blocks, 2.93% anomalous
@@ -128,6 +134,10 @@ Weeks 0-11 done on the code side (merged). Week 12 (M: JUDGE, SCRIBE, orchestrat
 - Demo detection (N2): 40/40 faults, 0/464 healthy windows flagged (Wilson [0, 0.82%] per window, 3.9 h), time to detection median 17.7 s (1.0–37.4 s)
 - Ingest throughput, p95 ack latency: 4,888 lines/s single client, p95 71 ms (C1 baseline, docs/PERFORMANCE.md)
 - Test coverage: 92% (Week 1), 96% (Week 2, 62 tests), 94% (Week 3, 79 passed + 20 skipped student-parser tests)
+- Ingest under 20 concurrent clients (P0, Week 15): before 1 process p95 660 ms; after 4 processes + bulk insert 2,508 lines/s, p95 148-190 ms over 7 runs (median 172 ms network / 178 ms host), 0 errors, 0 lost; processing ~1,250 lines/s (drain 285-320 s after 5 min of load)
+- Chaos (P1, Week 15): 0 accepted lines lost and 0 duplicates in Redis down (400k lines), Redis slow / full (200k each), Postgres restart (200k), Postgres disk full (100k); Ollama cut → fallback in ~10 s; worker killed → reclaimed after 1,810 s, then DONE
+- Reproduction (P3): 2 runs, 10 models, largest F1 difference 0.0; 556 s and 559 s on CPU
+- Test coverage (P4, Week 15): 96% of app/ (552 passed, 21 skipped, 8 xfailed), 15 inserted bugs caught
 
 ## Decisions (date, decision, reason)
 - 2026-12-05: Hardware is 16 GB RAM, CPU-only (i7-13700H, Intel Iris Xe) → 16 GB model set (Part 4), CPU inference.
@@ -181,6 +191,13 @@ Weeks 0-11 done on the code side (merged). Week 12 (M: JUDGE, SCRIBE, orchestrat
 - 2026-12-22: Interface = Jinja2 with no JavaScript (masterbook suggests HTMX): the three user tasks need no partial updates and a page with `script-src 'none'` cannot run a script injected through a log line or model output; cost: a full reload per feedback click (docs/USABILITY.md §5).
 - 2026-12-22: Feedback is exported for evaluation only after the owner reviews it (reviewed_label), with the user's label kept beside it; unreviewed opinions never enter a dataset and never retrain anything automatically (docs/FEEDBACK.md).
 - 2026-12-09: Prompt-injection defence = untrusted-data framing in the prompt + input guard v1.1 (a line that reads like an order to an AI is replaced by a placeholder before the model sees it, listed in `withheld_line_ids`, and the incident is sent on for analysis; the stored log line is unchanged) + schema validation and an output rule (`security_suspected` needs authentication evidence) (docs/SECURITY.md).
+
+- 2026-12-22: API = 4 uvicorn processes (WEB_CONCURRENCY, `API_WORKERS`): one process missed p95 under 20 concurrent clients (660 ms); the UI dev secret is shared through Redis so a session works on every process (P0).
+- 2026-12-22: Ingest inserts one batch with a single `INSERT ... SELECT FROM unnest(...)` instead of executemany (500 statements per batch); live detection links sessions the same way, which also removed the 65,535 bind-parameter limit that stalled detection (P0, P1).
+- 2026-12-22: A shared 5 s circuit breaker skips Redis after a failure (rate limiter fails open, enqueue left to the sweeper); an unreachable or full database answers 503 + Retry-After: 5 instead of 500 (P1).
+- 2026-12-22: Analysis results are fenced: a run writes its trace and result only while the row is still `analysing` under its claim, so a run reclaimed after a clock jump can never overwrite the newer result (P1, CRITIC #3).
+- 2026-12-22: One source may hold at most 10 waiting incidents (INCIDENT_MAX_PENDING_PER_SOURCE) so one key holder cannot starve the others (P2, own adversarial finding).
+- 2026-12-22: The RQ worker exiting on a Redis failure is handled by Docker's restart policy, not code; the production profile runs the analysis worker as a container with the same policy (P1).
 
 ## Milestone audit 1 (E4, 2026-12-06) — triage
 Raw outputs (verbatim, local models): docs/agents/audits/audit1_critic.md (gemma3:4b),
@@ -255,10 +272,15 @@ Decision: three runtime LLM roles (SCOUT, DETECTIVE, JUDGE) + code-built report.
 - The benchmark harness's shutdown of the shop can join a fault's incident (4 of 15 test misses) → disclosed as a harness artefact; fix 1 in docs/ERROR_ANALYSIS.md before any new collection.
 - Repository lives inside OneDrive → raw data stored at %USERPROFILE%\LogSentinelData and linked as `data` junction (not synced).
 
+- A killed analysis worker leaves its incident `analysing` for 30 min (STALE_S = 2 × the incident deadline) before the sweeper reclaims it → accepted; a heartbeat-based reclaim is future work (docs/RELIABILITY.md).
+- No free-disk alert: a full Postgres volume makes ingest answer 503 until someone frees space (no data lost) → monitor disk on any real deployment (docs/DEPLOY.md).
+- Load margin is thin (worst p95 190 ms vs 200 ms) and throughput was measured only at the offered 2,500 lines/s; processing (~1,250 lines/s) is half the ingest rate, so a sustained peak grows the queue → disclosed as limits in docs/FINAL_REPORT.md.
+- One key holder can still fill its own 10 waiting-incident slots (accepted; revoke the key) (docs/SECURITY.md).
+
 ## Blockers
 - none
 
 ## Next 3 actions (with deadlines)
 1. Owner: open the 42 runbook source URLs (docs/RAG.md §1), Explain-Backs and MENTOR quizzes for Weeks 9-13, ATLAS checks (Weeks 12-13 gates), re-check benchmark/manual_check.csv and docs/ERROR_ANALYSIS.md (AI-done L0) — Sun 27 Dec 2026
-2. Weeks 15-16 (P, Q): load/chaos/security/reproducibility hardening, final report and deployment — per masterbook dates; owner: three usability sessions (docs/USABILITY.md §2) with the fixed protocol
+2. Week 16 (Q): final report, deployment guide tested from a clean clone, documentation, demo script, fresh-clone acceptance, retrospective; owner: three usability sessions (docs/USABILITY.md §2), ATLAS checks for Weeks 14-15, week15-done tag
 3. Owner: A5 self-diagnostic, open Explain-Backs for Weeks 0-8, then the weekNN-done tags — Sun 27 Dec 2026

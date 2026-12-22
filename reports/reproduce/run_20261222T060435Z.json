@@ -1,0 +1,223 @@
+{
+  "started": "2026-12-22T06:04:35+00:00",
+  "dataset": "HDFS",
+  "tolerance": 0.01,
+  "checksums": [
+    {
+      "file": "data/raw/HDFS_v1/HDFS.log",
+      "ok": true,
+      "missing": false
+    },
+    {
+      "file": "data/raw/HDFS_v1/preprocessed/anomaly_label.csv",
+      "ok": true,
+      "missing": false
+    },
+    {
+      "file": "data/raw/BGL/BGL.log",
+      "ok": true,
+      "missing": false
+    },
+    {
+      "file": "data/samples/BGL_2k.log_structured.csv",
+      "ok": true,
+      "missing": false
+    },
+    {
+      "file": "data/samples/BGL_2k.log_templates.csv",
+      "ok": true,
+      "missing": false
+    },
+    {
+      "file": "data/samples/HDFS_2k.log_structured.csv",
+      "ok": true,
+      "missing": false
+    },
+    {
+      "file": "data/samples/HDFS_2k.log_templates.csv",
+      "ok": true,
+      "missing": false
+    },
+    {
+      "file": "data/samples/BGL_2k.log",
+      "ok": true,
+      "missing": false
+    },
+    {
+      "file": "data/samples/HDFS_2k.log",
+      "ok": true,
+      "missing": false
+    }
+  ],
+  "environment": {
+    "python": "3.12.4",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "torch_threads": 14,
+    "packages": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "torch": "2.15.0+cpu",
+      "mlflow": "3.18.0",
+      "drain3": "0.9.11",
+      "pandas": "3.1.2"
+    },
+    "git_commit": "2b4277a",
+    "git_uncommitted_changes": false
+  },
+  "rebuild": {
+    "seconds": {
+      "build_sessions": 189,
+      "build_features": 6
+    },
+    "files": [
+      {
+        "file": "sessions.npz",
+        "identical": true,
+        "rebuilt_exists": true
+      },
+      {
+        "file": "templates.json",
+        "identical": true,
+        "rebuilt_exists": true
+      },
+      {
+        "file": "features/meta.json",
+        "identical": true,
+        "rebuilt_exists": true
+      },
+      {
+        "file": "features/train_counts.npz",
+        "identical": true,
+        "rebuilt_exists": true
+      },
+      {
+        "file": "features/val_counts.npz",
+        "identical": true,
+        "rebuilt_exists": true
+      },
+      {
+        "file": "features/test_counts.npz",
+        "identical": true,
+        "rebuilt_exists": true
+      },
+      {
+        "file": "features/train_seq.npz",
+        "identical": true,
+        "rebuilt_exists": true
+      },
+      {
+        "file": "features/val_seq.npz",
+        "identical": true,
+        "rebuilt_exists": true
+      },
+      {
+        "file": "features/test_seq.npz",
+        "identical": true,
+        "rebuilt_exists": true
+      },
+      {
+        "file": "features/train_normal_idx.npy",
+        "identical": true,
+        "rebuilt_exists": true
+      }
+    ]
+  },
+  "model_steps": {
+    "baselines": {
+      "exit": 0,
+      "seconds": 17
+    },
+    "mlp": {
+      "exit": 0,
+      "seconds": 61
+    },
+    "lstm": {
+      "exit": 0,
+      "seconds": 271
+    }
+  },
+  "reproduced_f1": {
+    "logreg": 0.9952181709503886,
+    "random_forest": 0.9772991850989522,
+    "pca": 0.8724343985450767,
+    "isolation_forest": 0.17515189608212864,
+    "mlp_seed0": 0.9952181709503886,
+    "mlp_seed1": 0.9955156950672646,
+    "mlp_seed2": 0.9952181709503886,
+    "lstm_seed0": 0.732045866022933,
+    "lstm_seed1": 0.7024841132293473,
+    "lstm_seed2": 0.7075938318300844
+  },
+  "vs_ledger": {
+    "isolation_forest": {
+      "final": 0.17515189608212864,
+      "reproduced": 0.17515189608212864,
+      "abs_diff": 0.0
+    },
+    "logreg": {
+      "final": 0.9952181709503886,
+      "reproduced": 0.9952181709503886,
+      "abs_diff": 0.0
+    },
+    "lstm_seed0": {
+      "final": 0.732045866022933,
+      "reproduced": 0.732045866022933,
+      "abs_diff": 0.0
+    },
+    "lstm_seed1": {
+      "final": 0.7024841132293473,
+      "reproduced": 0.7024841132293473,
+      "abs_diff": 0.0
+    },
+    "lstm_seed2": {
+      "final": 0.7075938318300844,
+      "reproduced": 0.7075938318300844,
+      "abs_diff": 0.0
+    },
+    "mlp_seed0": {
+      "final": 0.9952181709503886,
+      "reproduced": 0.9952181709503886,
+      "abs_diff": 0.0
+    },
+    "mlp_seed1": {
+      "final": 0.9955156950672646,
+      "reproduced": 0.9955156950672646,
+      "abs_diff": 0.0
+    },
+    "mlp_seed2": {
+      "final": 0.9952181709503886,
+      "reproduced": 0.9952181709503886,
+      "abs_diff": 0.0
+    },
+    "pca": {
+      "final": 0.8724343985450767,
+      "reproduced": 0.8724343985450767,
+      "abs_diff": 0.0
+    },
+    "random_forest": {
+      "final": 0.9772991850989522,
+      "reproduced": 0.9772991850989522,
+      "abs_diff": 0.0
+    }
+  },
+  "missing_models": [],
+  "ledger_check": {
+    "exit": 0,
+    "output": [
+      "test ledger OK: 12 final models, each evaluated once; 23 reproduction runs"
+    ]
+  },
+  "mlflow_runs_exported": 35,
+  "log": [
+    "$ python ml/training/build_sessions.py --dataset HDFS --parser drain3 --out data\\reproduce  (exit 0, 189 s)",
+    "$ python ml/training/build_features.py --dataset HDFS --root data\\reproduce  (exit 0, 6 s)",
+    "$ python ml/training/train_baselines.py --reproduce --dataset HDFS  (exit 0, 17 s)",
+    "$ python ml/training/train_mlp.py --reproduce --dataset HDFS  (exit 0, 61 s)",
+    "$ python ml/training/train_lstm.py --reproduce --dataset HDFS  (exit 0, 271 s)",
+    "$ python ml/evaluate.py --check-only  (exit 0, 3 s)"
+  ],
+  "total_seconds": 556,
+  "ok": true
+}

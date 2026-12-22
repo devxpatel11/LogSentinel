@@ -262,6 +262,15 @@ slower at p95 (Docker Desktop's port forwarding is the only difference between t
 Reports: `reports/perf/report_<run>.json` (per run), `reports/perf/loadtest_summary_host.json`,
 `reports/perf/loadtest_summary_network.json`, Locust ledgers `reports/perf/locust_<run>.json`.
 
+**Gate re-run (P-CHECK, run w15check, host path, the masterbook command).** Same protocol:
+2,507.8 lines/s, p50 93.0, p95 **187.9**, p99 240.6, max 385.9 ms, 0 errors, 0 lost (742,500
+accepted = stored = processed; drain 306 s); all three targets met, the 8th run in a row to do
+so. Locust's own whole-run table shows p99 2.1 s and max 2.4 s: those are exactly the 20 warm-up
+batches (seq 0-19), sent while Locust opened its 20 connections to API processes that had been
+idle for hours, just after the worker restart. So the first requests after an idle period can
+take about 2 s; the steady state is unaffected. `reports/perf/report_w15check.json`, `locust_w15check.json`,
+docs/checks/week15.txt.
+
 ### TESTER review of the protocol (P0, local qwen3:8b)
 
 Verbatim: `docs/agents/reviews/week15_p0_tester_load.md` (1,299 prompt tokens, 448 s on CPU).

@@ -94,3 +94,10 @@ def test_two_runs_compared_within_tolerance():
     cur["reproduced_f1"]["lstm_seed0"] = 0.7500
     assert not reproduce.compare_runs(prev, cur)["within_tolerance"]
     assert not reproduce.compare_runs({}, cur)["within_tolerance"]  # nothing to compare
+
+
+def test_logged_commands_carry_no_absolute_paths():
+    """Week 15 P3: the first reports carried the rebuild folder's absolute path (a user name)."""
+    log: list[str] = []
+    code, _, _ = reproduce.run(["-c", "pass", str(reproduce.ROOT / "data" / "reproduce")], log)
+    assert code == 0 and str(reproduce.ROOT) not in log[0] and "data" in log[0]
