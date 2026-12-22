@@ -167,6 +167,12 @@ DETECTIVE, JUDGE, SCRIBE) and the embedding model. Errors: 401, 429.
 
 ### Web interface `/ui` (Week 14, O1)
 
-Server-rendered pages (no JavaScript): `/ui/login` (paste an API key once; a signed, HttpOnly,
-SameSite=Strict session cookie is set), `/ui/incidents` (list with filters), `/ui/incidents/{id}`
-(detail with feedback buttons), `/ui/logout`. Not part of the JSON API, so not in `openapi.json`.
+Server-rendered pages (no JavaScript): `/ui` (public home page: what LogSentinel does and how,
+in plain words; `/` redirects here), `/ui/login` (paste an API key once; a signed, HttpOnly,
+SameSite=Strict session cookie is set; lands on the overview), `/ui/overview` (counts by status,
+category and severity, lines received, active models), `/ui/incidents` (list with filters),
+`/ui/incidents/{id}` (detail with analysis progress and feedback buttons), `/ui/runbooks?q=`
+(the runbook search as a page), `/ui/send` (paste up to 1,000 log lines; stored through the same
+code as `POST /v1/ingest`: limits, redaction, rate limit, queue), `/ui/logout`. Pages showing
+pending or analysing incidents reload every 10 s (a meta refresh, no script). Every form carries a
+CSRF token. Not part of the JSON API, so not in `openapi.json` (post-release frontend).

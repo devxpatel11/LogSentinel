@@ -18,8 +18,16 @@
 </ul>
 {% endmacro %}
 {% block content %}
-<p><a href="/ui/incidents">← all incidents</a></p>
-<h1>{{ inc.title or inc.id }}</h1>
+{% set r = inc %}
+<section class="page-hero">
+  <div class="wrap">
+    <a class="crumb" href="/ui/incidents">← all incidents</a>
+    <h1>{{ inc.title or inc.id }}</h1>
+    <p>{{ inc.id }} · {{ inc.source }} · {% include "_status.html" %}{% if refresh %} · <span class="refresh-note">this page refreshes every {{ refresh }} s until the analysis finishes</span>{% endif %}</p>
+  </div>
+</section>
+<div class="wrap page layout">
+<div>
 {% if inc.llm_status == "unavailable" %}
 <div class="banner warn" role="alert">
   <strong>LLM analysis unavailable.</strong> The language models could not finish this analysis, so
@@ -27,13 +35,10 @@
   <pre class="report">{{ inc.fallback_summary }}</pre>
 </div>
 {% endif %}
-<dl class="facts">
-  <dt>Window (UTC)</dt><dd>{{ inc.window_start.strftime("%Y-%m-%d %H:%M:%S") }} – {{ inc.window_end.strftime("%H:%M:%S") }}</dd>
-  <dt>Category</dt><dd>{{ inc.category or "—" }}</dd>
-  <dt>Severity</dt><dd>{{ inc.severity or "—" }} <small>(set by a fixed rule from the anomaly score and session count)</small></dd>
-  <dt>Status</dt><dd>{{ inc.status }}{% if inc.analysis_ms %} · analysed in {{ (inc.analysis_ms / 1000) | round(0) | int }} s{% endif %}</dd>
-  <dt>Source</dt><dd>{{ inc.source }} · {{ inc.n_sessions }} anomalous session(s) · highest score {{ "%.2f" | format(inc.max_score) }}</dd>
-</dl>
+{% if inc.status in ("pending", "analysing") %}
+<div class="help">{{ ic.icon("clock") }}<div><p><strong>{% if inc.status == "pending" %}Waiting for its turn.{% else %}The AI team is working on it.{% endif %}</strong>
+  An analysis takes a few minutes on a normal processor. You can leave this page open: it updates itself.</p></div></div>
+{% endif %}
 
 <h2>Likely causes</h2>
 <p class="muted">Each cause was proposed by DETECTIVE and then checked by JUDGE against only the log lines it cites.
@@ -41,7 +46,7 @@ Confidence is DETECTIVE's own estimate, not a measured probability.
 <strong>Supported</strong> = the cited lines show the claim; <strong>partial</strong> = they show only part of it
 (treat it as a lead, not a finding).</p>
 {% if not kept %}
-<p class="banner">No verified cause. Manual investigation needed.</p>
+<p class="banner">{% if inc.status in ("pending", "analysing") %}No verified cause yet: the analysis is still running.{% else %}No verified cause. Manual investigation needed.{% endif %}</p>
 {% endif %}
 {% for h in kept %}
 <section class="hyp {{ h.verdict or 'unjudged' }}">
@@ -72,23 +77,58 @@ Confidence is DETECTIVE's own estimate, not a measured probability.
 {% endif %}
 
 {% if inc.report_markdown %}
-<h2>Report{% if inc.report_source == "deterministic" %} <small>(built by code from the verified causes above; no language model wrote it)</small>{% else %} <small>(written by the SCRIBE model and fact-checked by code)</small>{% endif %}</h2>
+<h2 class="mt">Report{% if inc.report_source == "deterministic" %} <small>(built by code from the verified causes above; no language model wrote it)</small>{% else %} <small>(written by the SCRIBE model and fact-checked by code)</small>{% endif %}</h2>
 <pre class="report">{{ inc.report_markdown }}</pre>
 {% endif %}
 
-<h2>Evidence lines</h2>
+<h2 class="mt">Evidence lines</h2>
+<p class="muted">The lines the models were shown, numbered. <span class="badge partial">highlighted</span> lines are the ones SCOUT marked as most important.</p>
 <ol class="evidence">
   {% for ln in inc.lines %}
   <li value="{{ ln.id }}"{% if ln.id in inc.key_line_ids %} class="key"{% endif %}><code>{{ ln.text }}</code>{% if ln.repeats > 1 %} <small>(×{{ ln.repeats }})</small>{% endif %}{% if ln.withheld %} <span class="badge warn">withheld from the models</span>{% endif %}</li>
   {% endfor %}
 </ol>
 
-<h2>Whole incident</h2>
-{{ feedback("") }}
+<h2 class="mt">Whole incident</h2>
+<div class="panel">{{ feedback("") }}</div>
+</div>
 
-{% if inc.trace %}
-<details><summary>Analysis trace</summary>
-<ol class="trace">{% for t in inc.trace %}<li>{{ t.at.strftime("%H:%M:%S") }} {{ t.from_state or "start" }} → {{ t.to_state }}</li>{% endfor %}</ol>
-</details>
-{% endif %}
+<aside class="sticky" aria-label="Analysis progress and facts">
+  <div class="panel">
+    <h3>Analysis progress</h3>
+    <ol class="progress">{% for s in steps %}<li class="{{ s.state }}" title="{{ s.name }}: {{ s.state }}">{{ s.name }}</li>{% endfor %}</ol>
+    <p class="muted mt-s"><small>
+      {% if inc.status == "done" %}Finished{% if inc.analysis_ms %} in {{ (inc.analysis_ms / 1000) | round(0) | int }} s{% endif %}.
+      {% elif inc.status == "fallback" %}Stopped: the AI models could not be reached.
+      {% elif inc.status == "analysing" %}Working now…
+      {% else %}Waiting in the queue.{% endif %}
+    </small></p>
+  </div>
+  <div class="panel">
+    <h3>Facts</h3>
+    <dl class="facts">
+      <dt>Window (UTC)</dt><dd>{{ inc.window_start.strftime("%Y-%m-%d %H:%M:%S") }} – {{ inc.window_end.strftime("%H:%M:%S") }}</dd>
+      <dt>Category</dt><dd>{{ inc.category or "—" }}</dd>
+      <dt>Severity</dt><dd>{{ inc.severity or "—" }} <small>(set by a fixed rule from the anomaly score and session count)</small></dd>
+      <dt>Status</dt><dd>{{ inc.status }}{% if inc.analysis_ms %} · analysed in {{ (inc.analysis_ms / 1000) | round(0) | int }} s{% endif %}</dd>
+      <dt>Source</dt><dd>{{ inc.source }} · {{ inc.n_sessions }} anomalous session(s) · highest score {{ "%.2f" | format(inc.max_score) }}</dd>
+    </dl>
+  </div>
+  <div class="panel">
+    <h3>The AI team</h3>
+    {% if inc.status == "fallback" %}<p class="muted"><small>The models below could not be reached for this incident, so the summary on the left was built by code alone.</small></p>{% endif %}
+    <dl class="facts">
+      <dt>Scout</dt><dd>sorts the incident <small><code>{{ team.scout }}</code></small></dd>
+      <dt>Detective</dt><dd>suggests causes <small><code>{{ team.detective }}</code></small></dd>
+      <dt>Judge</dt><dd>checks each cause <small><code>{{ team.judge }}</code></small></dd>
+      <dt>Report</dt><dd>{% if inc.report_source == "scribe" %}SCRIBE model, fact-checked by code{% else %}written by plain code{% endif %}</dd>
+    </dl>
+  </div>
+  {% if inc.trace %}
+  <details><summary>Analysis trace</summary>
+  <ol class="trace">{% for t in inc.trace %}<li>{{ t.at.strftime("%H:%M:%S") }} {{ t.from_state or "start" }} → {{ t.to_state }}</li>{% endfor %}</ol>
+  </details>
+  {% endif %}
+</aside>
+</div>
 {% endblock %}

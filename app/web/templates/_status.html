@@ -1,0 +1,6 @@
+{# Status of incident r as a badge with a text label (colour is never the only signal). #}
+{% if r.llm_status == "unavailable" %}<span class="badge warn">fallback</span>
+{% elif r.status == "analysing" %}<span class="badge info live">analysing</span>
+{% elif r.status == "pending" %}<span class="badge bad">pending</span>
+{% elif r.status == "done" %}<span class="badge ok">done</span>
+{% else %}<span class="badge bad">{{ r.status }}</span>{% endif %}

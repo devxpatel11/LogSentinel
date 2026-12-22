@@ -1,0 +1,230 @@
+{% extends "base.html" %}
+{% block title %}LogSentinel · finds problems in your logs and explains them{% endblock %}
+{% set feed %}
+<div class="ln"><em>081109 203615</em> INFO DataNode: Receiving block blk_3886 src: /10.250.19.102</div>
+<div class="ln"><em>081109 203615</em> INFO FSNamesystem: allocateBlock: /user/root/part-00012</div>
+<div class="ln"><em>081109 203616</em> INFO DataNode: PacketResponder 1 for block blk_3886 terminating</div>
+<div class="ln"><em>081109 203616</em> INFO DataNode: Received block blk_3886 of size 67108864</div>
+<div class="ln"><em>081109 203617</em> INFO FSNamesystem: addStoredBlock: blk_3886 added to 10.251.42.84</div>
+<div class="ln hot"><em>081109 203618</em> WARN DataNode: Got exception while serving blk_7128 to /10.251.70.211</div>
+<div class="ln"><em>081109 203618</em> INFO DataNode: Receiving block blk_5521 src: /10.251.39.144</div>
+<div class="ln"><em>081109 203619</em> INFO DataNode: Received block blk_5521 of size 67108864</div>
+<div class="ln"><em>081109 203619</em> INFO FSNamesystem: addStoredBlock: blk_5521 added to 10.250.11.53</div>
+<div class="ln hot"><em>081109 203620</em> WARN DataNode: writeBlock blk_7128 received exception: Connection reset</div>
+<div class="ln"><em>081109 203621</em> INFO DataNode: PacketResponder 0 for block blk_5521 terminating</div>
+<div class="ln"><em>081109 203621</em> INFO FSNamesystem: allocateBlock: /user/root/part-00013</div>
+{% endset %}
+{% block content %}
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow rise">Open source · runs on your own laptop</span>
+      <h1 class="rise d1">Finds problems in your logs and <span>explains them in plain words.</span></h1>
+      <p class="lead rise d2">Computers write millions of log lines a day. LogSentinel reads them for you, spots the few that look
+        wrong, and a small team of AI models works out what probably happened — showing you the exact lines
+        that prove it.</p>
+      <div class="cta rise d3">
+        {% if signed_in %}
+        <a class="btn" href="/ui/overview">Open the dashboard {{ ic.icon("arrow") }}</a>
+        {% else %}
+        <a class="btn" href="/ui/login">Open the dashboard {{ ic.icon("arrow") }}</a>
+        {% endif %}
+        <a class="btn ghost" href="#how">See how it works</a>
+      </div>
+      <div class="chips rise d4"><span>Free local AI models</span><span>Every answer cites its evidence</span><span>Never invents a cause</span></div>
+    </div>
+    <div class="logcard rise d2" aria-hidden="true">
+      <div class="bar"><i></i><i></i><i></i>&nbsp; example log stream <b>watching</b></div>
+      <div class="screen"><div class="feed">{{ feed }}{{ feed }}</div></div>
+      <div class="foot"><span class="badge warn">unusual</span> 2 lines about block blk_7128 look wrong → an incident is opened</div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="problem">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow">The problem</span>
+      <h2>Something broke. The answer is somewhere in a million lines.</h2>
+      <p class="lead">A <strong>log</strong> is a diary a program keeps: one line for every small thing it does. When something
+        goes wrong, engineers dig through these diaries by hand. That is slow, tiring, and easy to get wrong.</p>
+    </div>
+    <div class="grid g3">
+      <div class="card lift reveal"><div class="icon">{{ ic.icon("database") }}</div><h3>Too many lines</h3>
+        <p class="muted">The public HDFS log this project learns from has 11,175,629 lines — from a single storage system.</p></div>
+      <div class="card lift reveal"><div class="icon">{{ ic.icon("search") }}</div><h3>Problems hide in the noise</h3>
+        <p class="muted">Most lines are normal. The few that matter look almost the same as the rest.</p></div>
+      <div class="card lift reveal"><div class="icon">{{ ic.icon("clock") }}</div><h3>Explaining takes time</h3>
+        <p class="muted">Even after spotting the odd lines, someone still has to work out <em>why</em> — and prove it.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="how">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow">How it works</span>
+      <h2>Five steps, from raw lines to a clear answer</h2>
+      <p class="lead">Think of a post office with a detective agency inside. Letters (log lines) arrive, get sorted, the
+        strange ones are set aside, and a team investigates them.</p>
+    </div>
+    <ol class="pipeline">
+      <li class="reveal"><div class="num">{{ ic.icon("collect") }}</div><div>
+        <span class="step-label">Step 1 · Collect</span><h3>Logs arrive</h3>
+        <p>Servers send their new lines every few seconds. Each batch is saved in the database <em>before</em> it is accepted, so nothing is lost.</p>
+        <span class="tech">tail_send.py → API</span></div></li>
+      <li class="reveal"><div class="num">{{ ic.icon("group") }}</div><div>
+        <span class="step-label">Step 2 · Sort</span><h3>Lines are grouped</h3>
+        <p>Each line is turned into a pattern (numbers and names blanked out), and lines about the same job are grouped together.</p>
+        <span class="tech">drain3 patterns</span></div></li>
+      <li class="reveal"><div class="num">{{ ic.icon("spot") }}</div><div>
+        <span class="step-label">Step 3 · Spot</span><h3>Odd groups are flagged</h3>
+        <p>Two machine-learning models give every group a score. Groups that look unusual become an <strong>incident</strong>.</p>
+        <span class="tech">logistic regression + LSTM</span></div></li>
+      <li class="reveal"><div class="num">{{ ic.icon("team") }}</div><div>
+        <span class="step-label">Step 4 · Investigate</span><h3>The AI team digs in</h3>
+        <p>Three local AI models sort the incident, suggest causes, and check each cause against the lines it quotes.</p>
+        <span class="tech">SCOUT → DETECTIVE → JUDGE</span></div></li>
+      <li class="reveal"><div class="num">{{ ic.icon("report") }}</div><div>
+        <span class="step-label">Step 5 · Report</span><h3>You get the answer</h3>
+        <p>Plain code writes the report from the checked causes only. You read it here and say whether it was right.</p>
+        <span class="tech">report + your feedback</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section dark" id="team">
+  <svg class="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".35" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M1 12h22M12 1c3 3 4.5 6.6 4.5 11S15 20 12 23M12 1C9 4 7.5 7.6 7.5 12S9 20 12 23M3 6.5h18M3 17.5h18"/></svg>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Meet the AI team</span>
+      <h2>Three small AI models, each with one job</h2>
+      <p class="lead">Each one runs on your own computer through Ollama — no paid AI service, and your logs never leave your machine.
+        Times below are from one measured run on a laptop processor, without a graphics card.</p>
+    </div>
+    <div class="grid g4 team">
+      <div class="card lift reveal"><div class="icon">{{ ic.icon("compass") }}</div><span class="role">Scout</span>
+        <h3>Sorts the incident</h3><p>Reads it first, puts it in a category (network, storage, …) and marks the most important lines.</p>
+        <span class="model">{{ team.scout }}</span><span class="time">about 42 s</span></div>
+      <div class="card lift reveal"><div class="icon">{{ ic.icon("search") }}</div><span class="role">Detective</span>
+        <h3>Suggests causes</h3><p>Proposes up to three possible causes. Each one must quote the exact line numbers that support it, and can use runbooks (how-to guides).</p>
+        <span class="model">{{ team.detective }}</span><span class="time">about 106 s</span></div>
+      <div class="card lift reveal"><div class="icon">{{ ic.icon("scale") }}</div><span class="role">Judge</span>
+        <h3>Checks every cause</h3><p>Looks only at the lines a cause quotes and decides: <strong>supported</strong>, <strong>partly supported</strong>, or <strong>not supported</strong>.</p>
+        <span class="model">{{ team.judge }}</span><span class="time">15–22 s per cause</span></div>
+      <div class="card lift reveal"><div class="icon">{{ ic.icon("code") }}</div><span class="role">Report writer</span>
+        <h3>Plain code, not AI</h3><p>The final report is put together by ordinary code from the checked causes, so no AI can add a claim at the last step.</p>
+        <span class="model">deterministic</span><span class="time">instant</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="trust">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Why you can trust it</span>
+      <h2>Built to be careful, not just clever</h2>
+    </div>
+    <div class="grid g3x">
+      <div class="card lift reveal"><div class="icon">{{ ic.icon("link") }}</div><h3>Every cause shows its proof</h3>
+        <p class="muted">A cause is only shown with the log lines it is based on, and the Judge's verdict sits right beside it.</p></div>
+      <div class="card lift reveal"><div class="icon">{{ ic.icon("alert") }}</div><h3>No guessing when AI is down</h3>
+        <p class="muted">If the AI models cannot be reached, you get a clear warning and a summary built by code — never a made-up cause.</p></div>
+      <div class="card lift reveal"><div class="icon">{{ ic.icon("database") }}</div><h3>Nothing lost, nothing doubled</h3>
+        <p class="muted">Lines are saved before they are accepted. Sending the same batch twice stores it once — tested by killing parts of the system on purpose.</p></div>
+      <div class="card lift reveal"><div class="icon">{{ ic.icon("shield") }}</div><h3>A guard against tricks in logs</h3>
+        <p class="muted">A log line that tries to give the AI orders is hidden from the models and flagged for a person. It is a guard, not a guarantee: 3 of 10 hand-written tricks still changed the Scout's answer in testing.</p></div>
+      <div class="card lift reveal"><div class="icon">{{ ic.icon("lock") }}</div><h3>Locked down by default</h3>
+        <p class="muted">Every request needs a key, common secrets in logs (passwords, tokens, keys) are blanked out before storage, and these pages run no scripts at all.</p></div>
+      <div class="card lift reveal"><div class="icon">{{ ic.icon("laptop") }}</div><h3>Private and free</h3>
+        <p class="muted">Everything runs on your computer with free, open models. Besides the models, the only download is a small public tokenizer file.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="numbers">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Measured, not promised</span>
+      <h2>What happened in a full test run</h2>
+      <p class="lead">Numbers from one end-to-end run on a 16 GB laptop with no graphics card, starting from an empty database.</p>
+    </div>
+    <div class="stats reveal">
+      <div class="stat"><div class="label">Lines sent</div><div class="value">20,000</div><div class="hint">real HDFS lines, accepted in 7.7 s</div></div>
+      <div class="stat"><div class="label">Incidents found</div><div class="value">5</div><div class="hint">each analysed by the AI team</div></div>
+      <div class="stat"><div class="label">One analysis</div><div class="value">3.5 min</div><div class="hint">all three models, on the processor</div></div>
+      <div class="stat dark"><div class="label">Lines lost or doubled</div><div class="value">0</div><div class="hint">of 48,004, even with crashes</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="limits">
+  <div class="wrap grid g2">
+    <div class="reveal">
+      <span class="eyebrow">Honest limits</span>
+      <h2>What it cannot do (yet)</h2>
+      <p class="muted">A tool you can trust tells you where it is weak. The full list is in the project's final report.</p>
+      <ul class="check cross">
+        <li>On the test application, the right cause comes first in about 4 of 10 incidents.</li>
+        <li>The anomaly models were trained on old research logs (HDFS, BGL); your own logs would need new training.</li>
+        <li>One analysis takes minutes on a normal processor.</li>
+        <li>It was never tested on real company logs or on a hosted server.</li>
+      </ul>
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">Good to know</span>
+      <h2>Simple answers</h2>
+      <div class="faq">
+        <details><summary>What is an incident?</summary><p>A group of log lines that the models found unusual, close together in time. It is a "something may be wrong here" alarm, waiting to be explained.</p></details>
+        <details><summary>What does "partly supported" mean?</summary><p>The quoted lines show only part of the claim. Treat it as a lead to check, not as a finding.</p></details>
+        <details><summary>Why is it slow?</summary><p>The AI models run on the computer's main processor, not a graphics card. That keeps it free and private, but each analysis takes a few minutes.</p></details>
+        <details><summary>Does it need the internet or a hosting plan?</summary><p>No hosting plan. It runs on one computer with Docker and Ollama. It uses the internet to download the models, and to fetch a small public tokenizer file when it starts (without it, it uses an estimate). Your logs are never sent anywhere.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="try">
+  <div class="narrow">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Try it yourself</span>
+      <h2>The short version, in four steps</h2>
+      <p class="lead">You need Docker and Ollama installed. The full guide, <code>docs/DEPLOY.md</code>, also covers the
+        anomaly-model files and the runbooks (its steps 3, 5 and 6), which incidents need.</p>
+    </div>
+    <ol class="numbered reveal">
+      <li><strong>Get the AI models</strong> (free, about 11 GB in total)
+        <pre class="terminal">ollama pull llama3.2:3b &amp;&amp; ollama pull qwen3:8b
+ollama pull gemma3:4b &amp;&amp; ollama pull nomic-embed-text</pre></li>
+      <li><strong>Start LogSentinel</strong>
+        <pre class="terminal">cp .env.example .env      <span class="c"># set a password and UI_SECRET</span>
+docker compose -f docker-compose.prod.yml --profile prod up -d --build</pre></li>
+      <li><strong>Create your key</strong>
+        <pre class="terminal">docker compose -f docker-compose.prod.yml --profile prod exec api \
+  python scripts/create_api_key.py --name me</pre></li>
+      <li><strong>Send logs and watch</strong> — paste lines on the <em>Send logs</em> page, or follow a growing log file:
+        <pre class="terminal">python scripts/tail_send.py --file /var/log/app.log --source web-1 --key &lt;KEY&gt;</pre></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" id="builder">
+  <div class="wrap">
+    <div class="builder reveal">
+      <div class="avatar" aria-hidden="true">D</div>
+      <div>
+        <span class="eyebrow">The builder</span>
+        <h2>Built by {{ builder.name }}</h2>
+        <p class="muted">LogSentinel was designed, built and tested from scratch — data, models, AI agents, API and this website.</p>
+        <p class="portfolio-line">For more such projects, check out my portfolio website – <a href="{{ builder.portfolio }}" target="_blank" rel="noopener noreferrer">{{ builder.portfolio_label }}</a></p>
+      </div>
+      <div class="socials">
+        <a class="social" href="{{ builder.github }}" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile of {{ builder.name }}">{{ ic.icon("github") }}</a>
+        <a class="social" href="{{ builder.linkedin }}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile of {{ builder.name }}">{{ ic.icon("linkedin") }}</a>
+        <a class="social" href="{{ builder.x }}" target="_blank" rel="noopener noreferrer" aria-label="X account {{ builder.x_handle }}">{{ ic.icon("x") }}</a>
+        <a class="social" href="{{ builder.portfolio }}" target="_blank" rel="noopener noreferrer" aria-label="Portfolio website">{{ ic.icon("globe") }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

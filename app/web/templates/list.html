@@ -1,41 +1,53 @@
 {% extends "base.html" %}
 {% block title %}Incidents · LogSentinel{% endblock %}
 {% block content %}
-<h1>Incidents</h1>
-<form method="get" action="/ui/incidents" class="filters">
-  <label>Status
-    <select name="status">
-      <option value="">any</option>
-      {% for s in statuses %}<option value="{{ s }}"{% if s == status %} selected{% endif %}>{{ s }}</option>{% endfor %}
-    </select>
-  </label>
-  <label>Category
-    <select name="category">
-      <option value="">any</option>
-      {% for c in categories %}<option value="{{ c }}"{% if c == category %} selected{% endif %}>{{ c }}</option>{% endfor %}
-    </select>
-  </label>
-  <button type="submit">Filter</button>
-</form>
-{% if not rows %}
-<p>No incidents match.</p>
-{% else %}
-<table class="incidents">
-  <thead><tr><th>When (UTC)</th><th>Incident</th><th>Category</th><th>Severity</th><th>Cause verified?</th><th>Status</th></tr></thead>
-  <tbody>
-  {% for r in rows %}
-  <tr>
-    <td>{{ r.window_start.strftime("%Y-%m-%d %H:%M") }}</td>
-    <td><a href="/ui/incidents/{{ r.id }}">{{ r.title or r.id }}</a><br><small>{{ r.id }} · {{ r.source }}</small></td>
-    <td>{{ r.category or "—" }}</td>
-    <td>{{ r.severity or "—" }}</td>
-    {% set vs = (r.verdicts or []) | map(attribute="verdict") | list %}
-    <td>{% if "supported" in vs %}supported{% elif "partial" in vs %}<span class="badge partial">partial only</span>{% else %}<span class="muted">no</span>{% endif %}</td>
-    <td>{% if r.llm_status == "unavailable" %}<span class="badge warn">fallback</span>{% else %}{{ r.status }}{% endif %}</td>
-  </tr>
-  {% endfor %}
-  </tbody>
-</table>
-{% if next_cursor %}<p><a href="/ui/incidents?status={{ status }}&amp;category={{ category }}&amp;cursor={{ next_cursor | urlencode }}">Older incidents →</a></p>{% endif %}
-{% endif %}
+<section class="page-hero">
+  <div class="wrap">
+    <span class="eyebrow">Incidents</span>
+    <h1>Everything that looked wrong</h1>
+    <p>Newest first. Click an incident to see the causes the AI team found and the log lines behind them.</p>
+  </div>
+</section>
+<div class="wrap page">
+  <form method="get" action="/ui/incidents" class="filters">
+    <label>Status
+      <select name="status">
+        <option value="">any</option>
+        {% for s in statuses %}<option value="{{ s }}"{% if s == status %} selected{% endif %}>{{ s }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Category
+      <select name="category">
+        <option value="">any</option>
+        {% for c in categories %}<option value="{{ c }}"{% if c == category %} selected{% endif %}>{{ c }}</option>{% endfor %}
+      </select>
+    </label>
+    <button type="submit">Filter</button>
+    {% if status or category %}<a class="btn outline" href="/ui/incidents">Clear</a>{% endif %}
+    {% if refresh %}<span class="refresh-note"><span class="badge info live">live</span> refreshes every {{ refresh }} s while analyses run</span>{% endif %}
+  </form>
+  {% if not rows %}
+  <div class="panel empty">{{ ic.icon("empty") }}<p>No incidents match.{% if not status and not category %} <a href="/ui/send">Send some log lines</a> to get started.{% endif %}</p></div>
+  {% else %}
+  <div class="table-wrap rise">
+  <table class="incidents">
+    <thead><tr><th>When (UTC)</th><th>Incident</th><th>Category</th><th>Severity</th><th>Cause verified?</th><th>Status</th></tr></thead>
+    <tbody>
+    {% for r in rows %}
+    <tr>
+      <td>{{ r.window_start.strftime("%Y-%m-%d %H:%M") }}</td>
+      <td><a href="/ui/incidents/{{ r.id }}">{{ r.title or r.id }}</a><br><small>{{ r.id }} · {{ r.source }}</small></td>
+      <td>{{ (r.category or "—") | replace("_", " ") }}</td>
+      <td><span class="sev {{ r.severity or '' }}">{{ r.severity or "—" }}</span></td>
+      {% set vs = (r.verdicts or []) | map(attribute="verdict") | list %}
+      <td>{% if "supported" in vs %}<span class="badge ok">supported</span>{% elif "partial" in vs %}<span class="badge partial">partial only</span>{% else %}<span class="muted">no</span>{% endif %}</td>
+      <td>{% include "_status.html" %}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% if next_cursor %}<p class="mt"><a class="btn outline" href="/ui/incidents?status={{ status }}&amp;category={{ category }}&amp;cursor={{ next_cursor | urlencode }}">Older incidents {{ ic.icon("arrow") }}</a></p>{% endif %}
+  {% endif %}
+</div>
 {% endblock %}

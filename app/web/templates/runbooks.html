@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Runbooks · LogSentinel{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="wrap">
+    <span class="eyebrow">Runbooks</span>
+    <h1>Search the how-to guides</h1>
+    <p>Runbooks are short guides on fixing common problems. The Detective searches them while it works; here you can search them yourself.</p>
+  </div>
+</section>
+<div class="wrap page">
+  <div class="help">{{ ic.icon("info") }}<div><p><strong>Search by meaning, not by exact words.</strong> Your question is turned into numbers
+    by a small local model (<code>nomic-embed-text</code>), and the guides whose meaning is closest come first. Try
+    <em>"data block not replicated"</em> or <em>"disk full on a node"</em>.</p></div></div>
+  <form method="get" action="/ui/runbooks" class="search" role="search">
+    <input type="search" name="q" value="{{ q }}" maxlength="500" placeholder="Describe the problem in your own words" aria-label="Search runbooks" required>
+    <button type="submit">{{ ic.icon("search") }} Search</button>
+  </form>
+  {% if error %}<p class="notice error" role="alert">{{ error }}</p>{% endif %}
+  {% if hits is not none %}
+    {% if not hits %}
+    <div class="panel empty">{{ ic.icon("empty") }}<p>No runbooks are loaded yet (see <code>docs/DEPLOY.md</code>, step 6).</p></div>
+    {% else %}
+    <ol class="hits">
+      {% for h in hits %}
+      <li class="card lift">
+        <div class="row m0"><h3 class="m0">{{ loop.index }}. {{ h.title }}</h3><span class="badge info">{{ h.component }}</span></div>
+        <div class="match"><span>match</span><span class="track" aria-hidden="true"><span class="fill w{{ (h.similarity * 100) | int | pct(100) }}"></span></span><span>{{ "%.2f" | format(h.similarity) }}</span></div>
+        <p class="meta"><code>{{ h.id }}</code> · source: <a href="{{ h.source_url }}" target="_blank" rel="noopener noreferrer">{{ h.source_url | truncate(70) }}</a></p>
+      </li>
+      {% endfor %}
+    </ol>
+    {% endif %}
+  {% endif %}
+</div>
+{% endblock %}
