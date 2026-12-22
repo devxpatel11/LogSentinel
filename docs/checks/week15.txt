@@ -1,0 +1,148 @@
+# Week 15 P-CHECK — 2026-12-22 — branch week15-hardening (commits 0f6f835, 2b4277a on top of aa0835d);
+# compose project lsw15 (4 API processes). Raw logs and data are not in the repository.
+
+## make reproduce   (make is not installed on this Windows laptop: the target's command was run)
+$ .venv/Scripts/python.exe ml/reproduce.py --dataset HDFS     # run 1
+== 1. checksums (docs/data.sha256)
+  OK   data/raw/HDFS_v1/HDFS.log
+  OK   data/raw/HDFS_v1/preprocessed/anomaly_label.csv
+  OK   data/raw/BGL/BGL.log
+  OK   data/samples/BGL_2k.log_structured.csv
+  OK   data/samples/BGL_2k.log_templates.csv
+  OK   data/samples/HDFS_2k.log_structured.csv
+  OK   data/samples/HDFS_2k.log_templates.csv
+  OK   data/samples/BGL_2k.log
+  OK   data/samples/HDFS_2k.log
+== 2. environment
+== 3. rebuild sessions and features into data/reproduce/
+  identical  sessions.npz
+  identical  templates.json
+  identical  features/meta.json
+  identical  features/train_counts.npz
+  identical  features/val_counts.npz
+  identical  features/test_counts.npz
+  identical  features/train_seq.npz
+  identical  features/val_seq.npz
+  identical  features/test_seq.npz
+  identical  features/train_normal_idx.npy
+== 4. models from frozen configs and seeds (--reproduce)
+  isolation_forest  final 0.1752  reproduced 0.1752  diff 0.0000
+  logreg            final 0.9952  reproduced 0.9952  diff 0.0000
+  lstm_seed0        final 0.7320  reproduced 0.7320  diff 0.0000
+  lstm_seed1        final 0.7025  reproduced 0.7025  diff 0.0000
+  lstm_seed2        final 0.7076  reproduced 0.7076  diff 0.0000
+  mlp_seed0         final 0.9952  reproduced 0.9952  diff 0.0000
+  mlp_seed1         final 0.9955  reproduced 0.9955  diff 0.0000
+  mlp_seed2         final 0.9952  reproduced 0.9952  diff 0.0000
+  pca               final 0.8724  reproduced 0.8724  diff 0.0000
+  random_forest     final 0.9773  reproduced 0.9773  diff 0.0000
+== 5. test ledger check
+test ledger OK: 12 final models, each evaluated once; 23 reproduction runs
+== 6. export MLflow runs
+REPRODUCED in 556 s -> reports/reproduce/run_20261222T060435Z.json
+[exit 0]
+
+$ .venv/Scripts/python.exe ml/reproduce.py --dataset HDFS     # run 2
+== 1. checksums (docs/data.sha256)
+  OK   data/raw/HDFS_v1/HDFS.log
+  OK   data/raw/HDFS_v1/preprocessed/anomaly_label.csv
+  OK   data/raw/BGL/BGL.log
+  OK   data/samples/BGL_2k.log_structured.csv
+  OK   data/samples/BGL_2k.log_templates.csv
+  OK   data/samples/HDFS_2k.log_structured.csv
+  OK   data/samples/HDFS_2k.log_templates.csv
+  OK   data/samples/BGL_2k.log
+  OK   data/samples/HDFS_2k.log
+== 2. environment
+== 3. rebuild sessions and features into data/reproduce/
+  identical  sessions.npz
+  identical  templates.json
+  identical  features/meta.json
+  identical  features/train_counts.npz
+  identical  features/val_counts.npz
+  identical  features/test_counts.npz
+  identical  features/train_seq.npz
+  identical  features/val_seq.npz
+  identical  features/test_seq.npz
+  identical  features/train_normal_idx.npy
+== 4. models from frozen configs and seeds (--reproduce)
+  isolation_forest  final 0.1752  reproduced 0.1752  diff 0.0000
+  logreg            final 0.9952  reproduced 0.9952  diff 0.0000
+  lstm_seed0        final 0.7320  reproduced 0.7320  diff 0.0000
+  lstm_seed1        final 0.7025  reproduced 0.7025  diff 0.0000
+  lstm_seed2        final 0.7076  reproduced 0.7076  diff 0.0000
+  mlp_seed0         final 0.9952  reproduced 0.9952  diff 0.0000
+  mlp_seed1         final 0.9955  reproduced 0.9955  diff 0.0000
+  mlp_seed2         final 0.9952  reproduced 0.9952  diff 0.0000
+  pca               final 0.8724  reproduced 0.8724  diff 0.0000
+  random_forest     final 0.9773  reproduced 0.9773  diff 0.0000
+== 5. test ledger check
+test ledger OK: 12 final models, each evaluated once; 33 reproduction runs
+== 6. export MLflow runs
+REPRODUCED in 559 s -> reports/reproduce/run_20261222T061353Z.json
+vs previous run: {"previous_run": "2026-12-22T06:04:35+00:00", "max_abs_diff": 0.0, "within_tolerance": true, "per_model": {"isolation_forest": 0.0, "logreg": 0.0, "lstm_seed0": 0.0, "lstm_seed1": 0.0, "lstm_seed2": 0.0, "mlp_seed0": 0.0, "mlp_seed1": 0.0, "mlp_seed2": 0.0, "pca": 0.0, "random_forest": 0.0}}
+[exit 0]
+
+## locust (the masterbook command; protocol of docs/PERFORMANCE.md: worker stopped, ingest tables
+## emptied, worker started, then the run; the client ledger is checked against Postgres afterwards)
+== 2026-12-22T06:26:06Z stop worker, reset ingest tables, start worker
+ Container lsw15-worker-1 Stopped 
+emptied anomaly_scores, session_events, log_events, ingest_batches, templates, parser_state (2,300,000 log events removed)
+ Container lsw15-worker-1 Started 
+== 2026-12-22T06:26:23Z locust -f tests/load/locustfile.py --headless -u 20 -r 5 -t 5m --host http://localhost:8000
+INFO/locust.main: Starting Locust 2.48.0
+INFO/locust.main: Run time limit set to 300 seconds
+INFO/locust.runners: Ramping to 20 users at a rate of 5.00 per second
+INFO/locust.runners: All users spawned: {"IngestClient": 20} (20 total users)
+INFO/locust.main: --run-time limit reached, shutting down
+INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/ingest                                                                      1485     0(0.00%) |    129      39    2449     94 |    4.97        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      1485     0(0.00%) |    129      39    2449     94 |    4.97        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+POST     /v1/ingest                                                                             94    110    110    120    160    200    320   2100   2400   2400   2400   1485
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                             94    110    110    120    160    200    320   2100   2400   2400   2400   1485
+
+ledger: reports\perf\locust_w15check.json (1485 requests, 1485 acknowledged)
+locust exit=0
+== 2026-12-22T06:31:24Z loadtest_report
+$ python scripts/loadtest_report.py reports/perf/locust_w15check.json --wait 1800 --out reports/perf/report_w15check.json
+steady state (first 20 batches excluded as warm-up): 1465 requests in 292.1 s
+  throughput 2507.8 lines/s | p50 93.0 | p95 187.9 | p99 240.6 | max 385.9 ms | error rate 0.0
+  loss check: {"acked_batches": 1485, "acked_lines": 742500, "missing_batches": 0, "accepted_mismatch": 0, "stored_mismatch": 0, "lost_lines": 0, "unacked_but_stored_batches": 0, "ok": true}
+  invariants after the worker drained the queue (306.0 s): {"batches": 1485, "accepted_events": 742500, "stored_events": 742500, "unprocessed_batches": 0, "batches_with_count_mismatch": 0, "duplicate_keys": 0, "processed_events_without_template": 0, "ok": true}
+  meets_throughput True | meets_p95 True | zero_loss True
+  note: Locust's whole-run table above includes the 20 warm-up batches; all 20 requests slower than
+  1 s are exactly those (seq 0-19, sent while Locust opened its connections to API processes that
+  had been idle for hours); the slowest steady request took 385.9 ms.
+[exit 0]
+
+## pip-audit
+$ .venv/Scripts/python.exe -m pip_audit
+Found 1 known vulnerability in 1 package
+Name   Version ID              Fix Versions
+pillow 13.0.0  CVE-2026-137940
+torch: Dependency not found on PyPI and could not be audited: torch (2.15.0+cpu)
+[exit 1]
+# pillow 13.0.0 is the newest release (pip index versions pillow), so no fix exists yet. pillow comes
+# only with matplotlib (offline figures); it is absent from the API and worker images:
+$ docker run --rm --entrypoint python lsw15-worker -c "...find_spec('PIL')..."  -> PIL in worker image: False
+$ docker run --rm --entrypoint python lsw15-api -c "...find_spec('PIL')..."     -> PIL in api image: False
+# Accepted and recorded in docs/SECURITY.md (Dependency scan row); JSON: reports/security/pip_audit_pcheck.json
+
+## pytest -q --cov=app
+$ .venv/Scripts/python.exe -m pytest -q -p no:cacheprovider --cov=app
+TOTAL                           4332    158    96%
+554 passed, 21 skipped, 8 xfailed, 14 warnings in 248.18s (0:04:08)
+[exit 0]
+# LLM-backed injection suites, run separately: RUN_LLM_TESTS=1 pytest tests/test_injection.py tests/test_injection_e2e.py
+# -> 61 passed in 5303.09s (1:28:23)
+
+## git tag week15-done
+# not created: tags are the owner's action (docs/STATE.md, owner items)

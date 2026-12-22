@@ -1,0 +1,106 @@
+{
+ "mode": "worker-kill",
+ "source": "rebuilt from incident_events and llm_calls: the harness finished the run but crashed while deleting its temp dir (Windows still held the killed worker's log file) before writing this file; scripts/chaos_llm.py now ignores cleanup errors. Worker log tails were lost.",
+ "incident": "inc-a8ae00981d98",
+ "created": "2026-12-22T01:51:42+00:00",
+ "kill": "about 5 s after the TRIAGE->ANALYSE event, i.e. inside the DETECTIVE call (Popen.kill, no clean shutdown)",
+ "stale_s": 1800,
+ "events": [
+  {
+   "seq": 1,
+   "from": null,
+   "to": "TRIAGE",
+   "at": "2026-12-22T01:51:46+00:00"
+  },
+  {
+   "seq": 2,
+   "from": "TRIAGE",
+   "to": "ANALYSE",
+   "at": "2026-12-22T01:52:35+00:00"
+  },
+  {
+   "seq": 3,
+   "from": null,
+   "to": "TRIAGE",
+   "at": "2026-12-22T02:22:49+00:00"
+  },
+  {
+   "seq": 4,
+   "from": "TRIAGE",
+   "to": "ANALYSE",
+   "at": "2026-12-22T02:23:35+00:00"
+  },
+  {
+   "seq": 5,
+   "from": "ANALYSE",
+   "to": "VERIFY",
+   "at": "2026-12-22T02:35:48+00:00"
+  },
+  {
+   "seq": 6,
+   "from": "VERIFY",
+   "to": "REPORT",
+   "at": "2026-12-22T02:36:40+00:00"
+  },
+  {
+   "seq": 7,
+   "from": "REPORT",
+   "to": "DONE",
+   "at": "2026-12-22T02:36:40+00:00"
+  }
+ ],
+ "llm_calls": [
+  {
+   "role": "scout",
+   "ok": true,
+   "latency_ms": 42782,
+   "at": "2026-12-22T01:52:35+00:00",
+   "error": null
+  },
+  {
+   "role": "scout",
+   "ok": true,
+   "latency_ms": 39921,
+   "at": "2026-12-22T02:23:35+00:00",
+   "error": null
+  },
+  {
+   "role": "detective",
+   "ok": true,
+   "latency_ms": 733487,
+   "at": "2026-12-22T02:35:48+00:00",
+   "error": null
+  },
+  {
+   "role": "judge",
+   "ok": true,
+   "latency_ms": 16530,
+   "at": "2026-12-22T02:36:05+00:00",
+   "error": null
+  },
+  {
+   "role": "judge",
+   "ok": true,
+   "latency_ms": 20048,
+   "at": "2026-12-22T02:36:25+00:00",
+   "error": null
+  },
+  {
+   "role": "judge",
+   "ok": true,
+   "latency_ms": 15125,
+   "at": "2026-12-22T02:36:40+00:00",
+   "error": null
+  }
+ ],
+ "silence_after_analyse_s": 1814.7,
+ "resumed_after_kill_s_approx": 1809.7,
+ "final_after_resume_s": 830.9,
+ "final_after_kill_s_approx": 2640.6,
+ "outcome": {
+  "status": "done",
+  "llm_status": "ok",
+  "analysis_ms": 830940
+ },
+ "detective_calls_from_killed_worker": 0
+}

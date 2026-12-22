@@ -79,6 +79,10 @@ def main(argv: list[str] | None = None) -> int:
         threading.Thread(
             target=sweep_incidents_forever, args=(connection, stop), daemon=True
         ).start()
+        if settings.incident_detection_enabled:  # Week 15: flagged sessions -> incidents
+            from app.incidents.live import detect_forever
+
+            threading.Thread(target=detect_forever, args=(connection, stop), daemon=True).start()
     else:
         queue = BatchQueue(connection, settings)
         _preload()  # before the first fork

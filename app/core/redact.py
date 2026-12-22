@@ -29,6 +29,7 @@ from __future__ import annotations
 
 import ipaddress
 import re
+from functools import lru_cache
 
 REDACTION_IMPLEMENTED = True
 
@@ -78,8 +79,8 @@ _INTERNAL_V4 = [
 ]
 
 
-def _ipv4(match: re.Match[str]) -> str:
-    text = match.group(0)
+@lru_cache(maxsize=4096)  # P0: logs repeat the same node addresses; parsing each was the top cost
+def _ipv4_text(text: str) -> str:
     try:
         addr = ipaddress.IPv4Address(text)
     except ValueError:  # e.g. 999.1.1.1: not an address, leave it
@@ -87,6 +88,10 @@ def _ipv4(match: re.Match[str]) -> str:
     if any(addr in net for net in _INTERNAL_V4):
         return text  # internal node address: kept on purpose (docs/SECURITY.md)
     return IP
+
+
+def _ipv4(match: re.Match[str]) -> str:
+    return _ipv4_text(match.group(0))
 
 
 def _ipv6(match: re.Match[str]) -> str:
@@ -101,10 +106,16 @@ def _ipv6(match: re.Match[str]) -> str:
 def redact(line: str) -> str:
     line = _AUTH_SCHEME.sub(lambda m: f"{m.group(1)} {TOKEN}", line)
     line = _KEY_VALUE.sub(lambda m: f"{m.group(1)}{m.group(2)}{TOKEN}", line)
-    line = _JWT.sub(TOKEN, line)
-    line = _LSK.sub(TOKEN, line)
-    line = _AWS_KEY_ID.sub(TOKEN, line)
-    line = _EMAIL.sub(EMAIL, line)
+    # P0: these four patterns contain a fixed, case-sensitive literal; skipping the regex when the
+    # literal is absent cannot change the result and halves the redaction time per batch.
+    if "eyJ" in line:
+        line = _JWT.sub(TOKEN, line)
+    if "lsk_" in line:
+        line = _LSK.sub(TOKEN, line)
+    if "AKIA" in line or "ASIA" in line:
+        line = _AWS_KEY_ID.sub(TOKEN, line)
+    if "@" in line:
+        line = _EMAIL.sub(EMAIL, line)
     line = _IPV6.sub(_ipv6, line)
     line = _IPV4.sub(_ipv4, line)
     line = _HEX.sub(TOKEN, line)

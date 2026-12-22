@@ -14,6 +14,7 @@ from fastapi import FastAPI
 
 from app import __version__
 from app.api import auth, health, incidents, ingest, runbooks
+from app.core.breaker import Breaker
 from app.core.config import Settings, get_settings
 from app.core.errors import install_error_handlers
 from app.core.limits import BodySizeLimitMiddleware
@@ -42,12 +43,20 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     redis_client = redis.Redis.from_url(
         settings.redis_url, socket_timeout=0.5, socket_connect_timeout=0.5
     )
+    # P1: one breaker for both Redis users. With Redis unreachable a call can take ~4 s (DNS);
+    # after one failure both skip Redis for 5 s instead of every request paying again.
+    redis_breaker = Breaker(cooldown=5.0)
     app.state.rate_limiter = RateLimiter(
-        redis_client, settings.rate_limit_per_minute, settings.rate_limit_fail_open
+        redis_client,
+        settings.rate_limit_per_minute,
+        settings.rate_limit_fail_open,
+        breaker=redis_breaker,
     )
     # E0: accepted batches are handed to the worker through an RQ queue (best-effort enqueue;
     # the worker's sweeper catches anything that could not be enqueued).
-    app.state.batch_queue = BatchQueue(make_queue_connection(settings, timeout=0.5), settings)
+    app.state.batch_queue = BatchQueue(
+        make_queue_connection(settings, timeout=0.5), settings, breaker=redis_breaker
+    )
 
     install_error_handlers(app)
     app.include_router(health.router)

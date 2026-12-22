@@ -33,7 +33,7 @@ live at `http://localhost:8000/docs` and `/openapi.json`). Base URL in developme
 | 422 | `validation_error` | Invalid JSON shape or types, or a limit below exceeded |
 | 429 | `rate_limited` | Over the per-key limit; retry after `Retry-After` seconds |
 | 500 | `internal_error` | Unexpected server error (details only in the server log, by `request_id`) |
-| 503 | `service_unavailable` | Rate limiter down while configured to fail closed |
+| 503 | `service_unavailable` | Rate limiter down while configured to fail closed; or the database is unreachable (restart, lost connection; `Retry-After: 5`, resend with the same idempotency key) |
 
 **Why 413 for the body but 422 for the other limits?** 413 is the transport-level answer: the
 server refuses to read a body that large at all, before parsing. Events-per-batch and line length

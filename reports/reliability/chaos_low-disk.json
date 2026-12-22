@@ -1,0 +1,26 @@
+{
+  "batches": 100,
+  "accepted_events": 100000,
+  "stored_events": 100000,
+  "unprocessed_batches": 0,
+  "batches_with_count_mismatch": 0,
+  "duplicate_keys": 0,
+  "processed_events_without_template": 0,
+  "ok": true,
+  "mode": "low-disk",
+  "source": "chaos-low-disk-dc72f6a9",
+  "lines_sent": 100000,
+  "client_accepted": 100000,
+  "client_resends": 20,
+  "client_statuses": {
+    "202": 100,
+    "503": 20
+  },
+  "ingest_seconds": 38.0,
+  "until_all_processed_seconds": 57.1,
+  "chaos_events": [
+    "   2.1s first failed batch (volume full)",
+    "  32.3s ballast deleted"
+  ],
+  "date": "2026-12-22T02:42:05+00:00"
+}

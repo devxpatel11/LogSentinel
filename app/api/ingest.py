@@ -21,16 +21,31 @@ from typing import Annotated, Any
 
 from fastapi import APIRouter, Request, Response
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
-from sqlalchemy import select
+from sqlalchemy import String, bindparam, select, text
+from sqlalchemy.dialects.postgresql import ARRAY, TIMESTAMP
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 
 from app.api.deps import DbSession, RateLimitedKey
 from app.core.config import Settings
 from app.core.errors import ApiError
 from app.core.redact import redact
-from app.db.models import IngestBatch, LogEvent, Source
+from app.db.models import IngestBatch, Source
 
 router = APIRouter(prefix="/v1", tags=["ingest"])
+
+# One statement for the whole batch (P0). The unique (source_id, idempotency_key) constraint still
+# guards against storing an event twice; the arrays are typed so psycopg sends them as arrays.
+_INSERT_EVENTS = text(
+    "INSERT INTO log_events (source_id, ts, raw_line, idempotency_key, batch_id) "
+    "SELECT :source_id, e.ts, e.line, e.key, :batch_id "
+    "FROM unnest(:ts, :lines, :keys) WITH ORDINALITY AS e(ts, line, key, n) "
+    "ORDER BY e.n "  # ids follow the line order: the worker reads a batch ORDER BY id
+    "ON CONFLICT (source_id, idempotency_key) DO NOTHING"
+).bindparams(
+    bindparam("ts", type_=ARRAY(TIMESTAMP(timezone=True))),
+    bindparam("lines", type_=ARRAY(String)),
+    bindparam("keys", type_=ARRAY(String)),
+)
 
 
 class EventIn(BaseModel):
@@ -111,6 +126,7 @@ def _source_id(db: DbSession, api_key_id: int, name: str) -> int:
         413: {"description": "Request body larger than 2 MB"},
         422: {"description": "Invalid body or a limit exceeded (events, line size, timestamp)"},
         429: {"description": "Rate limit exceeded; see Retry-After"},
+        503: {"description": "Database temporarily unavailable; resend with the same key"},
     },
 )
 def ingest(
@@ -153,22 +169,22 @@ def ingest(
         response.headers["Idempotent-Replayed"] = "true"
         return IngestAck(accepted=existing.accepted, batch_id=existing.id)
 
-    rows = [
+    # P0 (Week 15): one INSERT ... SELECT FROM unnest(...) per batch instead of one INSERT per
+    # row. With executemany the driver sends 500 statements and the server waits for each one
+    # (pg_stat_activity showed "ClientRead" during INSERT); under concurrent requests in one
+    # process every send also waits for the GIL. Three arrays, one round trip.
+    db.execute(
+        _INSERT_EVENTS,
         {
             "source_id": source_id,
-            "ts": ev.ts,
-            "raw_line": redact(ev.line),  # C2: redact before storage
-            "idempotency_key": f"{batch.idempotency_key}:{i}",
             "batch_id": new_id,
-        }
-        for i, ev in enumerate(batch.events)
-    ]
-    db.execute(
-        pg_insert(LogEvent).on_conflict_do_nothing(index_elements=["source_id", "idempotency_key"]),
-        rows,
+            "ts": [ev.ts for ev in batch.events],
+            "lines": [redact(ev.line) for ev in batch.events],  # C2: redact before storage
+            "keys": [f"{batch.idempotency_key}:{i}" for i in range(len(batch.events))],
+        },
     )
     db.commit()
     # E0: parsing happens in the worker, not in this request. Enqueue only AFTER the commit, so
     # the worker never looks for a batch that is not yet visible.
     request.app.state.batch_queue.enqueue(new_id)
-    return IngestAck(accepted=len(rows), batch_id=new_id)
+    return IngestAck(accepted=len(batch.events), batch_id=new_id)

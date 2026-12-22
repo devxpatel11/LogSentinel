@@ -63,10 +63,35 @@ env = Environment(
 )
 router = APIRouter(prefix="/ui", include_in_schema=False)
 _process_secret = secrets.token_hex(32)
+SHARED_SECRET_KEY = "logsentinel:ui_dev_secret"
+
+
+def _shared_dev_secret(app) -> str:  # type: ignore[no-untyped-def]
+    """Without UI_SECRET, one random secret shared by every API process through Redis.
+
+    Week 15 (P0) runs several uvicorn worker processes; a per-process secret would make a session
+    signed by one process invalid in the next. SET NX makes the first process's random value win;
+    the value is cached per process. If Redis is unreachable the process falls back to its own
+    secret (single-process behaviour). Production must set UI_SECRET instead."""
+    cached = getattr(app.state, "ui_dev_secret", None)
+    if cached:
+        return cached
+    try:
+        client = app.state.rate_limiter.client
+        client.set(SHARED_SECRET_KEY, secrets.token_hex(32), nx=True)
+        value = client.get(SHARED_SECRET_KEY)
+        shared = value.decode() if isinstance(value, bytes) else value
+    except Exception:  # Redis down or no limiter (tests): this process's own secret, not cached
+        return _process_secret
+    if not shared:
+        return _process_secret
+    app.state.ui_dev_secret = shared
+    return shared
 
 
 def _secret(request: Request) -> bytes:
-    return (request.app.state.settings.ui_secret or _process_secret).encode()
+    configured = request.app.state.settings.ui_secret
+    return (configured or _shared_dev_secret(request.app)).encode()
 
 
 def _sign(secret: bytes, payload: str) -> str:

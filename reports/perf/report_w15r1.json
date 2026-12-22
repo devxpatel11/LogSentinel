@@ -1,0 +1,92 @@
+{
+  "targets": {
+    "lines_per_s": 1000,
+    "p95_ms": 200.0
+  },
+  "summary": {
+    "runs": 1,
+    "median_run": "w15r1",
+    "median": {
+      "lines_per_s": 2503.7,
+      "p50_ms": 508.2,
+      "p95_ms": 660.5,
+      "p99_ms": 718.6,
+      "max_ms": 776.0,
+      "error_rate": 0.0
+    },
+    "range": {
+      "lines_per_s": [
+        2503.7,
+        2503.7
+      ],
+      "p50_ms": [
+        508.2,
+        508.2
+      ],
+      "p95_ms": [
+        660.5,
+        660.5
+      ],
+      "p99_ms": [
+        718.6,
+        718.6
+      ],
+      "max_ms": [
+        776.0,
+        776.0
+      ],
+      "error_rate": [
+        0.0,
+        0.0
+      ]
+    },
+    "p95_spread_vs_median": 0.0,
+    "all_zero_loss": true,
+    "all_meet_targets": false
+  },
+  "runs": [
+    {
+      "run": "w15r1",
+      "source": "locust-w15r1",
+      "users": 20,
+      "batch": 500,
+      "started": "2026-12-21T21:47:02.689079+00:00",
+      "requests_total": 1485,
+      "requests_steady": 1465,
+      "window_s": 292.6,
+      "lines_per_s": 2503.7,
+      "p50_ms": 508.2,
+      "p95_ms": 660.5,
+      "p99_ms": 718.6,
+      "max_ms": 776.0,
+      "error_rate": 0.0,
+      "statuses_steady": {
+        "202": 1465
+      },
+      "drain_wait_s": 301.7,
+      "loss": {
+        "acked_batches": 1485,
+        "acked_lines": 742500,
+        "missing_batches": 0,
+        "accepted_mismatch": 0,
+        "stored_mismatch": 0,
+        "lost_lines": 0,
+        "unacked_but_stored_batches": 0,
+        "ok": true
+      },
+      "invariants": {
+        "batches": 1485,
+        "accepted_events": 742500,
+        "stored_events": 742500,
+        "unprocessed_batches": 0,
+        "batches_with_count_mismatch": 0,
+        "duplicate_keys": 0,
+        "processed_events_without_template": 0,
+        "ok": true
+      },
+      "meets_throughput": true,
+      "meets_p95": false,
+      "zero_loss": true
+    }
+  ]
+}

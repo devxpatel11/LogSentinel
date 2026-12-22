@@ -10,11 +10,12 @@ endif
 DATASET ?= HDFS
 
 .PHONY: help test lint sessions features train_baselines_full train_baselines report_baselines \
-        train_mlp train_lstm eval_lstm_val
+        train_mlp train_lstm eval_lstm_val reproduce load_test audit coverage
 
 help:
 	@echo "test | lint | sessions | features | train_baselines_full | train_baselines"
 	@echo "report_baselines | train_mlp | train_lstm | eval_lstm_val   (DATASET=$(DATASET))"
+	@echo "reproduce | load_test | audit | coverage                     (Week 15)"
 
 test:
 	$(PYTHON) -m pytest -q
@@ -48,3 +49,20 @@ train_lstm:
 
 eval_lstm_val:
 	$(PYTHON) ml/training/eval_detector.py --dataset $(DATASET) --split val
+
+# P3: checksums -> rebuild sessions/features (compared, never overwritten) -> baselines, MLP and
+# LSTM from frozen configs and seeds -> ledger check -> MLflow export. See docs/REPRODUCE.md.
+reproduce:
+	$(PYTHON) ml/reproduce.py --dataset HDFS
+
+# P0: needs the stack running and LOGSENTINEL_API_KEY set; then scripts/loadtest_report.py.
+load_test:
+	$(PYTHON) -m locust -f tests/load/locustfile.py --headless -u 20 -r 5 -t 5m --host http://localhost:8000
+
+# P2: known vulnerabilities in the installed dependencies.
+audit:
+	$(PYTHON) -m pip_audit
+
+# P4
+coverage:
+	$(PYTHON) -m pytest -q --cov=app --cov-report=term-missing:skip-covered

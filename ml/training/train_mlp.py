@@ -1,6 +1,7 @@
 """MLP on session count vectors (G3), compared fairly with the Week 5 baselines.
 
     python ml/training/train_mlp.py --dataset HDFS --seeds 0 1 2
+    python ml/training/train_mlp.py --dataset HDFS --reproduce   # P3: frozen config, +-0.01 check
 
 Same protocol as train_baselines.py: features log1p(count) (no fitted scaler, so nothing leaks from
 validation/test); a 4-config tuning budget (hidden size x learning rate, like the 4 configs per
@@ -31,7 +32,7 @@ from torch.utils.data import DataLoader, Dataset  # noqa: E402
 from app.ml.evaluate import best_f1_threshold, bootstrap_ci, evaluate  # noqa: E402
 from app.ml.features import load_meta, load_split  # noqa: E402
 from app.ml.nn.torch_mlp import TorchMLP, get_device, set_seed  # noqa: E402
-from app.ml.tracking import final_done, log_run  # noqa: E402
+from app.ml.tracking import final_done, ledger_rows, log_run  # noqa: E402
 
 GRID = [{"hidden": h, "lr": lr} for h in (32, 128) for lr in (1e-3, 3e-3)]
 OUT = ROOT / "reports" / "baselines"
@@ -99,7 +100,14 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
     ap.add_argument("--dataset", choices=["HDFS", "BGL"], default="HDFS")
     ap.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2])
+    ap.add_argument(
+        "--reproduce",
+        action="store_true",
+        help="P3: retrain the frozen config per seed; test F1 must be within +-0.01 of the ledger",
+    )
     args = ap.parse_args(argv)
+    if args.reproduce:
+        return reproduce(args.dataset, args.seeds)
     if any(final_done(args.dataset, f"mlp_seed{s}") for s in args.seeds):
         raise SystemExit("test set already used for this MLP seed (see the ledger); refusing")
     torch.set_num_threads(max(1, torch.get_num_threads()))
@@ -186,6 +194,46 @@ def main(argv: list[str] | None = None) -> int:
         )
         save_summary(args.dataset, cfg, per_seed, device)  # after EVERY seed (crash safety)
     return 0
+
+
+def reproduce(dataset: str, seeds: list[int], tol: float = 0.01) -> int:
+    """P3: retrain the FROZEN config (no tuning) per seed, threshold on validation exactly like the
+    final run, score TEST and compare with the ledger's final F1. Logged with purpose=reproduction
+    (not another model selection); weights and result files are not overwritten."""
+    cfg = json.loads((OUT / f"{dataset}_results.json").read_text(encoding="utf-8"))["mlp"]["config"]
+    finals = {
+        r["model"]: r["test_f1"]
+        for r in ledger_rows()
+        if r["purpose"] == "final" and r.get("dataset") == dataset
+    }
+    torch.set_num_threads(max(1, torch.get_num_threads()))
+    device = get_device()
+    features = ROOT / "data" / "processed" / dataset / "features"
+    meta = {k: v for k, v in load_meta(features).items() if k != "vocabulary_template_ids"}
+    tr, va, te = (load_split(features, s) for s in ("train", "val", "test"))
+    train, val, test = SparseRows(tr.x, tr.y), SparseRows(va.x, va.y), SparseRows(te.x, te.y)
+    ok = True
+    for seed in seeds:
+        model, _, hist = train_one(cfg, seed, train, val, device)
+        s_val, s_test = scores(model, val, device), scores(model, test, device)
+        thr = best_f1_threshold(val.y, s_val)
+        vm, tm = evaluate(val.y, s_val, thr), evaluate(test.y, s_test, thr)
+        name = f"mlp_seed{seed}"
+        diff = abs(tm.f1 - finals[name])
+        ok &= diff <= tol
+        log_run(
+            experiment=f"baselines-{dataset}",
+            run_name=f"mlp-seed{seed}-reproduction",
+            params={"model": name, "dataset": dataset, "seed": seed, "epochs": len(hist), **cfg},
+            val_metrics={"f1": vm.f1, "pr_auc": vm.pr_auc, "threshold": thr},
+            test_metrics=tm.as_dict(),
+            data_meta=meta,
+            final=True,
+            tags={"purpose": "reproduction"},
+        )
+        print(f"{name:17s} test F1 {tm.f1:.4f}  ledger {finals[name]:.4f}  diff {diff:.4f}")
+    print("REPRODUCED" if ok else f"NOT REPRODUCED (diff > {tol})")
+    return 0 if ok else 1
 
 
 def save_summary(dataset: str, cfg: dict, per_seed: dict, device) -> None:  # type: ignore[no-untyped-def]

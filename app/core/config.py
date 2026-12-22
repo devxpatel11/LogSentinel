@@ -59,6 +59,15 @@ class Settings(BaseSettings):
     # never block log parsing on the ingest queue
     analysis_timeout_seconds: int = 900  # one deadline per incident (orchestrator -> FALLBACK)
 
+    # --- live incident detection (Week 15, app/incidents/live.py; runs in the analysis worker) ---
+    incident_detection_enabled: bool = True
+    incident_detect_interval_seconds: int = 60
+    incident_quiet_seconds: int = 120  # a session is complete when no event arrived for this long
+    incident_gap_seconds: int = 600  # K1 grouping gap between sessions of one incident
+    incident_max_new_per_pass: int = 20  # LLM06: bounded new analysis work per pass ...
+    incident_max_pending: int = 50  # ... and no detection while this many wait for analysis
+    incident_max_pending_per_source: int = 10  # ... at most this many of them from one source
+
     # --- web interface (O1) ---
     ui_secret: str | None = None  # signs the session cookie; unset = random per process (dev):
     # sessions then end when the API restarts. Set it in production (>= 32 random characters).

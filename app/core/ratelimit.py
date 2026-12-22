@@ -27,6 +27,8 @@ from dataclasses import dataclass
 
 import redis
 
+from app.core.breaker import Breaker
+
 log = logging.getLogger("logsentinel.ratelimit")
 
 WINDOW_SECONDS = 60
@@ -53,11 +55,13 @@ class RateLimiter:
         limit: int,
         fail_open: bool,
         clock: Callable[[], float] = time.time,
+        breaker: Breaker | None = None,
     ) -> None:
         self.client = client
         self.limit = limit
         self.fail_open = fail_open
         self.clock = clock
+        self.breaker = breaker  # P1: skip Redis for a few seconds after it failed
 
     def hit(self, identity: str | int) -> Decision:
         now = self.clock()
@@ -65,15 +69,21 @@ class RateLimiter:
         retry_after = max(1, math.ceil((window + 1) * WINDOW_SECONDS - now))
         key = f"rl:{identity}:{window}"
         try:
+            if self.breaker is not None and not self.breaker.allow():
+                raise redis.ConnectionError("skipped: redis failed moments ago (breaker open)")
             pipe = self.client.pipeline(transaction=True)
             pipe.set(key, 0, ex=KEY_TTL_SECONDS, nx=True)
             pipe.incr(key)
             _, count = pipe.execute()
         except redis.RedisError as exc:
+            if self.breaker is not None and self.breaker.allow():
+                self.breaker.failure()  # a real failure (not a skip): open the breaker
             if self.fail_open:
                 log.warning("rate limiter degraded: redis unavailable (%s)", type(exc).__name__)
                 return Decision(True, self.limit, self.limit, retry_after, degraded=True)
             raise RateLimiterUnavailable from exc
+        if self.breaker is not None:
+            self.breaker.success()
         count = int(count)
         return Decision(
             allowed=count <= self.limit,

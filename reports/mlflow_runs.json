@@ -1,0 +1,1373 @@
+[
+ {
+  "experiment_id": "1",
+  "run_id": "779b0fc7f1f64e9d9e6dbd3d7a4cc9cd",
+  "run_name": "logreg-FINAL",
+  "start_time_utc": "2026-12-06T13:30:20.168000+00:00",
+  "purpose": "final",
+  "params": {
+   "C": "1.0",
+   "dataset": "HDFS",
+   "model": "logreg",
+   "seed": "42"
+  },
+  "metrics": {
+   "test_f1": 0.9952181709503886,
+   "test_f1_ci_high": 0.9973861142659897,
+   "test_f1_ci_low": 0.9929450146764635,
+   "test_fn": 14.0,
+   "test_fp": 2.0,
+   "test_n": 115007.0,
+   "test_positives": 1679.0,
+   "test_pr_auc": 0.995668281849979,
+   "test_pr_auc_ci_high": 0.9985284605894501,
+   "test_pr_auc_ci_low": 0.9921303812264128,
+   "test_precision": 0.9988002399520096,
+   "test_recall": 0.9916617033948779,
+   "test_threshold": 0.7340484857559204,
+   "test_tn": 113326.0,
+   "test_tp": 1665.0,
+   "val_f1": 0.9995003747189608,
+   "val_pr_auc": 0.9987726467787404,
+   "val_threshold": 0.7340484857559204
+  }
+ },
+ {
+  "experiment_id": "1",
+  "run_id": "765008399c8244e0adafbfae8ee4e0f5",
+  "run_name": "random_forest-FINAL",
+  "start_time_utc": "2026-12-06T13:31:34.746000+00:00",
+  "purpose": "final",
+  "params": {
+   "dataset": "HDFS",
+   "max_depth": "None",
+   "model": "random_forest",
+   "n_estimators": "100",
+   "seed": "42"
+  },
+  "metrics": {
+   "test_f1": 0.9772991850989522,
+   "test_f1_ci_high": 0.9822701617312903,
+   "test_f1_ci_low": 0.971978575052785,
+   "test_fn": 0.0,
+   "test_fp": 78.0,
+   "test_n": 115007.0,
+   "test_positives": 1679.0,
+   "test_pr_auc": 0.9999209723857997,
+   "test_pr_auc_ci_high": 1.0,
+   "test_pr_auc_ci_low": 0.9998226647191335,
+   "test_precision": 0.9556061468412066,
+   "test_recall": 1.0,
+   "test_threshold": 0.03,
+   "test_tn": 113250.0,
+   "test_tp": 1679.0,
+   "val_f1": 0.9991259832688226,
+   "val_pr_auc": 0.9999902198392601,
+   "val_threshold": 0.03
+  }
+ },
+ {
+  "experiment_id": "1",
+  "run_id": "6c3078f3709c434f9a1b884f342f3bed",
+  "run_name": "pca-FINAL",
+  "start_time_utc": "2026-12-06T13:32:06.614000+00:00",
+  "purpose": "final",
+  "params": {
+   "dataset": "HDFS",
+   "model": "pca",
+   "seed": "42",
+   "variance": "0.99"
+  },
+  "metrics": {
+   "test_f1": 0.8724343985450767,
+   "test_f1_ci_high": 0.8836618525348278,
+   "test_f1_ci_low": 0.8612401430958782,
+   "test_fn": 0.0,
+   "test_fp": 491.0,
+   "test_n": 115007.0,
+   "test_positives": 1679.0,
+   "test_pr_auc": 0.9343524098563488,
+   "test_pr_auc_ci_high": 0.941903703168618,
+   "test_pr_auc_ci_low": 0.9263884351899797,
+   "test_precision": 0.7737327188940092,
+   "test_recall": 1.0,
+   "test_threshold": 0.0001970108423847705,
+   "test_tn": 112837.0,
+   "test_tp": 1679.0,
+   "val_f1": 0.9551205538314633,
+   "val_pr_auc": 0.950748274038977,
+   "val_threshold": 0.0001970108423847705
+  }
+ },
+ {
+  "experiment_id": "1",
+  "run_id": "3f0df124fc774df0a16517ff585d5225",
+  "run_name": "isolation_forest-FINAL",
+  "start_time_utc": "2026-12-06T13:33:00.769000+00:00",
+  "purpose": "final",
+  "params": {
+   "dataset": "HDFS",
+   "max_samples": "4096",
+   "model": "isolation_forest",
+   "n_estimators": "100",
+   "seed": "42"
+  },
+  "metrics": {
+   "test_f1": 0.17515189608212864,
+   "test_f1_ci_high": 0.1885480272947525,
+   "test_f1_ci_low": 0.16073991149970468,
+   "test_fn": 1261.0,
+   "test_fp": 2676.0,
+   "test_n": 115007.0,
+   "test_positives": 1679.0,
+   "test_pr_auc": 0.07294891985676169,
+   "test_pr_auc_ci_high": 0.08475447321614392,
+   "test_pr_auc_ci_low": 0.062808004982275,
+   "test_precision": 0.13510019392372333,
+   "test_recall": 0.24895771292435973,
+   "test_threshold": 0.506508389790394,
+   "test_tn": 110652.0,
+   "test_tp": 418.0,
+   "val_f1": 0.6867338269207428,
+   "val_pr_auc": 0.5538586755434531,
+   "val_threshold": 0.506508389790394
+  }
+ },
+ {
+  "experiment_id": "1",
+  "run_id": "be4d564722264eadb26d063591c28f8a",
+  "run_name": "logreg-reproduction",
+  "start_time_utc": "2026-12-06T13:37:50.269000+00:00",
+  "purpose": "reproduction",
+  "params": {
+   "C": "1.0",
+   "dataset": "HDFS",
+   "model": "logreg",
+   "seed": "42"
+  },
+  "metrics": {
+   "test_f1": 0.9952181709503886,
+   "test_fn": 14.0,
+   "test_fp": 2.0,
+   "test_n": 115007.0,
+   "test_positives": 1679.0,
+   "test_pr_auc": 0.995668281849979,
+   "test_precision": 0.9988002399520096,
+   "test_recall": 0.9916617033948779,
+   "test_threshold": 0.7340484857559204,
+   "test_tn": 113326.0,
+   "test_tp": 1665.0,
+   "val_f1": 0.9995003747189608,
+   "val_pr_auc": 0.9987726467787404
+  }
+ },
+ {
+  "experiment_id": "1",
+  "run_id": "61270e10d668496eb4f4ed8b6d4ec64f",
+  "run_name": "random_forest-reproduction",
+  "start_time_utc": "2026-12-06T13:37:57.752000+00:00",
+  "purpose": "reproduction",
+  "params": {
+   "dataset": "HDFS",
+   "max_depth": "None",
+   "model": "random_forest",
+   "n_estimators": "100",
+   "seed": "42"
+  },
+  "metrics": {
+   "test_f1": 0.9772991850989522,
+   "test_fn": 0.0,
+   "test_fp": 78.0,
+   "test_n": 115007.0,
+   "test_positives": 1679.0,
+   "test_pr_auc": 0.9999209723857997,
+   "test_precision": 0.9556061468412066,
+   "test_recall": 1.0,
+   "test_threshold": 0.03,
+   "test_tn": 113250.0,
+   "test_tp": 1679.0,
+   "val_f1": 0.9991259832688226,
+   "val_pr_auc": 0.9999902198392601
+  }
+ },
+ {
+  "experiment_id": "1",
+  "run_id": "b69b3d7e3317477e923a1450eaae0ba5",
+  "run_name": "pca-reproduction",
+  "start_time_utc": "2026-12-06T13:37:59.120000+00:00",
+  "purpose": "reproduction",
+  "params": {
+   "dataset": "HDFS",
+   "model": "pca",
+   "seed": "42",
+   "variance": "0.99"
+  },
+  "metrics": {
+   "test_f1": 0.8724343985450767,
+   "test_fn": 0.0,
+   "test_fp": 491.0,
+   "test_n": 115007.0,
+   "test_positives": 1679.0,
+   "test_pr_auc": 0.9343524098563488,
+   "test_precision": 0.7737327188940092,
+   "test_recall": 1.0,
+   "test_threshold": 0.0001970108423847705,
+   "test_tn": 112837.0,
+   "test_tp": 1679.0,
+   "val_f1": 0.9551205538314633,
+   "val_pr_auc": 0.950748274038977
+  }
+ },
+ {
+  "experiment_id": "1",
+  "run_id": "dc662cfbe35640479eb1a6a929fd8856",
+  "run_name": "isolation_forest-reproduction",
+  "start_time_utc": "2026-12-06T13:38:03.044000+00:00",
+  "purpose": "reproduction",
+  "params": {
+   "dataset": "HDFS",
+   "max_samples": "4096",
+   "model": "isolation_forest",
+   "n_estimators": "100",
+   "seed": "42"
+  },
+  "metrics": {
+   "test_f1": 0.17515189608212864,
+   "test_fn": 1261.0,
+   "test_fp": 2676.0,
+   "test_n": 115007.0,
+   "test_positives": 1679.0,
+   "test_pr_auc": 0.07294891985676169,
+   "test_precision": 0.13510019392372333,
+   "test_recall": 0.24895771292435973,
+   "test_threshold": 0.506508389790394,
+   "test_tn": 110652.0,
+   "test_tp": 418.0,
+   "val_f1": 0.6867338269207428,
+   "val_pr_auc": 0.5538586755434531
+  }
+ },
+ {
+  "experiment_id": "1",
+  "run_id": "eafc52bd3c5e4a6783b5834f97f6de8c",
+  "run_name": "logreg-reproduction",
+  "start_time_utc": "2026-12-06T13:42:14.235000+00:00",
+  "purpose": "reproduction",
+  "params": {
+   "C": "1.0",
+   "dataset": "HDFS",
+   "model": "logreg",
+   "seed": "42"
+  },
+  "metrics": {
+   "test_f1": 0.9952181709503886,
+   "test_fn": 14.0,
+   "test_fp": 2.0,
+   "test_n": 115007.0,
+   "test_positives": 1679.0,
+   "test_pr_auc": 0.995668281849979,
+   "test_precision": 0.9988002399520096,
+   "test_recall": 0.9916617033948779,
+   "test_threshold": 0.7340484857559204,
+   "test_tn": 113326.0,
+   "test_tp": 1665.0,
+   "val_f1": 0.9995003747189608,
+   "val_pr_auc": 0.9987726467787404
+  }
+ },
+ {
+  "experiment_id": "1",
+  "run_id": "7aaade0f58e541e697a2f3aba3cd7e31",
+  "run_name": "random_forest-reproduction",
+  "start_time_utc": "2026-12-06T13:42:21.557000+00:00",
+  "purpose": "reproduction",
+  "params": {
+   "dataset": "HDFS",
+   "max_depth": "None",
+   "model": "random_forest",
+   "n_estimators": "100",
+   "seed": "42"
+  },
+  "metrics": {
+   "test_f1": 0.9772991850989522,
+   "test_fn": 0.0,
+   "test_fp": 78.0,
+   "test_n": 115007.0,
+   "test_positives": 1679.0,
+   "test_pr_auc": 0.9999209723857997,
+   "test_precision": 0.9556061468412066,
+   "test_recall": 1.0,
+   "test_threshold": 0.03,
+   "test_tn": 113250.0,
+   "test_tp": 1679.0,
+   "val_f1": 0.9991259832688226,
+   "val_pr_auc": 0.9999902198392601
+  }
+ },
+ {
+  "experiment_id": "1",
+  "run_id": "495078020def4e9280f7254ef2c6742e",
+  "run_name": "pca-reproduction",
+  "start_time_utc": "2026-12-06T13:42:22.945000+00:00",
+  "purpose": "reproduction",
+  "params": {
+   "dataset": "HDFS",
+   "model": "pca",
+   "seed": "42",
+   "variance": "0.99"
+  },
+  "metrics": {
+   "test_f1": 0.8724343985450767,
+   "test_fn": 0.0,
+   "test_fp": 491.0,
+   "test_n": 115007.0,
+   "test_positives": 1679.0,
+   "test_pr_auc": 0.9343524098563488,
+   "test_precision": 0.7737327188940092,
+   "test_recall": 1.0,
+   "test_threshold": 0.0001970108423847705,
+   "test_tn": 112837.0,
+   "test_tp": 1679.0,
+   "val_f1": 0.9551205538314633,
+   "val_pr_auc": 0.950748274038977
+  }
+ },
+ {
+  "experiment_id": "1",
+  "run_id": "9d3870413ee14c64bd5b8d12293be5e6",
+  "run_name": "isolation_forest-reproduction",
+  "start_time_utc": "2026-12-06T13:42:27.023000+00:00",
+  "purpose": "reproduction",
+  "params": {
+   "dataset": "HDFS",
+   "max_samples": "4096",
+   "model": "isolation_forest",
+   "n_estimators": "100",
+   "seed": "42"
+  },
+  "metrics": {
+   "test_f1": 0.17515189608212864,
+   "test_fn": 1261.0,
+   "test_fp": 2676.0,
+   "test_n": 115007.0,
+   "test_positives": 1679.0,
+   "test_pr_auc": 0.07294891985676169,
+   "test_precision": 0.13510019392372333,
+   "test_recall": 0.24895771292435973,
+   "test_threshold": 0.506508389790394,
+   "test_tn": 110652.0,
+   "test_tp": 418.0,
+   "val_f1": 0.6867338269207428,
+   "val_pr_auc": 0.5538586755434531
+  }
+ },
+ {
+  "experiment_id": "1",
+  "run_id": "8aff268898b9415abce89579d24554d8",
+  "run_name": "mlp-seed0-FINAL",
+  "start_time_utc": "2026-12-06T13:55:04.717000+00:00",
+  "purpose": "final",
+  "params": {
+   "dataset": "HDFS",
+   "epochs": "10",
+   "hidden": "128",
+   "lr": "0.001",
+   "model": "mlp_seed0",
+   "seed": "0"
+  },
+  "metrics": {
+   "test_f1": 0.9952181709503886,
+   "test_f1_ci_high": 0.9973382227536607,
+   "test_f1_ci_low": 0.9928907844360864,
+   "test_fn": 14.0,
+   "test_fp": 2.0,
+   "test_n": 115007.0,
+   "test_positives": 1679.0,
+   "test_pr_auc": 0.999755331674938,
+   "test_pr_auc_ci_high": 0.9999968646998111,
+   "test_pr_auc_ci_low": 0.9993831588626733,
+   "test_precision": 0.9988002399520096,
+   "test_recall": 0.9916617033948779,
+   "test_threshold": 3.9470725059509277,
+   "test_tn": 113326.0,
+   "test_tp": 1665.0,
+   "val_f1": 0.9987506246876561,
+   "val_pr_auc": 0.9997424753498454,
+   "val_threshold": 3.9470725059509277
+  }
+ },
+ {
+  "experiment_id": "1",
+  "run_id": "1eefb6a3acb547198f2bf55ad14042c3",
+  "run_name": "mlp-seed1-FINAL",
+  "start_time_utc": "2026-12-06T13:56:14.417000+00:00",
+  "purpose": "final",
+  "params": {
+   "dataset": "HDFS",
+   "epochs": "11",
+   "hidden": "128",
+   "lr": "0.001",
+   "model": "mlp_seed1",
+   "seed": "1"
+  },
+  "metrics": {
+   "test_f1": 0.9955156950672646,
+   "test_f1_ci_high": 0.997609228046126,
+   "test_f1_ci_low": 0.9931279689259677,
+   "test_fn": 14.0,
+   "test_fp": 1.0,
+   "test_n": 115007.0,
+   "test_positives": 1679.0,
+   "test_pr_auc": 0.9997217864549882,
+   "test_pr_auc_ci_high": 0.9999960656933073,
+   "test_pr_auc_ci_low": 0.9992955293681933,
+   "test_precision": 0.9993997599039616,
+   "test_recall": 0.9916617033948779,
+   "test_threshold": 3.9300777912139893,
+   "test_tn": 113327.0,
+   "test_tp": 1665.0,
+   "val_f1": 0.9987506246876561,
+   "val_pr_auc": 0.9997415325620453,
+   "val_threshold": 3.9300777912139893
+  }
+ },
+ {
+  "experiment_id": "1",
+  "run_id": "bdfe17d257f24615ac313acb02bc1f01",
+  "run_name": "mlp-seed2-FINAL",
+  "start_time_utc": "2026-12-06T13:57:16.517000+00:00",
+  "purpose": "final",
+  "params": {
+   "dataset": "HDFS",
+   "epochs": "9",
+   "hidden": "128",
+   "lr": "0.001",
+   "model": "mlp_seed2",
+   "seed": "2"
+  },
+  "metrics": {
+   "test_f1": 0.9952181709503886,
+   "test_f1_ci_high": 0.9975224436122727,
+   "test_f1_ci_low": 0.9927178970641208,
+   "test_fn": 14.0,
+   "test_fp": 2.0,
+   "test_n": 115007.0,
+   "test_positives": 1679.0,
+   "test_pr_auc": 0.9997081725244201,
+   "test_pr_auc_ci_high": 0.9999964688945628,
+   "test_pr_auc_ci_low": 0.9992784641415751,
+   "test_precision": 0.9988002399520096,
+   "test_recall": 0.9916617033948779,
+   "test_threshold": 3.0251364707946777,
+   "test_tn": 113326.0,
+   "test_tp": 1665.0,
+   "val_f1": 0.9987506246876561,
+   "val_pr_auc": 0.9997165640562717,
+   "val_threshold": 3.0251364707946777
+  }
+ },
+ {
+  "experiment_id": "2",
+  "run_id": "e80d8c31834146188243ecc7d7d035dc",
+  "run_name": "lstm-seed0-FINAL",
+  "start_time_utc": "2026-12-06T14:40:46.232000+00:00",
+  "purpose": "final",
+  "params": {
+   "dataset": "HDFS",
+   "g": "9",
+   "h": "10",
+   "k": "1",
+   "model": "lstm_seed0",
+   "seed": "0"
+  },
+  "metrics": {
+   "test_f1": 0.732045866022933,
+   "test_f1_ci_high": 0.7495570205697568,
+   "test_f1_ci_low": 0.716855288476603,
+   "test_fn": 466.0,
+   "test_fp": 422.0,
+   "test_n": 115007.0,
+   "test_positives": 1679.0,
+   "test_pr_auc": 0.6900505088906252,
+   "test_pr_auc_ci_high": 0.7112478501372571,
+   "test_pr_auc_ci_low": 0.6704724530670221,
+   "test_precision": 0.7418960244648318,
+   "test_recall": 0.7224538415723645,
+   "test_threshold": 10.0,
+   "test_tn": 112906.0,
+   "test_tp": 1213.0,
+   "val_f1": 0.9224394665285511
+  }
+ },
+ {
+  "experiment_id": "2",
+  "run_id": "57dd5fc017214f23b9051ae52224b739",
+  "run_name": "lstm-seed1-FINAL",
+  "start_time_utc": "2026-12-06T14:41:14.162000+00:00",
+  "purpose": "final",
+  "params": {
+   "dataset": "HDFS",
+   "g": "9",
+   "h": "10",
+   "k": "1",
+   "model": "lstm_seed1",
+   "seed": "1"
+  },
+  "metrics": {
+   "test_f1": 0.7024841132293473,
+   "test_f1_ci_high": 0.7207522810660822,
+   "test_f1_ci_low": 0.685067684368521,
+   "test_fn": 463.0,
+   "test_fp": 567.0,
+   "test_n": 115007.0,
+   "test_positives": 1679.0,
+   "test_pr_auc": 0.6820824865553423,
+   "test_pr_auc_ci_high": 0.7058379771657279,
+   "test_pr_auc_ci_low": 0.6608659197920983,
+   "test_precision": 0.6819966348850253,
+   "test_recall": 0.7242406194163192,
+   "test_threshold": 10.0,
+   "test_tn": 112761.0,
+   "test_tp": 1216.0,
+   "val_f1": 0.8923963422272329
+  }
+ },
+ {
+  "experiment_id": "2",
+  "run_id": "a0640635c2314daab53db93b54181c38",
+  "run_name": "lstm-seed2-FINAL",
+  "start_time_utc": "2026-12-06T14:41:38.975000+00:00",
+  "purpose": "final",
+  "params": {
+   "dataset": "HDFS",
+   "g": "9",
+   "h": "10",
+   "k": "1",
+   "model": "lstm_seed2",
+   "seed": "2"
+  },
+  "metrics": {
+   "test_f1": 0.7075938318300844,
+   "test_f1_ci_high": 0.7231010451022974,
+   "test_f1_ci_low": 0.6891205639396175,
+   "test_fn": 463.0,
+   "test_fp": 542.0,
+   "test_n": 115007.0,
+   "test_positives": 1679.0,
+   "test_pr_auc": 0.692697725174649,
+   "test_pr_auc_ci_high": 0.7145708114446521,
+   "test_pr_auc_ci_low": 0.6713612793868718,
+   "test_precision": 0.6916951080773607,
+   "test_recall": 0.7242406194163192,
+   "test_threshold": 10.0,
+   "test_tn": 112786.0,
+   "test_tp": 1216.0,
+   "val_f1": 0.8958752515090542
+  }
+ },
+ {
+  "experiment_id": "3",
+  "run_id": "2434a3ca813a40449adc96c0e99b6cd4",
+  "run_name": "fusion_logreg_lstm-FINAL",
+  "start_time_utc": "2026-12-07T21:02:15.183000+00:00",
+  "purpose": "final",
+  "params": {
+   "cutoff": "0.9700435587782675",
+   "dataset": "HDFS",
+   "model": "fusion_logreg_lstm",
+   "rule": "weighted",
+   "threshold_a": "0.7340484857559204",
+   "threshold_b": "10.0",
+   "weight": "0.75"
+  },
+  "metrics": {
+   "test_f1": 0.9726585223967423,
+   "test_f1_ci_high": 0.9778954413538941,
+   "test_f1_ci_low": 0.9667231094491316,
+   "test_fn": 7.0,
+   "test_fp": 87.0,
+   "test_n": 115007.0,
+   "test_positives": 1679.0,
+   "test_pr_auc": 0.9958690442584213,
+   "test_precision": 0.9505400795906765,
+   "test_recall": 0.9958308516974389,
+   "test_threshold": 0.9700435587782675,
+   "test_tn": 113241.0,
+   "test_tp": 1672.0,
+   "val_f1": 0.9905917306263927,
+   "val_pr_auc": 0.9981309591768989
+  }
+ },
+ {
+  "experiment_id": "3",
+  "run_id": "4fa435e30e364a638ab0e02d96ff1c1e",
+  "run_name": "fusion_pca_lstm-FINAL",
+  "start_time_utc": "2026-12-07T21:02:26.356000+00:00",
+  "purpose": "final",
+  "params": {
+   "cutoff": "0.9661376144396046",
+   "dataset": "HDFS",
+   "model": "fusion_pca_lstm",
+   "rule": "weighted",
+   "threshold_a": "0.0001970108423847705",
+   "threshold_b": "10.0",
+   "weight": "0.75"
+  },
+  "metrics": {
+   "test_f1": 0.8610256410256412,
+   "test_f1_ci_high": 0.8715552309831683,
+   "test_f1_ci_low": 0.8488757346843395,
+   "test_fn": 0.0,
+   "test_fp": 542.0,
+   "test_n": 115007.0,
+   "test_positives": 1679.0,
+   "test_pr_auc": 0.8680020316549618,
+   "test_precision": 0.7559657811796489,
+   "test_recall": 1.0,
+   "test_threshold": 0.9661376144396046,
+   "test_tn": 112786.0,
+   "test_tp": 1679.0,
+   "val_f1": 0.9552345708487525,
+   "val_pr_auc": 0.9515531241488807
+  }
+ },
+ {
+  "experiment_id": "1",
+  "run_id": "b6346e6632c24d309611fb803d9c95f5",
+  "run_name": "logreg-reproduction",
+  "start_time_utc": "2026-12-22T06:02:54.135000+00:00",
+  "purpose": "reproduction",
+  "params": {
+   "C": "1.0",
+   "dataset": "HDFS",
+   "model": "logreg",
+   "seed": "42"
+  },
+  "metrics": {
+   "test_f1": 0.9952181709503886,
+   "test_fn": 14.0,
+   "test_fp": 2.0,
+   "test_n": 115007.0,
+   "test_positives": 1679.0,
+   "test_pr_auc": 0.995668281849979,
+   "test_precision": 0.9988002399520096,
+   "test_recall": 0.9916617033948779,
+   "test_threshold": 0.7340484857559204,
+   "test_tn": 113326.0,
+   "test_tp": 1665.0,
+   "val_f1": 0.9995003747189608,
+   "val_pr_auc": 0.9987726467787404
+  }
+ },
+ {
+  "experiment_id": "1",
+  "run_id": "6c960f59286a4219afc18dd1f50aa08c",
+  "run_name": "random_forest-reproduction",
+  "start_time_utc": "2026-12-22T06:03:00.291000+00:00",
+  "purpose": "reproduction",
+  "params": {
+   "dataset": "HDFS",
+   "max_depth": "None",
+   "model": "random_forest",
+   "n_estimators": "100",
+   "seed": "42"
+  },
+  "metrics": {
+   "test_f1": 0.9772991850989522,
+   "test_fn": 0.0,
+   "test_fp": 78.0,
+   "test_n": 115007.0,
+   "test_positives": 1679.0,
+   "test_pr_auc": 0.9999209723857997,
+   "test_precision": 0.9556061468412066,
+   "test_recall": 1.0,
+   "test_threshold": 0.03,
+   "test_tn": 113250.0,
+   "test_tp": 1679.0,
+   "val_f1": 0.9991259832688226,
+   "val_pr_auc": 0.9999902198392601
+  }
+ },
+ {
+  "experiment_id": "1",
+  "run_id": "70387432a229499e936cdf60fdc26312",
+  "run_name": "pca-reproduction",
+  "start_time_utc": "2026-12-22T06:03:01.267000+00:00",
+  "purpose": "reproduction",
+  "params": {
+   "dataset": "HDFS",
+   "model": "pca",
+   "seed": "42",
+   "variance": "0.99"
+  },
+  "metrics": {
+   "test_f1": 0.8724343985450767,
+   "test_fn": 0.0,
+   "test_fp": 491.0,
+   "test_n": 115007.0,
+   "test_positives": 1679.0,
+   "test_pr_auc": 0.9343524098563488,
+   "test_precision": 0.7737327188940092,
+   "test_recall": 1.0,
+   "test_threshold": 0.0001970108423847705,
+   "test_tn": 112837.0,
+   "test_tp": 1679.0,
+   "val_f1": 0.9551205538314633,
+   "val_pr_auc": 0.950748274038977
+  }
+ },
+ {
+  "experiment_id": "1",
+  "run_id": "c191e77ea54c4bd2b5b5a34b3f4cc42f",
+  "run_name": "isolation_forest-reproduction",
+  "start_time_utc": "2026-12-22T06:03:03.047000+00:00",
+  "purpose": "reproduction",
+  "params": {
+   "dataset": "HDFS",
+   "max_samples": "4096",
+   "model": "isolation_forest",
+   "n_estimators": "100",
+   "seed": "42"
+  },
+  "metrics": {
+   "test_f1": 0.17515189608212864,
+   "test_fn": 1261.0,
+   "test_fp": 2676.0,
+   "test_n": 115007.0,
+   "test_positives": 1679.0,
+   "test_pr_auc": 0.07294891985676169,
+   "test_precision": 0.13510019392372333,
+   "test_recall": 0.24895771292435973,
+   "test_threshold": 0.506508389790394,
+   "test_tn": 110652.0,
+   "test_tp": 418.0,
+   "val_f1": 0.6867338269207428,
+   "val_pr_auc": 0.5538586755434531
+  }
+ },
+ {
+  "experiment_id": "1",
+  "run_id": "012a564fabfd46ffaff98e3a969181b6",
+  "run_name": "mlp-seed0-reproduction",
+  "start_time_utc": "2026-12-22T06:03:30.009000+00:00",
+  "purpose": "reproduction",
+  "params": {
+   "dataset": "HDFS",
+   "epochs": "10",
+   "hidden": "128",
+   "lr": "0.001",
+   "model": "mlp_seed0",
+   "seed": "0"
+  },
+  "metrics": {
+   "test_f1": 0.9952181709503886,
+   "test_fn": 14.0,
+   "test_fp": 2.0,
+   "test_n": 115007.0,
+   "test_positives": 1679.0,
+   "test_pr_auc": 0.999755331674938,
+   "test_precision": 0.9988002399520096,
+   "test_recall": 0.9916617033948779,
+   "test_threshold": 3.9470725059509277,
+   "test_tn": 113326.0,
+   "test_tp": 1665.0,
+   "val_f1": 0.9987506246876561,
+   "val_pr_auc": 0.9997424753498454,
+   "val_threshold": 3.9470725059509277
+  }
+ },
+ {
+  "experiment_id": "1",
+  "run_id": "ded2ac5a1c774cd2b26bc1f3c96cd09c",
+  "run_name": "logreg-reproduction",
+  "start_time_utc": "2026-12-22T06:08:04.041000+00:00",
+  "purpose": "reproduction",
+  "params": {
+   "C": "1.0",
+   "dataset": "HDFS",
+   "model": "logreg",
+   "seed": "42"
+  },
+  "metrics": {
+   "test_f1": 0.9952181709503886,
+   "test_fn": 14.0,
+   "test_fp": 2.0,
+   "test_n": 115007.0,
+   "test_positives": 1679.0,
+   "test_pr_auc": 0.995668281849979,
+   "test_precision": 0.9988002399520096,
+   "test_recall": 0.9916617033948779,
+   "test_threshold": 0.7340484857559204,
+   "test_tn": 113326.0,
+   "test_tp": 1665.0,
+   "val_f1": 0.9995003747189608,
+   "val_pr_auc": 0.9987726467787404
+  }
+ },
+ {
+  "experiment_id": "1",
+  "run_id": "3ce0aaea5baf4d8b91ac4fc745ba9088",
+  "run_name": "random_forest-reproduction",
+  "start_time_utc": "2026-12-22T06:08:09.689000+00:00",
+  "purpose": "reproduction",
+  "params": {
+   "dataset": "HDFS",
+   "max_depth": "None",
+   "model": "random_forest",
+   "n_estimators": "100",
+   "seed": "42"
+  },
+  "metrics": {
+   "test_f1": 0.9772991850989522,
+   "test_fn": 0.0,
+   "test_fp": 78.0,
+   "test_n": 115007.0,
+   "test_positives": 1679.0,
+   "test_pr_auc": 0.9999209723857997,
+   "test_precision": 0.9556061468412066,
+   "test_recall": 1.0,
+   "test_threshold": 0.03,
+   "test_tn": 113250.0,
+   "test_tp": 1679.0,
+   "val_f1": 0.9991259832688226,
+   "val_pr_auc": 0.9999902198392601
+  }
+ },
+ {
+  "experiment_id": "1",
+  "run_id": "0040ead6d86643e99f9fcbbdae97a6ad",
+  "run_name": "pca-reproduction",
+  "start_time_utc": "2026-12-22T06:08:10.744000+00:00",
+  "purpose": "reproduction",
+  "params": {
+   "dataset": "HDFS",
+   "model": "pca",
+   "seed": "42",
+   "variance": "0.99"
+  },
+  "metrics": {
+   "test_f1": 0.8724343985450767,
+   "test_fn": 0.0,
+   "test_fp": 491.0,
+   "test_n": 115007.0,
+   "test_positives": 1679.0,
+   "test_pr_auc": 0.9343524098563488,
+   "test_precision": 0.7737327188940092,
+   "test_recall": 1.0,
+   "test_threshold": 0.0001970108423847705,
+   "test_tn": 112837.0,
+   "test_tp": 1679.0,
+   "val_f1": 0.9551205538314633,
+   "val_pr_auc": 0.950748274038977
+  }
+ },
+ {
+  "experiment_id": "1",
+  "run_id": "5befeec0e94b483d8b0711de249e7f12",
+  "run_name": "isolation_forest-reproduction",
+  "start_time_utc": "2026-12-22T06:08:12.652000+00:00",
+  "purpose": "reproduction",
+  "params": {
+   "dataset": "HDFS",
+   "max_samples": "4096",
+   "model": "isolation_forest",
+   "n_estimators": "100",
+   "seed": "42"
+  },
+  "metrics": {
+   "test_f1": 0.17515189608212864,
+   "test_fn": 1261.0,
+   "test_fp": 2676.0,
+   "test_n": 115007.0,
+   "test_positives": 1679.0,
+   "test_pr_auc": 0.07294891985676169,
+   "test_precision": 0.13510019392372333,
+   "test_recall": 0.24895771292435973,
+   "test_threshold": 0.506508389790394,
+   "test_tn": 110652.0,
+   "test_tp": 418.0,
+   "val_f1": 0.6867338269207428,
+   "val_pr_auc": 0.5538586755434531
+  }
+ },
+ {
+  "experiment_id": "1",
+  "run_id": "178ce738978541f2bc89b22cab3b1a2a",
+  "run_name": "mlp-seed0-reproduction",
+  "start_time_utc": "2026-12-22T06:08:39.002000+00:00",
+  "purpose": "reproduction",
+  "params": {
+   "dataset": "HDFS",
+   "epochs": "10",
+   "hidden": "128",
+   "lr": "0.001",
+   "model": "mlp_seed0",
+   "seed": "0"
+  },
+  "metrics": {
+   "test_f1": 0.9952181709503886,
+   "test_fn": 14.0,
+   "test_fp": 2.0,
+   "test_n": 115007.0,
+   "test_positives": 1679.0,
+   "test_pr_auc": 0.999755331674938,
+   "test_precision": 0.9988002399520096,
+   "test_recall": 0.9916617033948779,
+   "test_threshold": 3.9470725059509277,
+   "test_tn": 113326.0,
+   "test_tp": 1665.0,
+   "val_f1": 0.9987506246876561,
+   "val_pr_auc": 0.9997424753498454,
+   "val_threshold": 3.9470725059509277
+  }
+ },
+ {
+  "experiment_id": "1",
+  "run_id": "c7497fcc06b546fea7cb558c97a2482d",
+  "run_name": "mlp-seed1-reproduction",
+  "start_time_utc": "2026-12-22T06:08:57.288000+00:00",
+  "purpose": "reproduction",
+  "params": {
+   "dataset": "HDFS",
+   "epochs": "11",
+   "hidden": "128",
+   "lr": "0.001",
+   "model": "mlp_seed1",
+   "seed": "1"
+  },
+  "metrics": {
+   "test_f1": 0.9955156950672646,
+   "test_fn": 14.0,
+   "test_fp": 1.0,
+   "test_n": 115007.0,
+   "test_positives": 1679.0,
+   "test_pr_auc": 0.9997217864549882,
+   "test_precision": 0.9993997599039616,
+   "test_recall": 0.9916617033948779,
+   "test_threshold": 3.9300777912139893,
+   "test_tn": 113327.0,
+   "test_tp": 1665.0,
+   "val_f1": 0.9987506246876561,
+   "val_pr_auc": 0.9997415325620453,
+   "val_threshold": 3.9300777912139893
+  }
+ },
+ {
+  "experiment_id": "1",
+  "run_id": "9f38c670b797424ab53f5d2875c14ea0",
+  "run_name": "mlp-seed2-reproduction",
+  "start_time_utc": "2026-12-22T06:09:12.585000+00:00",
+  "purpose": "reproduction",
+  "params": {
+   "dataset": "HDFS",
+   "epochs": "9",
+   "hidden": "128",
+   "lr": "0.001",
+   "model": "mlp_seed2",
+   "seed": "2"
+  },
+  "metrics": {
+   "test_f1": 0.9952181709503886,
+   "test_fn": 14.0,
+   "test_fp": 2.0,
+   "test_n": 115007.0,
+   "test_positives": 1679.0,
+   "test_pr_auc": 0.9997081725244201,
+   "test_precision": 0.9988002399520096,
+   "test_recall": 0.9916617033948779,
+   "test_threshold": 3.0251364707946777,
+   "test_tn": 113326.0,
+   "test_tp": 1665.0,
+   "val_f1": 0.9987506246876561,
+   "val_pr_auc": 0.9997165640562717,
+   "val_threshold": 3.0251364707946777
+  }
+ },
+ {
+  "experiment_id": "2",
+  "run_id": "91d2082d26a649fc90515fd9c6519372",
+  "run_name": "lstm-seed0-reproduction",
+  "start_time_utc": "2026-12-22T06:11:44.640000+00:00",
+  "purpose": "reproduction",
+  "params": {
+   "dataset": "HDFS",
+   "epochs": "19",
+   "g": "9",
+   "h": "10",
+   "k": "1",
+   "model": "lstm_seed0",
+   "seed": "0"
+  },
+  "metrics": {
+   "test_f1": 0.732045866022933,
+   "test_fn": 466.0,
+   "test_fp": 422.0,
+   "test_n": 115007.0,
+   "test_positives": 1679.0,
+   "test_pr_auc": 0.6900505088906252,
+   "test_precision": 0.7418960244648318,
+   "test_recall": 0.7224538415723645,
+   "test_threshold": 10.0,
+   "test_tn": 112906.0,
+   "test_tp": 1213.0,
+   "val_next_acc": 0.9390094876289368
+  }
+ },
+ {
+  "experiment_id": "2",
+  "run_id": "02af98bb10674da8b404caa5deb25a4a",
+  "run_name": "lstm-seed1-reproduction",
+  "start_time_utc": "2026-12-22T06:12:43.563000+00:00",
+  "purpose": "reproduction",
+  "params": {
+   "dataset": "HDFS",
+   "epochs": "10",
+   "g": "9",
+   "h": "10",
+   "k": "1",
+   "model": "lstm_seed1",
+   "seed": "1"
+  },
+  "metrics": {
+   "test_f1": 0.7024841132293473,
+   "test_fn": 463.0,
+   "test_fp": 567.0,
+   "test_n": 115007.0,
+   "test_positives": 1679.0,
+   "test_pr_auc": 0.6820824865553423,
+   "test_precision": 0.6819966348850253,
+   "test_recall": 0.7242406194163192,
+   "test_threshold": 10.0,
+   "test_tn": 112761.0,
+   "test_tp": 1216.0,
+   "val_next_acc": 0.9381486773490906
+  }
+ },
+ {
+  "experiment_id": "2",
+  "run_id": "cbbe92eb20324870bd2b7f30d1b6e0a9",
+  "run_name": "lstm-seed2-reproduction",
+  "start_time_utc": "2026-12-22T06:13:43.932000+00:00",
+  "purpose": "reproduction",
+  "params": {
+   "dataset": "HDFS",
+   "epochs": "10",
+   "g": "9",
+   "h": "10",
+   "k": "1",
+   "model": "lstm_seed2",
+   "seed": "2"
+  },
+  "metrics": {
+   "test_f1": 0.7075938318300844,
+   "test_fn": 463.0,
+   "test_fp": 542.0,
+   "test_n": 115007.0,
+   "test_positives": 1679.0,
+   "test_pr_auc": 0.692697725174649,
+   "test_precision": 0.6916951080773607,
+   "test_recall": 0.7242406194163192,
+   "test_threshold": 10.0,
+   "test_tn": 112786.0,
+   "test_tp": 1216.0,
+   "val_next_acc": 0.9379908442497253
+  }
+ },
+ {
+  "experiment_id": "1",
+  "run_id": "023cb99f23404f73b8a134ad51a9d135",
+  "run_name": "logreg-reproduction",
+  "start_time_utc": "2026-12-22T06:17:22.957000+00:00",
+  "purpose": "reproduction",
+  "params": {
+   "C": "1.0",
+   "dataset": "HDFS",
+   "model": "logreg",
+   "seed": "42"
+  },
+  "metrics": {
+   "test_f1": 0.9952181709503886,
+   "test_fn": 14.0,
+   "test_fp": 2.0,
+   "test_n": 115007.0,
+   "test_positives": 1679.0,
+   "test_pr_auc": 0.995668281849979,
+   "test_precision": 0.9988002399520096,
+   "test_recall": 0.9916617033948779,
+   "test_threshold": 0.7340484857559204,
+   "test_tn": 113326.0,
+   "test_tp": 1665.0,
+   "val_f1": 0.9995003747189608,
+   "val_pr_auc": 0.9987726467787404
+  }
+ },
+ {
+  "experiment_id": "1",
+  "run_id": "26f052bbbf184008af235abf8c49745a",
+  "run_name": "random_forest-reproduction",
+  "start_time_utc": "2026-12-22T06:17:28.790000+00:00",
+  "purpose": "reproduction",
+  "params": {
+   "dataset": "HDFS",
+   "max_depth": "None",
+   "model": "random_forest",
+   "n_estimators": "100",
+   "seed": "42"
+  },
+  "metrics": {
+   "test_f1": 0.9772991850989522,
+   "test_fn": 0.0,
+   "test_fp": 78.0,
+   "test_n": 115007.0,
+   "test_positives": 1679.0,
+   "test_pr_auc": 0.9999209723857997,
+   "test_precision": 0.9556061468412066,
+   "test_recall": 1.0,
+   "test_threshold": 0.03,
+   "test_tn": 113250.0,
+   "test_tp": 1679.0,
+   "val_f1": 0.9991259832688226,
+   "val_pr_auc": 0.9999902198392601
+  }
+ },
+ {
+  "experiment_id": "1",
+  "run_id": "2c0781d27ce541f3956897792ed509d8",
+  "run_name": "pca-reproduction",
+  "start_time_utc": "2026-12-22T06:17:29.760000+00:00",
+  "purpose": "reproduction",
+  "params": {
+   "dataset": "HDFS",
+   "model": "pca",
+   "seed": "42",
+   "variance": "0.99"
+  },
+  "metrics": {
+   "test_f1": 0.8724343985450767,
+   "test_fn": 0.0,
+   "test_fp": 491.0,
+   "test_n": 115007.0,
+   "test_positives": 1679.0,
+   "test_pr_auc": 0.9343524098563488,
+   "test_precision": 0.7737327188940092,
+   "test_recall": 1.0,
+   "test_threshold": 0.0001970108423847705,
+   "test_tn": 112837.0,
+   "test_tp": 1679.0,
+   "val_f1": 0.9551205538314633,
+   "val_pr_auc": 0.950748274038977
+  }
+ },
+ {
+  "experiment_id": "1",
+  "run_id": "25dd6d1bf68c4f3ebe8fa0797f9b236c",
+  "run_name": "isolation_forest-reproduction",
+  "start_time_utc": "2026-12-22T06:17:31.961000+00:00",
+  "purpose": "reproduction",
+  "params": {
+   "dataset": "HDFS",
+   "max_samples": "4096",
+   "model": "isolation_forest",
+   "n_estimators": "100",
+   "seed": "42"
+  },
+  "metrics": {
+   "test_f1": 0.17515189608212864,
+   "test_fn": 1261.0,
+   "test_fp": 2676.0,
+   "test_n": 115007.0,
+   "test_positives": 1679.0,
+   "test_pr_auc": 0.07294891985676169,
+   "test_precision": 0.13510019392372333,
+   "test_recall": 0.24895771292435973,
+   "test_threshold": 0.506508389790394,
+   "test_tn": 110652.0,
+   "test_tp": 418.0,
+   "val_f1": 0.6867338269207428,
+   "val_pr_auc": 0.5538586755434531
+  }
+ },
+ {
+  "experiment_id": "1",
+  "run_id": "02a5e6a5cb6e463ca6695c962a9f1738",
+  "run_name": "mlp-seed0-reproduction",
+  "start_time_utc": "2026-12-22T06:17:58.601000+00:00",
+  "purpose": "reproduction",
+  "params": {
+   "dataset": "HDFS",
+   "epochs": "10",
+   "hidden": "128",
+   "lr": "0.001",
+   "model": "mlp_seed0",
+   "seed": "0"
+  },
+  "metrics": {
+   "test_f1": 0.9952181709503886,
+   "test_fn": 14.0,
+   "test_fp": 2.0,
+   "test_n": 115007.0,
+   "test_positives": 1679.0,
+   "test_pr_auc": 0.999755331674938,
+   "test_precision": 0.9988002399520096,
+   "test_recall": 0.9916617033948779,
+   "test_threshold": 3.9470725059509277,
+   "test_tn": 113326.0,
+   "test_tp": 1665.0,
+   "val_f1": 0.9987506246876561,
+   "val_pr_auc": 0.9997424753498454,
+   "val_threshold": 3.9470725059509277
+  }
+ },
+ {
+  "experiment_id": "1",
+  "run_id": "55a710b05ad04e949341e35d2a07876a",
+  "run_name": "mlp-seed1-reproduction",
+  "start_time_utc": "2026-12-22T06:18:16.361000+00:00",
+  "purpose": "reproduction",
+  "params": {
+   "dataset": "HDFS",
+   "epochs": "11",
+   "hidden": "128",
+   "lr": "0.001",
+   "model": "mlp_seed1",
+   "seed": "1"
+  },
+  "metrics": {
+   "test_f1": 0.9955156950672646,
+   "test_fn": 14.0,
+   "test_fp": 1.0,
+   "test_n": 115007.0,
+   "test_positives": 1679.0,
+   "test_pr_auc": 0.9997217864549882,
+   "test_precision": 0.9993997599039616,
+   "test_recall": 0.9916617033948779,
+   "test_threshold": 3.9300777912139893,
+   "test_tn": 113327.0,
+   "test_tp": 1665.0,
+   "val_f1": 0.9987506246876561,
+   "val_pr_auc": 0.9997415325620453,
+   "val_threshold": 3.9300777912139893
+  }
+ },
+ {
+  "experiment_id": "1",
+  "run_id": "6f09fc9900634031af08fa7e600fdb52",
+  "run_name": "mlp-seed2-reproduction",
+  "start_time_utc": "2026-12-22T06:18:32.970000+00:00",
+  "purpose": "reproduction",
+  "params": {
+   "dataset": "HDFS",
+   "epochs": "9",
+   "hidden": "128",
+   "lr": "0.001",
+   "model": "mlp_seed2",
+   "seed": "2"
+  },
+  "metrics": {
+   "test_f1": 0.9952181709503886,
+   "test_fn": 14.0,
+   "test_fp": 2.0,
+   "test_n": 115007.0,
+   "test_positives": 1679.0,
+   "test_pr_auc": 0.9997081725244201,
+   "test_precision": 0.9988002399520096,
+   "test_recall": 0.9916617033948779,
+   "test_threshold": 3.0251364707946777,
+   "test_tn": 113326.0,
+   "test_tp": 1665.0,
+   "val_f1": 0.9987506246876561,
+   "val_pr_auc": 0.9997165640562717,
+   "val_threshold": 3.0251364707946777
+  }
+ },
+ {
+  "experiment_id": "2",
+  "run_id": "0b7458d5f5614ebcae45acf44cca2a4a",
+  "run_name": "lstm-seed0-reproduction",
+  "start_time_utc": "2026-12-22T06:21:03.584000+00:00",
+  "purpose": "reproduction",
+  "params": {
+   "dataset": "HDFS",
+   "epochs": "19",
+   "g": "9",
+   "h": "10",
+   "k": "1",
+   "model": "lstm_seed0",
+   "seed": "0"
+  },
+  "metrics": {
+   "test_f1": 0.732045866022933,
+   "test_fn": 466.0,
+   "test_fp": 422.0,
+   "test_n": 115007.0,
+   "test_positives": 1679.0,
+   "test_pr_auc": 0.6900505088906252,
+   "test_precision": 0.7418960244648318,
+   "test_recall": 0.7224538415723645,
+   "test_threshold": 10.0,
+   "test_tn": 112906.0,
+   "test_tp": 1213.0,
+   "val_next_acc": 0.9390094876289368
+  }
+ },
+ {
+  "experiment_id": "2",
+  "run_id": "54bdc2165fb546af80227cbeeda37e1b",
+  "run_name": "lstm-seed1-reproduction",
+  "start_time_utc": "2026-12-22T06:22:04.014000+00:00",
+  "purpose": "reproduction",
+  "params": {
+   "dataset": "HDFS",
+   "epochs": "10",
+   "g": "9",
+   "h": "10",
+   "k": "1",
+   "model": "lstm_seed1",
+   "seed": "1"
+  },
+  "metrics": {
+   "test_f1": 0.7024841132293473,
+   "test_fn": 463.0,
+   "test_fp": 567.0,
+   "test_n": 115007.0,
+   "test_positives": 1679.0,
+   "test_pr_auc": 0.6820824865553423,
+   "test_precision": 0.6819966348850253,
+   "test_recall": 0.7242406194163192,
+   "test_threshold": 10.0,
+   "test_tn": 112761.0,
+   "test_tp": 1216.0,
+   "val_next_acc": 0.9381486773490906
+  }
+ },
+ {
+  "experiment_id": "2",
+  "run_id": "4ffea0d2f69c489b91153f0f0b136bad",
+  "run_name": "lstm-seed2-reproduction",
+  "start_time_utc": "2026-12-22T06:23:04.694000+00:00",
+  "purpose": "reproduction",
+  "params": {
+   "dataset": "HDFS",
+   "epochs": "10",
+   "g": "9",
+   "h": "10",
+   "k": "1",
+   "model": "lstm_seed2",
+   "seed": "2"
+  },
+  "metrics": {
+   "test_f1": 0.7075938318300844,
+   "test_fn": 463.0,
+   "test_fp": 542.0,
+   "test_n": 115007.0,
+   "test_positives": 1679.0,
+   "test_pr_auc": 0.692697725174649,
+   "test_precision": 0.6916951080773607,
+   "test_recall": 0.7242406194163192,
+   "test_threshold": 10.0,
+   "test_tn": 112786.0,
+   "test_tp": 1216.0,
+   "val_next_acc": 0.9379908442497253
+  }
+ }
+]

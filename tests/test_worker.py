@@ -14,6 +14,10 @@
 | W10 | real RQ worker (burst) runs the job                | batch processed through Redis end to end       |
 | W11 | failing job -> FailedJobRegistry -> requeue script | listed, requeued, then processed               |
 | W12 | idempotent replay of an unprocessed batch          | no second job id, same ack                     |
+| W13 | job STARTED by a dead worker (stale heartbeat)     | not live; the sweeper requeues it              |
+| W14 | scheduled retry overdue (scheduler died)           | not live; the sweeper requeues it              |
+| W15 | Redis fails during enqueue (worker: no breaker;    | False + warning, never raises; with a breaker  |
+|     | API: breaker still closed)                         | the failure opens it, next enqueue skips Redis |
 """
 
 from __future__ import annotations
@@ -305,3 +309,29 @@ def test_w14_overdue_scheduled_retry_is_requeued(api: Api, key: str) -> None:
     settings = api.app.state.settings
     assert sweep(api.sessions, q, settings, now=due + timedelta(minutes=3))["requeued"] == 1
     assert job_id_for(bid) in q.queue.get_job_ids()
+
+
+@pytest.mark.parametrize("with_breaker", [False, True], ids=["worker", "api"])
+def test_w15_redis_error_during_enqueue(caplog, with_breaker: bool) -> None:
+    """In the API the rate limiter usually trips the shared breaker first (W07); this is the path
+    when Redis fails at the enqueue itself, and the worker's sweeper path (no breaker)."""
+    import logging
+
+    from app.core.breaker import Breaker
+    from app.core.config import get_settings
+
+    now = [100.0]
+    breaker = Breaker(cooldown=5, clock=lambda: now[0]) if with_breaker else None
+    down = redis.Redis.from_url("redis://127.0.0.1:1/15", socket_connect_timeout=0.5)
+    q = BatchQueue(down, get_settings(), breaker=breaker)
+    bid = uuid.uuid4()
+    with caplog.at_level(logging.WARNING, logger="app.workers.queue"):
+        assert q.enqueue(bid) is False
+    msgs = [r.getMessage() for r in caplog.records]
+    assert msgs == ["enqueue failed; the sweeper will pick the batch up"]
+    if with_breaker:
+        assert breaker is not None and not breaker.allow()  # open: the next call skips Redis
+        caplog.clear()
+        with caplog.at_level(logging.WARNING, logger="app.workers.queue"):
+            assert q.enqueue(bid) is False
+        assert caplog.records[0].getMessage().startswith("enqueue skipped")

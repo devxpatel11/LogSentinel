@@ -1,0 +1,25 @@
+{
+  "batches": 200,
+  "accepted_events": 200000,
+  "stored_events": 200000,
+  "unprocessed_batches": 0,
+  "batches_with_count_mismatch": 0,
+  "duplicate_keys": 0,
+  "processed_events_without_template": 0,
+  "ok": true,
+  "mode": "redis-slow",
+  "source": "chaos-redis-slow-89c8e3dd",
+  "lines_sent": 200000,
+  "client_accepted": 200000,
+  "client_resends": 0,
+  "client_statuses": {
+    "202": 200
+  },
+  "ingest_seconds": 16.8,
+  "until_all_processed_seconds": 156.6,
+  "chaos_events": [
+    "   3.5s redis slow",
+    "  64.3s redis normal"
+  ],
+  "date": "2026-12-22T03:00:09+00:00"
+}

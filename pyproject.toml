@@ -53,6 +53,11 @@ llm = [
     "tokenizers>=0.20",
     "huggingface_hub>=0.24",
 ]
+# Week 15 hardening tools (not needed by the test suite or CI): load test and dependency audit.
+hardening = [
+    "locust>=2.30",     # P0: tests/load/locustfile.py
+    "pip-audit>=2.7",   # P2: known-vulnerability scan of the installed packages
+]
 dev = [
     "pytest>=8.0",
     "pytest-cov>=5.0",   # coverage (B4)

@@ -1,0 +1,7 @@
+# P3 tamper check (2026-12-22T03:48:47Z): a COPY of data/raw/HDFS_v1/preprocessed/anomaly_label.csv
+# in a scratch folder with one byte appended; the real data was not touched.
+$ python ml/reproduce.py --sums <copy>/sums.txt --data-root <copy>
+== 1. checksums (docs/data.sha256)
+  FAIL data/raw/HDFS_v1/preprocessed/anomaly_label.csv
+STOP: input checksum mismatch; nothing was rebuilt or trained
+(exit 2)

@@ -408,3 +408,51 @@ def test_o19_worker_job_follows_scribe_setting(incident_db, monkeypatch):
         with incident_db() as db:
             got = db.execute(text("SELECT report_source FROM incidents")).scalar_one()
         assert got == source
+
+
+def test_o20_clock_jump_reclaim_never_overwrites_the_newer_result(incident_db):
+    """CRITIC chaos #3 (Week 15): the database clock jumps forward past STALE_S while worker A
+    is inside its DETECTIVE call (a laptop resuming from sleep steps the Docker VM clock). The
+    sweeper's claim then hands the live analysis to worker B. B finishes first; A's late steps
+    and outcome must not be written over B's finished incident, and no trace step may collide
+    on its sequence number."""
+    from sqlalchemy import text
+
+    from app.orchestrator.jobs import STALE_S, analyse_incident
+
+    _store(incident_db)
+    b_result: dict = {}
+
+    def jump_then_b(role, messages, schema, **kw):
+        if role == "detective" and not b_result:
+            with incident_db() as db:  # the clock jump, as the claim query sees it
+                db.execute(
+                    text("UPDATE incidents SET updated_at = now() - make_interval(secs => :s)"),
+                    {"s": STALE_S + 60},
+                )
+                db.commit()
+            b_deps = Deps(llm=script(), retrieve=lambda q: CHUNKS, use_scribe=True)
+            b_result.update(analyse_incident(BUNDLE.incident_id, incident_db, b_deps, Limits()))
+        return a_llm(role, messages, schema, **kw)
+
+    a_llm = script(judge=UNSUP)  # A would end differently (JUDGE rejects): detectable
+    a = analyse_incident(
+        BUNDLE.incident_id,
+        incident_db,
+        Deps(llm=jump_then_b, retrieve=lambda q: CHUNKS, use_scribe=True),
+        Limits(),
+    )
+    assert b_result["status"] == "DONE"
+    assert a["status"] == "superseded"
+    with incident_db() as db:
+        trace = db.execute(
+            text("SELECT seq, to_state FROM incident_events WHERE incident_id = :i ORDER BY seq"),
+            {"i": BUNDLE.incident_id},
+        ).all()
+        row = db.execute(text("SELECT status, jsonb_array_length(verdicts) FROM incidents")).one()
+    assert tuple(row) == ("done", 2)  # B's outcome (2 supported verdicts), not A's
+    assert [s for s, _ in trace] == list(range(1, len(trace) + 1))  # no gaps, no collisions
+    # A's first two steps, then B's whole run; nothing from A after B finished
+    assert [t for _, t in trace] == [
+        "TRIAGE", "ANALYSE", "TRIAGE", "ANALYSE", "VERIFY", "REPORT", "DONE"
+    ]  # fmt: skip

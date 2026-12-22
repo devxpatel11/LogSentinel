@@ -230,6 +230,40 @@ def test_ui_feedback_needs_csrf_and_is_stored(seeded):
     assert "Saved, thank you." in api.client.get(ok.headers["location"]).text
 
 
+def test_ui_cookie_flags_security_headers_and_logout_csrf(seeded):
+    # Week 15 P2 (CRITIC threat review CRITIC-003/004/009): these controls existed but were untested
+    api, h = seeded
+    r = login(api, h["X-API-Key"])
+    attrs = {a.strip().split("=")[0] for a in r.headers["set-cookie"].lower().split(";")[1:]}
+    cookie = r.headers["set-cookie"].lower()
+    assert {"httponly", "samesite", "path"} <= attrs
+    assert "samesite=strict" in cookie and "path=/ui" in cookie
+    assert "secure" not in attrs  # dev default: UI_COOKIE_SECURE=false
+    page = api.client.get("/ui/incidents")
+    assert page.headers["content-security-policy"].startswith("default-src 'self'")
+    assert "script-src 'none'" in page.headers["content-security-policy"]
+    assert page.headers["x-frame-options"] == "DENY"
+    assert page.headers["x-content-type-options"] == "nosniff"
+    assert page.headers["cache-control"] == "no-store"
+    detail = api.client.get("/ui/incidents/inc-aaaaaaaaaab0").text
+    for bad in ({}, {"csrf": "0" * 64}):  # logout is a POST form too: no token, wrong token
+        assert api.client.post("/ui/logout", data=bad, follow_redirects=False).status_code == 403
+    assert api.client.get("/ui/incidents", follow_redirects=False).status_code == 200  # still in
+    out = api.client.post("/ui/logout", data={"csrf": csrf_of(detail)}, follow_redirects=False)
+    assert out.status_code == 303 and out.headers["location"] == "/ui/login"
+    assert (
+        'ls_session=""' in out.headers["set-cookie"]
+        or "max-age=0" in out.headers["set-cookie"].lower()
+    )
+
+
+def test_ui_cookie_is_secure_when_configured(seeded, monkeypatch):
+    api, h = seeded
+    monkeypatch.setattr(api.client.app.state.settings, "ui_cookie_secure", True)
+    cookie = login(api, h["X-API-Key"]).headers["set-cookie"].lower()
+    assert "secure" in {a.strip() for a in cookie.split(";")[1:]}
+
+
 def test_ui_session_cookie_is_signed(seeded):
     api, h = seeded
     good = login(api, h["X-API-Key"]).cookies["ls_session"]
@@ -240,4 +274,58 @@ def test_ui_session_cookie_is_signed(seeded):
                            follow_redirects=False)  # fmt: skip
         assert r.status_code == 303 and r.headers["location"] == "/ui/login", bad
     r = api.client.get("/ui/incidents", headers={"Cookie": f"ls_session={good}"})
+    assert r.status_code == 200
+
+
+def test_ui_session_expires_and_dies_with_a_revoked_key(seeded, monkeypatch):
+    """A correctly signed cookie is still refused after UI_SESSION_MINUTES, and as soon as its
+    API key is revoked (no need to wait for the cookie to expire). Added in Week 15 P4: both
+    branches were never run by the suite."""
+    import time as real_time
+
+    from sqlalchemy import text
+
+    from app.web import routes
+
+    api, h = seeded
+    cookie = login(api, h["X-API-Key"]).cookies["ls_session"]
+    api.client.cookies.clear()
+
+    def get():
+        return api.client.get("/ui/incidents", headers={"Cookie": f"ls_session={cookie}"},
+                              follow_redirects=False)  # fmt: skip
+
+    assert get().status_code == 200
+    minutes = api.app.state.settings.ui_session_minutes
+
+    class Later:  # only the routes module's clock moves; the rest of the process is untouched
+        @staticmethod
+        def time():
+            return real_time.time() + 60 * minutes + 5
+
+    monkeypatch.setattr(routes, "time", Later)
+    r = get()
+    assert r.status_code == 303 and r.headers["location"] == "/ui/login"
+    monkeypatch.setattr(routes, "time", real_time)
+    assert get().status_code == 200
+    with api.sessions() as db:
+        db.execute(text("UPDATE api_keys SET revoked_at = now()"))
+        db.commit()
+    r = get()
+    assert r.status_code == 303 and r.headers["location"] == "/ui/login"
+
+
+def test_ui_session_survives_a_switch_of_api_process(seeded, clean_db, test_db_url, monkeypatch):
+    """P0: with several uvicorn processes and no UI_SECRET, a session signed by one process must
+    be valid in another. The second app below stands for another process: its own app.state and
+    its own process secret, the same Redis."""
+    from app.web import routes
+    from tests.api_fixtures import build_api
+
+    api, h = seeded
+    cookie = login(api, h["X-API-Key"]).cookies["ls_session"]
+    monkeypatch.setattr(routes, "_process_secret", "a-different-process-secret")
+    other = build_api(clean_db, test_db_url)
+    r = other.client.get("/ui/incidents", headers={"Cookie": f"ls_session={cookie}"},
+                         follow_redirects=False)  # fmt: skip
     assert r.status_code == 200
