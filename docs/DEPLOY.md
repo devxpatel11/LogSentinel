@@ -187,6 +187,14 @@ in the database before every load).
   entrypoints need to switch user).
 - Secrets come only from `.env` (git-ignored). Rotate an API key with
   `create_api_key.py --name new` then `--revoke <old id>`.
+- Outbound network: besides Ollama on the host, the one outbound connection in the code is from
+  the analysis worker to Hugging Face, to download the public Qwen3 `tokenizer.json` used to
+  count prompt tokens (`app/llm/tokens.py`); LiteLLM's own price-list download is switched off
+  (`LITELLM_LOCAL_MODEL_COST_MAP`, `app/llm/client.py`). No log data is sent. The file is cached
+  in `/tmp/hf`, a tmpfs, so it is downloaded again after each restart of the container, and the
+  log shows a harmless "You are sending unauthenticated requests to the HF Hub" warning. Without
+  internet access the worker falls back to a deliberately high token estimate by design
+  (post-release manual run, `docs/checks/demo_run.txt`).
 - Threat model, OWASP LLM Top 10 mapping and known gaps: docs/SECURITY.md.
 
 ## 5. Troubleshooting
