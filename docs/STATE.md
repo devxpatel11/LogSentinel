@@ -1,5 +1,5 @@
 # LogSentinel — STATE.md
-Last updated: 2026-12-22 (Week 16 Q-CHECK)
+Last updated: 2026-12-22 (post-release manual end-to-end run)
 
 ## Current status
 | Code | Task | Status (DONE/PARTIAL/BLOCKED/NOT STARTED) | Evidence (file, command, test) |
@@ -106,6 +106,7 @@ Last updated: 2026-12-22 (Week 16 Q-CHECK)
 | Q3 | Demo video and presentation (L0) | PARTIAL (video is an owner action) | docs/DEMO.md: 7-minute script and five hard questions with answers; the video is not recorded |
 | Q4 | Fresh-clone reproduction, release, retrospective | DONE on the code side (ATLAS release decision and owner's retrospective answers pending) | fresh clone: README + DEPLOY only, 3 defects fixed (third: test o17 timed a cold litellm import), pytest 565 passed, make reproduce exact (third run), `score.py --final` refuses; docs/ACCEPTANCE.md (TESTER draft rewritten with real commands + rejection rule; rules 1-7 pass); docs/RETROSPECTIVE.md draft (L0, disclosed) |
 | Q-CHECK | Week 16 gate | PARTIAL (owner: demo video, ATLAS release prompt, v1.0 tag) | docs/checks/week16.txt: fresh clone → healthy prod stack from README/DEPLOY.md; pytest 565 passed, 21 skipped, 8 xfailed; make reproduce REPRODUCED (max diff 0.0, 1,766 s); `benchmark/score.py --split test --final` → refusing, exit 2 (test scored once in Week 13); CI green on every Week 16 commit; docs/checks/cumulative_week16.txt |
+| Post-release | Manual end-to-end run in screenshots (after the gate) | DONE | docs/checks/demo_run.txt, reports/LogSentinel_Manual_E2E_Run_Screenshots.pdf (52 pictures): prod profile on empty volumes; 22 cases (auth, validation, idempotency, rate limit, UI, LLM analysis, models unreachable, worker killed, Redis and PostgreSQL stopped): all as expected except one defect, fixed (send_sample exited 1 on a re-run); 48,004 lines in 98 batches stored once and processed; 19 incidents (16 done, 3 fallback); pytest 567 passed, 21 skipped, 8 xfailed |
 ## Current week
 Weeks 0-11 done on the code side (merged). Week 12 (M: JUDGE, SCRIBE, orchestrator, kill criterion) done on the code side on 2026-12-14: SCRIBE failed the kill criterion and is off at runtime (three LLM roles). Owner items open: A5 self-diagnostic, all Explain-Backs and MENTOR quizzes, ATLAS weekly checks, opening the 42 runbook sources, weekNN-done tags. Week 13 (N: demo stack, 8 fault injectors, 40 incidents, end-to-end evaluation, error analysis) done on 2026-12-22: held-out top-1 0.38, top-3 0.67, retrieval and JUDGE show no measurable benefit on this benchmark (docs/BENCHMARK.md §5, docs/ERROR_ANALYSIS.md). Week 14 (O: read API, web interface, feedback loop) done on the code side on 2026-12-22; the three usability sessions are an owner action. Week 15 (P: load, chaos, security, reproducibility, coverage) done on 2026-12-22: all load targets met after two fixes, 0 accepted lines lost in every chaos scenario, four defects fixed with tests, make reproduce exact on two runs, coverage 96%. Week 16 (Q: final report, production profile, documentation, demo script, fresh-clone acceptance) done on the code side on 2026-12-22: the fresh clone found 3 defects (all fixed with tests), then came up healthy from the README, passed all tests and reproduced every F1 exactly. The project is complete on the code side; what remains are owner items (demo video, ATLAS release decision, v1.0 tag, usability sessions, Explain-Backs and quizzes, A5, weekNN-done tags).
 
@@ -146,6 +147,7 @@ Weeks 0-11 done on the code side (merged). Week 12 (M: JUDGE, SCRIBE, orchestrat
 - Test coverage (P4, Week 15): 96% of app/ (552 passed, 21 skipped, 8 xfailed), 15 inserted bugs caught
 - Novel HDFS test sessions (Week 16 interval, same saved scores): LR F1 0.882 [0.788, 0.958], RF 0.497 [0.392, 0.589] on 115 sessions (38 anomalous)
 - Fresh clone (Q-CHECK): 565 passed, 21 skipped, 8 xfailed (185 s); prod stack: 5 incidents from 20,000 lines, all `done`, LLM ok, 74-234 s each; api 338-360 MiB of 1 GiB; third make reproduce max diff 0.0 (1,766 s); fallback with Ollama stopped 21.3 s on Windows (~2 s per refused connection)
+- Manual run (post-release): inc-62df5d50150a analysed in 210 s (SCOUT 41.7 s, DETECTIVE 106.1 s, 3 x JUDGE 15.5-22.0 s); models unreachable -> FALLBACK in 7 s; 610-request burst -> 429 at the 601st request of the minute (Retry-After 31 s)
 
 ## Decisions (date, decision, reason)
 - 2026-12-05: Hardware is 16 GB RAM, CPU-only (i7-13700H, Intel Iris Xe) → 16 GB model set (Part 4), CPU inference.
@@ -209,6 +211,7 @@ Weeks 0-11 done on the code side (merged). Week 12 (M: JUDGE, SCRIBE, orchestrat
 - 2026-12-22: UI_SECRET is part of the shared production environment, because every process validates the settings and API_ENV=prod refuses a missing secret (Q-CHECK finding 1).
 - 2026-12-22: /ui redirects to /ui/incidents so the README link works (Q-CHECK finding 2).
 - 2026-12-22: Timed tests start the clock after one-time imports; Windows needs ~2 s per refused connection, so the fallback takes ~21 s here (Linux at once) (Q-CHECK finding 3).
+- 2026-12-22: scripts/send_sample.py treats HTTP 409 on a re-run as "already sent" (same key = same source and line range; only the send time differs), because the docstring promised a safe re-run and the script stopped with exit 1 (post-release manual run).
 - 2026-12-22: The TESTER acceptance draft was rewritten (docs/ACCEPTANCE.md): numeric thresholds are goals to report and disclose (Appendix C), not release blockers; the v1.0 tag waits for the owner's video and ATLAS GO.
 
 ## Milestone audit 1 (E4, 2026-12-06) — triage

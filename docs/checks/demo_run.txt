@@ -1,0 +1,102 @@
+Post-release manual end-to-end run (after Q-CHECK) - 2026-12-22, 13:41-14:33 UTC
+=================================================================================
+
+Purpose: run the deployed system by hand, end to end, covering the normal path, the inputs it
+must refuse and the failures it must survive, and keep a picture of every step.
+Pictures: reports/LogSentinel_Manual_E2E_Run_Screenshots.pdf (terminal panels are the captured
+text of each command, rendered as images with the API key redacted; browser panels are real
+screenshots from headless Microsoft Edge with the page URL and time).
+
+Setup
+-----
+- Machine: reference laptop (Windows 11, i7-13700H, 16 GB, CPU only), Docker Desktop, Ollama
+  0.40.24 on the host (llama3.2:3b, qwen3:8b, gemma3:4b, nomic-embed-text).
+- Code: the fresh clone used for the Q-CHECK gate (commit 7aaef60), production profile, started
+  as a separate Compose project (-p lsdemo) so it began with EMPTY volumes; the existing
+  logsentinel-prod volumes were not touched. PROD below =
+  docker compose -p lsdemo -f docker-compose.prod.yml --profile prod.
+- Data: real HDFS lines from the test period (from line 9,012,316; never used in training).
+
+Results (all observed in this run)
+----------------------------------
+ #  Case                                             Expected                         Observed
+ 1  PROD up -d on empty volumes                      migrate 0, others healthy        yes; 11 migrations applied
+ 2  /health, /health/ready                           200, 200                         200, 200
+ 3  register models, load runbooks, create key       ok                               logreg v1 + lstm v1 active;
+                                                                                      42 chunks, 3/3 sanity; key id 1
+ 4  no key / wrong key                               401                              401, 401
+ 5  invalid body; >1,000 events; 9 KB line + 2030    422                              422 x 3 (all problems listed)
+ 6  batch sent twice                                 replayed, not stored twice       202 + Idempotent-Replayed: true
+ 7  same idempotency key, other lines                409                              409
+ 8  610 requests in a burst, one key (limit 600/min) 429 + Retry-After                584 x 200 then 429, Retry-After
+                                                                                      31 s (16 ingest requests had used
+                                                                                      the same window: 584+16 = 600)
+ 9  UI: /ui, wrong key, right key, logout            login, refused, list, login      as expected
+10  20,000 lines through the API                     accepted                         7.7 s; 41 parse + 41 score jobs
+11  live detection + LLM analysis                    incidents analysed               5 incidents, all done, verified
+                                                                                      cause; same ids, categories and
+                                                                                      severities as the Q-CHECK run
+                                                                                      (inc-62df5d50150a: 210 s; calls:
+                                                                                      SCOUT 41.7 s, DETECTIVE 106.1 s,
+                                                                                      3 x JUDGE 15.5-22.0 s)
+12  runbook search API                               HDFS runbook first               hdfs-block-replication-01 (0.733)
+13  feedback, filters                                saved, filtered                  as expected
+14  same 20,000 lines sent again                     nothing stored twice, exit 0     DEFECT: exit 1 on HTTP 409 (see
+                                                                                      below); after the fix: 20,000
+                                                                                      skipped, exit 0
+15  models unreachable (analysis worker pointed at   fallback, no invented cause      3 incidents FALLBACK (the one
+    a closed port; Ollama itself kept running)                                        opened: 7 s), banner + summary
+                                                                                      built by code;
+                                                                                      llm_calls: SCOUT APIConnectionError
+                                                                                      after 3 attempts
+16  ingest worker killed (SIGKILL) 3 s into a        nothing lost                     20,000 accepted while it was down;
+    20,000-line send, restarted 15 s later                                            all 40 batches processed after the
+                                                                                      restart; verify_counts ok. (No job
+                                                                                      was running at the kill: the
+                                                                                      batches waited in Redis.)
+17  models reachable again, 8,000 new lines          done, no manual step             8 incidents done (+3 later ones
+                                                                                      from case 16's slice: done)
+18  Redis stopped, a batch sent                      accepted, processed later        202 (stored in PostgreSQL first;
+                                                                                      rate limiter fails open); processed
+                                                                                      after Redis returned; workers
+                                                                                      retried, 0 container restarts
+19  PostgreSQL stopped                               alive, not ready, retry          /health 200, /health/ready 503,
+                                                                                      /v1/incidents 503 + Retry-After 5;
+                                                                                      after restart all 200, 0 restarts
+20  final invariants (verify_counts, whole database) ok                               48,004 lines in 98 batches, stored
+                                                                                      once, all processed; 19 incidents
+                                                                                      (16 done, 3 fallback)
+21  benchmark/score.py --split test --final          refused                          refused, exit code 2
+22  full test suite (main repository, this branch)   all pass                         567 passed, 21 skipped, 8 xfailed,
+                                                                                      0 failed (565 before + 2 new)
+
+Defect found and fixed
+----------------------
+scripts/send_sample.py stamped every event with the time it was sent, so a second run reused each
+idempotency key with a different payload. The API answered 409 (correct, by design: C1) and the
+script stopped with exit code 1, although its docstring promised a re-run "stores nothing twice".
+Observed twice: in the run (14:01) and again with the unfixed script (14:04, exit=1). Fix: a 409
+now counts the batch as already sent by an earlier run (same key = same source and line range);
+other 4xx still stop the run. tests/test_send_sample.py fails on the old script and passes now;
+the re-run after the fix skipped all 20,000 lines with exit 0 and the database invariants held.
+
+Observations (no change needed, or documented now)
+--------------------------------------------------
+- The analysis worker downloads the public Qwen3 tokenizer.json from Hugging Face at its first
+  analysis after each start (app/llm/tokens.py; cached in a tmpfs). No log data is sent; offline
+  it falls back to a high estimate by design. Not mentioned in DEPLOY.md before: added to its
+  security notes.
+- Incident titles are cut at a fixed length, sometimes mid-word (e.g. "... potential
+  replicatio"). Cosmetic.
+- Logout deletes the session cookie in the browser; the signed cookie itself stays valid until it
+  expires. Revoking the API key ends every session on the next request (docs/SECURITY.md #009).
+- Mistakes made while recording and corrected before publishing: an "ollama ps" label first said
+  DETECTIVE had finished, but llm_calls showed the call still running (it said "Stopping..."
+  because keep_alive is 0); two panels first showed the exit code of a "tail" pipe instead of the
+  command's own (send_sample: 1, score.py: 2), both re-checked and shown correctly; the first
+  login screenshots were overwritten and retaken at 14:08.
+
+Left in place
+-------------
+The lsdemo Compose project is stopped with its volumes kept (lsdemo_pgdata, lsdemo_redisdata);
+remove with: docker compose -p lsdemo -f docker-compose.prod.yml --profile prod down -v
